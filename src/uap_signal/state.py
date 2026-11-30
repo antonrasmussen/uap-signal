@@ -15,6 +15,8 @@ class SeenRelease:
     release_date: str | None = None
     report_path: str | None = None
     first_seen_at: str | None = None
+    run_id: str | None = None
+    report_sha256: str | None = None
 
 
 @dataclass
@@ -32,6 +34,8 @@ class ReleaseState:
         release_date: str | None = None,
         report_path: str | None = None,
         first_seen_at: str | None = None,
+        run_id: str | None = None,
+        report_sha256: str | None = None,
     ) -> None:
         existing = self.releases.get(release_id)
         self.releases[release_id] = SeenRelease(
@@ -40,6 +44,8 @@ class ReleaseState:
             release_date=release_date or (existing.release_date if existing else None),
             report_path=report_path or (existing.report_path if existing else None),
             first_seen_at=first_seen_at or (existing.first_seen_at if existing else None),
+            run_id=run_id or (existing.run_id if existing else None),
+            report_sha256=report_sha256 or (existing.report_sha256 if existing else None),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -62,6 +68,8 @@ class ReleaseState:
                 release_date=raw.get("release_date"),
                 report_path=raw.get("report_path"),
                 first_seen_at=raw.get("first_seen_at"),
+                run_id=raw.get("run_id"),
+                report_sha256=raw.get("report_sha256"),
             )
         return state
 

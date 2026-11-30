@@ -1,12 +1,12 @@
 from datetime import date
 from pathlib import Path
 
-from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceTrust
+from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceCoverage, SourceTrust
 from uap_signal.report import (
     ReportItem,
     Synthesis,
     composition_stats,
-    group_by_novelty,
+    group_by_coverage,
     render_digest,
     render_heartbeat,
     render_release_report,
@@ -15,7 +15,7 @@ from uap_signal.report import (
 from uap_signal.state import ReleaseState
 
 
-def _item(title: str, novelty: int, agency: str = "DoW") -> ReportItem:
+def _item(title: str, coverage: SourceCoverage = SourceCoverage.CATALOG_ONLY, agency: str = "DoW") -> ReportItem:
     release = Release(
         url=f"https://example.gov/{title}",
         title=title,
@@ -29,24 +29,26 @@ def _item(title: str, novelty: int, agency: str = "DoW") -> ReportItem:
         classification=Classification.GENUINELY_NEW,
         summary=f"Summary for {title}",
         why_it_matters="Why it matters",
-        novelty_score=novelty,
+        coverage=coverage,
     )
     return ReportItem(release=release, analysis=analysis)
 
 
-def test_composition_and_novelty_grouping():
+def test_composition_and_coverage_grouping():
     items = [
-        _item("Top A", 8, "FBI"),
-        _item("High B", 7, "DoW"),
-        _item("Mid C", 4, "CIA"),
+        _item("Top A", SourceCoverage.FULL_TEXT, "FBI"),
+        _item("High B", SourceCoverage.PARTIAL_TEXT, "DoW"),
+        _item("Mid C", SourceCoverage.CATALOG_ONLY, "CIA"),
+        _item("Gone D", SourceCoverage.UNAVAILABLE, "CIA"),
     ]
     stats = composition_stats(items)
-    assert stats["count"] == 3
+    assert stats["count"] == 4
     assert stats["agencies"]["FBI"] == 1
-    groups = group_by_novelty(items)
-    assert [i.release.title for i in groups["top"]] == ["Top A"]
-    assert [i.release.title for i in groups["high"]] == ["High B"]
-    assert [i.release.title for i in groups["mid"]] == ["Mid C"]
+    assert stats["coverage"] == {"full_text": 1, "partial_text": 1, "catalog_only": 1, "unavailable": 1}
+    groups = group_by_coverage(items)
+    assert [i.release.title for i in groups["text"]] == ["High B", "Top A"]
+    assert [i.release.title for i in groups["catalog"]] == ["Mid C"]
+    assert [i.release.title for i in groups["unavailable"]] == ["Gone D"]
 
 
 def test_render_release_report_contains_sections():
@@ -56,8 +58,8 @@ def test_render_release_report_contains_sections():
         release_id="05",
         report_date=date(2026, 8, 7),
         release_date=date(2026, 8, 7),
-        primary=[_item("FBI-UAP-D032", 8, "FBI"), _item("DOW-UAP-PR117", 7)],
-        news=[_item("CBS covers release", 6, "news_rss")],
+        primary=[_item("FBI-UAP-D032", SourceCoverage.FULL_TEXT, "FBI"), _item("DOW-UAP-PR117", SourceCoverage.FULL_TEXT)],
+        news=[_item("CBS covers release", SourceCoverage.CATALOG_ONLY, "news_rss")],
         synthesis=Synthesis(
             executive_summary="Release 05 dropped today with FBI and DoW items.",
             key_findings=["Finding one", "Finding two", "Finding three"],
@@ -69,9 +71,11 @@ def test_render_release_report_contains_sections():
     assert "# PURSUE Release 05 — UAP Signal Intelligence Report" in markdown
     assert "## Executive Summary" in markdown
     assert "## Methodology" in markdown
-    assert "## Release 05: Primary Document Analysis" in markdown
+    assert "## Release 05: Primary Document Analysis" in markdown  # every item had full text
     assert "## News Cycle" in markdown
     assert "## Cross-Release Comparison" in markdown
+    assert "## Quality Checks" in markdown
+    assert "**Run ID:**" in markdown
     assert "FBI-UAP-D032" in markdown
     assert "Finding one" in markdown
 
@@ -83,7 +87,7 @@ def test_render_heartbeat_and_digest():
         latest_release="05",
     )
     assert "No new PURSUE release detected today" in heartbeat
-    digest = render_digest(report_date=date(2026, 8, 11), items=[_item("News item", 7)])
+    digest = render_digest(report_date=date(2026, 8, 11), items=[_item("News item")])
     assert "Weekly News Digest" in digest
     assert "News item" in digest
 

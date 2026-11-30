@@ -7,7 +7,7 @@
 - Pulls from Google News RSS and the WARUFO.com PURSUE archive index by default
 - Detects new PURSUE batches via warufo `data-release` tags
 - Classifies items with rule-based source trust logic
-- Uses one LLM provider at a time for summaries, novelty scoring, and report synthesis
+- Uses one LLM provider at a time for page-cited summaries and report synthesis
 - Caches results in SQLite (local) and tracks seen releases in committed `state/`
 - Generates markdown reports under `reports/` and emails them over SMTP/Resend
 - Runs daily on GitHub Actions (heartbeat when quiet; full report when a release drops)
@@ -80,7 +80,30 @@ Manual backfill of existing reports (5 separate emails):
 - `--dry-run` fetches and prints/skips writes depending on the command.
 - Classification is split from summarization:
   - Classification: rule-based (`classifier.py`)
-  - Summarization/scoring: LLM (`analyzer.py`)
+  - Summarization: LLM, only where document text was obtained (`analyzer.py`)
   - Report synthesis: LLM (`synthesize_report`)
 - `war_gov` source (`https://www.war.gov/ufo`) is registered but currently blocked by Akamai CDN. The `warufo` source indexes the same PURSUE records via the accessible `warufo.com` third-party archive.
 - Source failures are reported as CLI warnings so a partial report is not mistaken for a complete fetch.
+
+## Evidence model (what a report entry means)
+
+Each item carries a **coverage** label that says what text the analysis actually saw:
+
+| Coverage | Meaning |
+|----------|---------|
+| `full_text` | Every text page of the document was supplied to the model. |
+| `partial_text` | Long document: pages were selected (head, tail, headings, high-signal pages). Pages not examined are listed in the entry. |
+| `catalog_only` | Only the publisher's catalog description was available. No model call is made; the entry repeats the description and says so. |
+| `unavailable` | No source text at all. |
+
+How source text is obtained (`documents.py`): origin PDF (validated: a 403, an HTML block page or a non-PDF is a failure, not content) → archive mirror OCR of the same file, matched by document code and title → full catalog description → truncated catalog text. Every attempt, with HTTP status, content type, size and sha256, is recorded on the item.
+
+Rules the pipeline enforces:
+
+- **Results are keyed by document identity and an input fingerprint** (document id, URL, source text hash, coverage, pages supplied, prompt version, provider, model, generation settings). Identical or similar catalog text can never move a summary from one document to another. Rows from older versions have no fingerprint and are never reused.
+- **No numeric novelty score.** Coverage, catalog newness (document id already listed in another stored release) and a relevance note are separate labels.
+- **Claims cite pages.** Model claims must cite pages that were supplied (PDF page and printed page number). Others are dropped and flagged. Proposals, recorded accounts and findings keep distinct labels. Publication in the archive is not endorsement, and a re-listed document or news item about the same source is not independent corroboration.
+- **Quality checks run on every report** (identical summaries for different source text, summaries naming another document, identical source text across documents, wrong agency expansions such as "DoW") and are printed in the report's *Quality Checks* section.
+- **Delivery sends the exact rendered report.** Each report ends with a run id. `send-report` and backfill refuse files whose name, title or run id disagree with state.
+
+Regression suite: `pytest` (the replay suite in `tests/test_replay.py` uses real archive excerpts in `tests/fixtures/replay/` and never touches the network). The audit and before/after comparison are in [docs/audit/](docs/audit/).

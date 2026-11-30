@@ -18,8 +18,9 @@ from uap_signal.display import (
     print_sources,
 )
 from uap_signal.mailer import send_failure_alert, send_markdown_email
-from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceTrust
+from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceCoverage, SourceTrust
 from uap_signal.pipeline import (
+    ReportDeliveryError,
     backfill_existing_reports,
     generate_release_report,
     run_digest,
@@ -82,26 +83,9 @@ def check(
     rows = []
     with Store(settings.database_path) as store:
         store.save_releases(releases)
-        seen_urls = store.get_analyzed_urls()
         new_count = 0
         cached_count = 0
         for release in releases:
-            if release.url in seen_urls:
-                cached = store.get_analysis_by_url(release.url)
-                if cached:
-                    analysis = AnalysisResult(
-                        release_url=release.url,
-                        classification=Classification(cached["classification"]),
-                        summary=cached["summary"],
-                        why_it_matters=cached["why_it_matters"],
-                        novelty_score=int(cached["novelty_score"]),
-                        model_used=cached["model_used"],
-                        content_hash=cached["content_hash"],
-                        reasoning=cached["reasoning"],
-                    )
-                    rows.append((release, analysis))
-                    cached_count += 1
-                    continue
             classification = classify_release(release, store=store)
             try:
                 analysis = summarize_release(
@@ -115,7 +99,10 @@ def check(
             except AnalysisConfigurationError as exc:
                 raise typer.BadParameter(str(exc)) from exc
             rows.append((release, analysis))
-            new_count += 1
+            if analysis.from_cache:
+                cached_count += 1
+            else:
+                new_count += 1
 
     print_report(target_date.isoformat(), rows)
     if new_count or cached_count:
@@ -184,7 +171,7 @@ def history(days: int = typer.Option(7, "--days")) -> None:
             release_url=row["url"],
             classification=Classification(row["classification"] or "CONTEXT"),
             summary=row["summary"] or "(not analyzed)",
-            novelty_score=int(row["novelty_score"] or 0),
+            coverage=SourceCoverage(row["coverage"] or SourceCoverage.CATALOG_ONLY.value),
         )
         payload.append((release, analysis))
     print_report(f"last {days} days", payload)
@@ -278,7 +265,10 @@ def send_report(
     if not path.exists() or not path.is_file():
         raise typer.BadParameter(f"Report not found: {path}")
     settings = get_settings()
-    ok = send_existing_report(settings, path)
+    try:
+        ok = send_existing_report(settings, path)
+    except ReportDeliveryError as exc:
+        raise typer.BadParameter(str(exc)) from exc
     if not ok:
         raise typer.Exit(code=1)
     typer.echo(f"sent={path}")

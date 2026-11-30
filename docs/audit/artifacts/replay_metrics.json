@@ -1,0 +1,107 @@
+{
+  "before": {
+    "items": 22,
+    "distinct_summaries": 5,
+    "items_in_shared_summary_groups": 22,
+    "shared_summary_groups": [
+      [
+        "DOW-UAP-D117",
+        "DOW-UAP-D129",
+        "DOW-UAP-D130",
+        "DOW-UAP-D138",
+        "DOW-UAP-D150",
+        "DOW-UAP-D153"
+      ],
+      [
+        "DOW-UAP-D155",
+        "DOW-UAP-D189",
+        "DOW-UAP-D190",
+        "DOW-UAP-D191"
+      ],
+      [
+        "DOW-UAP-D174",
+        "DOW-UAP-D172"
+      ],
+      [
+        "DOW-UAP-D182",
+        "DOW-UAP-D183",
+        "DOW-UAP-D184",
+        "DOW-UAP-D185",
+        "DOW-UAP-D186",
+        "DOW-UAP-D187",
+        "DOW-UAP-D188"
+      ],
+      [
+        "DOW-UAP-PR166",
+        "DOW-UAP-PR168",
+        "DOW-UAP-PR169"
+      ]
+    ],
+    "summaries_naming_a_different_document_id": [
+      "DOW-UAP-D129",
+      "DOW-UAP-D130",
+      "DOW-UAP-D138",
+      "DOW-UAP-D150",
+      "DOW-UAP-D153",
+      "DOW-UAP-D172",
+      "DOW-UAP-D183",
+      "DOW-UAP-D184",
+      "DOW-UAP-D185",
+      "DOW-UAP-D186",
+      "DOW-UAP-D187",
+      "DOW-UAP-D188",
+      "DOW-UAP-D189",
+      "DOW-UAP-D190",
+      "DOW-UAP-D191",
+      "DOW-UAP-PR168",
+      "DOW-UAP-PR169"
+    ],
+    "release_08_report_claim": "14/14",
+    "release_08_items_with_document_text": 0,
+    "numeric_novelty_scores_reported": 14,
+    "heading_vs_link_id_mismatches": 0
+  },
+  "after": {
+    "items": 22,
+    "distinct_summaries": 22,
+    "items_in_shared_summary_groups": 0,
+    "shared_summary_groups": [],
+    "summaries_naming_a_different_document_id": [],
+    "release_08_coverage": {
+      "partial_text": 1,
+      "full_text": 5,
+      "catalog_only": 8
+    },
+    "release_08_items_with_document_text": 6,
+    "numeric_novelty_scores_reported": 0,
+    "claims_total": 13,
+    "claims_without_page_citation": 0,
+    "claims_citing_unsupplied_pages": 0,
+    "heading_vs_link_id_mismatches": 0,
+    "release_08_items_disclosing_access_status": 14
+  },
+  "d172": {
+    "late_pages_checked": [
+      478,
+      484,
+      485
+    ],
+    "before_pages_examined": 0,
+    "before_summary_is_another_documents": true,
+    "after_pages_in_model_input": [
+      478,
+      484,
+      485
+    ],
+    "after_pages_with_cited_key_passage": [
+      478,
+      484
+    ],
+    "after_pages_with_cited_claim": [
+      484
+    ],
+    "after_text_pages_omitted": "7-469, 479, 482, 492-533",
+    "after_coverage": "partial_text",
+    "after_report_mentions_pdf_484_printed_478": true
+  }
+}

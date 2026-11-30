@@ -1,87 +1,152 @@
-{# PURSUE release intelligence report #}
+{# PURSUE release intelligence report. Every count and label below is computed from this run's records. #}
+{% macro item_block(item, level) %}
+{{ level }} {{ item.document_id }} — {{ item.short_title }}
+- **Document ID:** {{ item.document_id }} | **Published by (catalog bucket):** {{ item.publisher }} | **Coverage:** {{ item.coverage_label }}
+- **Catalog date (encounter or document date, unspecified):** {{ item.catalog_date }} | **Place (catalog):** {{ item.location }} | **Release date:** {{ release_date }}
+- **Catalog newness:** {{ item.newness_label }}{% if item.other_releases %} — the same document, not independent corroboration{% endif %}.
+{% if item.access_line %}
+- **Source access:** {{ item.access_line }}
+{% endif %}
+{% if item.pages_line %}
+- **Pages examined:** {{ item.pages_line }}
+{% endif %}
+- **Summary:** {{ item.analysis.summary }}
+{% if item.analysis.why_it_matters %}
+- **Relevance to the research question:** {{ item.analysis.why_it_matters }}
+{% endif %}
+{% if item.analysis.claims %}
+- **Attributed claims (page-cited):**
+{% for claim in item.analysis.claims %}
+  - [{{ claim.type|replace("_", " ") }}] {{ claim.statement }} (PDF p.{{ claim.pages|join(", ") }})
+{% endfor %}
+{% endif %}
+{% if item.analysis.passages %}
+- **Key passages found in the text (page-referenced; the cue describes wording, not truth):**
+{% for p in item.analysis.passages %}
+  - {{ "PDF p.%s (printed p.%s)"|format(p.pdf_page, p.printed_page) if p.printed_page and p.printed_page != p.pdf_page else "PDF p.%s"|format(p.pdf_page) }} [{{ p.language_cue|replace("_", " ") }}]: “{{ p.excerpt }}”
+{% endfor %}
+{% endif %}
+{% if item.analysis.limitations %}
+- **Limits:** {{ item.analysis.limitations|join("; ") }}
+{% endif %}
+{% if item.analysis.flags %}
+- **Quality flags:** {{ item.analysis.flags|join("; ") }}
+{% endif %}
+- [Source link]({{ item.release.url }})
+
+{% endmacro %}
 # PURSUE Release {{ release_id }} — UAP Signal Intelligence Report
 
 **Report date:** {{ report_date }}  
+**Release date (publisher):** {{ release_date }}  
 **Prepared by:** uap-signal automated analysis  
-**Subject:** Pentagon PURSUE Release {{ release_id }} ({{ release_date }}) and surrounding news cycle
+**Run ID:** `{{ run_id }}`  
+**Subject:** Pentagon PURSUE Release {{ release_id }} and surrounding news cycle
 
 ---
 
 ## Executive Summary
 
+**Computed from this run's records:** {{ stats.count }} catalog records ({{ stats.independent_documents }} distinct document identities), published by: {{ stats.agency_summary }}. Coverage: {{ stats.coverage.full_text }} full text, {{ stats.coverage.partial_text }} partial text, {{ stats.coverage.catalog_only }} catalog description only, {{ stats.coverage.unavailable }} unavailable.
+
+{% if stats.coverage.catalog_only or stats.coverage.unavailable %}
+> **Coverage limit:** {{ stats.coverage.catalog_only + stats.coverage.unavailable }} of {{ stats.count }} items were not read; their entries below repeat the catalog description only.
+
+{% endif %}
+{% if errors %}
+> **Quality errors detected in this run:** {{ errors|length }} (see Quality Checks). Treat affected summaries as unreliable.
+
+{% endif %}
 {{ synthesis.executive_summary }}
 
 {% if synthesis.key_findings %}
-**Key findings:**
+**Key findings (model-written overview; each names the documents it rests on):**
 
 {% for finding in synthesis.key_findings %}
 {{ loop.index }}. {{ finding }}
 {% endfor %}
+
 {% endif %}
+{% if synthesis.warnings %}
+**Overview validation notes:**
+
+{% for w in synthesis.warnings %}
+- {{ w }}
+{% endfor %}
+
+{% endif %}
+Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
 ---
 
 ## Methodology
 
-| Run | Approach | Items analyzed |
-|-----|----------|----------------|
-| Primary documents | warufo `data-release="{{ release_id }}"` + LLM analysis | **{{ file_count }}/{{ file_count }}** Release {{ release_id }} items |
-| News/media sweep | `news_rss` since prior release | {{ news|length }} CONTEXT items |
+| Run | Approach | Result |
+|-----|----------|--------|
+| Primary items | warufo `data-release="{{ release_id }}"` catalog; source text retrieved per item (original file, then archive OCR of the same file, then catalog description) | {{ stats.count }} items: {{ stats.coverage.full_text }} full text / {{ stats.coverage.partial_text }} partial text / {{ stats.coverage.catalog_only }} catalog only / {{ stats.coverage.unavailable }} unavailable |
+| News/media sweep | `news_rss` (Google News RSS) | {% if news_status %}{{ news_status.fetched }} fetched, {{ news_status.analyzed }} analyzed{% if news_status.errors %}, source warnings: {{ news_status.errors|join("; ") }}{% endif %}{% else %}{{ news|length }} items analyzed{% endif %} |
 
-Classification: rule-based (`classifier.py`) + LLM summarization/novelty (`analyzer.py`). Scores ≥6 flagged as high-signal.
+Classification is rule-based (`classifier.py`); summaries come from the model only where document text was obtained (`analyzer.py`). No score is assigned: coverage, catalog newness, and relevance are reported as separate labels. {{ generation_note }}
 
 ---
 
-## Release {{ release_id }}: Primary Document Analysis
+## {{ heading }}
 
-**Composition:** {{ stats.agency_summary }} — by type: {{ stats.type_summary }}. Avg novelty **{{ stats.avg_novelty }}/10**.
+**Composition (publisher catalog):** {{ stats.agency_summary }} — by type: {{ stats.type_summary }}.
 
-{% if novelty_groups.top %}
-### Top signal (novelty 8+/10)
+{% if groups.text %}
+### Items with document text examined ({{ groups.text|length }})
 
-{% for item in novelty_groups.top %}
-#### {{ item.release.title }}
-- **Agency:** {{ item.agency }}
-- **Novelty:** {{ item.novelty }}/10
-- **Summary:** {{ item.analysis.summary }}
-- **Why it matters:** {{ item.analysis.why_it_matters or "—" }}
-- [Link]({{ item.release.url }})
-
+{% for item in groups.text %}
+{{ item_block(item, "####") }}
 {% endfor %}
 {% endif %}
+{% if groups.catalog %}
+### Catalog description only — document text NOT examined ({{ groups.catalog|length }})
 
-{% if novelty_groups.high %}
-### High signal (novelty 6–7/10)
-
-{% for item in novelty_groups.high %}
-#### {{ item.release.title }}
-- **Agency:** {{ item.agency }} | **Novelty:** {{ item.novelty }}/10
-- {{ item.analysis.summary }}
-- [Link]({{ item.release.url }})
-
+{% for item in groups.catalog %}
+- **{{ item.document_id }}** ({{ item.publisher }}; catalog date {{ item.catalog_date }}; {{ item.location }}){% if item.other_releases %}; also listed in release(s) {{ item.other_releases|join(", ") }}{% endif %}: {{ item.analysis.summary }}{% if item.access_line %} _[{{ item.access_line }}]_{% endif %} ([link]({{ item.release.url }}))
 {% endfor %}
+
 {% endif %}
+{% if groups.unavailable %}
+### Unavailable — nothing examined ({{ groups.unavailable|length }})
 
-{% if novelty_groups.mid %}
-### Mid / lower signal (novelty ≤5/10)
-
-{% for item in novelty_groups.mid %}
-- **{{ item.release.title }}** ({{ item.agency }}, {{ item.novelty }}/10) — {{ item.analysis.summary }} ([link]({{ item.release.url }}))
+{% for item in groups.unavailable %}
+- **{{ item.document_id }}**: {{ item.analysis.summary }} ([link]({{ item.release.url }}))
 {% endfor %}
+
+{% endif %}
+---
+
+## Quality Checks
+
+{% if issues %}
+{{ errors|length }} error(s), {{ warnings|length }} warning(s) from cross-document checks on this run:
+
+{% for issue in issues %}
+- **{{ issue.severity|upper }}** `{{ issue.code }}` — {{ issue.message }}
+{% endfor %}
+{% else %}
+No duplicate-summary, mismatched-identity, or analysis-flag issues were detected in this run's records.
 {% endif %}
 
 ---
 
 ## News Cycle
 
+{% if news_status %}
+Scope examined: {{ news_status.fetched }} items fetched from Google News RSS (query: `{{ news_status.query }}`), {{ news_status.analyzed }} analyzed{% if news_status.errors %}; source warnings: {{ news_status.errors|join("; ") }}{% endif %}. A topic absent here was not necessarily absent from the news; only these items were examined.
+
+{% endif %}
 {% if news %}
-{{ news|length }} RSS items analyzed; themes below.
+{{ news|length }} items analyzed. News coverage of the same source documents is secondary reporting, not independent corroboration.
 
 {% for item in news %}
-- **{{ item.release.title }}** (novelty {{ item.novelty }}/10) — {{ item.analysis.summary }} ([link]({{ item.release.url }}))
+- **{{ item.release.title }}** ({{ item.coverage_label }}) — {{ item.analysis.summary }} ([link]({{ item.release.url }}))
 {% endfor %}
 {% else %}
-No new news items analyzed for this cycle.
+No news items were analyzed for this cycle.
 {% endif %}
 
 ---
@@ -105,6 +170,10 @@ Cumulative archive size after this release: **{{ cumulative }}** files.
 {{ loop.index }}. {{ step }}
 {% endfor %}
 {% else %}
-1. Spot-check the highest-novelty PDFs and videos linked above.
+1. Open the linked source files for the items marked partial or catalog-only.
 2. Re-run `uap-signal watch` on the next PURSUE cadence (~2–4 weeks).
 {% endif %}
+
+---
+
+_Run `{{ run_id }}` · report date {{ report_date }} · release {{ release_id }} ({{ release_date }})._

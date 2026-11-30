@@ -2,25 +2,38 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 from datetime import date
 from pathlib import Path
 
-from uap_signal.analyzer import summarize_release, synthesize_report
+from uap_signal.analyzer import (
+    GENERATION_SETTINGS,
+    PROMPT_VERSION,
+    AnalysisConfigurationError,
+    failed_result,
+    summarize_release,
+    synthesize_report,
+)
 from uap_signal.classifier import classify_release
 from uap_signal.config import Settings
+from uap_signal.documents import Acquirer, apply_acquisition
 from uap_signal.mailer import send_markdown_email
-from uap_signal.models import AnalysisResult, Classification, Release
+from uap_signal.models import Release
+from uap_signal.quality import check_items
 from uap_signal.release_watch import ReleaseBatch, detect_new_releases, format_release_label, iso_now
 from uap_signal.report import (
     ReportItem,
     Synthesis,
+    build_delivery_payload,
+    compute_run_id,
+    extract_run_id,
     render_digest,
     render_heartbeat,
     render_release_report,
     report_filename,
-    subject_for_release,
     subject_from_markdown_path,
+    validate_report_file,
     write_report,
 )
 from uap_signal.sources import fetch_all, warufo
@@ -41,37 +54,51 @@ def _analyze_items(
     *,
     provider: str | None = None,
     model: str | None = None,
+    acquirer: Acquirer | None = None,
+    release_id: str | None = None,
 ) -> list[ReportItem]:
+    """Analyze each release independently and join results by object, never by position or text.
+
+    ``summarize_release`` decides reuse from (release URL, input fingerprint); there is no URL-only or text-only
+    shortcut here. One failing item yields a visible failed record for that item and cannot affect its neighbours.
+    """
     rows: list[ReportItem] = []
     with Store(settings.database_path) as store:
-        store.save_releases(releases)
-        seen_urls = store.get_analyzed_urls()
         for release in releases:
-            if release.url in seen_urls:
-                cached = store.get_analysis_by_url(release.url)
-                if cached:
-                    analysis = AnalysisResult(
-                        release_url=release.url,
-                        classification=Classification(cached["classification"]),
-                        summary=cached["summary"],
-                        why_it_matters=cached["why_it_matters"],
-                        novelty_score=int(cached["novelty_score"]),
-                        model_used=cached["model_used"],
-                        content_hash=cached["content_hash"],
-                        reasoning=cached["reasoning"],
-                    )
-                    rows.append(ReportItem(release=release, analysis=analysis))
-                    continue
+            if acquirer is not None and release.source_name == "warufo":
+                try:
+                    apply_acquisition(release, acquirer.acquire(release))
+                except Exception as exc:  # noqa: BLE001 - acquisition problems degrade this item only
+                    logger.warning("acquisition failed for %s: %s", release.document_id or release.url, exc)
+                    release.metadata = {
+                        **(release.metadata or {}),
+                        "source_access": {
+                            "coverage": "catalog_only",
+                            "method": "catalog_text",
+                            "status": f"acquisition_error_{type(exc).__name__}",
+                            "notes": [f"acquisition raised {type(exc).__name__}"],
+                        },
+                    }
+            store.save_releases([release])
             classification = classify_release(release, store=store)
-            analysis = summarize_release(
-                release=release,
-                classification=classification,
-                settings=settings,
-                store=store,
-                provider_override=provider,
-                model_override=model,
-            )
-            rows.append(ReportItem(release=release, analysis=analysis))
+            try:
+                analysis = summarize_release(
+                    release=release,
+                    classification=classification,
+                    settings=settings,
+                    store=store,
+                    provider_override=provider,
+                    model_override=model,
+                )
+            except AnalysisConfigurationError:
+                raise
+            except Exception as exc:  # noqa: BLE001 - isolate per-item provider failures
+                logger.warning("analysis failed for %s: %s", release.document_id or release.url, exc)
+                analysis = failed_result(release, classification, exc)
+            other = store.other_releases_for_document(release.document_id, release_id) if release_id else []
+            rows.append(ReportItem(release=release, analysis=analysis, other_releases=other))
+        if release_id:
+            store.record_membership(release_id, releases)
     return rows
 
 
@@ -93,9 +120,13 @@ def generate_release_report(
     if not primary_releases:
         primary_releases = batch.items
 
-    primary_items = _analyze_items(primary_releases, settings, provider=provider, model=model)
+    acquirer = Acquirer() if not dry_run else None
+    primary_items = _analyze_items(
+        primary_releases, settings, provider=provider, model=model, acquirer=acquirer, release_id=rid
+    )
 
     news_items: list[ReportItem] = []
+    news_status: dict | None = None
     if include_news:
         errors: list[str] = []
         news_releases = fetch_all(
@@ -106,20 +137,21 @@ def generate_release_report(
         )
         for err in errors:
             logger.warning("news source warning: %s", err)
+        fetched_news = len(news_releases)
         news_releases = news_releases[: settings.max_items]
         news_items = _analyze_items(news_releases, settings, provider=provider, model=model)
+        from uap_signal.sources.news_rss import QUERY as NEWS_QUERY
+
+        news_status = {"fetched": fetched_news, "analyzed": len(news_items), "errors": errors, "query": NEWS_QUERY}
 
     if dry_run:
         synthesis = Synthesis(
             executive_summary=(
                 f"Dry-run synthesis for PURSUE Release {rid} "
-                f"({len(primary_items)} primary items, {len(news_items)} news items)."
+                f"({len(primary_items)} primary items, {len(news_items)} news items). "
+                "Source text was not retrieved in dry-run mode, so every primary item shows its catalog description only."
             ),
-            key_findings=[
-                "Dry-run mode: LLM synthesis skipped.",
-                f"Primary item count: {len(primary_items)}.",
-                f"News item count: {len(news_items)}.",
-            ],
+            key_findings=[],
             character=f"PURSUE Release {rid}",
             next_steps=["Re-run without --dry-run to generate the full report."],
         )
@@ -134,6 +166,8 @@ def generate_release_report(
         )
 
     state = load_release_state(settings.state_dir)
+    run_id = compute_run_id(rid, report_day, primary_items)
+    issues = check_items([(i.release, i.analysis) for i in primary_items])
     markdown = render_release_report(
         release_id=rid,
         report_date=report_day,
@@ -142,6 +176,10 @@ def generate_release_report(
         news=news_items,
         synthesis=synthesis,
         state=state,
+        run_id=run_id,
+        news_status=news_status,
+        quality_issues=issues,
+        generation_note=f"Prompt version {PROMPT_VERSION}; model settings {GENERATION_SETTINGS}.",
     )
     path = Path(settings.reports_dir) / report_filename(rid, report_day)
     if not dry_run:
@@ -152,6 +190,8 @@ def generate_release_report(
             release_date=release_day.isoformat(),
             report_path=str(path),
             first_seen_at=iso_now(),
+            run_id=run_id,
+            report_sha256=hashlib.sha256(markdown.encode("utf-8")).hexdigest(),
         )
         save_release_state(settings.state_dir, state)
     return markdown, path
@@ -205,8 +245,14 @@ def run_watch(
         report_paths.append(str(path))
         if dry_run:
             continue
-        subject = subject_for_release(batch.release_id, report_day)
-        if send_markdown_email(settings, subject=subject, markdown_body=markdown):
+        # The payload is built from the exact string just rendered and written for this run; nothing is re-read from disk.
+        payload = build_delivery_payload(
+            markdown,
+            release_id=format_release_label(batch.release_id),
+            report_date=report_day,
+            run_id=extract_run_id(markdown) or "unknown",
+        )
+        if send_markdown_email(settings, subject=payload.subject, markdown_body=payload.markdown):
             emailed_any = True
 
     return {
@@ -256,10 +302,30 @@ def run_digest(
     }
 
 
-def send_existing_report(settings: Settings, path: Path) -> bool:
+class ReportDeliveryError(ValueError):
+    """The report file failed an identity check and must not be sent."""
+
+
+def prepare_existing_report(settings: Settings, path: Path):
+    """Build the delivery payload for a saved report after verifying it belongs to the release it claims."""
     markdown = path.read_text(encoding="utf-8")
+    errors, warnings = validate_report_file(path, markdown, load_release_state(settings.state_dir))
+    for warning in warnings:
+        logger.warning("%s: %s", path, warning)
+    if errors:
+        raise ReportDeliveryError(f"{path}: " + "; ".join(errors))
     subject = subject_from_markdown_path(path)
-    return send_markdown_email(settings, subject=subject, markdown_body=markdown)
+    return build_delivery_payload(
+        markdown,
+        release_id=subject.split("Release ")[1].split(" ")[0],
+        report_date=date.fromisoformat(subject.rsplit("(", 1)[1].rstrip(")")),
+        run_id=extract_run_id(markdown) or "legacy",
+    )
+
+
+def send_existing_report(settings: Settings, path: Path) -> bool:
+    payload = prepare_existing_report(settings, path)
+    return send_markdown_email(settings, subject=subject_from_markdown_path(path), markdown_body=payload.markdown)
 
 
 def backfill_existing_reports(settings: Settings, reports_dir: str | Path | None = None) -> list[str]:
@@ -267,6 +333,11 @@ def backfill_existing_reports(settings: Settings, reports_dir: str | Path | None
     paths = sorted(directory.glob("*-pursue-release-*-report.md"))
     sent: list[str] = []
     for path in paths:
-        if send_existing_report(settings, path):
+        try:
+            delivered = send_existing_report(settings, path)
+        except ReportDeliveryError as exc:
+            logger.error("backfill skipped: %s", exc)
+            continue
+        if delivered:
             sent.append(str(path))
     return sent

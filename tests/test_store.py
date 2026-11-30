@@ -27,9 +27,10 @@ def test_store_saves_releases_and_analysis(tmp_path):
             )
         )
 
-        cached = store.get_analysis_by_hash(release.content_hash)
-        assert cached is not None
-        assert cached["summary"] == "A new official document was released."
+        assert store.get_analysis(release.url, "no-such-fingerprint") is None
+        row = store.get_analysis_by_url(release.url)
+        assert row is not None
+        assert row["summary"] == "A new official document was released."
 
         recent = store.get_recent_releases(days=1)
         assert len(recent) == 1

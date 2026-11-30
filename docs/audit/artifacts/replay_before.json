@@ -1,0 +1,181 @@
+{
+  "stand_in": "offline deterministic, not a model",
+  "items": [
+    {
+      "release": "06",
+      "document": "DOW-UAP-D117",
+      "title": "DOW-UAP-D117, AAWSAP DIRD, Metallic Glasses for Aerospace Applications, December 2009",
+      "content_hash": "daa9745ec41f",
+      "summary": "DOW-UAP-D117, AAWSAP DIRD, Metallic Glasses for Aerospace Applications, December 2009: This document is a Defense Intelligence Reference Document (DIRD), a technical reference format used by the Defense Intelligence Agency (DIA\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D129",
+      "title": "DOW-UAP-D129, AAWSAP DIRD, Metallic Spintronics, March 2010",
+      "content_hash": "daa9745ec41f",
+      "summary": "DOW-UAP-D117, AAWSAP DIRD, Metallic Glasses for Aerospace Applications, December 2009: This document is a Defense Intelligence Reference Document (DIRD), a technical reference format used by the Defense Intelligence Agency (DIA\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D130",
+      "title": "DOW-UAP-D130, AAWSAP DIRD, Technological Approaches to Controlling External Devices, March 2010",
+      "content_hash": "daa9745ec41f",
+      "summary": "DOW-UAP-D117, AAWSAP DIRD, Metallic Glasses for Aerospace Applications, December 2009: This document is a Defense Intelligence Reference Document (DIRD), a technical reference format used by the Defense Intelligence Agency (DIA\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D138",
+      "title": "DOW-UAP-D138, AAWSAP DIRD, Warp Drive, Dark Energy, and the Manipulation of Extra Dimensions, April 2010",
+      "content_hash": "daa9745ec41f",
+      "summary": "DOW-UAP-D117, AAWSAP DIRD, Metallic Glasses for Aerospace Applications, December 2009: This document is a Defense Intelligence Reference Document (DIRD), a technical reference format used by the Defense Intelligence Agency (DIA\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D150",
+      "title": "DOW-UAP-D150, AAWSAP DIRD, Quantum Computing and Utilizing Organic Molecules in Automation Technology, December 2010",
+      "content_hash": "daa9745ec41f",
+      "summary": "DOW-UAP-D117, AAWSAP DIRD, Metallic Glasses for Aerospace Applications, December 2009: This document is a Defense Intelligence Reference Document (DIRD), a technical reference format used by the Defense Intelligence Agency (DIA\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D153",
+      "title": "DOW-UAP-D153, AAWSAP DIRD, Quantum Tomography of Negative Energy States in the Vacuum, January 2011",
+      "content_hash": "daa9745ec41f",
+      "summary": "DOW-UAP-D117, AAWSAP DIRD, Metallic Glasses for Aerospace Applications, December 2009: This document is a Defense Intelligence Reference Document (DIRD), a technical reference format used by the Defense Intelligence Agency (DIA\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "07",
+      "document": "DOW-UAP-D155",
+      "title": "DOW-UAP-D155, Air Intelligence Information Report, Saudi Arabia, 1957",
+      "content_hash": "10f2a7406262",
+      "summary": "DOW-UAP-D155, Air Intelligence Information Report, Saudi Arabia, 1957: This document is an Air Intelligence Information Report (AIIR), a standardized U.S.",
+      "novelty_score": 6
+    },
+    {
+      "release": "07",
+      "document": "DOW-UAP-D174",
+      "title": "DOW-UAP-D174, Utah Ranch Investigation Report, April 2010",
+      "content_hash": "6f17940c268e",
+      "summary": "DOW-UAP-D174, Utah Ranch Investigation Report, April 2010: This document is an administrative, programmatic, or contractor-produced record related to the Advanced Aerospace Weapon System Applications\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D172",
+      "title": "DOW-UAP-D172, BAASS Ten-Month Report, July 2009",
+      "content_hash": "6f17940c268e",
+      "summary": "DOW-UAP-D174, Utah Ranch Investigation Report, April 2010: This document is an administrative, programmatic, or contractor-produced record related to the Advanced Aerospace Weapon System Applications\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D182",
+      "title": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008",
+      "content_hash": "f484e64d3816",
+      "summary": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008: This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a D\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D183",
+      "title": "DOW-UAP-D183-Correspondence from Senator Harry Reid, June 2009",
+      "content_hash": "f484e64d3816",
+      "summary": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008: This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a D\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D184",
+      "title": "DOW-UAP-D184, AAWSAP Talking Paper for Senator Reid Engagement, May 2009",
+      "content_hash": "f484e64d3816",
+      "summary": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008: This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a D\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D185",
+      "title": "DOW-UAP-D185, Review of AAWSAP Special Access Program Request, November 2009",
+      "content_hash": "f484e64d3816",
+      "summary": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008: This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a D\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D186",
+      "title": "DOW-UAP-D186, DIA Information Memorandum on AATIP (AAWSAP), December 2010",
+      "content_hash": "f484e64d3816",
+      "summary": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008: This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a D\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D187",
+      "title": "DOW-UAP-D187, DIA Talking Paper for Senator Reid Engagement, January 2009",
+      "content_hash": "f484e64d3816",
+      "summary": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008: This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a D\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D188",
+      "title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "content_hash": "f484e64d3816",
+      "summary": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008: This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a D\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D189",
+      "title": "DOW-UAP-D189, Air Intelligence Information Report, Virginia, 1957",
+      "content_hash": "10f2a7406262",
+      "summary": "DOW-UAP-D155, Air Intelligence Information Report, Saudi Arabia, 1957: This document is an Air Intelligence Information Report (AIIR), a standardized U.S.",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D190",
+      "title": "DOW-UAP-D190, Air Intelligence Information Report, Massachusetts, 1957",
+      "content_hash": "10f2a7406262",
+      "summary": "DOW-UAP-D155, Air Intelligence Information Report, Saudi Arabia, 1957: This document is an Air Intelligence Information Report (AIIR), a standardized U.S.",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D191",
+      "title": "DOW-UAP-D191, Air Intelligence Information Report, Texas, 1957",
+      "content_hash": "10f2a7406262",
+      "summary": "DOW-UAP-D155, Air Intelligence Information Report, Saudi Arabia, 1957: This document is an Air Intelligence Information Report (AIIR), a standardized U.S.",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-PR166",
+      "title": "DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020",
+      "content_hash": "088e95992bd5",
+      "summary": "DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020: The United States Central Command submitted a report of an unidentified anomalous phenomenon (UAP) to the All-domain Anomaly Resolution Offi\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-PR168",
+      "title": "DOW-UAP-PR168, Unresolved UAP Report, Middle East, 2026",
+      "content_hash": "088e95992bd5",
+      "summary": "DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020: The United States Central Command submitted a report of an unidentified anomalous phenomenon (UAP) to the All-domain Anomaly Resolution Offi\u2026",
+      "novelty_score": 6
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-PR169",
+      "title": "DOW-UAP-PR169, Unresolved UAP Report, Middle East, 2023",
+      "content_hash": "088e95992bd5",
+      "summary": "DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020: The United States Central Command submitted a report of an unidentified anomalous phenomenon (UAP) to the All-domain Anomaly Resolution Offi\u2026",
+      "novelty_score": 6
+    }
+  ]
+}
