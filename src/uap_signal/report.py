@@ -366,4 +366,12 @@ def validate_report_file(path: Path, markdown: str, state: ReleaseState | None =
                 f"report run id {embedded.group(1)} differs from the run id {recorded.run_id} recorded for release "
                 f"{file_rid}; the file on disk is not the recorded run"
             )
+    recorded = state.releases.get(file_rid) if state is not None else None
+    if recorded and recorded.report_sha256:
+        actual = hashlib.sha256(markdown.encode("utf-8")).hexdigest()
+        if actual != recorded.report_sha256:
+            errors.append(
+                f"report content digest {actual[:12]} differs from the digest {recorded.report_sha256[:12]} recorded "
+                f"when release {file_rid} was generated; the file was changed after generation"
+            )
     return errors, warnings

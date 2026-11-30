@@ -7,7 +7,7 @@ from pathlib import Path
 
 import typer
 
-from uap_signal.analyzer import AnalysisConfigurationError, summarize_release
+from uap_signal.analyzer import AnalysisConfigurationError, cached_analysis, summarize_release
 from uap_signal.classifier import classify_release
 from uap_signal.config import get_settings
 from uap_signal.display import (
@@ -17,10 +17,12 @@ from uap_signal.display import (
     print_source_errors,
     print_sources,
 )
+from uap_signal.documents import Acquirer
 from uap_signal.mailer import send_failure_alert, send_markdown_email
 from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceCoverage, SourceTrust
 from uap_signal.pipeline import (
     ReportDeliveryError,
+    analyze_items,
     backfill_existing_reports,
     generate_release_report,
     run_digest,
@@ -45,7 +47,7 @@ def check(
     source: str | None = typer.Option(None, "--source", help="Single source name."),
     max_items: int | None = typer.Option(None, "--max-items", help="Max items sent to LLM."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Fetch and show items without LLM analysis or DB writes."),
-    new_only: bool = typer.Option(False, "--new-only", help="Skip items already analyzed."),
+    new_only: bool = typer.Option(False, "--new-only", help="Skip items whose exact input already has a valid stored analysis."),
     model_provider: str | None = typer.Option(None, "--provider", help="anthropic or openai."),
     model: str | None = typer.Option(None, "--model", help="Override LLM model."),
 ) -> None:
@@ -67,10 +69,26 @@ def check(
     releases = releases[: max(1, max_items or settings.max_items)]
     print_source_errors(source_errors)
 
-    if new_only:
+    if new_only and dry_run:
+        # Read-only probe: skip only items whose exact input already has a valid stored analysis. A URL that was
+        # analyzed under another model, prompt, text or schema version is still "new". No model calls, no writes.
+        fresh: list[Release] = []
         with Store(settings.database_path) as store:
-            seen = store.get_analyzed_urls()
-        releases = [r for r in releases if r.url not in seen]
+            for release in releases:
+                try:
+                    hit = cached_analysis(
+                        release,
+                        classify_release(release, store=store),
+                        settings,
+                        store,
+                        provider_override=model_provider,
+                        model_override=model,
+                    )
+                except AnalysisConfigurationError as exc:
+                    raise typer.BadParameter(str(exc)) from exc
+                if hit is None:
+                    fresh.append(release)
+        releases = fresh
         if not releases:
             typer.echo("All items already analyzed.")
             return
@@ -80,29 +98,20 @@ def check(
         print_cost_estimate(len(releases))
         return
 
-    rows = []
-    with Store(settings.database_path) as store:
-        store.save_releases(releases)
-        new_count = 0
-        cached_count = 0
-        for release in releases:
-            classification = classify_release(release, store=store)
-            try:
-                analysis = summarize_release(
-                    release=release,
-                    classification=classification,
-                    settings=settings,
-                    store=store,
-                    provider_override=model_provider,
-                    model_override=model,
-                )
-            except AnalysisConfigurationError as exc:
-                raise typer.BadParameter(str(exc)) from exc
-            rows.append((release, analysis))
-            if analysis.from_cache:
-                cached_count += 1
-            else:
-                new_count += 1
+    # Same path as the release report: acquire source text (origin PDF, archive OCR, catalog), then analyze each
+    # item on its own. Reuse is decided by input fingerprint only.
+    try:
+        items = analyze_items(releases, settings, provider=model_provider, model=model, acquirer=Acquirer())
+    except AnalysisConfigurationError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    rows = [(item.release, item.analysis) for item in items]
+    cached_count = sum(1 for _, analysis in rows if analysis.from_cache)
+    new_count = len(rows) - cached_count
+    if new_only:
+        rows = [(release, analysis) for release, analysis in rows if not analysis.from_cache]
+        if not rows:
+            typer.echo("All items already analyzed.")
+            return
 
     print_report(target_date.isoformat(), rows)
     if new_count or cached_count:

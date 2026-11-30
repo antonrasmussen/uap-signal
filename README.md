@@ -104,6 +104,6 @@ Rules the pipeline enforces:
 - **No numeric novelty score.** Coverage, catalog newness (document id already listed in another stored release) and a relevance note are separate labels.
 - **Claims cite pages.** Model claims must cite pages that were supplied (PDF page and printed page number). Others are dropped and flagged. Proposals, recorded accounts and findings keep distinct labels. Publication in the archive is not endorsement, and a re-listed document or news item about the same source is not independent corroboration.
 - **Quality checks run on every report** (identical summaries for different source text, summaries naming another document, identical source text across documents, wrong agency expansions such as "DoW") and are printed in the report's *Quality Checks* section.
-- **Delivery sends the exact rendered report.** Each report ends with a run id. `send-report` and backfill refuse files whose name, title or run id disagree with state.
+- **Delivery sends the exact rendered report.** Each report ends with a run id. `send-report` and backfill refuse files whose name, title, run id or content digest disagree with state.
 
 Regression suite: `pytest` (the replay suite in `tests/test_replay.py` uses real archive excerpts in `tests/fixtures/replay/` and never touches the network). The audit and before/after comparison are in [docs/audit/](docs/audit/).

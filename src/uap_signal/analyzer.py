@@ -17,6 +17,7 @@ import hashlib
 import json
 import re
 import time
+from dataclasses import dataclass
 
 from uap_signal.config import DEFAULT_MODELS, Settings
 from uap_signal.documents import SourceAccess, derive_access, split_tagged_pages
@@ -189,23 +190,38 @@ def input_fingerprint(
     prepared: PreparedInput | None,
     provider: str,
     model: str,
+    classification: Classification,
+    user_message: str | None = None,
 ) -> str:
-    """Everything that determines the analysis. A change in any field makes prior results unusable."""
+    """Everything that determines the analysis. A change in any field makes prior results unusable.
+
+    ``user_message`` is the exact prompt body sent to the model (catalog date, publisher, description, pre-classification
+    and page selection included), so a change to any of those invalidates the cached result. Model-free results
+    (catalog only / unavailable) fold the catalog fields they display into the key instead.
+    """
+    meta = release.metadata or {}
     payload = {
         "identity": release.identity,
         "url": release.url,
         "title": release.title,
         "text_sha256": release.content_hash,
+        "classification": classification.value,
+        "catalog": {
+            key: meta.get(key)
+            for key in ("agency", "incident_date", "location", "catalog_description", "document_id")
+        }
+        | {"published_date": release.published_date},
         "coverage": coverage.value,
         "method": access.method,
         "examined_pages": prepared.examined_pages if prepared else [],
         "truncated_pages": prepared.truncated_pages if prepared else [],
+        "model_input_sha256": hashlib.sha256(user_message.encode("utf-8")).hexdigest() if user_message else None,
         "prompt_version": PROMPT_VERSION,
         "provider": provider,
         "model": model,
         "generation": GENERATION_SETTINGS,
     }
-    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
 def _base_result(release: Release, classification: Classification, access: SourceAccess, coverage: SourceCoverage) -> AnalysisResult:
@@ -260,6 +276,87 @@ def _validate_claims(raw_claims: object, examined: set[int], flags: list[str]) -
     return claims
 
 
+@dataclass
+class _Plan:
+    """What an analysis of this release would use as input; computed without credentials or network access."""
+
+    access: SourceAccess
+    coverage: SourceCoverage
+    prepared: PreparedInput | None
+    passages: list[dict]
+    provider: str
+    model: str
+    fingerprint: str
+    user: str | None
+
+    @property
+    def has_text(self) -> bool:
+        return self.prepared is not None
+
+
+def _plan(
+    release: Release,
+    classification: Classification,
+    settings: Settings,
+    provider_override: str | None,
+    model_override: str | None,
+) -> _Plan:
+    access = derive_access(release)
+    pages = split_tagged_pages(release.raw_text)
+    text_available = access.coverage in (SourceCoverage.FULL_TEXT, SourceCoverage.PARTIAL_TEXT) and bool(release.raw_text)
+
+    if not text_available:
+        coverage = access.coverage if access.coverage == SourceCoverage.UNAVAILABLE else SourceCoverage.CATALOG_ONLY
+        fingerprint = input_fingerprint(release, access, coverage, None, "none", "none", classification)
+        return _Plan(access, coverage, None, [], "none", "none", fingerprint, None)
+
+    # Text-bearing item: decide what the model will see.
+    if pages:
+        prepared = select_pages(pages)
+        passages = extract_passages(pages)
+    else:  # untagged article text (news)
+        body = release.raw_text or ""
+        prepared = PreparedInput(content=body[:ARTICLE_CHAR_BUDGET], complete=len(body) <= ARTICLE_CHAR_BUDGET)
+        passages = []
+    coverage = (
+        SourceCoverage.FULL_TEXT
+        if prepared.complete and access.coverage == SourceCoverage.FULL_TEXT
+        else SourceCoverage.PARTIAL_TEXT
+    )
+    provider, model = _provider_and_model(settings, provider_override, model_override)
+    user = _user_message(release, classification, access, prepared, coverage)
+    fingerprint = input_fingerprint(release, access, coverage, prepared, provider, model, classification, user)
+    return _Plan(access, coverage, prepared, passages, provider, model, fingerprint, user)
+
+
+def cached_analysis(
+    release: Release,
+    classification: Classification,
+    settings: Settings,
+    store: Store,
+    provider_override: str | None = None,
+    model_override: str | None = None,
+) -> AnalysisResult | None:
+    """Read-only: the stored analysis that ``summarize_release`` would reuse for this exact input, if any."""
+    plan = _plan(release, classification, settings, provider_override, model_override)
+    return store.get_analysis(release.url, plan.fingerprint)
+
+
+def _mark_failed(result: AnalysisResult, summary: str, flag: str, obtained: SourceCoverage) -> AnalysisResult:
+    """No usable analysis: never cached, never counted as examined text, eligible for retry."""
+    result.failed = True
+    result.coverage = SourceCoverage.UNAVAILABLE
+    result.summary = summary
+    result.why_it_matters = None
+    result.claims = []
+    result.flags.append(flag)
+    result.limitations.append(
+        f"source text was obtained ({obtained.value.replace('_', ' ')}) but no usable analysis was produced; "
+        "it was not examined by the model"
+    )
+    return result
+
+
 def summarize_release(
     release: Release,
     classification: Classification,
@@ -268,87 +365,72 @@ def summarize_release(
     provider_override: str | None = None,
     model_override: str | None = None,
 ) -> AnalysisResult:
-    access = derive_access(release)
-    pages = split_tagged_pages(release.raw_text)
-    text_available = access.coverage in (SourceCoverage.FULL_TEXT, SourceCoverage.PARTIAL_TEXT) and bool(release.raw_text)
+    plan = _plan(release, classification, settings, provider_override, model_override)
+    access, coverage, prepared = plan.access, plan.coverage, plan.prepared
 
-    if not text_available:
-        coverage = access.coverage if access.coverage == SourceCoverage.UNAVAILABLE else SourceCoverage.CATALOG_ONLY
-        fingerprint = input_fingerprint(release, access, coverage, None, "none", "none")
-        cached = store.get_analysis(release.url, fingerprint)
-        if cached:
-            return cached
-        result = _catalog_only_result(release, _base_result(release, classification, access, coverage), access)
-        result.input_fingerprint = fingerprint
-        store.save_analysis(result)
-        return result
-
-    # Text-bearing item: decide what the model will see.
-    if pages:
-        prepared = select_pages(pages)
-        coverage = (
-            SourceCoverage.FULL_TEXT
-            if prepared.complete and access.coverage == SourceCoverage.FULL_TEXT
-            else SourceCoverage.PARTIAL_TEXT
-        )
-        passages = extract_passages(pages)
-    else:  # untagged article text (news)
-        body = release.raw_text or ""
-        prepared = PreparedInput(content=body[:ARTICLE_CHAR_BUDGET], complete=len(body) <= ARTICLE_CHAR_BUDGET)
-        coverage = (
-            SourceCoverage.FULL_TEXT
-            if prepared.complete and access.coverage == SourceCoverage.FULL_TEXT
-            else SourceCoverage.PARTIAL_TEXT
-        )
-        passages = []
-
-    provider, model = _provider_and_model(settings, provider_override, model_override)
-    fingerprint = input_fingerprint(release, access, coverage, prepared, provider, model)
-    cached = store.get_analysis(release.url, fingerprint)
+    cached = store.get_analysis(release.url, plan.fingerprint)
     if cached:
         return cached
 
+    if prepared is None:
+        result = _catalog_only_result(release, _base_result(release, classification, access, coverage), access)
+        result.input_fingerprint = plan.fingerprint
+        store.save_analysis(result)
+        return result
+
     _resolve_provider_settings(settings, provider_override, model_override)  # validates credentials after the cache check
-    user = _user_message(release, classification, access, prepared, coverage)
-    data = _call_model(settings, provider, model, SYSTEM_PROMPT, user)
+    data = _call_model(settings, plan.provider, plan.model, SYSTEM_PROMPT, plan.user or "")
 
     result = _base_result(release, classification, access, coverage)
-    result.model_used = model
-    result.provider = provider
+    result.model_used = plan.model
+    result.provider = plan.provider
     result.generation_settings = dict(GENERATION_SETTINGS)
-    result.input_fingerprint = fingerprint
+    result.input_fingerprint = plan.fingerprint
     result.examined_pages = prepared.examined_pages
     result.omitted_ranges = prepared.omitted_ranges
-    result.passages = passages
+    result.passages = plan.passages
     flags: list[str] = []
 
+    raw_summary = data.get("summary")
     if data.get("_parse_failed"):
-        flags.append("model output was not valid JSON; no model summary is shown")
-        result.summary = "Model output could not be parsed; no model-written summary is available for this item."
-    else:
-        summary, fixes = scrub_agency_expansions(str(data.get("summary") or "").strip())
-        flags.extend(f"agency expansion corrected: {fix}" for fix in fixes)
-        result.summary = summary or "The model returned no summary for this item."
-        note, fixes = scrub_agency_expansions(str(data.get("relevance_note") or "").strip())
-        flags.extend(f"agency expansion corrected: {fix}" for fix in fixes)
-        result.why_it_matters = note or None
-        result.claims = _validate_claims(data.get("claims"), set(prepared.examined_pages), flags)
-        limitations = data.get("limitations")
-        result.limitations = [str(x) for x in limitations][:6] if isinstance(limitations, list) else []
+        return _mark_failed(
+            result,
+            "Model output could not be parsed; no model-written summary is available for this item.",
+            "model output was not valid JSON; no model summary is shown",
+            coverage,
+        )
+    if not isinstance(raw_summary, str) or not raw_summary.strip():
+        return _mark_failed(
+            result,
+            "The model returned no usable summary; no model-written summary is available for this item.",
+            "model output had a missing, blank or non-text summary; nothing was cached",
+            coverage,
+        )
+
+    summary, fixes = scrub_agency_expansions(raw_summary.strip())
+    flags.extend(f"agency expansion corrected: {fix}" for fix in fixes)
+    result.summary = summary
+    note, fixes = scrub_agency_expansions(str(data.get("relevance_note") or "").strip())
+    flags.extend(f"agency expansion corrected: {fix}" for fix in fixes)
+    result.why_it_matters = note or None
+    result.claims = _validate_claims(data.get("claims"), set(prepared.examined_pages), flags)
+    limitations = data.get("limitations")
+    result.limitations = [str(x) for x in limitations][:6] if isinstance(limitations, list) else []
     if prepared.omitted_pages:
         result.limitations.append(f"pages with text not examined by the model: {prepared.omitted_ranges}")
     result.limitations.extend(access.notes)
     result.flags = flags
     result.reasoning = None
-    if data.get("_parse_failed"):
-        # Do not cache a failed parse; a retry on the next run may succeed.
-        return result
     store.save_analysis(result)
     return result
 
 
 def failed_result(release: Release, classification: Classification, error: Exception) -> AnalysisResult:
-    """Visible placeholder for an item whose analysis failed; never cached and never borrowed from a neighbour."""
+    """Visible placeholder for an item whose analysis failed; never cached and never borrowed from a neighbour.
+
+    Coverage is ``unavailable`` because the model examined nothing, even when source text was retrieved; the access
+    trail on the release still records what was retrieved.
+    """
     access = derive_access(release)
     return AnalysisResult(
         release_url=release.url,
@@ -357,17 +439,20 @@ def failed_result(release: Release, classification: Classification, error: Excep
         source_credibility=release.source_trust,
         content_hash=release.content_hash,
         document_id=release.document_id,
-        coverage=SourceCoverage.UNAVAILABLE if access.coverage == SourceCoverage.UNAVAILABLE else access.coverage,
+        coverage=SourceCoverage.UNAVAILABLE,
         prompt_version=PROMPT_VERSION,
-        limitations=["analysis failed; the item's source text was not summarized"],
+        limitations=[
+            f"analysis failed; source text retrieved: {access.coverage.value.replace('_', ' ')}, not examined by the model"
+        ],
         flags=[f"analysis failed: {type(error).__name__}"],
+        failed=True,
     )
 
 
 SYNTHESIS_PROMPT = f"""You write the executive overview of a PURSUE release report from per-item records.
 Return ONLY a JSON object with keys:
 - executive_summary: 2-3 short paragraphs of plain prose
-- key_findings: array of at most 3 strings; each must name the document IDs it rests on
+- key_findings: array of at most 3 strings; each must name the document IDs it rests on, using only items whose coverage is full_text or partial_text
 - character: one short phrase describing the release for a comparison table
 - next_steps: array of 2-4 concrete follow-up actions
 
@@ -389,15 +474,20 @@ COVERAGE_ORDER = {
 SYNTHESIS_ITEM_LIMIT = 80
 
 
+def synthesis_selection(items: list[tuple[Release, AnalysisResult]]) -> list[tuple[Release, AnalysisResult]]:
+    """The items the model is shown, in prompt order (text-bearing items first). Prompt and validation share this."""
+    ordered = sorted(items, key=lambda p: (COVERAGE_ORDER[p[1].coverage], p[0].document_id or p[0].title))
+    return ordered[:SYNTHESIS_ITEM_LIMIT]
+
+
 def synthesis_input(release_id: str, release_date: str, items: list[tuple[Release, AnalysisResult]]) -> str:
     from collections import Counter
 
     from uap_signal.quality import coverage_counts
 
     publishers = Counter(expand_agency((r.metadata or {}).get("agency")) for r, _ in items)
-    ordered = sorted(items, key=lambda p: (COVERAGE_ORDER[p[1].coverage], p[0].document_id or p[0].title))
     lines = []
-    for release, analysis in ordered[:SYNTHESIS_ITEM_LIMIT]:
+    for release, analysis in synthesis_selection(items):
         publisher = (release.metadata or {}).get("agency") or release.source_name
         lines.append(
             f"- {release.document_id or release.title} | publisher {publisher} | coverage {analysis.coverage.value} | "
@@ -433,6 +523,12 @@ def synthesize_report(
 
     warnings: list[str] = []
     known_ids = {r.document_id for r, _ in items if r.document_id}
+    # A key finding may rest only on documents that were shown to the model AND whose text was examined.
+    eligible_ids = {
+        r.document_id
+        for r, a in synthesis_selection(items)
+        if r.document_id and a.coverage in (SourceCoverage.FULL_TEXT, SourceCoverage.PARTIAL_TEXT)
+    }
 
     def clean(text: str) -> str:
         fixed, fixes = scrub_agency_expansions(text)
@@ -448,6 +544,16 @@ def synthesize_report(
         unknown = sorted(cited - known_ids)
         if unknown:
             warnings.append(f"key finding dropped: cites document id(s) not in this run: {', '.join(unknown)}")
+            continue
+        if not cited:
+            warnings.append("key finding dropped: cites no document id")
+            continue
+        ineligible = sorted(cited - eligible_ids)
+        if ineligible:
+            warnings.append(
+                "key finding dropped: cites document id(s) whose text was not examined or that were not shown to "
+                f"the model: {', '.join(ineligible)}"
+            )
             continue
         kept.append(clean(finding))
     next_steps = data.get("next_steps") or []

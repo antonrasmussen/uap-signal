@@ -102,6 +102,9 @@ def _analyze_items(
     return rows
 
 
+analyze_items = _analyze_items  # public entry point for the CLI
+
+
 def generate_release_report(
     batch: ReleaseBatch,
     settings: Settings,
@@ -287,7 +290,8 @@ def run_digest(
     markdown = render_digest(report_date=report_day, items=items)
     emailed = False
     if not dry_run:
-        news_state.mark_many([item.release.url for item in items])
+        # Only completed analyses count as seen; provider and parse failures stay eligible for the next digest.
+        news_state.mark_many([item.release.url for item in items if not item.analysis.failed])
         save_news_state(settings.state_dir, news_state)
         emailed = send_markdown_email(
             settings,

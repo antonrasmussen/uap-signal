@@ -137,7 +137,7 @@ PR166, PR168 and PR169 now show their own descriptions (20, 54 and 13 seconds of
 | 9 | Generalization (D188, other catalog-prefix IDs, geographic reports, Release 05 data) | `test_replay.py::test_d188_does_not_inherit_the_statement_of_work_summary`, `::test_other_ids_with_the_same_catalog_prefix_are_told_apart_by_their_full_descriptions`, `::test_geographically_distinct_reports_stay_distinct`, `::test_release_05_regression_no_item_borrows_a_siblings_summary` |
 | – | Agency glossary, quality checks, synthesis validation | `test_quality.py` (8 tests) |
 
-Suite status: 79 tests pass, `ruff check .` passes. A mutation check (reinstating the original cross-URL, text-only cache lookup) fails 4 of them (`test_heading_and_counts_reflect_retrieval_failure`, `test_changed_text_prompt_or_model_do_not_reuse_incompatible_analysis`, `test_identical_text_under_different_document_ids_never_shares_a_summary`, `test_release_05_regression_no_item_borrows_a_siblings_summary`), so the replay set detects the original defect.
+Suite status: 96 tests pass, `ruff check .` passes. A mutation check (reinstating the original cross-URL, text-only cache lookup) fails 4 of them (`test_heading_and_counts_reflect_retrieval_failure`, `test_changed_text_prompt_or_model_do_not_reuse_incompatible_analysis`, `test_identical_text_under_different_document_ids_never_shares_a_summary`, `test_release_05_regression_no_item_borrows_a_siblings_summary`), so the replay set detects the original defect.
 
 ## 4. Quality summary and how each measure was taken
 

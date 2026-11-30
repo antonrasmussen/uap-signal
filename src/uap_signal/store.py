@@ -15,6 +15,8 @@ from typing import Iterable
 
 from uap_signal.models import AnalysisResult, Classification, Release, SourceCoverage, SourceTrust
 
+_TEXT_COVERAGE = {SourceCoverage.FULL_TEXT.value, SourceCoverage.PARTIAL_TEXT.value}
+
 _ANALYSIS_EXTRA_COLUMNS = {
     "document_id": "TEXT",
     "coverage": "TEXT",
@@ -161,7 +163,19 @@ class Store:
 
     # -- analyses ---------------------------------------------------------------------------------------------
 
-    def save_analysis(self, result: AnalysisResult) -> None:
+    def save_analysis(self, result: AnalysisResult) -> bool:
+        """Store the analysis for its URL. Returns ``False`` (and keeps the stored row) when a model-free result
+        (catalog only / unavailable) would replace an analysis of the document text, so a fetch blip or a
+        catalog-only ``check`` cannot discard it. Model-free results are cheap to rebuild, so not storing them costs
+        nothing; text-based results always replace, because each one is a paid model call that should be reusable."""
+        if result.failed:
+            return False
+        if result.coverage.value not in _TEXT_COVERAGE:
+            existing = self._conn.execute(
+                "SELECT coverage FROM analyses WHERE release_url = ?", (result.release_url,)
+            ).fetchone()
+            if existing and existing["coverage"] in _TEXT_COVERAGE:
+                return False
         details = {
             "examined_pages": result.examined_pages,
             "omitted_ranges": result.omitted_ranges,
@@ -213,6 +227,7 @@ class Store:
             ),
         )
         self._conn.commit()
+        return True
 
     def get_analyzed_urls(self) -> set[str]:
         return {

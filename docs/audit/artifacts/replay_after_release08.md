@@ -3,7 +3,7 @@
 **Report date:** 2026-11-21  
 **Release date (publisher):** 2026-11-20  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `967842d55555`  
+**Run ID:** `8c9059c50c81`  
 **Subject:** Pentagon PURSUE Release 08 and surrounding news cycle
 
 ---
@@ -177,4 +177,4 @@ Cumulative archive size after this release: **14** files.
 
 ---
 
-_Run `967842d55555` · report date 2026-11-21 · release 08 (2026-11-20)._
+_Run `8c9059c50c81` · report date 2026-11-21 · release 08 (2026-11-20)._

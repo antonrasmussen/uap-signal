@@ -1,0 +1,350 @@
+"""Regression tests for PR review findings: acquisition fallthrough, stored-analysis protection, failure handling,
+fingerprint scope, synthesis eligibility, digest retry, `check` behavior, and delivery digest verification."""
+
+from __future__ import annotations
+
+import hashlib
+
+from typer.testing import CliRunner
+
+from tests.conftest import FakeNetwork, make_pdf, pages_from_fixture
+from uap_signal import analyzer, cli, pipeline
+from uap_signal.analyzer import cached_analysis, failed_result, summarize_release, synthesize_report
+from uap_signal.documents import Acquirer, apply_acquisition
+from uap_signal.http import FetchResult
+from uap_signal.models import (
+    AnalysisResult,
+    Classification,
+    ContentType,
+    Release,
+    SourceCoverage,
+    SourceTrust,
+)
+from uap_signal.pipeline import _analyze_items, run_digest
+from uap_signal.report import validate_report_file
+from uap_signal.state import ReleaseState, load_news_state
+from uap_signal.store import Store
+
+ARTICLE = "A long enough news article body about a documented sighting report. " * 12
+
+
+def _news(url: str, title: str = "Pentagon posts files", text: str = ARTICLE) -> Release:
+    return Release(url=url, title=title, source_name="news_rss", source_trust=SourceTrust.MAJOR_NEWS,
+                   content_type=ContentType.RSS_ENTRY, raw_text=text, metadata={})
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Origin PDF without a text layer must not block archive OCR
+# --------------------------------------------------------------------------------------------------------------
+
+
+def test_scanned_origin_pdf_falls_through_to_archive_ocr(archive, make_release):
+    release = make_release("DOW-UAP-D183")
+    scan = make_pdf([" ", " "])  # valid PDF, pages without any text layer
+    origin = {release.url: FetchResult(url=release.url, final_url=release.url, status=200,
+                                       content_type="application/pdf", body=scan)}
+    net = FakeNetwork(archive, mirror={"DOW-UAP-D183": pages_from_fixture(archive, "DOW-UAP-D183")}, origin=origin)
+    document = Acquirer(fetch=net).acquire(release)
+    assert document.access.method == "archive_mirror_ocr"
+    assert document.access.coverage in (SourceCoverage.FULL_TEXT, SourceCoverage.PARTIAL_TEXT)
+    outcomes = {a["kind"]: a["outcome"] for a in document.access.attempts}
+    assert outcomes["origin_pdf"] == "pdf_no_text_layer" and outcomes["archive_mirror"] == "mirror_pages_ok"
+
+
+def test_scanned_origin_pdf_without_any_ocr_is_not_called_text(archive, make_release):
+    release = make_release("DOW-UAP-D183")
+    scan = make_pdf([" ", " "])
+    origin = {release.url: FetchResult(url=release.url, final_url=release.url, status=200,
+                                       content_type="application/pdf", body=scan)}
+    document = Acquirer(fetch=FakeNetwork(archive, index=False, origin=origin)).acquire(release)
+    assert document.access.coverage in (SourceCoverage.CATALOG_ONLY, SourceCoverage.UNAVAILABLE)
+    assert not document.pages
+
+
+# --------------------------------------------------------------------------------------------------------------
+# A model-free result never replaces a stored document-text analysis
+# --------------------------------------------------------------------------------------------------------------
+
+
+def _result(url: str, coverage: SourceCoverage, summary: str, **kw) -> AnalysisResult:
+    return AnalysisResult(release_url=url, classification=Classification.GENUINELY_NEW, summary=summary,
+                          coverage=coverage, input_fingerprint=f"fp-{coverage.value}-{summary}", **kw)
+
+
+def test_catalog_only_result_does_not_replace_text_analysis(archive, make_release, settings):
+    release = make_release("DOW-UAP-D183")
+    with Store(settings.database_path) as store:
+        store.save_releases([release])
+        assert store.save_analysis(_result(release.url, SourceCoverage.FULL_TEXT, "from the document")) is True
+        assert store.save_analysis(_result(release.url, SourceCoverage.CATALOG_ONLY, "catalog blurb")) is False
+        assert store.save_analysis(_result(release.url, SourceCoverage.UNAVAILABLE, "nothing")) is False
+        stored = store.get_analysis_by_url(release.url)
+        assert stored["summary"] == "from the document" and stored["coverage"] == "full_text"
+        # text-based results (paid model calls) always replace, so they stay reusable
+        assert store.save_analysis(_result(release.url, SourceCoverage.PARTIAL_TEXT, "partial pass")) is True
+        assert store.get_analysis_by_url(release.url)["summary"] == "partial pass"
+
+
+def test_failed_results_are_never_stored(make_release, settings):
+    release = make_release("DOW-UAP-D183")
+    with Store(settings.database_path) as store:
+        store.save_releases([release])
+        failed = _result(release.url, SourceCoverage.UNAVAILABLE, "failed", failed=True)
+        assert store.save_analysis(failed) is False
+        assert store.get_analysis_by_url(release.url) is None
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Failures are not examined text
+# --------------------------------------------------------------------------------------------------------------
+
+
+def test_failed_result_is_unavailable_even_when_text_was_retrieved(archive, make_release):
+    release = make_release("DOW-UAP-D183")
+    apply_acquisition(release, Acquirer(fetch=FakeNetwork(archive, mirror={"DOW-UAP-D183": pages_from_fixture(archive, "DOW-UAP-D183")})).acquire(release))
+    result = failed_result(release, Classification.GENUINELY_NEW, RuntimeError("outage"))
+    assert result.failed and result.coverage == SourceCoverage.UNAVAILABLE
+    assert "not examined by the model" in " ".join(result.limitations)
+
+
+def test_provider_failure_does_not_count_as_examined_text(archive, make_release, settings, monkeypatch):
+    def boom(*_a, **_k):
+        raise RuntimeError("provider outage")
+
+    monkeypatch.setattr(analyzer, "_call_model", boom)
+    monkeypatch.setattr(analyzer.time, "sleep", lambda _s: None)
+    release = make_release("DOW-UAP-D183", release_id="08")
+    net = FakeNetwork(archive, mirror={"DOW-UAP-D183": pages_from_fixture(archive, "DOW-UAP-D183")})
+    [item] = _analyze_items([release], settings, acquirer=Acquirer(fetch=net), release_id="08")
+    assert item.analysis.failed and item.analysis.coverage == SourceCoverage.UNAVAILABLE
+    with Store(settings.database_path) as store:
+        assert store.get_analysis_by_url(release.url) is None
+
+
+def test_empty_or_blank_summary_is_a_failure_and_is_not_cached(settings, monkeypatch):
+    calls = []
+
+    def empty_reply(*_a, **_k):
+        calls.append(1)
+        return {}
+
+    monkeypatch.setattr(analyzer, "_call_model", empty_reply)
+    release = _news("https://news.example/a")
+    with Store(settings.database_path) as store:
+        store.save_releases([release])
+        first = summarize_release(release, Classification.CONTEXT, settings, store)
+        assert first.failed and first.coverage == SourceCoverage.UNAVAILABLE
+        assert store.get_analysis_by_url(release.url) is None
+        summarize_release(release, Classification.CONTEXT, settings, store)
+        assert len(calls) == 2  # nothing was cached, so the model is asked again
+
+        monkeypatch.setattr(analyzer, "_call_model", lambda *_a, **_k: {"summary": 42, "claims": []})
+        assert summarize_release(release, Classification.CONTEXT, settings, store).failed
+        monkeypatch.setattr(analyzer, "_call_model", lambda *_a, **_k: {"summary": "   "})
+        assert summarize_release(release, Classification.CONTEXT, settings, store).failed
+
+
+def test_valid_summary_without_claims_is_cached(settings, monkeypatch):
+    calls = []
+
+    def reply(*_a, **_k):
+        calls.append(1)
+        return {"summary": "A short attributed summary.", "claims": []}
+
+    monkeypatch.setattr(analyzer, "_call_model", reply)
+    release = _news("https://news.example/b")
+    with Store(settings.database_path) as store:
+        store.save_releases([release])
+        assert not summarize_release(release, Classification.CONTEXT, settings, store).failed
+        again = summarize_release(release, Classification.CONTEXT, settings, store)
+        assert again.from_cache and len(calls) == 1
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Fingerprint covers the exact model input
+# --------------------------------------------------------------------------------------------------------------
+
+
+def test_catalog_date_publisher_and_classification_changes_invalidate_the_cache(archive, make_release, settings, fake_model):
+    pages = {"DOW-UAP-D183": pages_from_fixture(archive, "DOW-UAP-D183")}
+
+    def run(mutate=None):
+        release = make_release("DOW-UAP-D183")
+        if mutate:
+            mutate(release)
+        _analyze_items([release], settings, acquirer=Acquirer(fetch=FakeNetwork(archive, mirror=pages)), release_id="08")
+        return len(fake_model.calls)
+
+    assert run() == 1
+    assert run() == 1  # identical input: cache hit, no new model call
+    with Store(settings.database_path) as store:
+        release = make_release("DOW-UAP-D183")
+        apply_acquisition(release, Acquirer(fetch=FakeNetwork(archive, mirror=pages)).acquire(release))
+        assert cached_analysis(release, Classification.GENUINELY_NEW, settings, store) is not None
+        assert cached_analysis(release, Classification.CONTEXT, settings, store) is None  # other pre-classification
+    assert run(lambda r: r.metadata.update(incident_date="1/1/01")) == 2  # corrected catalog date reaches the model
+    assert run(lambda r: r.metadata.update(agency="NASA")) == 3  # publisher
+
+
+def test_cached_analysis_probe_is_read_only_and_needs_no_credentials(settings, monkeypatch):
+    monkeypatch.setattr(analyzer, "_call_model", lambda *_a, **_k: {"summary": "Stored summary.", "claims": []})
+    release = _news("https://news.example/c")
+    with Store(settings.database_path) as store:
+        assert cached_analysis(release, Classification.CONTEXT, settings, store) is None
+        store.save_releases([release])
+        summarize_release(release, Classification.CONTEXT, settings, store)
+        hit = cached_analysis(release, Classification.CONTEXT, settings, store)
+        assert hit is not None and hit.summary == "Stored summary."
+        assert cached_analysis(release, Classification.CONTEXT, settings, store, model_override="other-model") is None
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Synthesis findings need an eligible citation
+# --------------------------------------------------------------------------------------------------------------
+
+
+def _pair(doc_id: str, coverage: SourceCoverage):
+    release = Release(url=f"https://x.test/{doc_id}", title=f"{doc_id}, Title", source_name="warufo",
+                      source_trust=SourceTrust.OFFICIAL, content_type=ContentType.PDF, raw_text=doc_id,
+                      metadata={"document_id": doc_id, "agency": "DoW"})
+    return release, AnalysisResult(release_url=release.url, classification=Classification.GENUINELY_NEW,
+                                   summary=f"summary of {doc_id}", coverage=coverage, document_id=doc_id)
+
+
+def _synth(settings, monkeypatch, items, findings):
+    monkeypatch.setattr(analyzer, "_call_model", lambda *_a, **_k: {
+        "executive_summary": "Overview.", "key_findings": findings, "character": "c", "next_steps": ["x"]})
+    return synthesize_report(release_id="08", release_date="2026-11-20", items=items, settings=settings)
+
+
+def test_findings_need_a_citation_and_an_examined_document(settings, monkeypatch):
+    items = [_pair("DOW-UAP-D183", SourceCoverage.FULL_TEXT), _pair("DOW-UAP-D184", SourceCoverage.CATALOG_ONLY)]
+    result = _synth(settings, monkeypatch, items, [
+        "DOW-UAP-D183 is a letter from a Senator.",            # eligible
+        "Overall the release is about AAWSAP.",                 # no citation
+        "DOW-UAP-D184 shows a program transition.",             # catalog-only, never read
+        "DOW-UAP-D183 and DOW-UAP-D184 together show a plan.",  # mixes an unread item in
+    ])
+    assert result.key_findings == ["DOW-UAP-D183 is a letter from a Senator."]
+    joined = " ".join(result.warnings)
+    assert "cites no document id" in joined and "DOW-UAP-D184" in joined and "not examined" in joined
+
+
+def test_findings_cannot_cite_items_beyond_the_prompt_limit(settings, monkeypatch):
+    monkeypatch.setattr(analyzer, "SYNTHESIS_ITEM_LIMIT", 1)
+    items = [_pair("DOW-UAP-D183", SourceCoverage.FULL_TEXT), _pair("DOW-UAP-D185", SourceCoverage.FULL_TEXT)]
+    result = _synth(settings, monkeypatch, items, ["DOW-UAP-D183 is shown.", "DOW-UAP-D185 was never shown to the model."])
+    assert result.key_findings == ["DOW-UAP-D183 is shown."]
+    assert any("not shown to the model" in w for w in result.warnings)
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Digest retry
+# --------------------------------------------------------------------------------------------------------------
+
+
+def test_digest_keeps_failed_items_eligible_for_retry(settings, monkeypatch):
+    good, bad = _news("https://news.example/good", "Good item"), _news("https://news.example/bad", "Bad item")
+
+    def model(_settings, _provider, _model, _system, user):
+        if "Bad item" in user:
+            raise RuntimeError("provider outage")
+        return {"summary": "Fine.", "claims": []}
+
+    monkeypatch.setattr(analyzer, "_call_model", model)
+    monkeypatch.setattr(analyzer.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [good, bad])
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: True)
+    out = run_digest(settings)
+    assert out["item_count"] == 2
+    state = load_news_state(settings.state_dir)
+    assert state.has(good.url) and not state.has(bad.url)
+
+
+# --------------------------------------------------------------------------------------------------------------
+# `check`: acquisition and fingerprint-aware --new-only
+# --------------------------------------------------------------------------------------------------------------
+
+
+def _cli_env(monkeypatch, settings, releases, acquirer=None):
+    monkeypatch.setattr(cli, "get_settings", lambda: settings)
+    monkeypatch.setattr(cli, "fetch_all", lambda *a, **k: list(releases))
+    if acquirer is not None:
+        monkeypatch.setattr(cli, "Acquirer", lambda: acquirer)
+
+
+def test_check_acquires_document_text_for_warufo_items(archive, make_release, settings, fake_model, monkeypatch):
+    release = make_release("DOW-UAP-D183")
+    net = FakeNetwork(archive, mirror={"DOW-UAP-D183": pages_from_fixture(archive, "DOW-UAP-D183")})
+    _cli_env(monkeypatch, settings, [release], Acquirer(fetch=net))
+    result = CliRunner().invoke(cli.app, ["check", "--source", "warufo"])
+    assert result.exit_code == 0, result.output
+    assert len(fake_model.calls) == 1 and "Reid" in fake_model.calls[0]["user"]  # real text, not the truncated blurb
+    with Store(settings.database_path) as store:
+        assert store.get_analysis_by_url(release.url)["coverage"] in ("full_text", "partial_text")
+
+
+def test_check_without_origin_or_archive_does_not_erase_a_text_analysis(archive, make_release, settings, fake_model, monkeypatch):
+    release = make_release("DOW-UAP-D183")
+    good = FakeNetwork(archive, mirror={"DOW-UAP-D183": pages_from_fixture(archive, "DOW-UAP-D183")})
+    _cli_env(monkeypatch, settings, [release], Acquirer(fetch=good))
+    assert CliRunner().invoke(cli.app, ["check", "--source", "warufo"]).exit_code == 0
+    blip = FakeNetwork(archive, index=False)  # origin 403, archive catalog down
+    _cli_env(monkeypatch, settings, [make_release("DOW-UAP-D183")], Acquirer(fetch=blip))
+    assert CliRunner().invoke(cli.app, ["check", "--source", "warufo"]).exit_code == 0
+    with Store(settings.database_path) as store:
+        assert store.get_analysis_by_url(release.url)["coverage"] in ("full_text", "partial_text")
+
+
+def test_new_only_dry_run_skips_only_valid_cache_hits(settings, monkeypatch):
+    monkeypatch.setattr(analyzer, "_call_model", lambda *_a, **_k: {"summary": "Stored summary.", "claims": []})
+    release = _news("https://news.example/seen", "Seen article")
+    with Store(settings.database_path) as store:
+        classification = pipeline.classify_release(release, store=store)
+        store.save_releases([release])
+        summarize_release(release, classification, settings, store)
+    _cli_env(monkeypatch, settings, [release])
+    runner = CliRunner()
+
+    same = runner.invoke(cli.app, ["check", "--dry-run", "--new-only"])
+    assert "All items already analyzed" in same.output
+
+    other_model = runner.invoke(cli.app, ["check", "--dry-run", "--new-only", "--model", "another-model"])
+    assert "Seen article" in other_model.output  # analyzed under a different model: not a valid hit
+
+    with Store(settings.database_path) as store:  # a legacy row without a fingerprint is never a hit
+        store._conn.execute("UPDATE analyses SET input_fingerprint = NULL")
+        store._conn.commit()
+    legacy = runner.invoke(cli.app, ["check", "--dry-run", "--new-only"])
+    assert "Seen article" in legacy.output
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Delivery verifies the recorded digest
+# --------------------------------------------------------------------------------------------------------------
+
+
+def _state_with(rid: str, run_id: str, markdown: str | None) -> ReleaseState:
+    state = ReleaseState()
+    digest = hashlib.sha256(markdown.encode("utf-8")).hexdigest() if markdown else None
+    state.mark(rid, file_count=1, release_date="2026-11-20", run_id=run_id, report_sha256=digest)
+    return state
+
+
+def test_edited_report_with_intact_run_id_is_refused(tmp_path):
+    from pathlib import Path
+
+    markdown = "# PURSUE Release 08 — Report\n\nBody.\n\n_Run `abc123def456` · report date 2026-11-21 · release 08 (2026-11-20)._\n"
+    path: Path = tmp_path / "2026-11-21-pursue-release-08-report.md"
+    path.write_text(markdown, encoding="utf-8")
+    state = _state_with("08", "abc123def456", markdown)
+
+    errors, _ = validate_report_file(path, markdown, state)
+    assert errors == []
+    tampered = markdown.replace("Body.", "Body with an edit.")
+    errors, _ = validate_report_file(path, tampered, state)
+    assert any("digest" in e and "changed after generation" in e for e in errors)
+
+    legacy_state = _state_with("08", "abc123def456", None)  # no digest recorded: warning-only behavior is preserved
+    errors, _ = validate_report_file(path, tampered, legacy_state)
+    assert errors == []

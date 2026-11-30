@@ -367,9 +367,14 @@ class Acquirer:
                     except Exception as exc:  # noqa: BLE001 - extraction failure must degrade, not abort the run
                         pages, notes = [], [f"pdf_extraction_error: {type(exc).__name__}: {exc}"]
                     access.notes.extend(notes)
-                    if pages:
+                    if pages and any(p.has_text for p in pages):
                         access.method = "origin_pdf"
                         access.provenance = f"original file {release.url}"
+                    elif pages:
+                        # Valid PDF, but no page has a text layer (scan): keep going so archive OCR can be tried.
+                        access.attempts[-1]["outcome"] = "pdf_no_text_layer"
+                        access.notes.append("original PDF has no extractable text layer; archive OCR was tried next")
+                        pages = []
                     else:
                         access.attempts[-1]["outcome"] = "pdf_unreadable"
 

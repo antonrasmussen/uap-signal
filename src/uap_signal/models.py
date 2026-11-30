@@ -143,6 +143,9 @@ class AnalysisResult:
     limitations: list[str] = field(default_factory=list)
     flags: list[str] = field(default_factory=list)
     from_cache: bool = False
+    # True when no usable analysis came back (provider error, unparseable or empty output). Such results are never
+    # cached, never counted as examined text, and stay eligible for retry.
+    failed: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         payload = asdict(self)

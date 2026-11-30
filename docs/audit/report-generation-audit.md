@@ -77,7 +77,7 @@ send-report / backfill: read ANY file on disk and mail it
 - **Mechanism:** `warufo` supplies only the truncated catalog text. The `war_gov` path would read pages 1 to 25 and cut to 12,000 characters (`sources/war_gov.py:28`, `analyzer.py:200`), and that path is blocked by the 403.
   Even if it worked, the proposals on D172 sit at PDF pages 478 to 485, far outside any prefix. The test `test_a_prefix_cut_cannot_see_the_strategic_plan` demonstrates this on the real OCR text (PDF p.484 is printed p.478).
 - **Fix (`documents.py`, `longdoc.py`):**
-  - Source chain: origin PDF (validated: a 403, an HTML block page, a non-PDF or an unreadable file is a failure) → archive mirror OCR of the same file, found by document code with a title identity check, and ignoring the archive's own commentary → full catalog description → truncated catalog text. Every attempt is recorded with status, content type, size and sha256.
+  - Source chain: origin PDF (validated: a 403, an HTML block page, a non-PDF, an unreadable file, or a scan with no text layer is a failure and the chain continues to archive OCR) → archive mirror OCR of the same file, found by document code with a title identity check, and ignoring the archive's own commentary → full catalog description → truncated catalog text. Every attempt is recorded with status, content type, size and sha256.
   - Text is stored with `[[PDF p.N | printed p.M]]` tags. Forged tags in source text are neutralized.
   - Long documents use stratified page selection (head, tail, headings, and pages scored on a weighted lexicon) within a 60,000-character budget. Deterministic key passages are extracted across all pages, with a wording cue (proposal or plan, recorded account, literature review, unclassified statement). Unexamined pages are listed in the report.
 - **Verified on D172:** pages 478, 484 and 485 are in the model input; 507 text pages are listed as not examined; the page 484 passages are tagged proposal or plan with printed p.478 (`test_longdoc.py`, and `replay_after.py`).
@@ -92,7 +92,7 @@ send-report / backfill: read ANY file on disk and mail it
 ### F4. Wrong summaries persist (High, Confirmed)
 
 - `pipeline._analyze_items` and `cli.check` serve any stored row for a known URL (`cli.py:85-99`), and `check` filters known URLs out entirely (`cli.py:71-72`). A wrong row therefore survives every later run.
-- **Fix:** both shortcuts are removed. Reuse happens only inside `summarize_release`, on the fingerprint. `Store` migrates additively (new columns, `release_membership` table) and leaves old rows untouched.
+- **Fix:** both shortcuts are removed. Reuse happens only inside `summarize_release`, on the fingerprint, which covers the exact model input (catalog date, publisher, description, pre-classification and page selection). A catalog-only or unavailable result never replaces a stored document-text analysis for the same URL, and failed results are never stored. `check` runs the same acquisition path as the release report, and `check --new-only` skips only items whose exact input has a valid stored analysis. `Store` migrates additively (new columns, `release_membership` table) and leaves old rows untouched.
 
 ### F5. Numeric novelty as evidence strength (High, Confirmed)
 
@@ -108,19 +108,19 @@ send-report / backfill: read ANY file on disk and mail it
 ### F7. Silent JSON-parse fallback (Medium, Confirmed)
 
 - A reply that is not valid JSON becomes `summary = text[:300]`, `novelty_score = 5`, `reasoning = "Fallback parse path used."` (`analyzer.py:103-116`). Prose is promoted to a result and a mid-scale score.
-- **Fix:** parse failure produces a visible failed result with a flag. Failed results are never cached.
+- **Fix:** an unparseable reply, or a missing, blank or non-text `summary`, produces a visible failed result with a flag. Failed results are never cached, are reported as `unavailable` coverage (the model examined nothing, even when text was retrieved), and stay eligible for retry in the weekly digest.
 
 ### F8. Synthesis (Medium, Supported)
 
 - The synthesis prompt carries no glossary, so "DoW" is expanded from the model's guess ("Department of the Workforce" in Release 06, "Department of the Navy" in Release 08). The correct expansion appears only in `SYSTEM_PROMPT`, and the synthesis call does not send it (`analyzer.py:254-300`).
   The synthesis also sees only `ranked[:40]` by novelty, and nothing checks that cited IDs exist.
 - **Status:** the missing glossary and the 40-item cut are confirmed from code. The exact wrong expansions in your emailed reports could not be reproduced because the emailed text for Releases 06 to 08 and the model are unavailable here.
-- **Fix:** `quality.AGENCY_GLOSSARY` is put into the synthesis prompt, computed facts (counts, coverage, agencies) are supplied rather than asked for, and the output is validated. Unknown IDs drop the finding, wrong expansions are scrubbed to "Department of War (DoW)", and both are listed as warnings (`test_quality.py::test_synthesis_is_validated_against_the_runs_records`).
+- **Fix:** `quality.AGENCY_GLOSSARY` is put into the synthesis prompt, computed facts (counts, coverage, agencies) are supplied rather than asked for, and the output is validated. Unknown IDs drop the finding, as does a finding with no cited ID or one resting on a document whose text was not examined or that was not shown to the model, wrong expansions are scrubbed to "Department of War (DoW)", and both are listed as warnings (`test_quality.py::test_synthesis_is_validated_against_the_runs_records`).
 
 ### F9. Delivery integrity (Medium, Confirmed)
 
 - A fresh `watch` mails the string it rendered. `send-report` and `backfill-email` read whatever file is on disk, with no check that it is the run you intended (`pipeline.py:259-272`). Nothing ties a report to its run.
-- **Fix:** each report ends with a deterministic run id. `build_delivery_payload` is built from the same string written to disk. `validate_report_file` checks filename, title and state run id before any send and refuses on mismatch. Reports written before this change carry no run id and are accepted with a warning.
+- **Fix:** each report ends with a deterministic run id. `build_delivery_payload` is built from the same string written to disk. `validate_report_file` checks filename, title, state run id and the content digest recorded at generation before any send, and refuses on mismatch (a report edited after generation is refused even when its run id is intact). Reports written before this change carry no run id and are accepted with a warning.
 
 ### F10. Failure isolation and quality gate (Medium, Confirmed)
 
