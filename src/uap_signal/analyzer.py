@@ -214,7 +214,10 @@ def input_fingerprint(
         "coverage": coverage.value,
         "method": access.method,
         # Access fields that are copied into the stored limitations and flags.
-        "access": {"status": access.status, "catalog_truncated": access.catalog_truncated, "notes": list(access.notes)},
+        # Stable access fields that appear in the report. Free-form notes (paths, exception text) are excluded so
+        # a unique diagnostic string cannot invalidate a paid text analysis whose model input is unchanged.
+        "access": {"status": access.status, "catalog_truncated": access.catalog_truncated},
+        "source_trust": release.source_trust.value,
         "examined_pages": prepared.examined_pages if prepared else [],
         "truncated_pages": prepared.truncated_pages if prepared else [],
         "model_input_sha256": hashlib.sha256(user_message.encode("utf-8")).hexdigest() if user_message else None,
@@ -537,12 +540,22 @@ def synthesize_report(
         warnings.extend(f"agency expansion corrected: {fix}" for fix in fixes)
         return fixed
 
-    findings = data.get("key_findings") or []
-    if isinstance(findings, str):
-        findings = [findings]
+    def _as_str_list(value: object) -> list[str]:
+        if isinstance(value, str):
+            return [value]
+        if isinstance(value, list):
+            return [str(x) for x in value if isinstance(x, (str, int, float)) and str(x).strip()]
+        return []
+
+    def _cited_ids(text: str) -> set[str]:
+        return {m.upper() for m in re.findall(r"\b[A-Za-z]{2,5}-UAP-[A-Za-z]{1,2}\d{1,4}\b", text)}
+
+    known_ids = {i.upper() for i in known_ids if i}
+    eligible_ids = {i.upper() for i in eligible_ids if i}
+    findings = _as_str_list(data.get("key_findings"))
     kept: list[str] = []
-    for finding in [str(x) for x in findings][:3]:
-        cited = set(re.findall(r"\b[A-Z]{2,5}-UAP-[A-Z]{1,2}\d{1,4}\b", finding))
+    for finding in findings[:3]:
+        cited = _cited_ids(finding)
         unknown = sorted(cited - known_ids)
         if unknown:
             warnings.append(f"key finding dropped: cites document id(s) not in this run: {', '.join(unknown)}")
@@ -558,11 +571,9 @@ def synthesize_report(
             )
             continue
         kept.append(clean(finding))
-    next_steps = data.get("next_steps") or []
-    if isinstance(next_steps, str):
-        next_steps = [next_steps]
+    next_steps = _as_str_list(data.get("next_steps"))
     summary = clean(str(data.get("executive_summary") or "")) or "No executive summary generated."
-    cited_in_summary = set(re.findall(r"\b[A-Z]{2,5}-UAP-[A-Z]{1,2}\d{1,4}\b", summary))
+    cited_in_summary = _cited_ids(summary)
     unknown = sorted(cited_in_summary - known_ids)
     if unknown:
         warnings.append(f"executive summary cites document id(s) not in this run: {', '.join(unknown)}")

@@ -58,11 +58,13 @@ def check(
     selected = [source] if source else None
     source_errors: list[str] = []
     try:
+        # Dry-run alone skips extraction. Dry-run with --new-only still extracts so the cache probe hashes the
+        # same text a real run would (network reads only; no model calls, no analysis writes).
         releases = fetch_all(
             target_date,
             selected_sources=selected,
             errors=source_errors,
-            extract_content=not dry_run,
+            extract_content=(not dry_run) or new_only,
         )
     except ValueError as exc:
         raise typer.BadParameter(str(exc)) from exc
@@ -76,8 +78,9 @@ def check(
         # text exactly as a real run does (network reads only), because stored analyses are keyed on that text.
         # No model calls, no analysis writes.
         fresh: list[Release] = []
+        model_bound = 0
         acquirer = Acquirer()
-        with Store(settings.database_path) as store:
+        with Store(settings.database_path, readonly=True) as store:
             for release in releases:
                 acquire_release(release, acquirer)
                 try:
@@ -93,10 +96,18 @@ def check(
                     raise typer.BadParameter(str(exc)) from exc
                 if hit is None:
                     fresh.append(release)
+                    from uap_signal.documents import derive_access
+                    from uap_signal.models import SourceCoverage as _SC
+
+                    if derive_access(release).coverage in (_SC.FULL_TEXT, _SC.PARTIAL_TEXT):
+                        model_bound += 1
         releases = fresh
         if not releases:
             typer.echo("All items already analyzed.")
             return
+        print_fetched_table(releases)
+        print_cost_estimate(model_bound)
+        return
 
     if dry_run:
         print_fetched_table(releases)

@@ -161,8 +161,12 @@ def classify_pdf_fetch(result: FetchResult) -> tuple[str, str]:
     return "pdf_ok", ""
 
 
-def extract_pdf_pages(pdf_bytes: bytes) -> tuple[list[PageText], list[str]]:
-    """Extract every page (no prefix cap) with page numbers. Security-rejected files yield no pages."""
+def extract_pdf_pages(pdf_bytes: bytes) -> tuple[list[PageText], list[str], int]:
+    """Extract pages with page numbers. Returns (pages, notes, total_pages_in_file).
+
+    Files larger than ``MAX_PDF_PAGES`` yield only the prefix; ``total_pages_in_file`` keeps the real count so
+    callers can label coverage partial and list the unread tail. Security-rejected files yield no pages.
+    """
     import pdfplumber
 
     with tempfile.NamedTemporaryFile(suffix=".pdf") as temp:
@@ -170,16 +174,18 @@ def extract_pdf_pages(pdf_bytes: bytes) -> tuple[list[PageText], list[str]]:
         temp.flush()
         report = analyze_pdf_security(temp.name)
         if not report.passed:
-            return [], [f"pdf_rejected_by_security_checks: {', '.join(report.flags) or report.risk_level}"]
+            return [], [f"pdf_rejected_by_security_checks: {', '.join(report.flags) or report.risk_level}"], 0
         notes: list[str] = []
         pages: list[PageText] = []
+        total = 0
         with pdfplumber.open(temp.name) as doc:
-            if len(doc.pages) > MAX_PDF_PAGES:
-                notes.append(f"pdf has {len(doc.pages)} pages; only the first {MAX_PDF_PAGES} were read")
+            total = len(doc.pages)
+            if total > MAX_PDF_PAGES:
+                notes.append(f"pdf has {total} pages; only the first {MAX_PDF_PAGES} were read")
             for index, page in enumerate(doc.pages[:MAX_PDF_PAGES], start=1):
                 text = page.extract_text() or ""
                 pages.append(PageText(pdf_page=index, text=text, printed_page=printed_page_number(text)))
-    return pages, notes
+    return pages, notes, total
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -203,8 +209,14 @@ class ArchiveRecord:
 class ArchiveIndex:
     """Lookup of archive catalog records by document code (the archive's slugs are truncated, so never guess them)."""
 
-    def __init__(self, records: list[dict[str, Any]]) -> None:
-        self._by_code = {r["code"].upper(): r for r in records if r.get("code")}
+    def __init__(self, records: list[Any]) -> None:
+        self._by_code: dict[str, dict[str, Any]] = {}
+        for raw in records:
+            if not isinstance(raw, dict):
+                continue
+            code = raw.get("code")
+            if isinstance(code, str) and code.strip():
+                self._by_code[code.upper()] = raw
 
     @classmethod
     def from_json_bytes(cls, body: bytes) -> ArchiveIndex:
@@ -235,7 +247,9 @@ def parse_record_pages(html: str, code: str) -> tuple[list[PageText], str | None
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     heading = soup.select_one("h1")
     identity_text = f"{title} {heading.get_text(' ', strip=True) if heading else ''}".upper()
-    if code.upper() not in identity_text:
+    # Match the complete document code as a token. A trailing title hyphen (DOW-UAP-D183-Correspondence) is fine;
+    # an alphanumeric continuation (DOW-UAP-D1830) is not.
+    if not re.search(rf"(?<![A-Z0-9]){re.escape(code.upper())}(?![A-Z0-9])", identity_text):
         return [], f"record page does not identify {code} (title: {title[:80]!r})"
     doc = soup.select_one("div.doc-text")
     if doc is None:
@@ -342,7 +356,7 @@ class Acquirer:
             else:
                 try:
                     self._index = ArchiveIndex.from_json_bytes(result.body)
-                except (ValueError, KeyError) as exc:
+                except (ValueError, KeyError, TypeError, AttributeError) as exc:
                     self._index_error = f"unparseable archive catalog: {exc}"
         return self._index
 
@@ -362,18 +376,25 @@ class Acquirer:
                 outcome, note = classify_pdf_fetch(result)
                 access.attempts.append(_attempt("origin_pdf", release.url, result, outcome, note))
                 if outcome == "pdf_ok":
+                    total_in_file = 0
                     try:
-                        pages, notes = extract_pdf_pages(result.body)
+                        pages, notes, total_in_file = extract_pdf_pages(result.body)
                     except Exception as exc:  # noqa: BLE001 - extraction failure must degrade, not abort the run
-                        pages, notes = [], [f"pdf_extraction_error: {type(exc).__name__}: {exc}"]
+                        pages, notes, total_in_file = [], [f"pdf_extraction_error: {type(exc).__name__}: {exc}"], 0
                     access.notes.extend(notes)
                     if pages and any(p.has_text for p in pages):
                         access.method = "origin_pdf"
                         access.provenance = f"original file {release.url}"
+                        if total_in_file > len(pages):
+                            access.notes.append(
+                                f"pages {len(pages) + 1}-{total_in_file} were not read (prefix cap {MAX_PDF_PAGES})"
+                            )
+                            # Stash the real total so coverage is labelled partial below.
+                            access.total_pages = total_in_file
                     elif pages:
                         # Valid PDF, but no page has a text layer (scan): keep going so archive OCR can be tried.
                         access.attempts[-1]["outcome"] = "pdf_no_text_layer"
-                        access.notes.append("original PDF has no extractable text layer; archive OCR was tried next")
+                        access.notes.append("original PDF has no extractable text layer")
                         pages = []
                     else:
                         access.attempts[-1]["outcome"] = "pdf_unreadable"
@@ -391,43 +412,60 @@ class Acquirer:
                 if record is None:
                     access.attempts.append(_attempt("archive_catalog", ARCHIVE_INDEX_URL, None, "code_not_found", code))
         if not pages and is_pdf and record is not None and record.record_url:
-            result = self._fetch(record.record_url)
-            if result.error or (result.status or 0) >= 400:
-                note = result.error or "mirror returned an error status"
-                access.attempts.append(_attempt("archive_mirror", record.record_url, result, "mirror_unavailable", note))
+            if not is_allowed_source_url(record.record_url):
+                access.attempts.append(_attempt("archive_mirror", record.record_url, None, "skipped_not_allowlisted"))
             else:
-                mirror_pages, error = parse_record_pages(result.body.decode("utf-8", errors="replace"), code or "")
-                if error:
-                    access.attempts.append(_attempt("archive_mirror", record.record_url, result, "identity_mismatch", error))
+                result = self._fetch(record.record_url)
+                if result.error or (result.status or 0) >= 400:
+                    note = result.error or "mirror returned an error status"
+                    access.attempts.append(_attempt("archive_mirror", record.record_url, result, "mirror_unavailable", note))
                 else:
-                    access.attempts.append(_attempt("archive_mirror", record.record_url, result, "mirror_pages_ok"))
-                    pages = mirror_pages
-                    access.method = "archive_mirror_ocr"
-                    access.provenance = f"{ARCHIVE_NAME}: {record.record_url}"
-                    access.notes.append("text is machine OCR from the archive; the scan is the record")
+                    mirror_pages, error = parse_record_pages(result.body.decode("utf-8", errors="replace"), code or "")
+                    if error:
+                        access.attempts.append(
+                            _attempt("archive_mirror", record.record_url, result, "identity_mismatch", error)
+                        )
+                    elif mirror_pages and any(p.has_text for p in mirror_pages):
+                        access.attempts.append(_attempt("archive_mirror", record.record_url, result, "mirror_pages_ok"))
+                        pages = mirror_pages
+                        access.method = "archive_mirror_ocr"
+                        access.provenance = f"{ARCHIVE_NAME}: {record.record_url}"
+                        access.notes.append("text is machine OCR from the archive; the scan is the record")
+                    else:
+                        access.attempts.append(
+                            _attempt("archive_mirror", record.record_url, result, "mirror_no_text", "OCR pages empty")
+                        )
 
         full_description = record.description.strip() if record and record.description else None
         if full_description:
             catalog_text = full_description
         elif not pages and release.metadata.get("detail_page"):
-            detail = self._fetch(str(release.metadata["detail_page"]))
-            if not detail.error and (detail.status or 0) < 400:
-                description = parse_detail_description(detail.body.decode("utf-8", errors="replace"))
-                access.attempts.append(
-                    _attempt("detail_page", str(release.metadata["detail_page"]), detail, "ok" if description else "no_description")
-                )
-                if description:
-                    catalog_text = description
+            detail_url = str(release.metadata["detail_page"])
+            if not is_allowed_source_url(detail_url):
+                access.attempts.append(_attempt("detail_page", detail_url, None, "skipped_not_allowlisted"))
             else:
-                access.attempts.append(
-                    _attempt("detail_page", str(release.metadata["detail_page"]), detail, "unavailable", detail.error or "")
-                )
+                detail = self._fetch(detail_url)
+                if not detail.error and (detail.status or 0) < 400:
+                    description = parse_detail_description(detail.body.decode("utf-8", errors="replace"))
+                    access.attempts.append(
+                        _attempt("detail_page", detail_url, detail, "ok" if description else "no_description")
+                    )
+                    if description:
+                        catalog_text = description
+                        full_description = description  # so method is labelled catalog_full_description below
+                else:
+                    access.attempts.append(
+                        _attempt("detail_page", detail_url, detail, "unavailable", detail.error or "")
+                    )
 
         # 3. Decide coverage
         if pages:
             coverage, empty, notes = _coverage_for_pages(pages)
+            real_total = access.total_pages if access.total_pages > len(pages) else len(pages)
+            if real_total > len(pages) and coverage == SourceCoverage.FULL_TEXT:
+                coverage = SourceCoverage.PARTIAL_TEXT
             access.coverage = coverage
-            access.total_pages = len(pages)
+            access.total_pages = real_total
             access.pages_with_text = len(pages) - len(empty)
             access.empty_pages = empty
             access.notes.extend(notes)
@@ -484,12 +522,14 @@ def derive_access(release: Release) -> SourceAccess:
         access.status = "text_supplied"
     elif not text.strip():
         access.coverage, access.method, access.status = SourceCoverage.UNAVAILABLE, "none", "no_content"
-    elif release.content_type == ContentType.RSS_ENTRY and len(text) >= 600:
-        access.coverage, access.method, access.status = SourceCoverage.FULL_TEXT, "article_extract", "text_supplied"
-        access.provenance = "news article text extracted from the publisher page"
     elif release.content_type == ContentType.RSS_ENTRY:
-        access.coverage, access.method, access.status = SourceCoverage.CATALOG_ONLY, "feed_snippet", "snippet_only"
-        access.provenance = "RSS headline/snippet only; the article text was not retrieved"
+        source = (release.metadata or {}).get("text_source")
+        if source == "article_extract" or (source is None and len(text) >= 600):
+            access.coverage, access.method, access.status = SourceCoverage.FULL_TEXT, "article_extract", "text_supplied"
+            access.provenance = "news article text extracted from the publisher page"
+        else:
+            access.coverage, access.method, access.status = SourceCoverage.CATALOG_ONLY, "feed_snippet", "snippet_only"
+            access.provenance = "RSS headline/snippet only; the article text was not retrieved"
     elif release.source_name == "ad_hoc":
         access.coverage, access.method, access.status = SourceCoverage.UNAVAILABLE, "none", "url_not_fetched"
     else:

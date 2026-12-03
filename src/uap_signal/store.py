@@ -27,8 +27,19 @@ _ANALYSIS_EXTRA_COLUMNS = {
 
 
 class Store:
-    def __init__(self, db_path: str) -> None:
+    def __init__(self, db_path: str, *, readonly: bool = False) -> None:
         self.db_path = db_path
+        self._readonly = readonly
+        if readonly:
+            path = Path(db_path)
+            if not path.exists():
+                # Missing DB is a universal cache miss; an in-memory stub avoids creating files on dry-run probes.
+                self._conn = sqlite3.connect(":memory:")
+                self._conn.row_factory = sqlite3.Row
+                return
+            self._conn = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+            self._conn.row_factory = sqlite3.Row
+            return
         Path(db_path).parent.mkdir(parents=True, exist_ok=True)
         self._conn = sqlite3.connect(db_path)
         self._conn.row_factory = sqlite3.Row
@@ -245,10 +256,14 @@ class Store:
         """Analysis for this exact release URL and input; ``None`` unless the stored fingerprint matches."""
         if not input_fingerprint:
             return None
-        row = self._conn.execute(
-            "SELECT * FROM analyses WHERE release_url = ? AND input_fingerprint = ?",
-            (release_url, input_fingerprint),
-        ).fetchone()
+        try:
+            row = self._conn.execute(
+                "SELECT * FROM analyses WHERE release_url = ? AND input_fingerprint = ?",
+                (release_url, input_fingerprint),
+            ).fetchone()
+        except sqlite3.OperationalError:
+            # Read-only open of a pre-fingerprint schema, or an empty in-memory stub: treat as a miss.
+            return None
         return analysis_from_row(row) if row else None
 
     def get_recent_releases(self, days: int = 7) -> list[sqlite3.Row]:

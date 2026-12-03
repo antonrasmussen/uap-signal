@@ -77,21 +77,31 @@ class ReleaseState:
 @dataclass
 class NewsState:
     urls: set[str] = field(default_factory=set)
+    failed_urls: set[str] = field(default_factory=set)
 
     def has(self, url: str) -> bool:
         return url in self.urls
 
+    def is_failed(self, url: str) -> bool:
+        return url in self.failed_urls and url not in self.urls
+
     def mark_many(self, urls: list[str]) -> None:
         self.urls.update(urls)
+        self.failed_urls.difference_update(urls)
+
+    def mark_failed(self, urls: list[str]) -> None:
+        for url in urls:
+            if url not in self.urls:
+                self.failed_urls.add(url)
 
     def to_dict(self) -> dict[str, Any]:
-        return {"urls": sorted(self.urls)}
+        return {"urls": sorted(self.urls), "failed_urls": sorted(self.failed_urls)}
 
     @classmethod
     def from_dict(cls, payload: dict[str, Any] | None) -> NewsState:
         if not payload:
             return cls()
-        return cls(urls=set(payload.get("urls") or []))
+        return cls(urls=set(payload.get("urls") or []), failed_urls=set(payload.get("failed_urls") or []))
 
 
 def _read_json(path: Path) -> dict[str, Any] | None:

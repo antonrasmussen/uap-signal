@@ -10,20 +10,20 @@
 {% if item.pages_line %}
 - **Pages examined:** {{ item.pages_line }}
 {% endif %}
-- **Summary:** {{ item.analysis.summary }}
+- **Summary:** {{ item.analysis.summary|e }}
 {% if item.analysis.why_it_matters %}
 - **Relevance to the research question:** {{ item.analysis.why_it_matters }}
 {% endif %}
 {% if item.analysis.claims %}
 - **Attributed claims (page-cited):**
 {% for claim in item.analysis.claims %}
-  - [{{ claim.type|replace("_", " ") }}] {{ claim.statement }} (PDF p.{{ claim.pages|join(", ") }})
+  - [{{ claim.type|replace("_", " ") }}] {{ claim.statement|e }} (PDF p.{{ claim.pages|join(", ") }})
 {% endfor %}
 {% endif %}
 {% if item.analysis.passages %}
 - **Key passages found in the text (page-referenced; the cue describes wording, not truth):**
 {% for p in item.analysis.passages %}
-  - {{ "PDF p.%s (printed p.%s)"|format(p.pdf_page, p.printed_page) if p.printed_page and p.printed_page != p.pdf_page else "PDF p.%s"|format(p.pdf_page) }} [{{ p.language_cue|replace("_", " ") }}]: “{{ p.excerpt }}”
+  - {{ "PDF p.%s (printed p.%s)"|format(p.pdf_page, p.printed_page) if p.printed_page and p.printed_page != p.pdf_page else "PDF p.%s"|format(p.pdf_page) }} [{{ p.language_cue|replace("_", " ") }}]: “{{ p.excerpt|e }}”
 {% endfor %}
 {% endif %}
 {% if item.analysis.limitations %}
@@ -105,7 +105,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 ### Catalog description only — document text NOT examined ({{ groups.catalog|length }})
 
 {% for item in groups.catalog %}
-- **{{ item.document_id }}** ({{ item.publisher }}; catalog date {{ item.catalog_date }}; {{ item.location }}){% if item.other_releases %}; also listed in release(s) {{ item.other_releases|join(", ") }}{% endif %}: {{ item.analysis.summary }}{% if item.access_line %} _[{{ item.access_line }}]_{% endif %} ([link]({{ item.release.url }}))
+- **{{ item.document_id }}** ({{ item.publisher }}; catalog date {{ item.catalog_date }}; {{ item.location }}){% if item.other_releases %}; also listed in release(s) {{ item.other_releases|join(", ") }}{% endif %}: {{ item.analysis.summary|e }}{% if item.access_line %} _[{{ item.access_line }}]_{% endif %} ([link]({{ item.release.url }}))
 {% endfor %}
 
 {% endif %}
@@ -113,7 +113,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 ### Unavailable — nothing examined ({{ groups.unavailable|length }})
 
 {% for item in groups.unavailable %}
-- **{{ item.document_id }}**: {{ item.analysis.summary }} ([link]({{ item.release.url }}))
+- **{{ item.document_id }}**: {{ item.analysis.summary|e }} ([link]({{ item.release.url }}))
 {% endfor %}
 
 {% endif %}
@@ -143,7 +143,7 @@ Scope examined: {{ news_status.fetched }} items fetched from Google News RSS (qu
 {{ news|length }} items analyzed. News coverage of the same source documents is secondary reporting, not independent corroboration.
 
 {% for item in news %}
-- **{{ item.release.title }}** ({{ item.coverage_label }}) — {{ item.analysis.summary }} ([link]({{ item.release.url }}))
+- **{{ item.release.title }}** ({{ item.coverage_label }}) — {{ item.analysis.summary|e }} ([link]({{ item.release.url }}))
 {% endfor %}
 {% else %}
 No news items were analyzed for this cycle.

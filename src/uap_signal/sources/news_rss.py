@@ -87,6 +87,7 @@ def fetch(target_date: date, extract_content: bool = True) -> list[Release]:
 
         real_url = None
         full_text = summary_clean
+        text_source = "feed_snippet"
 
         if source_domain:
             real_url = _resolve_real_url(title, source_domain)
@@ -98,6 +99,7 @@ def fetch(target_date: date, extract_content: bool = True) -> list[Release]:
                     extracted = _extract_article_text(real_url)
                     if extracted and len(extracted) > len(full_text):
                         full_text = extracted
+                        text_source = "article_extract"
                     time.sleep(1.5)
 
         url = real_url or entry.get("link", "")
@@ -117,6 +119,7 @@ def fetch(target_date: date, extract_content: bool = True) -> list[Release]:
                 metadata={
                     "publisher": entry.get("source", {}).get("title"),
                     "google_rss_url": entry.get("link"),
+                    "text_source": text_source,
                 },
             )
         )

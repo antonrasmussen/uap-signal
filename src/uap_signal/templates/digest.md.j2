@@ -7,7 +7,7 @@
 ## {{ item.release.title }}
 
 - **Coverage:** {{ item.coverage_label }}
-- **Summary:** {{ item.analysis.summary }}
+- **Summary:** {{ item.analysis.summary|e }}
 {% if item.analysis.why_it_matters %}
 - **Relevance:** {{ item.analysis.why_it_matters }}
 {% endif %}

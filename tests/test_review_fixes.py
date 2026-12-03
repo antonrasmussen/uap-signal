@@ -183,10 +183,10 @@ def test_catalog_date_publisher_and_classification_changes_invalidate_the_cache(
         assert cached_analysis(release, Classification.GENUINELY_NEW, settings, store) is not None
         assert cached_analysis(release, Classification.CONTEXT, settings, store) is None  # other pre-classification
     assert run(lambda r: r.metadata.update(incident_date="1/1/01")) == 2  # corrected catalog date reaches the model
-    assert run(lambda r: r.metadata.update(agency="NASA")) == 3  # publisher
+    assert run(lambda r: r.metadata.update(incident_date="1/1/01", agency="NASA")) == 3  # publisher only (date kept)
 
 
-def test_access_status_and_notes_are_part_of_the_fingerprint(make_release):
+def test_access_status_is_part_of_the_fingerprint_but_freeform_notes_are_not(make_release):
     from uap_signal.analyzer import input_fingerprint
     from uap_signal.documents import SourceAccess
 
@@ -200,7 +200,8 @@ def test_access_status_and_notes_are_part_of_the_fingerprint(make_release):
     assert base == fp(status="blocked_http_403")
     assert base != fp(status="html_block_page")  # same catalog text, different retrieval outcome
     assert base != fp(status="blocked_http_403", catalog_truncated=True)
-    assert base != fp(status="blocked_http_403", notes=["archive catalog unavailable"])
+    # Diagnostic notes (paths, exception text) must not invalidate a paid analysis whose model input is unchanged.
+    assert base == fp(status="blocked_http_403", notes=["pdf_extraction_error: UniqueTempPath /tmp/xyz.pdf"])
 
 
 def test_cached_analysis_probe_is_read_only_and_needs_no_credentials(settings, monkeypatch):
@@ -210,6 +211,10 @@ def test_cached_analysis_probe_is_read_only_and_needs_no_credentials(settings, m
         assert cached_analysis(release, Classification.CONTEXT, settings, store) is None
         store.save_releases([release])
         summarize_release(release, Classification.CONTEXT, settings, store)
+    # Clear credentials after seeding; the probe must still hit without calling the provider.
+    settings.openai_api_key = None
+    settings.anthropic_api_key = None
+    with Store(settings.database_path, readonly=True) as store:
         hit = cached_analysis(release, Classification.CONTEXT, settings, store)
         assert hit is not None and hit.summary == "Stored summary."
         assert cached_analysis(release, Classification.CONTEXT, settings, store, model_override="other-model") is None
@@ -239,12 +244,14 @@ def test_findings_need_a_citation_and_an_examined_document(settings, monkeypatch
     result = _synth(settings, monkeypatch, items, [
         "DOW-UAP-D183 is a letter from a Senator.",            # eligible
         "Overall the release is about AAWSAP.",                 # no citation
-        "DOW-UAP-D184 shows a program transition.",             # catalog-only, never read
-        "DOW-UAP-D183 and DOW-UAP-D184 together show a plan.",  # mixes an unread item in
+        "DOW-UAP-D183 and DOW-UAP-D184 together show a plan.",  # mixes an unread item (within the 3-finding cap)
     ])
     assert result.key_findings == ["DOW-UAP-D183 is a letter from a Senator."]
     joined = " ".join(result.warnings)
     assert "cites no document id" in joined and "DOW-UAP-D184" in joined and "not examined" in joined
+    # Separate case: catalog-only alone
+    alone = _synth(settings, monkeypatch, items, ["DOW-UAP-D184 shows a program transition."])
+    assert alone.key_findings == [] and any("not examined" in w for w in alone.warnings)
 
 
 def test_findings_cannot_cite_items_beyond_the_prompt_limit(settings, monkeypatch):
@@ -366,13 +373,55 @@ def _state_with(rid: str, run_id: str, markdown: str | None) -> ReleaseState:
     return state
 
 
+def test_document_id_prefix_does_not_accept_a_longer_code():
+    from uap_signal.documents import parse_record_pages
+    html = "<html><head><title>DOW-UAP-D1830 Extra | Archive</title></head><body><h1>DOW-UAP-D1830 Extra</h1><div class=\"doc-text\"><h3 class=\"ocr-page\" data-page=\"1\">Page 1</h3><p>body</p></div></body></html>"
+    pages, err = parse_record_pages(html, "DOW-UAP-D183")
+    assert pages == [] and err and "does not identify" in err
+    ok_html = html.replace("D1830", "D183")
+    pages, err = parse_record_pages(ok_html, "DOW-UAP-D183")
+    assert err is None and pages and pages[0].text.strip() == "body"
+
+
+def test_digest_prefers_unattempted_items_over_stuck_failures(settings, monkeypatch):
+    good = _news("https://news.example/b-new", "Brand new item")
+    bad = _news("https://news.example/a-fail", "Stuck failure")  # first in a max_items=1 world would block B
+
+    def model(_settings, _provider, _model, _system, user):
+        if "Stuck failure" in user:
+            raise RuntimeError("provider outage")
+        return {"summary": "Fine.", "claims": []}
+
+    monkeypatch.setattr(analyzer, "_call_model", model)
+    monkeypatch.setattr(analyzer.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [bad, good])
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: True)
+    settings.max_items = 1
+    assert run_digest(settings)["item_count"] == 1
+    state = load_news_state(settings.state_dir)
+    assert state.is_failed(bad.url) and not state.has(bad.url)
+    # Second digest: the never-tried item is preferred over the stuck failure.
+    out = run_digest(settings)
+    assert out["item_count"] == 1
+    state = load_news_state(settings.state_dir)
+    assert state.has(good.url) and state.is_failed(bad.url)
+
+
 def test_edited_report_with_intact_run_id_is_refused(tmp_path):
     from pathlib import Path
 
-    markdown = "# PURSUE Release 08 — Report\n\nBody.\n\n_Run `abc123def456` · report date 2026-11-21 · release 08 (2026-11-20)._\n"
+    from uap_signal.report import extract_run_id
+
+    markdown = (
+        "# PURSUE Release 08 — Report\n\n"
+        "**Run ID:** `abc123def456`  \n"
+        "Body.\n\n"
+        "_Run `abc123def456` · report date 2026-11-21 · release 08 (2026-11-20)._\n"
+    )
     path: Path = tmp_path / "2026-11-21-pursue-release-08-report.md"
     path.write_text(markdown, encoding="utf-8")
     state = _state_with("08", "abc123def456", markdown)
+    assert extract_run_id(markdown) == "abc123def456"
 
     errors, _ = validate_report_file(path, markdown, state)
     assert errors == []

@@ -72,13 +72,13 @@ def test_unreadable_pdf_falls_through_and_says_so(archive, make_release):
     assert next(a for a in doc.access.attempts if a["kind"] == "origin_pdf")["outcome"] == "pdf_unreadable"
 
 
-def test_pdf_with_no_extractable_text_is_unavailable_not_summarised(archive, make_release):
+def test_empty_archive_ocr_falls_back_to_the_catalog_description(archive, make_release):
     release = make_release("DOW-UAP-D183")
     mirror = {"DOW-UAP-D183": {1: "", 2: "", 3: ""}}  # scan with no OCR text
     doc = Acquirer(fetch=FakeNetwork(archive, mirror=mirror)).acquire(release)
-    assert doc.access.coverage == SourceCoverage.UNAVAILABLE
-    assert doc.access.status == "no_extractable_text"
-    assert doc.access.empty_pages == [1, 2, 3]
+    assert next(a for a in doc.access.attempts if a["kind"] == "archive_mirror")["outcome"] == "mirror_no_text"
+    assert doc.access.coverage == SourceCoverage.CATALOG_ONLY  # catalog remains available
+    assert not doc.pages
 
 
 def test_mirror_text_is_used_with_provenance_and_without_archive_commentary(archive, make_release):

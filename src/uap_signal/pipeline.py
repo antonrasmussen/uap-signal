@@ -292,13 +292,18 @@ def run_digest(
     for err in errors:
         logger.warning("news source warning: %s", err)
 
-    fresh = [r for r in releases if not news_state.has(r.url)][: settings.max_items]
+    unseen = [r for r in releases if not news_state.has(r.url)]
+    # Prefer items never attempted over ones that previously failed, so a stuck failure cannot block the rest of the feed.
+    never_tried = [r for r in unseen if not news_state.is_failed(r.url)]
+    previously_failed = [r for r in unseen if news_state.is_failed(r.url)]
+    fresh = (never_tried + previously_failed)[: settings.max_items]
     items = _analyze_items(fresh, settings, provider=provider, model=model) if fresh else []
     markdown = render_digest(report_date=report_day, items=items)
     emailed = False
     if not dry_run:
         # Only completed analyses count as seen; provider and parse failures stay eligible for the next digest.
         news_state.mark_many([item.release.url for item in items if not item.analysis.failed])
+        news_state.mark_failed([item.release.url for item in items if item.analysis.failed])
         save_news_state(settings.state_dir, news_state)
         emailed = send_markdown_email(
             settings,
