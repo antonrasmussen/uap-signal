@@ -1,5 +1,7 @@
 """Retrieval and extraction status: a 403, an HTML block page, or an unreadable file is never 'document text'."""
 
+import copy
+
 from tests.conftest import BLOCK_PAGE, FakeNetwork, make_pdf, mirror_html, pages_from_fixture
 from uap_signal.documents import (
     Acquirer,
@@ -59,6 +61,20 @@ def test_valid_pdf_is_extracted_per_page_with_numbers(archive, make_release):
     assert doc.access.coverage == SourceCoverage.FULL_TEXT
     assert [p.pdf_page for p in doc.pages] == [1, 2]
     assert doc.pages[1].printed_page == 2
+    assert "Reid letter" in doc.pages[0].text
+
+
+def test_non_string_archive_description_does_not_discard_origin_pdf(archive, make_release):
+    """A typed-wrong catalog field must not raise and wipe a successful origin extraction."""
+    release = make_release("DOW-UAP-D183")
+    pdf = make_pdf(["First page about the Reid letter to the Deputy Secretary"])
+    origin = {release.url: FetchResult(url=release.url, final_url=release.url, status=200,
+                                       content_type="application/pdf", body=pdf)}
+    bad_archive = copy.deepcopy(archive)
+    bad_archive["catalog"]["DOW-UAP-D183"]["description"] = 123
+    doc = Acquirer(fetch=FakeNetwork(bad_archive, origin=origin)).acquire(release)
+    assert doc.access.method == "origin_pdf"
+    assert doc.access.coverage == SourceCoverage.FULL_TEXT
     assert "Reid letter" in doc.pages[0].text
 
 

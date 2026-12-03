@@ -228,16 +228,21 @@ class ArchiveIndex:
         raw = self._by_code.get((code or "").upper())
         if not raw:
             return None
+        description = raw.get("description")
+        if not isinstance(description, str):
+            description = None
+        record_url = raw.get("record_url")
+        war_gov_url = raw.get("war_gov_url")
         return ArchiveRecord(
-            code=raw["code"],
-            title=raw.get("title") or "",
-            record_url=raw.get("record_url"),
-            war_gov_url=raw.get("war_gov_url"),
-            description=raw.get("description"),
-            incident_date=raw.get("incident_date"),
-            incident_place=raw.get("incident_place"),
+            code=raw["code"] if isinstance(raw.get("code"), str) else (code or ""),
+            title=raw["title"] if isinstance(raw.get("title"), str) else "",
+            record_url=record_url if isinstance(record_url, str) else None,
+            war_gov_url=war_gov_url if isinstance(war_gov_url, str) else None,
+            description=description,
+            incident_date=raw.get("incident_date") if isinstance(raw.get("incident_date"), str) else None,
+            incident_place=raw.get("incident_place") if isinstance(raw.get("incident_place"), str) else None,
             release=raw.get("release"),
-            release_date=raw.get("release_date"),
+            release_date=raw.get("release_date") if isinstance(raw.get("release_date"), str) else None,
         )
 
 
@@ -436,7 +441,11 @@ class Acquirer:
                             _attempt("archive_mirror", record.record_url, result, "mirror_no_text", "OCR pages empty")
                         )
 
-        full_description = record.description.strip() if record and record.description else None
+        full_description = (
+            record.description.strip()
+            if record and isinstance(record.description, str) and record.description.strip()
+            else None
+        )
         if full_description:
             catalog_text = full_description
         elif not pages and release.metadata.get("detail_page"):
