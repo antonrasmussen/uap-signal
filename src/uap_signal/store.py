@@ -289,10 +289,14 @@ class Store:
         ).fetchall()
 
     def get_text_corpus_by_source(self, source_name: str) -> list[str]:
-        rows = self._conn.execute(
-            "SELECT raw_text FROM releases WHERE source_name = ? AND raw_text IS NOT NULL",
-            (source_name,),
-        ).fetchall()
+        try:
+            rows = self._conn.execute(
+                "SELECT raw_text FROM releases WHERE source_name = ? AND raw_text IS NOT NULL",
+                (source_name,),
+            ).fetchall()
+        except sqlite3.OperationalError:
+            # Missing-DB in-memory stub (or a DB without `releases`): empty corpus = no rehash match.
+            return []
         return [row["raw_text"] for row in rows if row["raw_text"]]
 
 

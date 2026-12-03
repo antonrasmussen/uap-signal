@@ -343,6 +343,26 @@ def test_new_only_dry_run_skips_only_valid_cache_hits(settings, monkeypatch):
     assert "Seen article" in legacy.output
 
 
+def test_new_only_dry_run_missing_db_handles_independent_core_term_item(settings, monkeypatch, tmp_path):
+    """Missing DB must not raise when classify_release queries the empty corpus stub."""
+    settings.database_path = str(tmp_path / "does-not-exist.db")
+    release = Release(
+        url="https://example.net/uap-sighting",
+        title="Independent UAP sighting writeup",
+        source_name="independent_blog",
+        source_trust=SourceTrust.UNKNOWN,
+        content_type=ContentType.HTML,
+        first_seen_date="2026-11-20",
+        raw_text="A long enough independent article about a UAP sighting near a military range. " * 8,
+        metadata={"text_source": "article_extract"},
+    )
+    _cli_env(monkeypatch, settings, [release])
+    result = CliRunner().invoke(cli.app, ["check", "--dry-run", "--new-only"])
+    assert result.exit_code == 0, result.output
+    assert "Fetched Items (1 total)" in result.output
+    assert not (tmp_path / "does-not-exist.db").exists()
+
+
 def test_new_only_dry_run_recognizes_analyses_stored_from_acquired_text(archive, make_release, settings, fake_model, monkeypatch):
     release = make_release("DOW-UAP-D183")
     net = FakeNetwork(archive, mirror={"DOW-UAP-D183": pages_from_fixture(archive, "DOW-UAP-D183")})
