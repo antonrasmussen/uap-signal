@@ -20,6 +20,9 @@ ALLOWED_DOMAINS = {
     "api.congress.gov",
     "odni.gov",
     "defense.gov",
+    # Public OCR mirror of the same war.gov files; used only after the origin PDF fails.
+    "declassifieduap.org",
+    "warufo.com",
 }
 
 ALLOWED_SUFFIXES = (

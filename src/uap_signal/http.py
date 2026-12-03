@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
+from dataclasses import dataclass
+
 import httpx
 
 DEFAULT_HEADERS = {
@@ -26,6 +29,45 @@ def get_text(url: str, timeout_seconds: int = 30) -> str:
             last_error = exc
     assert last_error is not None
     raise last_error
+
+
+@dataclass
+class FetchResult:
+    """Everything observed about one HTTP fetch, including failures (nothing is raised for HTTP errors)."""
+
+    url: str
+    final_url: str | None = None
+    status: int | None = None
+    content_type: str = ""
+    body: bytes = b""
+    error: str | None = None
+
+    @property
+    def byte_length(self) -> int:
+        return len(self.body)
+
+    @property
+    def sha256(self) -> str | None:
+        return hashlib.sha256(self.body).hexdigest() if self.body else None
+
+
+def fetch_response(url: str, timeout_seconds: int = 45) -> FetchResult:
+    """GET ``url`` and report status, content type, and bytes. Retries only transport errors, never 4xx/5xx."""
+    last_error: str | None = None
+    for _attempt in range(2):
+        try:
+            with httpx.Client(timeout=timeout_seconds, headers=DEFAULT_HEADERS, follow_redirects=True) as client:
+                response = client.get(url)
+            return FetchResult(
+                url=url,
+                final_url=str(response.url),
+                status=response.status_code,
+                content_type=response.headers.get("content-type", ""),
+                body=response.content,
+            )
+        except httpx.HTTPError as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+    return FetchResult(url=url, error=last_error)
 
 
 def get_bytes(url: str, timeout_seconds: int = 30) -> bytes:

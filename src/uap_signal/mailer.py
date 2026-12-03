@@ -10,6 +10,7 @@ from pathlib import Path
 
 import httpx
 import markdown
+from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from uap_signal.config import Settings
@@ -18,11 +19,72 @@ logger = logging.getLogger(__name__)
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
+# Tags python-markdown emits for our report templates; everything else is unwrapped to text.
+_ALLOWED_EMAIL_TAGS = frozenset(
+    {
+        "p",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "ul",
+        "ol",
+        "li",
+        "a",
+        "table",
+        "thead",
+        "tbody",
+        "tr",
+        "th",
+        "td",
+        "code",
+        "pre",
+        "strong",
+        "em",
+        "blockquote",
+        "hr",
+        "br",
+    }
+)
+_ALLOWED_EMAIL_ATTRS = {
+    "a": frozenset({"href", "title"}),
+    "th": frozenset({"align"}),
+    "td": frozenset({"align"}),
+    "code": frozenset({"class"}),
+}
+
+
+def _sanitize_email_html(body_html: str) -> str:
+    """Keep only markdown-produced tags; unwrap the rest. No wrapper div (avoids ``</div>`` breakout)."""
+    soup = BeautifulSoup(body_html, "html.parser")
+    root = soup.body if soup.body is not None else soup
+    for tag in list(root.find_all(True)):
+        name = (tag.name or "").lower()
+        if name not in _ALLOWED_EMAIL_TAGS:
+            tag.unwrap()
+            continue
+        allowed_attrs = _ALLOWED_EMAIL_ATTRS.get(name, frozenset())
+        for attr in list(tag.attrs):
+            key = str(attr).lower()
+            if key not in allowed_attrs or key.startswith("on"):
+                del tag.attrs[attr]
+        if name == "a":
+            href = str(tag.get("href") or "")
+            if not href.startswith(("http://", "https://", "mailto:")):
+                tag.attrs.pop("href", None)
+    if soup.body is not None:
+        return "".join(str(child) for child in soup.body.children)
+    return "".join(str(child) for child in soup.children if getattr(child, "name", None) != "[document]")
+
 
 def markdown_to_email_html(md_text: str, title: str | None = None) -> str:
-    body_html = markdown.markdown(
-        md_text,
-        extensions=["tables", "fenced_code", "sane_lists"],
+    body_html = _sanitize_email_html(
+        markdown.markdown(
+            md_text,
+            extensions=["tables", "fenced_code", "sane_lists"],
+        )
     )
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),

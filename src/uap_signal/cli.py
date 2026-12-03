@@ -7,7 +7,7 @@ from pathlib import Path
 
 import typer
 
-from uap_signal.analyzer import AnalysisConfigurationError, summarize_release
+from uap_signal.analyzer import AnalysisConfigurationError, cached_analysis, summarize_release
 from uap_signal.classifier import classify_release
 from uap_signal.config import get_settings
 from uap_signal.display import (
@@ -17,9 +17,13 @@ from uap_signal.display import (
     print_source_errors,
     print_sources,
 )
+from uap_signal.documents import Acquirer
 from uap_signal.mailer import send_failure_alert, send_markdown_email
-from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceTrust
+from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceCoverage, SourceTrust
 from uap_signal.pipeline import (
+    ReportDeliveryError,
+    acquire_release,
+    analyze_items,
     backfill_existing_reports,
     generate_release_report,
     run_digest,
@@ -44,7 +48,7 @@ def check(
     source: str | None = typer.Option(None, "--source", help="Single source name."),
     max_items: int | None = typer.Option(None, "--max-items", help="Max items sent to LLM."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Fetch and show items without LLM analysis or DB writes."),
-    new_only: bool = typer.Option(False, "--new-only", help="Skip items already analyzed."),
+    new_only: bool = typer.Option(False, "--new-only", help="Skip items whose exact input already has a valid stored analysis."),
     model_provider: str | None = typer.Option(None, "--provider", help="anthropic or openai."),
     model: str | None = typer.Option(None, "--model", help="Override LLM model."),
 ) -> None:
@@ -54,11 +58,13 @@ def check(
     selected = [source] if source else None
     source_errors: list[str] = []
     try:
+        # Dry-run alone skips extraction. Dry-run with --new-only still extracts so the cache probe hashes the
+        # same text a real run would (network reads only; no model calls, no analysis writes).
         releases = fetch_all(
             target_date,
             selected_sources=selected,
             errors=source_errors,
-            extract_content=not dry_run,
+            extract_content=(not dry_run) or new_only,
         )
     except ValueError as exc:
         raise typer.BadParameter(str(exc)) from exc
@@ -66,56 +72,62 @@ def check(
     releases = releases[: max(1, max_items or settings.max_items)]
     print_source_errors(source_errors)
 
-    if new_only:
-        with Store(settings.database_path) as store:
-            seen = store.get_analyzed_urls()
-        releases = [r for r in releases if r.url not in seen]
+    if new_only and dry_run:
+        # Read-only probe: skip only items whose exact input already has a valid stored analysis. A URL that was
+        # analyzed under another model, prompt, text or schema version is still "new". The probe acquires source
+        # text exactly as a real run does (network reads only), because stored analyses are keyed on that text.
+        # No model calls, no analysis writes.
+        fresh: list[Release] = []
+        model_bound = 0
+        acquirer = Acquirer()
+        with Store(settings.database_path, readonly=True) as store:
+            for release in releases:
+                acquire_release(release, acquirer)
+                try:
+                    hit = cached_analysis(
+                        release,
+                        classify_release(release, store=store),
+                        settings,
+                        store,
+                        provider_override=model_provider,
+                        model_override=model,
+                    )
+                except AnalysisConfigurationError as exc:
+                    raise typer.BadParameter(str(exc)) from exc
+                if hit is None:
+                    fresh.append(release)
+                    from uap_signal.documents import derive_access
+                    from uap_signal.models import SourceCoverage as _SC
+
+                    if derive_access(release).coverage in (_SC.FULL_TEXT, _SC.PARTIAL_TEXT):
+                        model_bound += 1
+        releases = fresh
         if not releases:
             typer.echo("All items already analyzed.")
             return
+        print_fetched_table(releases)
+        print_cost_estimate(model_bound)
+        return
 
     if dry_run:
         print_fetched_table(releases)
         print_cost_estimate(len(releases))
         return
 
-    rows = []
-    with Store(settings.database_path) as store:
-        store.save_releases(releases)
-        seen_urls = store.get_analyzed_urls()
-        new_count = 0
-        cached_count = 0
-        for release in releases:
-            if release.url in seen_urls:
-                cached = store.get_analysis_by_url(release.url)
-                if cached:
-                    analysis = AnalysisResult(
-                        release_url=release.url,
-                        classification=Classification(cached["classification"]),
-                        summary=cached["summary"],
-                        why_it_matters=cached["why_it_matters"],
-                        novelty_score=int(cached["novelty_score"]),
-                        model_used=cached["model_used"],
-                        content_hash=cached["content_hash"],
-                        reasoning=cached["reasoning"],
-                    )
-                    rows.append((release, analysis))
-                    cached_count += 1
-                    continue
-            classification = classify_release(release, store=store)
-            try:
-                analysis = summarize_release(
-                    release=release,
-                    classification=classification,
-                    settings=settings,
-                    store=store,
-                    provider_override=model_provider,
-                    model_override=model,
-                )
-            except AnalysisConfigurationError as exc:
-                raise typer.BadParameter(str(exc)) from exc
-            rows.append((release, analysis))
-            new_count += 1
+    # Same path as the release report: acquire source text (origin PDF, archive OCR, catalog), then analyze each
+    # item on its own. Reuse is decided by input fingerprint only.
+    try:
+        items = analyze_items(releases, settings, provider=model_provider, model=model, acquirer=Acquirer())
+    except AnalysisConfigurationError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    rows = [(item.release, item.analysis) for item in items]
+    cached_count = sum(1 for _, analysis in rows if analysis.from_cache)
+    new_count = len(rows) - cached_count
+    if new_only:
+        rows = [(release, analysis) for release, analysis in rows if not analysis.from_cache]
+        if not rows:
+            typer.echo("All items already analyzed.")
+            return
 
     print_report(target_date.isoformat(), rows)
     if new_count or cached_count:
@@ -184,7 +196,7 @@ def history(days: int = typer.Option(7, "--days")) -> None:
             release_url=row["url"],
             classification=Classification(row["classification"] or "CONTEXT"),
             summary=row["summary"] or "(not analyzed)",
-            novelty_score=int(row["novelty_score"] or 0),
+            coverage=SourceCoverage(row["coverage"] or SourceCoverage.CATALOG_ONLY.value),
         )
         payload.append((release, analysis))
     print_report(f"last {days} days", payload)
@@ -278,7 +290,10 @@ def send_report(
     if not path.exists() or not path.is_file():
         raise typer.BadParameter(f"Report not found: {path}")
     settings = get_settings()
-    ok = send_existing_report(settings, path)
+    try:
+        ok = send_existing_report(settings, path)
+    except ReportDeliveryError as exc:
+        raise typer.BadParameter(str(exc)) from exc
     if not ok:
         raise typer.Exit(code=1)
     typer.echo(f"sent={path}")

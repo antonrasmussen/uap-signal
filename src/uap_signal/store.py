@@ -1,18 +1,45 @@
-"""SQLite persistence for releases and analyses."""
+"""SQLite persistence for releases and analyses.
+
+Analyses are keyed by release URL and valid only for the exact input they were produced from
+(``input_fingerprint``: document identity, text hash, coverage, prompt version, provider and model). A row written
+without a fingerprint (by an earlier version) is never reused.
+"""
 
 from __future__ import annotations
 
 import json
 import sqlite3
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Iterable
 
-from uap_signal.models import AnalysisResult, Release
+from uap_signal.models import AnalysisResult, Classification, Release, SourceCoverage, SourceTrust
+
+_TEXT_COVERAGE = {SourceCoverage.FULL_TEXT.value, SourceCoverage.PARTIAL_TEXT.value}
+
+_ANALYSIS_EXTRA_COLUMNS = {
+    "document_id": "TEXT",
+    "coverage": "TEXT",
+    "input_fingerprint": "TEXT",
+    "prompt_version": "TEXT",
+    "details_json": "TEXT",
+}
 
 
 class Store:
-    def __init__(self, db_path: str) -> None:
+    def __init__(self, db_path: str, *, readonly: bool = False) -> None:
         self.db_path = db_path
+        self._readonly = readonly
+        if readonly:
+            path = Path(db_path)
+            if not path.exists():
+                # Missing DB is a universal cache miss; an in-memory stub avoids creating files on dry-run probes.
+                self._conn = sqlite3.connect(":memory:")
+                self._conn.row_factory = sqlite3.Row
+                return
+            self._conn = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+            self._conn.row_factory = sqlite3.Row
+            return
         Path(db_path).parent.mkdir(parents=True, exist_ok=True)
         self._conn = sqlite3.connect(db_path)
         self._conn.row_factory = sqlite3.Row
@@ -61,9 +88,25 @@ class Store:
                 reasoning TEXT,
                 FOREIGN KEY(release_url) REFERENCES releases(url)
             );
+
+            CREATE TABLE IF NOT EXISTS release_membership (
+                release_id TEXT NOT NULL,
+                document_id TEXT NOT NULL,
+                url TEXT NOT NULL,
+                text_sha256 TEXT,
+                recorded_at TEXT NOT NULL,
+                PRIMARY KEY (release_id, document_id)
+            );
             """
         )
+        existing = {row["name"] for row in self._conn.execute("PRAGMA table_info(analyses)").fetchall()}
+        for column, ddl in _ANALYSIS_EXTRA_COLUMNS.items():
+            if column not in existing:
+                self._conn.execute(f"ALTER TABLE analyses ADD COLUMN {column} {ddl}")
+        self._conn.execute("CREATE INDEX IF NOT EXISTS idx_analyses_document ON analyses(document_id)")
         self._conn.commit()
+
+    # -- releases ---------------------------------------------------------------------------------------------
 
     def save_releases(self, releases: Iterable[Release]) -> None:
         rows = [
@@ -102,12 +145,64 @@ class Store:
         )
         self._conn.commit()
 
-    def save_analysis(self, result: AnalysisResult) -> None:
+    # -- release membership -----------------------------------------------------------------------------------
+
+    def record_membership(self, release_id: str, releases: Iterable[Release]) -> None:
+        """Remember which PURSUE release each document id was listed in (membership is not new evidence)."""
+        now = datetime.now(UTC).isoformat()
+        rows = [
+            (release_id, r.document_id, r.url, r.content_hash, now) for r in releases if r.document_id
+        ]
+        self._conn.executemany(
+            """
+            INSERT INTO release_membership (release_id, document_id, url, text_sha256, recorded_at)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(release_id, document_id) DO UPDATE SET url=excluded.url, text_sha256=excluded.text_sha256
+            """,
+            rows,
+        )
+        self._conn.commit()
+
+    def other_releases_for_document(self, document_id: str | None, release_id: str) -> list[str]:
+        if not document_id:
+            return []
+        rows = self._conn.execute(
+            "SELECT release_id FROM release_membership WHERE document_id = ? AND release_id != ? ORDER BY release_id",
+            (document_id, release_id),
+        ).fetchall()
+        return [row["release_id"] for row in rows]
+
+    # -- analyses ---------------------------------------------------------------------------------------------
+
+    def save_analysis(self, result: AnalysisResult) -> bool:
+        """Store the analysis for its URL. Returns ``False`` (and keeps the stored row) when a model-free result
+        (catalog only / unavailable) would replace an analysis of the document text, so a fetch blip or a
+        catalog-only ``check`` cannot discard it. Model-free results are cheap to rebuild, so not storing them costs
+        nothing; text-based results always replace, because each one is a paid model call that should be reusable."""
+        if result.failed:
+            return False
+        if result.coverage.value not in _TEXT_COVERAGE:
+            existing = self._conn.execute(
+                "SELECT coverage FROM analyses WHERE release_url = ?", (result.release_url,)
+            ).fetchone()
+            if existing and existing["coverage"] in _TEXT_COVERAGE:
+                return False
+        details = {
+            "examined_pages": result.examined_pages,
+            "omitted_ranges": result.omitted_ranges,
+            "claims": result.claims,
+            "passages": result.passages,
+            "limitations": result.limitations,
+            "flags": result.flags,
+            "provider": result.provider,
+            "generation_settings": result.generation_settings,
+        }
         self._conn.execute(
             """
             INSERT INTO analyses
-            (release_url, classification, summary, why_it_matters, novelty_score, source_credibility, analyzed_at, model_used, content_hash, reasoning)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (release_url, classification, summary, why_it_matters, novelty_score, source_credibility, analyzed_at,
+             model_used, content_hash, reasoning, document_id, coverage, input_fingerprint, prompt_version, details_json)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(release_url) DO UPDATE SET
                 classification=excluded.classification,
                 summary=excluded.summary,
@@ -117,7 +212,12 @@ class Store:
                 analyzed_at=excluded.analyzed_at,
                 model_used=excluded.model_used,
                 content_hash=excluded.content_hash,
-                reasoning=excluded.reasoning
+                reasoning=excluded.reasoning,
+                document_id=excluded.document_id,
+                coverage=excluded.coverage,
+                input_fingerprint=excluded.input_fingerprint,
+                prompt_version=excluded.prompt_version,
+                details_json=excluded.details_json
             """,
             (
                 result.release_url,
@@ -130,9 +230,15 @@ class Store:
                 result.model_used,
                 result.content_hash,
                 result.reasoning,
+                result.document_id,
+                result.coverage.value,
+                result.input_fingerprint,
+                result.prompt_version,
+                json.dumps(details),
             ),
         )
         self._conn.commit()
+        return True
 
     def get_analyzed_urls(self) -> set[str]:
         return {
@@ -146,18 +252,24 @@ class Store:
             (url,),
         ).fetchone()
 
-    def get_analysis_by_hash(self, content_hash: str | None) -> sqlite3.Row | None:
-        if not content_hash:
+    def get_analysis(self, release_url: str, input_fingerprint: str | None) -> AnalysisResult | None:
+        """Analysis for this exact release URL and input; ``None`` unless the stored fingerprint matches."""
+        if not input_fingerprint:
             return None
-        return self._conn.execute(
-            "SELECT * FROM analyses WHERE content_hash = ? ORDER BY analyzed_at DESC LIMIT 1",
-            (content_hash,),
-        ).fetchone()
+        try:
+            row = self._conn.execute(
+                "SELECT * FROM analyses WHERE release_url = ? AND input_fingerprint = ?",
+                (release_url, input_fingerprint),
+            ).fetchone()
+        except sqlite3.OperationalError:
+            # Read-only open of a pre-fingerprint schema, or an empty in-memory stub: treat as a miss.
+            return None
+        return analysis_from_row(row) if row else None
 
     def get_recent_releases(self, days: int = 7) -> list[sqlite3.Row]:
         return self._conn.execute(
             """
-            SELECT r.*, a.classification, a.summary, a.novelty_score
+            SELECT r.*, a.classification, a.summary, a.novelty_score, a.coverage
             FROM releases r
             LEFT JOIN analyses a ON a.release_url = r.url
             WHERE date(r.first_seen_date) >= date('now', ?)
@@ -177,8 +289,43 @@ class Store:
         ).fetchall()
 
     def get_text_corpus_by_source(self, source_name: str) -> list[str]:
-        rows = self._conn.execute(
-            "SELECT raw_text FROM releases WHERE source_name = ? AND raw_text IS NOT NULL",
-            (source_name,),
-        ).fetchall()
+        try:
+            rows = self._conn.execute(
+                "SELECT raw_text FROM releases WHERE source_name = ? AND raw_text IS NOT NULL",
+                (source_name,),
+            ).fetchall()
+        except sqlite3.OperationalError:
+            # Missing-DB in-memory stub (or a DB without `releases`): empty corpus = no rehash match.
+            return []
         return [row["raw_text"] for row in rows if row["raw_text"]]
+
+
+def analysis_from_row(row: sqlite3.Row) -> AnalysisResult:
+    keys = set(row.keys())
+    details = json.loads(row["details_json"]) if "details_json" in keys and row["details_json"] else {}
+    coverage = row["coverage"] if "coverage" in keys and row["coverage"] else SourceCoverage.CATALOG_ONLY.value
+    return AnalysisResult(
+        release_url=row["release_url"],
+        classification=Classification(row["classification"]),
+        summary=row["summary"],
+        why_it_matters=row["why_it_matters"],
+        novelty_score=int(row["novelty_score"] or 0),
+        source_credibility=SourceTrust(row["source_credibility"]),
+        analyzed_at=datetime.fromisoformat(row["analyzed_at"]),
+        model_used=row["model_used"],
+        content_hash=row["content_hash"],
+        reasoning=row["reasoning"],
+        document_id=row["document_id"] if "document_id" in keys else None,
+        coverage=SourceCoverage(coverage),
+        input_fingerprint=row["input_fingerprint"] if "input_fingerprint" in keys else None,
+        prompt_version=row["prompt_version"] if "prompt_version" in keys else None,
+        provider=details.get("provider"),
+        generation_settings=details.get("generation_settings") or {},
+        examined_pages=details.get("examined_pages") or [],
+        omitted_ranges=details.get("omitted_ranges") or "",
+        claims=details.get("claims") or [],
+        passages=details.get("passages") or [],
+        limitations=details.get("limitations") or [],
+        flags=details.get("flags") or [],
+        from_cache=True,
+    )
