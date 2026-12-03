@@ -403,6 +403,58 @@ def test_document_id_prefix_does_not_accept_a_longer_code():
     assert err is None and pages and pages[0].text.strip() == "body"
 
 
+def test_report_markdown_keeps_apostrophes_and_strips_html_from_untrusted_fields():
+    from datetime import date
+
+    from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceCoverage, SourceTrust
+    from uap_signal.report import ReportItem, Synthesis, plain_text, render_digest, render_release_report
+    from uap_signal.state import ReleaseState
+
+    assert plain_text("don't & claim") == "don't & claim"
+    assert "<" not in plain_text('said <script>alert(1)</script> "hello"')
+
+    release = Release(
+        url="https://war.gov/ufo/x.pdf",
+        title="DOW-UAP-D183 Reid's letter",
+        source_name="warufo",
+        source_trust=SourceTrust.OFFICIAL,
+        content_type=ContentType.PDF,
+        first_seen_date="2026-11-20",
+        metadata={"document_id": "DOW-UAP-D183"},
+    )
+    analysis = AnalysisResult(
+        release_url=release.url,
+        classification=Classification.GENUINELY_NEW,
+        summary="Catalog description only: don't trust <b>markup</b> & co.",
+        why_it_matters="It's relevant",
+        novelty_score=0,
+        source_credibility=SourceTrust.OFFICIAL,
+        document_id="DOW-UAP-D183",
+        claims=[{"type": "assertion", "statement": "Senator didn't <em>endorse</em> NHI", "pages": [1]}],
+        passages=[{"pdf_page": 1, "printed_page": 1, "language_cue": "assertion", "excerpt": "don't inject <img src=x>"}],
+        coverage=SourceCoverage.FULL_TEXT,
+    )
+    item = ReportItem(release=release, analysis=analysis)
+    md = render_release_report(
+        release_id="08",
+        report_date=date(2026, 11, 21),
+        release_date=date(2026, 11, 20),
+        primary=[item],
+        news=[],
+        synthesis=Synthesis(executive_summary="Overview.", key_findings=[], next_steps=[]),
+        state=ReleaseState(),
+        run_id="abc123def456",
+    )
+    assert "don't trust markup & co." in md
+    assert "Senator didn't endorse NHI" in md
+    assert "don't inject" in md
+    assert "&#" not in md and "&lt;" not in md and "<script>" not in md and "<em>" not in md
+
+    digest = render_digest(report_date=date(2026, 11, 21), items=[item])
+    assert "don't trust markup & co." in digest
+    assert "&#" not in digest
+
+
 def test_digest_prefers_unattempted_items_over_stuck_failures(settings, monkeypatch):
     good = _news("https://news.example/b-new", "Brand new item")
     bad = _news("https://news.example/a-fail", "Stuck failure")  # first in a max_items=1 world would block B

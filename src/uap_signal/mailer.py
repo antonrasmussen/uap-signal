@@ -10,6 +10,7 @@ from pathlib import Path
 
 import httpx
 import markdown
+from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from uap_signal.config import Settings
@@ -18,11 +19,30 @@ logger = logging.getLogger(__name__)
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
+_UNSAFE_EMAIL_TAGS = ("script", "iframe", "object", "embed", "form")
+
+
+def _sanitize_email_html(body_html: str) -> str:
+    """Drop executable tags that markdown may pass through from untrusted excerpts."""
+    # Wrap so BeautifulSoup does not invent an <html>/<body> shell around the fragment.
+    soup = BeautifulSoup(f"<div id='uap-email-root'>{body_html}</div>", "html.parser")
+    root = soup.find(id="uap-email-root")
+    assert root is not None
+    for tag in root.find_all(_UNSAFE_EMAIL_TAGS):
+        tag.decompose()
+    for tag in root.find_all(True):
+        for attr in list(tag.attrs):
+            if str(attr).lower().startswith("on"):
+                del tag.attrs[attr]
+    return "".join(str(child) for child in root.children)
+
 
 def markdown_to_email_html(md_text: str, title: str | None = None) -> str:
-    body_html = markdown.markdown(
-        md_text,
-        extensions=["tables", "fenced_code", "sane_lists"],
+    body_html = _sanitize_email_html(
+        markdown.markdown(
+            md_text,
+            extensions=["tables", "fenced_code", "sane_lists"],
+        )
     )
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),

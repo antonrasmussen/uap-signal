@@ -34,6 +34,17 @@ def test_markdown_to_email_html_wraps_body():
     assert "<!DOCTYPE html>" in html
 
 
+def test_markdown_to_email_html_strips_executable_markup():
+    html = markdown_to_email_html(
+        "Excerpt: <script>alert(1)</script> and <img src=x onerror=alert(1)> ok",
+        title="Test",
+    )
+    assert "<script>" not in html.lower()
+    assert "onerror" not in html.lower()
+    assert "ok" in html
+    assert "<h1>" not in html  # fragment wrapper must not invent a second document shell inside body
+
+
 def test_send_email_smtp_success(monkeypatch):
     calls = {}
 

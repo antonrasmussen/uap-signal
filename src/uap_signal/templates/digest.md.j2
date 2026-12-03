@@ -4,12 +4,12 @@
 
 {% if items %}
 {% for item in items %}
-## {{ item.release.title }}
+## {{ item.release.title|plain }}
 
 - **Coverage:** {{ item.coverage_label }}
-- **Summary:** {{ item.analysis.summary|e }}
+- **Summary:** {{ item.analysis.summary|plain }}
 {% if item.analysis.why_it_matters %}
-- **Relevance:** {{ item.analysis.why_it_matters }}
+- **Relevance:** {{ item.analysis.why_it_matters|plain }}
 {% endif %}
 - [Link]({{ item.release.url }})
 
