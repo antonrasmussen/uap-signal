@@ -186,6 +186,23 @@ def test_catalog_date_publisher_and_classification_changes_invalidate_the_cache(
     assert run(lambda r: r.metadata.update(agency="NASA")) == 3  # publisher
 
 
+def test_access_status_and_notes_are_part_of_the_fingerprint(make_release):
+    from uap_signal.analyzer import input_fingerprint
+    from uap_signal.documents import SourceAccess
+
+    release = make_release("DOW-UAP-D184")
+
+    def fp(**kw):
+        access = SourceAccess(coverage=SourceCoverage.CATALOG_ONLY, method="catalog_text", **kw)
+        return input_fingerprint(release, access, SourceCoverage.CATALOG_ONLY, None, "none", "none", Classification.GENUINELY_NEW)
+
+    base = fp(status="blocked_http_403")
+    assert base == fp(status="blocked_http_403")
+    assert base != fp(status="html_block_page")  # same catalog text, different retrieval outcome
+    assert base != fp(status="blocked_http_403", catalog_truncated=True)
+    assert base != fp(status="blocked_http_403", notes=["archive catalog unavailable"])
+
+
 def test_cached_analysis_probe_is_read_only_and_needs_no_credentials(settings, monkeypatch):
     monkeypatch.setattr(analyzer, "_call_model", lambda *_a, **_k: {"summary": "Stored summary.", "claims": []})
     release = _news("https://news.example/c")
@@ -317,6 +334,24 @@ def test_new_only_dry_run_skips_only_valid_cache_hits(settings, monkeypatch):
         store._conn.commit()
     legacy = runner.invoke(cli.app, ["check", "--dry-run", "--new-only"])
     assert "Seen article" in legacy.output
+
+
+def test_new_only_dry_run_recognizes_analyses_stored_from_acquired_text(archive, make_release, settings, fake_model, monkeypatch):
+    release = make_release("DOW-UAP-D183")
+    net = FakeNetwork(archive, mirror={"DOW-UAP-D183": pages_from_fixture(archive, "DOW-UAP-D183")})
+    _cli_env(monkeypatch, settings, [release], Acquirer(fetch=net))
+    runner = CliRunner()
+    assert runner.invoke(cli.app, ["check", "--source", "warufo"]).exit_code == 0
+    calls_after_real_run = len(fake_model.calls)
+
+    _cli_env(monkeypatch, settings, [make_release("DOW-UAP-D183")], Acquirer(fetch=net))
+    result = runner.invoke(cli.app, ["check", "--dry-run", "--new-only"])
+    assert "All items already analyzed" in result.output  # the stored analysis was keyed on the acquired text
+    assert len(fake_model.calls) == calls_after_real_run  # the probe made no model call
+
+    blip = FakeNetwork(archive, index=False)  # acquisition degraded: the input differs, so it is not a cache hit
+    _cli_env(monkeypatch, settings, [make_release("DOW-UAP-D183")], Acquirer(fetch=blip))
+    assert "All items already analyzed" not in runner.invoke(cli.app, ["check", "--dry-run", "--new-only"]).output
 
 
 # --------------------------------------------------------------------------------------------------------------

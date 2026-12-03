@@ -22,6 +22,7 @@ from uap_signal.mailer import send_failure_alert, send_markdown_email
 from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceCoverage, SourceTrust
 from uap_signal.pipeline import (
     ReportDeliveryError,
+    acquire_release,
     analyze_items,
     backfill_existing_reports,
     generate_release_report,
@@ -71,10 +72,14 @@ def check(
 
     if new_only and dry_run:
         # Read-only probe: skip only items whose exact input already has a valid stored analysis. A URL that was
-        # analyzed under another model, prompt, text or schema version is still "new". No model calls, no writes.
+        # analyzed under another model, prompt, text or schema version is still "new". The probe acquires source
+        # text exactly as a real run does (network reads only), because stored analyses are keyed on that text.
+        # No model calls, no analysis writes.
         fresh: list[Release] = []
+        acquirer = Acquirer()
         with Store(settings.database_path) as store:
             for release in releases:
+                acquire_release(release, acquirer)
                 try:
                     hit = cached_analysis(
                         release,

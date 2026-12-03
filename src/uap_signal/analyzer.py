@@ -213,6 +213,8 @@ def input_fingerprint(
         | {"published_date": release.published_date},
         "coverage": coverage.value,
         "method": access.method,
+        # Access fields that are copied into the stored limitations and flags.
+        "access": {"status": access.status, "catalog_truncated": access.catalog_truncated, "notes": list(access.notes)},
         "examined_pages": prepared.examined_pages if prepared else [],
         "truncated_pages": prepared.truncated_pages if prepared else [],
         "model_input_sha256": hashlib.sha256(user_message.encode("utf-8")).hexdigest() if user_message else None,

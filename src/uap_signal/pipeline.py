@@ -48,6 +48,25 @@ from uap_signal.store import Store
 logger = logging.getLogger(__name__)
 
 
+def acquire_release(release: Release, acquirer: Acquirer) -> None:
+    """Obtain source text for a warufo item in place; a failure degrades this item to catalog-only and never raises."""
+    if release.source_name != "warufo":
+        return
+    try:
+        apply_acquisition(release, acquirer.acquire(release))
+    except Exception as exc:  # noqa: BLE001 - acquisition problems degrade this item only
+        logger.warning("acquisition failed for %s: %s", release.document_id or release.url, exc)
+        release.metadata = {
+            **(release.metadata or {}),
+            "source_access": {
+                "coverage": "catalog_only",
+                "method": "catalog_text",
+                "status": f"acquisition_error_{type(exc).__name__}",
+                "notes": [f"acquisition raised {type(exc).__name__}"],
+            },
+        }
+
+
 def _analyze_items(
     releases: list[Release],
     settings: Settings,
@@ -65,20 +84,8 @@ def _analyze_items(
     rows: list[ReportItem] = []
     with Store(settings.database_path) as store:
         for release in releases:
-            if acquirer is not None and release.source_name == "warufo":
-                try:
-                    apply_acquisition(release, acquirer.acquire(release))
-                except Exception as exc:  # noqa: BLE001 - acquisition problems degrade this item only
-                    logger.warning("acquisition failed for %s: %s", release.document_id or release.url, exc)
-                    release.metadata = {
-                        **(release.metadata or {}),
-                        "source_access": {
-                            "coverage": "catalog_only",
-                            "method": "catalog_text",
-                            "status": f"acquisition_error_{type(exc).__name__}",
-                            "notes": [f"acquisition raised {type(exc).__name__}"],
-                        },
-                    }
+            if acquirer is not None:
+                acquire_release(release, acquirer)
             store.save_releases([release])
             classification = classify_release(release, store=store)
             try:

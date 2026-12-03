@@ -92,7 +92,7 @@ send-report / backfill: read ANY file on disk and mail it
 ### F4. Wrong summaries persist (High, Confirmed)
 
 - `pipeline._analyze_items` and `cli.check` serve any stored row for a known URL (`cli.py:85-99`), and `check` filters known URLs out entirely (`cli.py:71-72`). A wrong row therefore survives every later run.
-- **Fix:** both shortcuts are removed. Reuse happens only inside `summarize_release`, on the fingerprint, which covers the exact model input (catalog date, publisher, description, pre-classification and page selection). A catalog-only or unavailable result never replaces a stored document-text analysis for the same URL, and failed results are never stored. `check` runs the same acquisition path as the release report, and `check --new-only` skips only items whose exact input has a valid stored analysis. `Store` migrates additively (new columns, `release_membership` table) and leaves old rows untouched.
+- **Fix:** both shortcuts are removed. Reuse happens only inside `summarize_release`, on the fingerprint, which covers the exact model input (catalog date, publisher, description, pre-classification and page selection). A catalog-only or unavailable result never replaces a stored document-text analysis for the same URL, and failed results are never stored. `check` runs the same acquisition path as the release report, and `check --new-only` skips only items whose exact input has a valid stored analysis (a dry run acquires source text, network reads only, so it computes the same key as a real run; no model calls). `Store` migrates additively (new columns, `release_membership` table) and leaves old rows untouched.
 
 ### F5. Numeric novelty as evidence strength (High, Confirmed)
 
