@@ -11,7 +11,6 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from uap_signal.documents import ranges_label
@@ -23,11 +22,13 @@ TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
 
 def plain_text(value: object) -> str:
-    """Untrusted model/OCR text for markdown: drop HTML tags, keep apostrophes and ampersands literal."""
+    """Untrusted model/OCR text for markdown reports.
+
+    Neutralize angle brackets without HTML-parsing the string, so tokens like ``<REDACTED>``
+    stay visible, apostrophes/ampersands stay literal, and entities are not decoded into live tags.
+    """
     text = "" if value is None else str(value)
-    if "<" not in text and ">" not in text:
-        return text
-    return BeautifulSoup(text, "html.parser").get_text()
+    return text.replace("<", "‹").replace(">", "›")
 
 KNOWN_RELEASE_META = {
     "01": {"date": "2026-05-08", "files": 158, "character": "Broad multi-agency opener"},

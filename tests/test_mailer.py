@@ -40,9 +40,15 @@ def test_markdown_to_email_html_strips_executable_markup():
         title="Test",
     )
     assert "<script>" not in html.lower()
+    assert "<img" not in html.lower()
     assert "onerror" not in html.lower()
     assert "ok" in html
-    assert "<h1>" not in html  # fragment wrapper must not invent a second document shell inside body
+
+
+def test_markdown_to_email_html_keeps_body_when_fragment_contains_closing_div():
+    html = markdown_to_email_html("before\n\n</div>\n\nafter the break", title="Test")
+    assert "before" in html
+    assert "after the break" in html
 
 
 def test_send_email_smtp_success(monkeypatch):

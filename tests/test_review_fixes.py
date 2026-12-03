@@ -411,7 +411,10 @@ def test_report_markdown_keeps_apostrophes_and_strips_html_from_untrusted_fields
     from uap_signal.state import ReleaseState
 
     assert plain_text("don't & claim") == "don't & claim"
+    assert plain_text("keep <REDACTED> here") == "keep ‹REDACTED› here"
+    assert plain_text("start <word rest of field") == "start ‹word rest of field"
     assert "<" not in plain_text('said <script>alert(1)</script> "hello"')
+    assert "&lt;" not in plain_text("mix <b>x</b> and &amp;lt;img src=x&amp;gt;")
 
     release = Release(
         url="https://war.gov/ufo/x.pdf",
@@ -445,13 +448,14 @@ def test_report_markdown_keeps_apostrophes_and_strips_html_from_untrusted_fields
         state=ReleaseState(),
         run_id="abc123def456",
     )
-    assert "don't trust markup & co." in md
-    assert "Senator didn't endorse NHI" in md
-    assert "don't inject" in md
-    assert "&#" not in md and "&lt;" not in md and "<script>" not in md and "<em>" not in md
+    assert "don't trust ‹b›markup‹/b› & co." in md
+    assert "Senator didn't ‹em›endorse‹/em› NHI" in md
+    assert "don't inject ‹img src=x›" in md
+    assert "&#" not in md and "&lt;" not in md
+    assert "<script>" not in md and "<em>" not in md and "<b>" not in md
 
     digest = render_digest(report_date=date(2026, 11, 21), items=[item])
-    assert "don't trust markup & co." in digest
+    assert "don't trust ‹b›markup‹/b› & co." in digest
     assert "&#" not in digest
 
 
