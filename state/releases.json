@@ -55,6 +55,13 @@
       "release_date": "2026-11-21",
       "release_id": "08",
       "report_path": "reports/2026-11-21-pursue-release-08-report.md"
+    },
+    "09": {
+      "file_count": 81,
+      "first_seen_at": "2026-12-11T23:12:29Z",
+      "release_date": "2026-12-11",
+      "release_id": "09",
+      "report_path": "reports/2026-12-11-pursue-release-09-report.md"
     }
   }
 }
