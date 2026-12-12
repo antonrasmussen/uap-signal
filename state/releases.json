@@ -6,7 +6,7 @@
       "release_date": "2026-05-08",
       "release_id": "01",
       "report_path": "reports/2026-05-08-pursue-release-01-report.md",
-      "report_sha256": "ea0cadcc556fc6d31ba91e9e1daa05e7985ca68d9dc2680093c5cbe05ce23006",
+      "report_sha256": "13fb5a5c25bccc296a5311466e6eadf259e25937197153c1e4f000904620d8d4",
       "run_id": "394b1e22d080"
     },
     "02": {
@@ -15,7 +15,7 @@
       "release_date": "2026-05-22",
       "release_id": "02",
       "report_path": "reports/2026-05-22-pursue-release-02-report.md",
-      "report_sha256": "c49bddccd2ec7d355a7087d55d7fd6b4fccd43d2cb2e721f178fbcb6bd4aa8fb",
+      "report_sha256": "946321ff9484d6fb047522c51cc22ac8a9d7acde0f80ac19b4fc26835e49994c",
       "run_id": "53a91a1a3412"
     },
     "03": {
@@ -24,7 +24,7 @@
       "release_date": "2026-06-12",
       "release_id": "03",
       "report_path": "reports/2026-06-15-pursue-release-03-report.md",
-      "report_sha256": "8ae16e063ad0417078aeb4c6e1bdf8f832d8d68185508813c4fffea041f87652",
+      "report_sha256": "9c144bf0f97447bc89dd612adf3d46c749685444148ed1e739a80da4d2210f7a",
       "run_id": "2d34f824c9fe"
     },
     "04": {
@@ -33,7 +33,7 @@
       "release_date": "2026-07-10",
       "release_id": "04",
       "report_path": "reports/2026-07-31-pursue-release-04-report.md",
-      "report_sha256": "431ba3cfaf3aeaeefc54514e0b66fc09529d2ba5cec88a341671829b3189f4e9",
+      "report_sha256": "a58d3aff3c897c899d99b36b73aa0f26a2e1566f25aa9af93fd770c4d802b846",
       "run_id": "318563a5c936"
     },
     "05": {
@@ -42,7 +42,7 @@
       "release_date": "2026-08-07",
       "release_id": "05",
       "report_path": "reports/2026-08-07-pursue-release-05-report.md",
-      "report_sha256": "171a6d90b4f4b9caf4f7be28e8eb6c498f6885961c4abf413c4e74b50ecd932d",
+      "report_sha256": "810e6bffa1cb2fe7db63a232d7eb8ab883c2a70deb6368bc37cefd3be2ded91b",
       "run_id": "c850e2dcb250"
     },
     "06": {
@@ -51,7 +51,7 @@
       "release_date": "2026-09-18",
       "release_id": "06",
       "report_path": "reports/2026-09-18-pursue-release-06-report.md",
-      "report_sha256": "42f6221746c21d7dbd1028538e09b22c082c436ba7c078a77bac4092935368a2",
+      "report_sha256": "8e9f303ec769ec606c31400b329f617c703d0968649c7222753d3d7c109cb0c3",
       "run_id": "fd5c4ed11e75"
     },
     "07": {
@@ -69,7 +69,7 @@
       "release_date": "2026-11-21",
       "release_id": "08",
       "report_path": "reports/2026-11-21-pursue-release-08-report.md",
-      "report_sha256": "d8110f912566179cff4e5f0fc055c24aa9a7ef1523872c601084100969fdd7dd",
+      "report_sha256": "df484e4bd7348de20c0ccb00144b3c8210e57df83730d8118e7228898fbd428a",
       "run_id": "6bf35e4f3d15"
     },
     "09": {
@@ -78,7 +78,7 @@
       "release_date": "2026-12-11",
       "release_id": "09",
       "report_path": "reports/2026-12-11-pursue-release-09-report.md",
-      "report_sha256": "90633eddfd02d1dd293557d01d47340addac868f8d2d9f6c27f492a324aed653",
+      "report_sha256": "d6aa1204ca8990bdbe45fcd2ab8e1426394454dad98a834ded5ee6427f70641a",
       "run_id": "7f43ca2fa717"
     }
   }

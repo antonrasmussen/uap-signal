@@ -90,6 +90,9 @@ def fetch(
         link_cell = cols[6]
         link_a = link_cell.find("a")
         link = link_a.get("href", "").strip() if link_a else None
+        # Archive table sometimes links media as a site-relative path (/document/N); absolutize like detail_page.
+        if link and link.startswith("/"):
+            link = f"{BASE_URL}{link}"
         document_id = extract_document_id(title)
         # Never fall back to an empty URL: it is the storage key, and empty keys would merge distinct records.
         url = link or detail_page or f"warufo:{document_id or title}"

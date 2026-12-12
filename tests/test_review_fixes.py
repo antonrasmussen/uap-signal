@@ -648,6 +648,78 @@ def test_regeneration_overwrites_canonical_path_and_keeps_first_seen(tmp_path, s
     assert saved.report_sha256
 
 
+def test_watch_force_release_overwrites_canonical_path(tmp_path, settings, monkeypatch):
+    """force_release must not pass today's date and create a second dated report beside the canonical file."""
+    from datetime import date
+
+    from uap_signal.pipeline import run_watch
+    from uap_signal.release_watch import ReleaseBatch
+    from uap_signal.state import load_release_state, save_release_state
+
+    settings.state_dir = str(tmp_path / "state")
+    settings.reports_dir = str(tmp_path / "reports")
+    state = ReleaseState()
+    state.mark(
+        "08",
+        file_count=1,
+        release_date="2026-11-20",
+        report_path="reports/2026-11-21-pursue-release-08-report.md",
+        first_seen_at="2026-11-21T12:00:00Z",
+    )
+    save_release_state(settings.state_dir, state)
+
+    release = Release(
+        url="https://war.gov/x.pdf",
+        title="DOW-UAP-D183, Letter",
+        source_name="warufo",
+        source_trust=SourceTrust.OFFICIAL,
+        content_type=ContentType.PDF,
+        raw_text="catalog",
+        metadata={"document_id": "DOW-UAP-D183", "agency": "DoW", "data_release": "08"},
+    )
+    batch = ReleaseBatch(release_id="08", items=[release], release_date=None)
+    monkeypatch.setattr(pipeline, "detect_new_releases", lambda *a, **k: [batch])
+    monkeypatch.setattr(pipeline.warufo, "fetch", lambda *a, **k: [release])
+    monkeypatch.setattr(
+        pipeline,
+        "_analyze_items",
+        lambda *a, **k: [
+            pipeline.ReportItem(
+                release=release,
+                analysis=AnalysisResult(
+                    release_url=release.url,
+                    classification=Classification.GENUINELY_NEW,
+                    summary="ok",
+                    coverage=SourceCoverage.CATALOG_ONLY,
+                    document_id="DOW-UAP-D183",
+                    input_fingerprint="fp",
+                ),
+            )
+        ],
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "synthesize_report",
+        lambda **k: pipeline.Synthesis(executive_summary="Overview.", key_findings=[], next_steps=[]),
+    )
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: True)
+
+    class _Date(date):
+        @classmethod
+        def today(cls):
+            return date(2026, 12, 12)
+
+    monkeypatch.setattr(pipeline, "date", _Date)
+
+    result = run_watch(settings, force_release="08")
+    assert result["status"] == "reported"
+    assert result["report_paths"] == [str(tmp_path / "reports" / "2026-11-21-pursue-release-08-report.md")]
+    assert not (tmp_path / "reports" / "2026-12-12-pursue-release-08-report.md").exists()
+    saved = load_release_state(settings.state_dir).releases["08"]
+    assert saved.first_seen_at == "2026-11-21T12:00:00Z"
+    assert saved.report_path.endswith("2026-11-21-pursue-release-08-report.md")
+
+
 def test_openai_json_mode_appends_json_word_when_missing(settings, monkeypatch):
     captured: dict = {}
 

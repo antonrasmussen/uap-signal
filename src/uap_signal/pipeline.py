@@ -270,10 +270,11 @@ def run_watch(
     report_paths: list[str] = []
     emailed_any = False
     for batch in batches:
+        # Omit report_date so an already-seen release overwrites its canonical file instead of writing
+        # reports/<today>-pursue-release-NN-report.md beside the original (and backfill mailing both).
         markdown, path = generate_release_report(
             batch,
             settings,
-            report_date=report_day,
             dry_run=dry_run,
             provider=provider,
             model=model,
@@ -281,11 +282,12 @@ def run_watch(
         report_paths.append(str(path))
         if dry_run:
             continue
+        delivery_day = _report_date_from_path(str(path)) or report_day
         # The payload is built from the exact string just rendered and written for this run; nothing is re-read from disk.
         payload = build_delivery_payload(
             markdown,
             release_id=format_release_label(batch.release_id),
-            report_date=report_day,
+            report_date=delivery_day,
             run_id=extract_run_id(markdown) or "unknown",
         )
         if send_markdown_email(settings, subject=payload.subject, markdown_body=payload.markdown):
