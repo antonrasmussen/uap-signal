@@ -128,6 +128,10 @@ class Store:
                         metadata = {**metadata, "source_access": old_meta["source_access"]}
                     if old_meta.get("catalog_description") and "catalog_description" not in metadata:
                         metadata["catalog_description"] = old_meta["catalog_description"]
+                    # Keep the in-memory Release aligned with what we persist (reports/quality use both).
+                    r.raw_text = raw_text
+                    r.content_hash = content_hash
+                    r.metadata = metadata
             rows.append(
                 (
                     r.url,
@@ -298,6 +302,32 @@ class Store:
         if row is None or (row["coverage"] if "coverage" in row.keys() else None) not in _TEXT_COVERAGE:
             return None
         return analysis_from_row(row)
+
+    def restore_stronger_document(self, release: Release) -> bool:
+        """If SQLite has stronger document text for this URL than ``release``, copy it onto the object."""
+        try:
+            row = self._conn.execute(
+                "SELECT raw_text, content_hash, metadata_json FROM releases WHERE url = ?",
+                (release.url,),
+            ).fetchone()
+        except sqlite3.OperationalError:
+            return False
+        if row is None:
+            return False
+        old_meta = json.loads(row["metadata_json"] or "{}")
+        old_cov = (old_meta.get("source_access") or {}).get("coverage")
+        new_cov = ((release.metadata or {}).get("source_access") or {}).get("coverage")
+        if old_cov not in _TEXT_COVERAGE or new_cov in _TEXT_COVERAGE:
+            return False
+        release.raw_text = row["raw_text"]
+        release.content_hash = row["content_hash"]
+        metadata = dict(release.metadata or {})
+        if old_meta.get("source_access"):
+            metadata["source_access"] = old_meta["source_access"]
+        if old_meta.get("catalog_description") and "catalog_description" not in metadata:
+            metadata["catalog_description"] = old_meta["catalog_description"]
+        release.metadata = metadata
+        return True
 
     def get_recent_releases(self, days: int = 7) -> list[sqlite3.Row]:
         return self._conn.execute(

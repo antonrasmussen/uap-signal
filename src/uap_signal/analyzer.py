@@ -285,7 +285,12 @@ def _validate_claims(raw_claims: object, examined: set[int], flags: list[str]) -
     for raw in raw_claims[:MAX_CLAIMS]:
         if not isinstance(raw, dict) or not str(raw.get("statement") or "").strip():
             continue
-        pages = [p for p in (_coerce_page_number(v) for v in (raw.get("pages") or [])) if p is not None]
+        raw_pages = raw.get("pages")
+        if isinstance(raw_pages, (int, float, str)):
+            raw_pages = [raw_pages]
+        elif not isinstance(raw_pages, list):
+            raw_pages = []
+        pages = [p for p in (_coerce_page_number(v) for v in raw_pages) if p is not None]
         outside = [p for p in pages if p not in examined]
         if outside:
             flags.append(f"claim dropped: cites page(s) {outside} that were not supplied")
@@ -360,8 +365,14 @@ def cached_analysis(
     model_override: str | None = None,
 ) -> AnalysisResult | None:
     """Read-only: the stored analysis that ``summarize_release`` would reuse for this exact input, if any."""
+    store.restore_stronger_document(release)
     plan = _plan(release, classification, settings, provider_override, model_override)
-    return store.get_analysis(release.url, plan.fingerprint)
+    hit = store.get_analysis(release.url, plan.fingerprint)
+    if hit is not None:
+        return hit
+    if plan.prepared is None:
+        return store.get_text_analysis(release.url)
+    return None
 
 
 def _mark_failed(result: AnalysisResult, summary: str, flag: str, obtained: SourceCoverage) -> AnalysisResult:
@@ -387,6 +398,8 @@ def summarize_release(
     provider_override: str | None = None,
     model_override: str | None = None,
 ) -> AnalysisResult:
+    # Align in-memory Release with any stronger document text already in SQLite before planning.
+    store.restore_stronger_document(release)
     plan = _plan(release, classification, settings, provider_override, model_override)
     access, coverage, prepared = plan.access, plan.coverage, plan.prepared
 

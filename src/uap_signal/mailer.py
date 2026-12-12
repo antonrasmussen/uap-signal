@@ -6,11 +6,12 @@ import logging
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from html import escape
 from pathlib import Path
 
 import httpx
 import markdown
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from uap_signal.config import Settings
@@ -74,9 +75,14 @@ def _sanitize_email_html(body_html: str) -> str:
             href = str(tag.get("href") or "")
             if not href.startswith(("http://", "https://", "mailto:")):
                 tag.attrs.pop("href", None)
-    if soup.body is not None:
-        return "".join(str(child) for child in soup.body.children)
-    return "".join(str(child) for child in soup.children if getattr(child, "name", None) != "[document]")
+    # Top-level text must be escaped: str(NavigableString) re-emits decoded markup as live HTML.
+    return "".join(
+        escape(str(child), quote=False)
+        if isinstance(child, NavigableString)
+        else str(child)
+        for child in root.children
+        if getattr(child, "name", None) != "[document]"
+    )
 
 
 def markdown_to_email_html(md_text: str, title: str | None = None) -> str:

@@ -192,11 +192,13 @@ def history(days: int = typer.Option(7, "--days")) -> None:
             first_seen_date=row["first_seen_date"],
             raw_text=row["raw_text"],
         )
+        # Missing coverage is unavailable (not analyzed / legacy), never catalog_only by default.
+        coverage = SourceCoverage(row["coverage"]) if row["coverage"] else SourceCoverage.UNAVAILABLE
         analysis = AnalysisResult(
             release_url=row["url"],
             classification=Classification(row["classification"] or "CONTEXT"),
             summary=row["summary"] or "(not analyzed)",
-            coverage=SourceCoverage(row["coverage"] or SourceCoverage.CATALOG_ONLY.value),
+            coverage=coverage,
         )
         payload.append((release, analysis))
     print_report(f"last {days} days", payload)

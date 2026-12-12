@@ -476,9 +476,17 @@ class Acquirer:
         # 3. Decide coverage
         if pages:
             coverage, empty, notes = _coverage_for_pages(pages)
-            real_total = access.total_pages if access.total_pages > len(pages) else len(pages)
-            if real_total > len(pages) and coverage == SourceCoverage.FULL_TEXT:
-                coverage = SourceCoverage.PARTIAL_TEXT
+            page_nums = sorted({p.pdf_page for p in pages if isinstance(p.pdf_page, int) and p.pdf_page > 0})
+            max_page = page_nums[-1] if page_nums else 0
+            # Prefer a known PDF page count; otherwise use the highest OCR page number (not len(pages)),
+            # so a sparse mirror like pages 1+3 is not treated as a 2-page full-text document.
+            real_total = max(access.total_pages, max_page, len(pages))
+            present = {p.pdf_page for p in pages}
+            missing = [n for n in range(1, real_total + 1) if n not in present]
+            if missing:
+                if coverage == SourceCoverage.FULL_TEXT:
+                    coverage = SourceCoverage.PARTIAL_TEXT
+                notes.append(f"page(s) missing from obtained text: {_ranges(missing)}")
             access.coverage = coverage
             access.total_pages = real_total
             access.pages_with_text = len(pages) - len(empty)

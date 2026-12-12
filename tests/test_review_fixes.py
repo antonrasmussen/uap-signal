@@ -381,6 +381,19 @@ def test_string_page_citations_are_accepted():
     assert flags == []
 
 
+def test_string_pages_value_is_one_page_not_digits():
+    from uap_signal.analyzer import _validate_claims
+
+    flags: list[str] = []
+    claims = _validate_claims(
+        [{"statement": "A claim.", "type": "finding", "pages": "12"}],
+        {12},
+        flags,
+    )
+    assert claims == [{"statement": "A claim.", "type": "finding", "pages": [12]}]
+    assert flags == []
+
+
 def test_truncated_pages_are_listed_in_limitations(archive, make_release, settings, monkeypatch):
     from uap_signal.longdoc import PreparedInput
 

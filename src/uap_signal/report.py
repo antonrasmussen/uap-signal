@@ -351,6 +351,7 @@ def build_delivery_payload(markdown: str, *, release_id: str, report_date: date,
 
 _RUN_ID_RE = re.compile(r"\*\*Run ID:\*\*\s*`([0-9a-f]{12})`")
 _TITLE_RE = re.compile(r"^# PURSUE Release (\S+) ", re.MULTILINE)
+_REPORT_DATE_RE = re.compile(r"\*\*Report date:\*\*\s*(\d{4}-\d{2}-\d{2})")
 
 
 def extract_run_id(markdown: str) -> str | None:
@@ -363,11 +364,22 @@ def validate_report_file(path: Path, markdown: str, state: ReleaseState | None =
     errors: list[str] = []
     warnings: list[str] = []
     title = _TITLE_RE.search(markdown)
-    file_rid = subject_from_markdown_path(path).split("Release ")[1].split(" ")[0]
+    subject = subject_from_markdown_path(path)
+    file_rid = subject.split("Release ")[1].split(" ")[0]
     if not title:
         errors.append("report has no 'PURSUE Release NN' title line")
     elif title.group(1) != file_rid:
         errors.append(f"file name says release {file_rid} but the report title says release {title.group(1)}")
+    body_date = _REPORT_DATE_RE.search(markdown)
+    try:
+        file_date = subject.rsplit("(", 1)[1].rstrip(")")
+    except IndexError:
+        file_date = ""
+    if body_date and file_date and body_date.group(1) != file_date:
+        errors.append(
+            f"file name date {file_date} differs from report date {body_date.group(1)} in the body; "
+            "rename keeps the wrong delivery subject"
+        )
     embedded = _RUN_ID_RE.search(markdown)
     if not embedded:
         warnings.append("report carries no run id (generated before run ids existed); regenerate to verify provenance")
