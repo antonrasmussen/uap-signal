@@ -40,6 +40,18 @@ def test_identical_source_text_is_disclosed_as_a_warning_not_an_error():
     assert issues[0].code == "identical_source_text_across_documents"
 
 
+def test_similar_catalog_only_summaries_are_warnings_not_errors():
+    """Images and other catalog-only items often share truncated boilerplate; that is not cross-document reuse."""
+    items = [
+        _pair("FBI-UAP-D015", "Catalog description only: artistic interpretation near a site.", "blurbs A", SourceCoverage.CATALOG_ONLY),
+        _pair("FBI-UAP-D016", "Catalog description only: artistic interpretation near a site.", "blurbs B", SourceCoverage.CATALOG_ONLY),
+    ]
+    issues = check_items(items)
+    assert all(i.severity == "warning" for i in issues)
+    assert any(i.code == "identical_catalog_summary_across_documents" for i in issues)
+    assert not any(i.severity == "error" for i in issues)
+
+
 def test_summary_that_names_other_documents_but_not_its_own_is_flagged():
     items = [_pair("DOW-UAP-PR125", "DOW-UAP-PR123 is an unresolved report over the Pacific.", "text a")]
     assert any(i.code == "summary_names_other_document" for i in check_items(items))

@@ -112,6 +112,19 @@ def _analyze_items(
 analyze_items = _analyze_items  # public entry point for the CLI
 
 
+def _report_date_from_path(report_path: str | None) -> date | None:
+    """Parse ``YYYY-MM-DD`` from a stored ``reports/<date>-pursue-release-NN-report.md`` path."""
+    if not report_path:
+        return None
+    name = Path(report_path).name
+    if len(name) < 10:
+        return None
+    try:
+        return date.fromisoformat(name[:10])
+    except ValueError:
+        return None
+
+
 def generate_release_report(
     batch: ReleaseBatch,
     settings: Settings,
@@ -122,9 +135,22 @@ def generate_release_report(
     provider: str | None = None,
     model: str | None = None,
 ) -> tuple[str, Path]:
-    report_day = report_date or date.today()
     rid = format_release_label(batch.release_id)
-    release_day = batch.release_date or report_day
+    state = load_release_state(settings.state_dir)
+    existing = state.releases.get(rid)
+    # Prefer the batch date, then the stored publisher date. infer_release_date misses many archive URL shapes,
+    # so falling through to today would wipe e.g. 2026-05-08 from state on regeneration.
+    release_day = batch.release_date
+    if release_day is None and existing and existing.release_date:
+        try:
+            release_day = date.fromisoformat(existing.release_date)
+        except ValueError:
+            release_day = None
+    release_day = release_day or date.today()
+    # Regenerating an already-seen release overwrites the canonical file instead of adding a second dated copy.
+    if report_date is None and existing is not None:
+        report_date = _report_date_from_path(existing.report_path)
+    report_day = report_date or date.today()
 
     primary_releases = warufo.fetch(report_day, extract_content=not dry_run, release_filter=rid)
     if not primary_releases:
@@ -175,7 +201,6 @@ def generate_release_report(
             model_override=model,
         )
 
-    state = load_release_state(settings.state_dir)
     run_id = compute_run_id(rid, report_day, primary_items)
     issues = check_items([(i.release, i.analysis) for i in primary_items])
     markdown = render_release_report(
@@ -194,12 +219,13 @@ def generate_release_report(
     path = Path(settings.reports_dir) / report_filename(rid, report_day)
     if not dry_run:
         write_report(path, markdown)
+        # Preserve first_seen_at on regeneration: mark() keeps the stored value when the new one is omitted.
         state.mark(
             rid,
             file_count=len(primary_items),
             release_date=release_day.isoformat(),
             report_path=str(path),
-            first_seen_at=iso_now(),
+            first_seen_at=None if existing and existing.first_seen_at else iso_now(),
             run_id=run_id,
             report_sha256=hashlib.sha256(markdown.encode("utf-8")).hexdigest(),
         )

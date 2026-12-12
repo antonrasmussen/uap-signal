@@ -31,6 +31,11 @@ from uap_signal.http import FetchResult, fetch_response
 from uap_signal.models import ContentType, Release, SourceCoverage
 from uap_signal.security import MAX_PDF_PAGES, analyze_pdf_security, is_allowed_source_url
 
+
+def _fetch_allowlisted(url: str) -> FetchResult:
+    """Document acquisition only: every redirect hop must stay on an allow-listed host."""
+    return fetch_response(url, allow_url=is_allowed_source_url)
+
 ARCHIVE_INDEX_URL = "https://declassifieduap.org/downloads/declassifieduap-records.json"
 ARCHIVE_NAME = "declassifieduap.org (archive OCR of the released file)"
 MIN_PAGE_CHARS = 20  # pages with fewer characters are treated as having no extractable text
@@ -345,8 +350,9 @@ ranges_label = _ranges
 class Acquirer:
     """Fetches source text for releases. ``fetch`` is injectable so replays and tests never touch the network."""
 
-    def __init__(self, fetch: Fetcher = fetch_response, use_mirror: bool = True) -> None:
-        self._fetch = fetch
+    def __init__(self, fetch: Fetcher | None = None, use_mirror: bool = True) -> None:
+        # Default walker re-checks each redirect hop; injected fetchers (tests/replays) keep their own behaviour.
+        self._fetch: Fetcher = fetch or _fetch_allowlisted
         self._use_mirror = use_mirror
         self._index: ArchiveIndex | None = None
         self._index_error: str | None = None

@@ -256,6 +256,11 @@ def watch(
 def report_cmd(
     release_id: str = typer.Argument(..., help="Release ID such as 05 or 5."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Analyze/render without writing state."),
+    no_news: bool = typer.Option(
+        False,
+        "--no-news",
+        help="Skip the Google News sweep (use when regenerating an older release).",
+    ),
     provider: str | None = typer.Option(None, "--provider", help="anthropic or openai."),
     model: str | None = typer.Option(None, "--model", help="Override LLM model."),
 ) -> None:
@@ -273,6 +278,7 @@ def report_cmd(
             batches[0],
             settings,
             dry_run=dry_run,
+            include_news=not no_news,
             provider=provider,
             model=model,
         )

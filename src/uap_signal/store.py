@@ -178,15 +178,13 @@ class Store:
         """Store the analysis for its URL. Returns ``False`` (and keeps the stored row) when a model-free result
         (catalog only / unavailable) would replace an analysis of the document text, so a fetch blip or a
         catalog-only ``check`` cannot discard it. Model-free results are cheap to rebuild, so not storing them costs
-        nothing; text-based results always replace, because each one is a paid model call that should be reusable."""
+        nothing; text-based results always replace, because each one is a paid model call that should be reusable.
+
+        The coverage guard lives in the ``ON CONFLICT`` clause so a concurrent catalog-only write cannot race past a
+        separate SELECT and overwrite a stored full/partial-text row.
+        """
         if result.failed:
             return False
-        if result.coverage.value not in _TEXT_COVERAGE:
-            existing = self._conn.execute(
-                "SELECT coverage FROM analyses WHERE release_url = ?", (result.release_url,)
-            ).fetchone()
-            if existing and existing["coverage"] in _TEXT_COVERAGE:
-                return False
         details = {
             "examined_pages": result.examined_pages,
             "omitted_ranges": result.omitted_ranges,
@@ -197,7 +195,7 @@ class Store:
             "provider": result.provider,
             "generation_settings": result.generation_settings,
         }
-        self._conn.execute(
+        cursor = self._conn.execute(
             """
             INSERT INTO analyses
             (release_url, classification, summary, why_it_matters, novelty_score, source_credibility, analyzed_at,
@@ -218,6 +216,10 @@ class Store:
                 input_fingerprint=excluded.input_fingerprint,
                 prompt_version=excluded.prompt_version,
                 details_json=excluded.details_json
+            WHERE NOT (
+                analyses.coverage IN ('full_text', 'partial_text')
+                AND excluded.coverage NOT IN ('full_text', 'partial_text')
+            )
             """,
             (
                 result.release_url,
@@ -238,6 +240,9 @@ class Store:
             ),
         )
         self._conn.commit()
+        # rowcount is 0 when the WHERE clause rejected a weaker overwrite of an existing text analysis.
+        if cursor.rowcount == 0 and result.coverage.value not in _TEXT_COVERAGE:
+            return False
         return True
 
     def get_analyzed_urls(self) -> set[str]:

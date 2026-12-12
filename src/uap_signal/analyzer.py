@@ -154,11 +154,13 @@ def _anthropic_call(settings: Settings, model: str, system: str, user: str) -> d
 def _openai_call(settings: Settings, model: str, system: str, user: str) -> dict:
     from openai import OpenAI
 
+    # OpenAI json_object mode requires the word "json" in the input (instructions alone do not count).
+    payload = user if re.search(r"\bjson\b", user, re.IGNORECASE) else f"{user}\n\nRespond with a JSON object."
     client = OpenAI(api_key=settings.openai_api_key)
     resp = client.responses.create(
         model=model,
         instructions=system,
-        input=user,
+        input=payload,
         temperature=GENERATION_SETTINGS["temperature"],
         max_output_tokens=GENERATION_SETTINGS["max_output_tokens"],
         text={"format": {"type": "json_object"}},
@@ -540,11 +542,24 @@ def synthesize_report(
         warnings.extend(f"agency expansion corrected: {fix}" for fix in fixes)
         return fixed
 
-    def _as_str_list(value: object) -> list[str]:
+    def _as_str_list(value: object, *, field_name: str) -> list[str]:
         if isinstance(value, str):
             return [value]
         if isinstance(value, list):
-            return [str(x) for x in value if isinstance(x, (str, int, float)) and str(x).strip()]
+            kept_items: list[str] = []
+            dropped = 0
+            for x in value:
+                if isinstance(x, (str, int, float)) and str(x).strip():
+                    kept_items.append(str(x))
+                else:
+                    dropped += 1
+            if dropped:
+                warnings.append(
+                    f"{field_name}: dropped {dropped} non-string or blank value(s); kept {len(kept_items)}"
+                )
+            return kept_items
+        if value is not None:
+            warnings.append(f"{field_name}: expected a string or list, got {type(value).__name__}; treating as empty")
         return []
 
     def _cited_ids(text: str) -> set[str]:
@@ -552,7 +567,7 @@ def synthesize_report(
 
     known_ids = {i.upper() for i in known_ids if i}
     eligible_ids = {i.upper() for i in eligible_ids if i}
-    findings = _as_str_list(data.get("key_findings"))
+    findings = _as_str_list(data.get("key_findings"), field_name="key_findings")
     kept: list[str] = []
     for finding in findings[:3]:
         cited = _cited_ids(finding)
@@ -571,7 +586,7 @@ def synthesize_report(
             )
             continue
         kept.append(clean(finding))
-    next_steps = _as_str_list(data.get("next_steps"))
+    next_steps = _as_str_list(data.get("next_steps"), field_name="next_steps")
     summary = clean(str(data.get("executive_summary") or "")) or "No executive summary generated."
     cited_in_summary = _cited_ids(summary)
     unknown = sorted(cited_in_summary - known_ids)

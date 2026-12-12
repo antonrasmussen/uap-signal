@@ -114,13 +114,29 @@ def check_items(items: list[tuple[Release, AnalysisResult]], *, near_duplicate_r
             continue
         source_hashes = {r.content_hash for r, _ in members}
         ids = sorted(distinct_docs)
-        if len(source_hashes) > 1:
+        examined = [
+            a for _, a in members if a.coverage in (SourceCoverage.FULL_TEXT, SourceCoverage.PARTIAL_TEXT)
+        ]
+        if len(source_hashes) > 1 and examined:
+            # Shared model-written summaries across different source text are the cross-document reuse failure.
             issues.append(
                 QualityIssue(
                     "error",
                     "identical_summary_different_sources",
                     ids,
                     f"{len(ids)} documents with different source text share one summary: {', '.join(ids[:6])}"
+                    + ("…" if len(ids) > 6 else ""),
+                )
+            )
+        elif len(source_hashes) > 1:
+            # Catalog-only / unavailable items often share truncated boilerplate; disclose, do not hold the run.
+            issues.append(
+                QualityIssue(
+                    "warning",
+                    "identical_catalog_summary_across_documents",
+                    ids,
+                    f"{len(ids)} catalog-only or unavailable items share one summary from similar catalog text: "
+                    f"{', '.join(ids[:6])}"
                     + ("…" if len(ids) > 6 else ""),
                 )
             )

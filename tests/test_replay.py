@@ -323,8 +323,21 @@ def test_stale_or_foreign_report_files_are_refused(settings, delivery_env):
         prepare_existing_report(settings, path)
 
 
-def test_legacy_reports_without_run_ids_are_still_sendable_with_a_warning(settings, caplog):
-    legacy = ROOT / "reports" / "2026-08-07-pursue-release-05-report.md"
+def test_legacy_reports_without_run_ids_are_still_sendable_with_a_warning(tmp_path, settings, caplog):
+    # Use a synthetic pre-run-id report; live reports/ files are regenerated with run ids.
+    legacy = tmp_path / "2026-08-07-pursue-release-05-report.md"
+    legacy.write_text(
+        "# PURSUE Release 05 — UAP Signal Intelligence Report\n\n"
+        "**Report date:** 2026-08-07\n\nBody without a run id marker.\n",
+        encoding="utf-8",
+    )
+    settings.reports_dir = str(tmp_path)
+    # State knows the release but has no run_id / digest (legacy).
+    from uap_signal.state import ReleaseState, save_release_state
+
+    state = ReleaseState()
+    state.mark("05", file_count=41, release_date="2026-08-07", report_path=str(legacy))
+    save_release_state(settings.state_dir, state)
     caplog.set_level("WARNING")
     payload = prepare_existing_report(settings, legacy)
     assert payload.run_id == "legacy"

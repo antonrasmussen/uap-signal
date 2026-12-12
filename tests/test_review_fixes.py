@@ -85,6 +85,20 @@ def test_catalog_only_result_does_not_replace_text_analysis(archive, make_releas
         assert store.get_analysis_by_url(release.url)["summary"] == "partial pass"
 
 
+def test_weaker_overwrite_is_refused_inside_the_upsert(make_release, settings):
+    """The coverage guard is the ON CONFLICT WHERE clause, so a weaker write cannot race past a SELECT."""
+    release = make_release("DOW-UAP-D183")
+    with Store(settings.database_path) as store:
+        store.save_releases([release])
+        assert store.save_analysis(_result(release.url, SourceCoverage.FULL_TEXT, "from the document")) is True
+        # Simulate the TOCTOU window: skip the pre-check path by writing a catalog-only row that the
+        # SQL WHERE must still reject. save_analysis itself owns that guard; assert the stored row.
+        assert store.save_analysis(_result(release.url, SourceCoverage.CATALOG_ONLY, "should not land")) is False
+        row = store.get_analysis_by_url(release.url)
+        assert row["summary"] == "from the document"
+        assert row["coverage"] == "full_text"
+
+
 def test_failed_results_are_never_stored(make_release, settings):
     release = make_release("DOW-UAP-D183")
     with Store(settings.database_path) as store:
@@ -252,6 +266,26 @@ def test_findings_need_a_citation_and_an_examined_document(settings, monkeypatch
     # Separate case: catalog-only alone
     alone = _synth(settings, monkeypatch, items, ["DOW-UAP-D184 shows a program transition."])
     assert alone.key_findings == [] and any("not examined" in w for w in alone.warnings)
+
+
+def test_malformed_synthesis_lists_are_warned(settings, monkeypatch):
+    items = [_pair("DOW-UAP-D183", SourceCoverage.FULL_TEXT)]
+    monkeypatch.setattr(
+        analyzer,
+        "_call_model",
+        lambda *_a, **_k: {
+            "executive_summary": "Overview of DOW-UAP-D183.",
+            "key_findings": ["DOW-UAP-D183 is a letter.", None, {"not": "a string"}],
+            "character": "c",
+            "next_steps": True,
+        },
+    )
+    result = synthesize_report(release_id="08", release_date="2026-11-20", items=items, settings=settings)
+    assert result.key_findings == ["DOW-UAP-D183 is a letter."]
+    assert result.next_steps == []
+    joined = " ".join(result.warnings)
+    assert "key_findings: dropped 2" in joined
+    assert "next_steps: expected a string or list" in joined
 
 
 def test_findings_cannot_cite_items_beyond_the_prompt_limit(settings, monkeypatch):
@@ -508,3 +542,135 @@ def test_edited_report_with_intact_run_id_is_refused(tmp_path):
     legacy_state = _state_with("08", "abc123def456", None)  # no digest recorded: warning-only behavior is preserved
     errors, _ = validate_report_file(path, tampered, legacy_state)
     assert errors == []
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Document acquisition re-checks redirect hops; regeneration overwrites the canonical path
+# --------------------------------------------------------------------------------------------------------------
+
+
+def test_redirect_hop_off_allowlist_is_rejected(monkeypatch):
+    from uap_signal import http as http_mod
+    from uap_signal.security import is_allowed_source_url
+
+    class _Resp:
+        def __init__(self, status_code, headers, url="https://war.gov/medialink/ufo/doc.pdf"):
+            self.status_code = status_code
+            self.headers = headers
+            self.url = url
+            self.content = b""
+            self.is_redirect = 300 <= status_code < 400
+
+        @property
+        def text(self):
+            return ""
+
+    class _Client:
+        def __init__(self, *a, **k):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get(self, url):
+            assert url == "https://war.gov/medialink/ufo/doc.pdf"
+            return _Resp(302, {"location": "https://evil.example/steal"})
+
+    monkeypatch.setattr(http_mod.httpx, "Client", _Client)
+    result = http_mod.fetch_response("https://war.gov/medialink/ufo/doc.pdf", allow_url=is_allowed_source_url)
+    assert result.error == "redirect_not_allowlisted"
+    assert result.body == b""
+    assert result.final_url == "https://evil.example/steal"
+
+
+def test_regeneration_overwrites_canonical_path_and_keeps_first_seen(tmp_path, settings, monkeypatch):
+    from uap_signal.pipeline import generate_release_report
+    from uap_signal.release_watch import ReleaseBatch
+    from uap_signal.state import load_release_state, save_release_state
+
+    settings.state_dir = str(tmp_path / "state")
+    settings.reports_dir = str(tmp_path / "reports")
+    state = ReleaseState()
+    state.mark(
+        "08",
+        file_count=1,
+        release_date="2026-11-20",
+        report_path="reports/2026-11-21-pursue-release-08-report.md",
+        first_seen_at="2026-11-21T12:00:00Z",
+    )
+    save_release_state(settings.state_dir, state)
+
+    release = Release(
+        url="https://war.gov/x.pdf",
+        title="DOW-UAP-D183, Letter",
+        source_name="warufo",
+        source_trust=SourceTrust.OFFICIAL,
+        content_type=ContentType.PDF,
+        raw_text="catalog",
+        metadata={"document_id": "DOW-UAP-D183", "agency": "DoW", "data_release": "08"},
+    )
+    monkeypatch.setattr(pipeline.warufo, "fetch", lambda *a, **k: [release])
+    monkeypatch.setattr(pipeline, "_analyze_items", lambda *a, **k: [
+        pipeline.ReportItem(
+            release=release,
+            analysis=AnalysisResult(
+                release_url=release.url,
+                classification=Classification.GENUINELY_NEW,
+                summary="ok",
+                coverage=SourceCoverage.CATALOG_ONLY,
+                document_id="DOW-UAP-D183",
+                input_fingerprint="fp",
+            ),
+        )
+    ])
+    captured: dict = {}
+
+    def _synth(**kwargs):
+        captured["release_date"] = kwargs.get("release_date")
+        return pipeline.Synthesis(executive_summary="Overview.", key_findings=[], next_steps=[])
+
+    monkeypatch.setattr(pipeline, "synthesize_report", _synth)
+
+    # batch.release_date is None (URL shapes often fail infer_release_date); stored date must be kept.
+    batch = ReleaseBatch(release_id="08", items=[release], release_date=None)
+    _, path = generate_release_report(batch, settings, include_news=False)
+    assert path.name == "2026-11-21-pursue-release-08-report.md"
+    assert path.exists()
+    assert captured["release_date"] == "2026-11-20"
+    saved = load_release_state(settings.state_dir).releases["08"]
+    assert saved.first_seen_at == "2026-11-21T12:00:00Z"
+    assert saved.release_date == "2026-11-20"
+    assert saved.report_path == str(path)
+    assert saved.run_id
+    assert saved.report_sha256
+
+
+def test_openai_json_mode_appends_json_word_when_missing(settings, monkeypatch):
+    captured: dict = {}
+
+    class _Resp:
+        output_text = '{"summary": "ok", "claims": []}'
+
+    class _Client:
+        def __init__(self, *a, **k):
+            pass
+
+        @property
+        def responses(self):
+            return self
+
+        def create(self, **kwargs):
+            captured.update(kwargs)
+            return _Resp()
+
+    monkeypatch.setattr(analyzer, "OpenAI", _Client, raising=False)
+    import openai as openai_mod
+
+    monkeypatch.setattr(openai_mod, "OpenAI", _Client)
+    analyzer._openai_call(settings, "gpt-4.1-mini", "system", "No format word here.")
+    assert "json" in captured["input"].lower()
+    analyzer._openai_call(settings, "gpt-4.1-mini", "system", "Please return JSON now.")
+    assert captured["input"] == "Please return JSON now."
