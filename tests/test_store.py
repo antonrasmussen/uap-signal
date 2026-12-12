@@ -146,6 +146,15 @@ def test_full_catalog_description_is_kept_when_ocr_fails(tmp_path):
         row = store._conn.execute("SELECT metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
         assert json.loads(row["metadata_json"])["catalog_description"].endswith("…")
         assert "full corrected description" in json.loads(row["metadata_json"])["catalog_description"]
+        ascii_cut = Release(
+            url=url, title="DOW-UAP-D183 letter", source_name="war_gov", source_trust=SourceTrust.OFFICIAL,
+            content_type=ContentType.PDF, raw_text="catalog",
+            metadata={"document_id": "DOW-UAP-D183", "catalog_description": ("x" * 140) + "...",
+                      "source_access": {"coverage": "catalog_only", "attempts": []}},
+        )
+        store.save_releases([ascii_cut])
+        row = store._conn.execute("SELECT metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
+        assert not json.loads(row["metadata_json"])["catalog_description"].endswith("...")
         store.save_releases([other])
         row = store._conn.execute("SELECT raw_text, metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
     assert "other catalog" in row["raw_text"]
