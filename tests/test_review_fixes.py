@@ -478,9 +478,10 @@ def test_new_only_dry_run_recognizes_analyses_stored_from_acquired_text(archive,
     assert "All items already analyzed" in result.output  # the stored analysis was keyed on the acquired text
     assert len(fake_model.calls) == calls_after_real_run  # the probe made no model call
 
-    blip = FakeNetwork(archive, index=False)  # acquisition degraded: the input differs, so it is not a cache hit
+    # Acquisition degraded: dry-run still treats the restored stored text analysis as a hit (same as a real run).
+    blip = FakeNetwork(archive, index=False)
     _cli_env(monkeypatch, settings, [make_release("DOW-UAP-D183")], Acquirer(fetch=blip))
-    assert "All items already analyzed" not in runner.invoke(cli.app, ["check", "--dry-run", "--new-only"]).output
+    assert "All items already analyzed" in runner.invoke(cli.app, ["check", "--dry-run", "--new-only"]).output
 
 
 # --------------------------------------------------------------------------------------------------------------

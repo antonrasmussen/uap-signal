@@ -126,8 +126,10 @@ class Store:
                     content_hash = existing["content_hash"]
                     if old_meta.get("source_access"):
                         metadata = {**metadata, "source_access": old_meta["source_access"]}
-                    if old_meta.get("catalog_description") and "catalog_description" not in metadata:
-                        metadata["catalog_description"] = old_meta["catalog_description"]
+                    # Prefer stored catalog fields so fingerprints stay aligned with the text analysis.
+                    for key in ("catalog_description", "agency", "incident_date", "location", "document_id"):
+                        if key in old_meta:
+                            metadata[key] = old_meta[key]
                     # Keep the in-memory Release aligned with what we persist (reports/quality use both).
                     r.raw_text = raw_text
                     r.content_hash = content_hash
@@ -324,8 +326,10 @@ class Store:
         metadata = dict(release.metadata or {})
         if old_meta.get("source_access"):
             metadata["source_access"] = old_meta["source_access"]
-        if old_meta.get("catalog_description") and "catalog_description" not in metadata:
-            metadata["catalog_description"] = old_meta["catalog_description"]
+        # Prefer stored catalog fields so fingerprints stay aligned with the text analysis.
+        for key in ("catalog_description", "agency", "incident_date", "location", "document_id"):
+            if key in old_meta:
+                metadata[key] = old_meta[key]
         release.metadata = metadata
         return True
 
