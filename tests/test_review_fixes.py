@@ -496,7 +496,13 @@ def _state_with(rid: str, run_id: str, markdown: str | None) -> ReleaseState:
     return state
 
 
-def test_document_id_prefix_does_not_accept_a_longer_code():
+def test_document_id_accepts_numeric_suffix_and_underscore_titles():
+    from uap_signal.models import extract_document_id
+
+    assert extract_document_id("CIA-UAP-002, Scientific Advisory Panel") == "CIA-UAP-002"
+    assert extract_document_id("DOW-UAP-D085_Transmission-of-CIA") == "DOW-UAP-D085"
+    assert extract_document_id("DOW-UAP-D1830 Extra") == "DOW-UAP-D1830"
+    assert extract_document_id("prefix DOW-UAP-D1830") != "DOW-UAP-D183"
     from uap_signal.documents import parse_record_pages
     html = "<html><head><title>DOW-UAP-D1830 Extra | Archive</title></head><body><h1>DOW-UAP-D1830 Extra</h1><div class=\"doc-text\"><h3 class=\"ocr-page\" data-page=\"1\">Page 1</h3><p>body</p></div></body></html>"
     pages, err = parse_record_pages(html, "DOW-UAP-D183")

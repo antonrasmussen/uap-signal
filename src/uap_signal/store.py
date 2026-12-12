@@ -17,6 +17,31 @@ from uap_signal.models import AnalysisResult, Classification, Release, SourceCov
 
 _TEXT_COVERAGE = {SourceCoverage.FULL_TEXT.value, SourceCoverage.PARTIAL_TEXT.value}
 
+# Catalog identity stays with the current fetch. Only the document text and its access trail are reused.
+_RESTORED_CATALOG_KEYS = ("catalog_description",)
+
+
+def _reuse_stored_text(metadata: dict, old_meta: dict) -> dict:
+    """Keep stored document text provenance, and keep this fetch's failed attempts visible."""
+    merged = dict(metadata)
+    old_access = old_meta.get("source_access")
+    if isinstance(old_access, dict):
+        access = dict(old_access)
+        new_attempts = (metadata.get("source_access") or {}).get("attempts") or []
+        if new_attempts:
+            access["attempts"] = [*list(access.get("attempts") or []), *list(new_attempts)]
+        notes = list(access.get("notes") or [])
+        note = "document text reused from a prior acquisition; this fetch did not obtain text"
+        if note not in notes:
+            notes.append(note)
+        access["notes"] = notes
+        merged["source_access"] = access
+    for key in _RESTORED_CATALOG_KEYS:
+        # The stored description is what the cached analysis was written against.
+        if key in old_meta:
+            merged[key] = old_meta[key]
+    return merged
+
 _ANALYSIS_EXTRA_COLUMNS = {
     "document_id": "TEXT",
     "coverage": "TEXT",
@@ -124,12 +149,7 @@ class Store:
                 if old_cov in _TEXT_COVERAGE and new_cov not in _TEXT_COVERAGE:
                     raw_text = existing["raw_text"]
                     content_hash = existing["content_hash"]
-                    if old_meta.get("source_access"):
-                        metadata = {**metadata, "source_access": old_meta["source_access"]}
-                    # Prefer stored catalog fields so fingerprints stay aligned with the text analysis.
-                    for key in ("catalog_description", "agency", "incident_date", "location", "document_id"):
-                        if key in old_meta:
-                            metadata[key] = old_meta[key]
+                    metadata = _reuse_stored_text(metadata, old_meta)
                     # Keep the in-memory Release aligned with what we persist (reports/quality use both).
                     r.raw_text = raw_text
                     r.content_hash = content_hash
@@ -323,14 +343,7 @@ class Store:
             return False
         release.raw_text = row["raw_text"]
         release.content_hash = row["content_hash"]
-        metadata = dict(release.metadata or {})
-        if old_meta.get("source_access"):
-            metadata["source_access"] = old_meta["source_access"]
-        # Prefer stored catalog fields so fingerprints stay aligned with the text analysis.
-        for key in ("catalog_description", "agency", "incident_date", "location", "document_id"):
-            if key in old_meta:
-                metadata[key] = old_meta[key]
-        release.metadata = metadata
+        release.metadata = _reuse_stored_text(dict(release.metadata or {}), old_meta)
         return True
 
     def get_recent_releases(self, days: int = 7) -> list[sqlite3.Row]:

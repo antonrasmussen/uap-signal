@@ -839,9 +839,8 @@ No news items were analyzed for this cycle.
 | 06 | 2026-09-18 | 75 | Prior PURSUE batch |
 | 07 | 2026-10-23 | 28 | Prior PURSUE batch |
 | 08 | 2026-11-21 | 43 | Comprehensive historical and programmatic UAP dossier |
-| 09 | 2026-12-11 | 81 | Prior PURSUE batch |
 
-Cumulative archive size after this release: **602** files.
+Cumulative archive size after this release: **521** files.
 
 ---
 

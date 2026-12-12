@@ -16,7 +16,7 @@
 
 This PURSUE release report covers a subset of 80 documents out of 158 total items, focusing primarily on detailed U.S. military mission reports from the Department of War (DoW) and astronaut observations from NASA. The military reports, mostly full-text, document numerous Unidentified Aerial Phenomena (UAP) sightings during ISR and reconnaissance missions in the Arabian Gulf, Eastern Mediterranean, Syria, Iraq, and surrounding regions from 2016 through 2024. These reports include detailed sensor data, flight timelines, and operator assessments, often describing UAPs exhibiting unusual flight characteristics such as rapid maneuvers, high speeds, and erratic movements. Several reports also note environmental factors like cloud cover and electromagnetic interference affecting observations.
 
-NASA documents provide historical astronaut accounts of visual phenomena during lunar and orbital missions from the 1960s and 1970s, including descriptions of particles, flashes of light, and unidentified objects near spacecraft. These observations contribute to the broader context of aerial and space anomalies but are distinct from the military operational reports. The release does not include catalog-only items or unavailable documents, and the findings are based solely on the reviewed full and partial text materials.
+NASA documents provide historical astronaut accounts of visual phenomena during lunar and orbital missions from the 1960s and 1970s, including descriptions of particles, flashes of light, and unidentified objects near spacecraft. These observations contribute to the broader context of aerial and space anomalies but are distinct from the military operational reports. The findings below are based on the full and partial text materials. Catalog-only items are listed separately and were not read.
 
 **Key findings (model-written overview; each names the documents it rests on):**
 
@@ -1072,16 +1072,8 @@ No news items were analyzed for this cycle.
 | Release | Date | Files added | Character |
 |---------|------|-------------|-----------|
 | 01 | 2026-05-08 | 158 | Comprehensive military ISR UAP sightings with historical astronaut observations |
-| 02 | 2026-05-22 | 64 | Engagement / transmedium / intel testimony |
-| 03 | 2026-06-12 | 72 | FBI domestic + CIA Cold War |
-| 04 | 2026-07-10 | 40 | Unresolved IR mass + nuclear thread |
-| 05 | 2026-08-07 | 41 | Unresolved sensor + FBI triangles / 2026 cases |
-| 06 | 2026-09-18 | 72 | Prior PURSUE batch |
-| 07 | 2026-10-23 | 28 | Prior PURSUE batch |
-| 08 | 2026-11-21 | 43 | Prior PURSUE batch |
-| 09 | 2026-12-11 | 81 | Prior PURSUE batch |
 
-Cumulative archive size after this release: **599** files.
+Cumulative archive size after this release: **158** files.
 
 ---
 

@@ -800,14 +800,8 @@ No news items were analyzed for this cycle.
 | 01 | 2026-05-08 | 158 | Broad multi-agency opener |
 | 02 | 2026-05-22 | 64 | Engagement / transmedium / intel testimony |
 | 03 | 2026-06-12 | 72 | Comprehensive multi-agency UAP documentation with detailed recent eyewitness accounts |
-| 04 | 2026-07-10 | 40 | Unresolved IR mass + nuclear thread |
-| 05 | 2026-08-07 | 41 | Unresolved sensor + FBI triangles / 2026 cases |
-| 06 | 2026-09-18 | 72 | Prior PURSUE batch |
-| 07 | 2026-10-23 | 28 | Prior PURSUE batch |
-| 08 | 2026-11-21 | 43 | Prior PURSUE batch |
-| 09 | 2026-12-11 | 81 | Prior PURSUE batch |
 
-Cumulative archive size after this release: **599** files.
+Cumulative archive size after this release: **294** files.
 
 ---
 

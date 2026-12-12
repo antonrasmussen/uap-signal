@@ -209,6 +209,7 @@ class ArchiveRecord:
     incident_place: str | None = None
     release: Any = None
     release_date: str | None = None
+    text_units: int | None = None
 
 
 class ArchiveIndex:
@@ -248,6 +249,7 @@ class ArchiveIndex:
             incident_place=raw.get("incident_place") if isinstance(raw.get("incident_place"), str) else None,
             release=raw.get("release"),
             release_date=raw.get("release_date") if isinstance(raw.get("release_date"), str) else None,
+            text_units=raw.get("text_units") if isinstance(raw.get("text_units"), int) and raw.get("text_units") > 0 else None,
         )
 
 
@@ -355,6 +357,7 @@ class Acquirer:
         self._fetch: Fetcher = fetch or _fetch_allowlisted
         self._use_mirror = use_mirror
         self._index: ArchiveIndex | None = None
+        self._index_fetch: FetchResult | None = None
         self._index_error: str | None = None
         self._index_loaded = False
 
@@ -362,6 +365,7 @@ class Acquirer:
         if not self._index_loaded:
             self._index_loaded = True
             result = self._fetch(ARCHIVE_INDEX_URL)
+            self._index_fetch = result
             if result.error or (result.status or 0) >= 400:
                 self._index_error = result.error or f"HTTP {result.status}"
             else:
@@ -416,12 +420,14 @@ class Acquirer:
             index = self._archive_index()
             if index is None:
                 access.attempts.append(
-                    _attempt("archive_catalog", ARCHIVE_INDEX_URL, None, "unavailable", self._index_error or "")
+                    _attempt("archive_catalog", ARCHIVE_INDEX_URL, self._index_fetch, "unavailable", self._index_error or "")
                 )
             else:
                 record = index.lookup(code)
-                if record is None:
-                    access.attempts.append(_attempt("archive_catalog", ARCHIVE_INDEX_URL, None, "code_not_found", code))
+                outcome = "code_found" if record is not None else "code_not_found"
+                access.attempts.append(
+                    _attempt("archive_catalog", ARCHIVE_INDEX_URL, self._index_fetch, outcome, "" if record else (code or ""))
+                )
         if not pages and is_pdf and record is not None and record.record_url:
             if not is_allowed_source_url(record.record_url):
                 access.attempts.append(_attempt("archive_mirror", record.record_url, None, "skipped_not_allowlisted"))
@@ -481,6 +487,9 @@ class Acquirer:
             # Prefer a known PDF page count; otherwise use the highest OCR page number (not len(pages)),
             # so a sparse mirror like pages 1+3 is not treated as a 2-page full-text document.
             real_total = max(access.total_pages, max_page, len(pages))
+            # Archive text_units is the catalog's declared length. A short OCR excerpt must not count as the whole file.
+            if access.method == "archive_mirror_ocr" and record is not None and record.text_units:
+                real_total = max(real_total, record.text_units)
             present = {p.pdf_page for p in pages}
             missing = [n for n in range(1, real_total + 1) if n not in present]
             if missing:

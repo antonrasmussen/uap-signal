@@ -60,7 +60,10 @@ _ALLOWED_EMAIL_ATTRS = {
 def _sanitize_email_html(body_html: str) -> str:
     """Keep only markdown-produced tags; unwrap the rest. No wrapper div (avoids ``</div>`` breakout)."""
     soup = BeautifulSoup(body_html, "html.parser")
-    root = soup.body if soup.body is not None else soup
+    # An explicit <body> in a fragment would otherwise hide siblings outside it.
+    for body in list(soup.find_all("body")):
+        body.unwrap()
+    root = soup
     for tag in list(root.find_all(True)):
         name = (tag.name or "").lower()
         if name not in _ALLOWED_EMAIL_TAGS:

@@ -55,6 +55,13 @@ def test_markdown_to_email_html_escapes_text_decoded_from_entity_wrapped_markup(
     assert "ok" in out
 
 
+def test_markdown_to_email_html_keeps_siblings_outside_an_embedded_body():
+    from uap_signal.mailer import _sanitize_email_html
+
+    out = _sanitize_email_html("<p>before</p><body>inside</body><p>after</p>")
+    assert "before" in out and "inside" in out and "after" in out
+
+
 def test_markdown_to_email_html_keeps_body_when_fragment_contains_closing_div():
     html = markdown_to_email_html("before\n\n</div>\n\nafter the break", title="Test")
     assert "before" in html

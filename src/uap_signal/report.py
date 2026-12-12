@@ -194,7 +194,13 @@ def cross_release_rows(
 ) -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
     seen_ids = set(state.releases) | {current_id}
-    for release_id in sorted(seen_ids):
+
+    def _id_key(release_id: str) -> tuple:
+        return (0, int(release_id)) if release_id.isdigit() else (1, release_id)
+
+    # "After this release" counts this release and earlier ones, not later batches already in state.
+    ceiling = _id_key(current_id)
+    for release_id in sorted((rid for rid in seen_ids if _id_key(rid) <= ceiling), key=_id_key):
         known = KNOWN_RELEASE_META.get(release_id, {})
         if release_id == current_id:
             rows.append(

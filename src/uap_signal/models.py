@@ -50,7 +50,8 @@ COVERAGE_LABELS = {
     SourceCoverage.UNAVAILABLE: "unavailable",
 }
 
-DOCUMENT_ID_RE = re.compile(r"\b([A-Z]{2,5}-UAP-[A-Z]{1,2}\d{1,4})\b")
+# Letter prefix is optional (CIA-UAP-002). Underscore is a title separator, not part of the id (DOW-UAP-D085_...).
+DOCUMENT_ID_RE = re.compile(r"(?<![A-Z0-9])([A-Z]{2,5}-UAP-(?:[A-Z]{1,2})?\d{1,4})(?![A-Z0-9])")
 
 
 def extract_document_id(*candidates: str | None) -> str | None:

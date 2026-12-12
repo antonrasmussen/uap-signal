@@ -64,7 +64,8 @@ def test_d117_and_d150_receive_distinct_source_supported_summaries(archive, make
     assert "Metallic Glasses" in prompts["DOW-UAP-D117"] and "Quantum Computing" not in prompts["DOW-UAP-D117"].split("<<<SOURCE START")[1]
     assert "Quantum Computing" in prompts["DOW-UAP-D150"]
     assert "Metallic" not in prompts["DOW-UAP-D150"].split("<<<SOURCE START")[1]
-    assert all(i.analysis.coverage == SourceCoverage.FULL_TEXT for i in items.values())
+    assert d117.analysis.coverage == SourceCoverage.PARTIAL_TEXT  # fixture OCR is 4 of 30 catalog text units
+    assert d150.analysis.coverage == SourceCoverage.PARTIAL_TEXT
     assert not [x for x in check_items([(i.release, i.analysis) for i in items.values()]) if x.severity == "error"]
 
 
