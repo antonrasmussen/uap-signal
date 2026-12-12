@@ -94,3 +94,13 @@ def test_weaker_refetch_replaces_latest_attempts_instead_of_stacking(tmp_path):
     access = json.loads(row["metadata_json"])["source_access"]
     assert access["attempts"] == [{"kind": "origin_pdf", "outcome": "pdf_ok"}]
     assert access["latest_fetch_attempts"] == [{"kind": "origin_pdf", "outcome": "http_403_again"}]
+    empty = Release(
+        url=url, title="Document", source_name="war_gov", source_trust=SourceTrust.OFFICIAL,
+        content_type=ContentType.PDF, raw_text="catalog",
+        metadata={"source_access": {"coverage": "catalog_only", "attempts": []}},
+    )
+    with Store(str(db_path)) as store:
+        store.save_releases([empty])
+        row = store._conn.execute("SELECT metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
+    access = json.loads(row["metadata_json"])["source_access"]
+    assert access["latest_fetch_attempts"] == []

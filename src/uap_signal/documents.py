@@ -113,6 +113,8 @@ class SourceAccess:
     method: str = "catalog_text"  # origin_pdf | archive_mirror_ocr | catalog_full_description | catalog_text | none
     status: str = "not_attempted"
     attempts: list[dict[str, Any]] = field(default_factory=list)
+    # Replaced on each weaker refetch. Not appended onto ``attempts``, which stays the trail that produced the text.
+    latest_fetch_attempts: list[dict[str, Any]] = field(default_factory=list)
     total_pages: int = 0
     pages_with_text: int = 0
     empty_pages: list[int] = field(default_factory=list)

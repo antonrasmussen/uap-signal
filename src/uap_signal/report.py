@@ -129,10 +129,15 @@ class ReportItem:
         if not access:
             return ""
         parts = [f"{access.get('method', 'unknown').replace('_', ' ')}", f"status {access.get('status', 'unknown').replace('_', ' ')}"]
-        failed = [a for a in access.get("attempts", []) if a.get("kind") == "origin_pdf" and a.get("outcome") != "pdf_ok"]
+        current = access.get("latest_fetch_attempts") or []
+        failed = [a for a in current if a.get("kind") == "origin_pdf" and a.get("outcome") != "pdf_ok"]
+        if not failed:
+            failed = [a for a in access.get("attempts", []) if a.get("kind") == "origin_pdf" and a.get("outcome") != "pdf_ok"]
         if failed:
             f0 = failed[0]
             parts.append(f"original file: {f0.get('outcome', '').replace('_', ' ')} (HTTP {f0.get('http_status')})")
+        if any("reused from a prior acquisition" in str(note) for note in (access.get("notes") or [])):
+            parts.append("text reused from a prior acquisition")
         return "; ".join(parts)
 
 
