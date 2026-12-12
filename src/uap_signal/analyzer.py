@@ -263,6 +263,21 @@ def _catalog_only_result(release: Release, result: AnalysisResult, access: Sourc
     return result
 
 
+def _coerce_page_number(value: object) -> int | None:
+    """Accept ints and numeric strings/floats from model JSON; reject bools and non-integral values."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, str):
+        text = value.strip()
+        if text.isdigit() or (text.startswith("-") and text[1:].isdigit()):
+            return int(text)
+    return None
+
+
 def _validate_claims(raw_claims: object, examined: set[int], flags: list[str]) -> list[dict]:
     claims: list[dict] = []
     if not isinstance(raw_claims, list):
@@ -270,7 +285,7 @@ def _validate_claims(raw_claims: object, examined: set[int], flags: list[str]) -
     for raw in raw_claims[:MAX_CLAIMS]:
         if not isinstance(raw, dict) or not str(raw.get("statement") or "").strip():
             continue
-        pages = [p for p in (raw.get("pages") or []) if isinstance(p, int)]
+        pages = [p for p in (_coerce_page_number(v) for v in (raw.get("pages") or [])) if p is not None]
         outside = [p for p in pages if p not in examined]
         if outside:
             flags.append(f"claim dropped: cites page(s) {outside} that were not supplied")
@@ -380,6 +395,11 @@ def summarize_release(
         return cached
 
     if prepared is None:
+        # Fingerprint miss on a catalog-only pass must not hide a stored document-text analysis for this URL.
+        stronger = store.get_text_analysis(release.url)
+        if stronger is not None:
+            stronger.from_cache = True
+            return stronger
         result = _catalog_only_result(release, _base_result(release, classification, access, coverage), access)
         result.input_fingerprint = plan.fingerprint
         store.save_analysis(result)
@@ -425,6 +445,11 @@ def summarize_release(
     result.limitations = [str(x) for x in limitations][:6] if isinstance(limitations, list) else []
     if prepared.omitted_pages:
         result.limitations.append(f"pages with text not examined by the model: {prepared.omitted_ranges}")
+    if prepared.truncated_pages:
+        result.limitations.append(
+            f"pages cut at the per-page character limit (incomplete text was supplied): "
+            f"{_page_list(prepared.truncated_pages)}"
+        )
     result.limitations.extend(access.notes)
     result.flags = flags
     result.reasoning = None

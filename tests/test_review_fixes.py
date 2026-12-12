@@ -348,10 +348,65 @@ def test_check_without_origin_or_archive_does_not_erase_a_text_analysis(archive,
     _cli_env(monkeypatch, settings, [release], Acquirer(fetch=good))
     assert CliRunner().invoke(cli.app, ["check", "--source", "warufo"]).exit_code == 0
     blip = FakeNetwork(archive, index=False)  # origin 403, archive catalog down
-    _cli_env(monkeypatch, settings, [make_release("DOW-UAP-D183")], Acquirer(fetch=blip))
+    weaker = make_release("DOW-UAP-D183")
+    _cli_env(monkeypatch, settings, [weaker], Acquirer(fetch=blip))
     assert CliRunner().invoke(cli.app, ["check", "--source", "warufo"]).exit_code == 0
     with Store(settings.database_path) as store:
         assert store.get_analysis_by_url(release.url)["coverage"] in ("full_text", "partial_text")
+        # Report path must also return the stored text analysis, not a fresh catalog-only result.
+        items = _analyze_items(
+            [make_release("DOW-UAP-D183")],
+            settings,
+            acquirer=Acquirer(fetch=blip),
+            release_id="08",
+        )
+        assert items[0].analysis.coverage in (SourceCoverage.FULL_TEXT, SourceCoverage.PARTIAL_TEXT)
+        assert items[0].analysis.from_cache is True
+        row = store._conn.execute("SELECT raw_text, metadata_json FROM releases WHERE url = ?", (release.url,)).fetchone()
+        meta = __import__("json").loads(row["metadata_json"])
+        assert meta["source_access"]["coverage"] in ("full_text", "partial_text")
+        assert "[[PDF p." in (row["raw_text"] or "")
+
+
+def test_string_page_citations_are_accepted():
+    from uap_signal.analyzer import _validate_claims
+
+    flags: list[str] = []
+    claims = _validate_claims(
+        [{"statement": "A claim.", "type": "finding", "pages": ["1", 2.0, True, "x"]}],
+        {1, 2},
+        flags,
+    )
+    assert claims == [{"statement": "A claim.", "type": "finding", "pages": [1, 2]}]
+    assert flags == []
+
+
+def test_truncated_pages_are_listed_in_limitations(archive, make_release, settings, monkeypatch):
+    from uap_signal.longdoc import PreparedInput
+
+    release = make_release("DOW-UAP-D183")
+    apply_acquisition(
+        release,
+        Acquirer(fetch=FakeNetwork(archive, mirror={"DOW-UAP-D183": pages_from_fixture(archive, "DOW-UAP-D183")})).acquire(
+            release
+        ),
+    )
+    monkeypatch.setattr(
+        analyzer,
+        "select_pages",
+        lambda pages: PreparedInput(
+            content="x",
+            examined_pages=[1],
+            omitted_pages=[2],
+            truncated_pages=[1],
+            complete=False,
+        ),
+    )
+    monkeypatch.setattr(analyzer, "_call_model", lambda *_a, **_k: {"summary": "ok", "claims": [], "limitations": []})
+    with Store(settings.database_path) as store:
+        store.save_releases([release])
+        result = summarize_release(release, Classification.GENUINELY_NEW, settings, store)
+    assert any("per-page character limit" in lim and "1" in lim for lim in result.limitations)
 
 
 def test_new_only_dry_run_skips_only_valid_cache_hits(settings, monkeypatch):

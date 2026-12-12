@@ -109,22 +109,40 @@ class Store:
     # -- releases ---------------------------------------------------------------------------------------------
 
     def save_releases(self, releases: Iterable[Release]) -> None:
-        rows = [
-            (
-                r.url,
-                r.title,
-                r.source_name,
-                r.source_trust.value,
-                r.content_type.value,
-                r.fetched_at.isoformat(),
-                r.first_seen_date,
-                r.published_date,
-                r.raw_text,
-                r.content_hash,
-                json.dumps(r.metadata),
+        rows = []
+        for r in releases:
+            raw_text, content_hash, metadata = r.raw_text, r.content_hash, dict(r.metadata or {})
+            existing = self._conn.execute(
+                "SELECT raw_text, content_hash, metadata_json FROM releases WHERE url = ?",
+                (r.url,),
+            ).fetchone()
+            if existing:
+                old_meta = json.loads(existing["metadata_json"] or "{}")
+                old_cov = (old_meta.get("source_access") or {}).get("coverage")
+                new_cov = (metadata.get("source_access") or {}).get("coverage")
+                # A catalog-only or failed re-fetch must not wipe stored document text / access trail.
+                if old_cov in _TEXT_COVERAGE and new_cov not in _TEXT_COVERAGE:
+                    raw_text = existing["raw_text"]
+                    content_hash = existing["content_hash"]
+                    if old_meta.get("source_access"):
+                        metadata = {**metadata, "source_access": old_meta["source_access"]}
+                    if old_meta.get("catalog_description") and "catalog_description" not in metadata:
+                        metadata["catalog_description"] = old_meta["catalog_description"]
+            rows.append(
+                (
+                    r.url,
+                    r.title,
+                    r.source_name,
+                    r.source_trust.value,
+                    r.content_type.value,
+                    r.fetched_at.isoformat(),
+                    r.first_seen_date,
+                    r.published_date,
+                    raw_text,
+                    content_hash,
+                    json.dumps(metadata),
+                )
             )
-            for r in releases
-        ]
         self._conn.executemany(
             """
             INSERT INTO releases
@@ -137,8 +155,8 @@ class Store:
                 content_type=excluded.content_type,
                 fetched_at=excluded.fetched_at,
                 published_date=COALESCE(excluded.published_date, releases.published_date),
-                raw_text=COALESCE(excluded.raw_text, releases.raw_text),
-                content_hash=COALESCE(excluded.content_hash, releases.content_hash),
+                raw_text=excluded.raw_text,
+                content_hash=excluded.content_hash,
                 metadata_json=excluded.metadata_json
             """,
             rows,
@@ -270,6 +288,16 @@ class Store:
             # Read-only open of a pre-fingerprint schema, or an empty in-memory stub: treat as a miss.
             return None
         return analysis_from_row(row) if row else None
+
+    def get_text_analysis(self, release_url: str) -> AnalysisResult | None:
+        """Stored full/partial-text analysis for ``release_url``, if any (fingerprint ignored)."""
+        try:
+            row = self.get_analysis_by_url(release_url)
+        except sqlite3.OperationalError:
+            return None
+        if row is None or (row["coverage"] if "coverage" in row.keys() else None) not in _TEXT_COVERAGE:
+            return None
+        return analysis_from_row(row)
 
     def get_recent_releases(self, days: int = 7) -> list[sqlite3.Row]:
         return self._conn.execute(
