@@ -34,6 +34,34 @@
       "release_date": "2026-08-07",
       "release_id": "05",
       "report_path": "reports/2026-08-07-pursue-release-05-report.md"
+    },
+    "06": {
+      "file_count": 72,
+      "first_seen_at": "2026-09-18T23:11:35Z",
+      "release_date": "2026-09-18",
+      "release_id": "06",
+      "report_path": "reports/2026-09-18-pursue-release-06-report.md"
+    },
+    "07": {
+      "file_count": 28,
+      "first_seen_at": "2026-10-23T23:11:21Z",
+      "release_date": "2026-10-23",
+      "release_id": "07",
+      "report_path": "reports/2026-10-23-pursue-release-07-report.md"
+    },
+    "08": {
+      "file_count": 43,
+      "first_seen_at": "2026-11-21T12:12:18Z",
+      "release_date": "2026-11-21",
+      "release_id": "08",
+      "report_path": "reports/2026-11-21-pursue-release-08-report.md"
+    },
+    "09": {
+      "file_count": 81,
+      "first_seen_at": "2026-12-11T23:12:29Z",
+      "release_date": "2026-12-11",
+      "release_id": "09",
+      "report_path": "reports/2026-12-11-pursue-release-09-report.md"
     }
   }
 }
