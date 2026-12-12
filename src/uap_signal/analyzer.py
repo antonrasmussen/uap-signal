@@ -358,14 +358,18 @@ def _plan(
 
 def _matching_text_analysis(
     store: Store,
-    release_url: str,
+    release: Release,
     settings: Settings,
     provider_override: str | None,
     model_override: str | None,
 ) -> AnalysisResult | None:
-    """Stored text analysis for this URL only when it was produced by the model and prompt in use now."""
-    stronger = store.get_text_analysis(release_url)
+    """Stored text analysis for this URL only when it belongs to this document and this model."""
+    stronger = store.get_text_analysis(release.url)
     if stronger is None:
+        return None
+    stored_id = (stronger.document_id or "").upper()
+    current_id = (release.document_id or "").upper()
+    if stored_id and current_id and stored_id != current_id:
         return None
     provider, model = _provider_and_model(settings, provider_override, model_override)
     if stronger.provider != provider or stronger.model_used != model or stronger.prompt_version != PROMPT_VERSION:
@@ -388,7 +392,7 @@ def cached_analysis(
     if hit is not None:
         return hit
     if plan.prepared is None:
-        stronger = _matching_text_analysis(store, release.url, settings, provider_override, model_override)
+        stronger = _matching_text_analysis(store, release, settings, provider_override, model_override)
         return stronger
     return None
 
@@ -427,7 +431,7 @@ def summarize_release(
 
     if prepared is None:
         # Fingerprint miss on a catalog-only pass must not hide a stored document-text analysis for this URL.
-        stronger = _matching_text_analysis(store, release.url, settings, provider_override, model_override)
+        stronger = _matching_text_analysis(store, release, settings, provider_override, model_override)
         if stronger is not None:
             stronger.from_cache = True
             return stronger

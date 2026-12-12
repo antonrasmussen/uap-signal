@@ -135,6 +135,17 @@ def test_full_catalog_description_is_kept_when_ocr_fails(tmp_path):
         meta = json.loads(row["metadata_json"])
         assert "[[PDF p.1]]" in row["raw_text"]
         assert meta["catalog_description"].startswith("A corrected full")
+        long_ellipsis = Release(
+            url=url, title="DOW-UAP-D183 letter", source_name="war_gov", source_trust=SourceTrust.OFFICIAL,
+            content_type=ContentType.PDF, raw_text="catalog",
+            metadata={"document_id": "DOW-UAP-D183",
+                      "catalog_description": ("A full corrected description that happens to end in an ellipsis. " * 4) + "…",
+                      "source_access": {"coverage": "catalog_only", "attempts": []}},
+        )
+        store.save_releases([long_ellipsis])
+        row = store._conn.execute("SELECT metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
+        assert json.loads(row["metadata_json"])["catalog_description"].endswith("…")
+        assert "full corrected description" in json.loads(row["metadata_json"])["catalog_description"]
         store.save_releases([other])
         row = store._conn.execute("SELECT raw_text, metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
     assert "other catalog" in row["raw_text"]

@@ -19,8 +19,13 @@ _TEXT_COVERAGE = {SourceCoverage.FULL_TEXT.value, SourceCoverage.PARTIAL_TEXT.va
 
 
 def _description_is_thin(text: str) -> bool:
+    """Empty, or the short archive-table truncation (about 140 characters plus an ellipsis)."""
+    from uap_signal.documents import CATALOG_TRUNCATION_CHARS
+
     stripped = text.strip()
-    return not stripped or stripped.endswith(("…", "..."))
+    if not stripped:
+        return True
+    return stripped.endswith(("…", "...")) and len(stripped) <= CATALOG_TRUNCATION_CHARS + 1
 
 
 def _reuse_stored_text(metadata: dict, old_meta: dict) -> dict:
