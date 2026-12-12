@@ -1,17 +1,19 @@
 # UAP Signal Weekly News Digest — {{ report_date }}
 
-{{ count }} new news items since the last digest{% if count %} (avg novelty {{ avg_novelty }}/10){% endif %}.
+{{ count }} new news items since the last digest. Items are secondary reporting; coverage shows how much of each article was read.
 
 {% if items %}
 {% for item in items %}
-## {{ item.release.title }}
+## {{ item.release.title|plain }}
 
-- **Novelty:** {{ item.novelty }}/10
-- **Summary:** {{ item.analysis.summary }}
-- **Why it matters:** {{ item.analysis.why_it_matters or "—" }}
+- **Coverage:** {{ item.coverage_label }}
+- **Summary:** {{ item.analysis.summary|plain }}
+{% if item.analysis.why_it_matters %}
+- **Relevance:** {{ item.analysis.why_it_matters|plain }}
+{% endif %}
 - [Link]({{ item.release.url }})
 
 {% endfor %}
 {% else %}
-No new notable news items this week.
+No new news items were analyzed this week.
 {% endif %}

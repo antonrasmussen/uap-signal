@@ -1,0 +1,574 @@
+{
+  "stand_in": "offline deterministic, not a model",
+  "items": [
+    {
+      "release": "06",
+      "document": "DOW-UAP-D117",
+      "title": "DOW-UAP-D117, AAWSAP DIRD, Metallic Glasses for Aerospace Applications, December 2009",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D117: per the supplied text, INTERGENCE DEFENSE UNCLASSIFIED// FOR OFFICIAL USE ONLY Defense Intelligence Reference Document Acquisition Threat Support 14 December 2009 ICOD: 1 December 200",
+      "fingerprint": "5fdb3871c209",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "INTERGENCE DEFENSE UNCLASSIFIED// FOR OFFICIAL USE ONLY Defense Intelligence Reference Document Acquisition Threat Support 14 December 2009 ICOD: 1 December 200",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D129",
+      "title": "DOW-UAP-D129, AAWSAP DIRD, Metallic Spintronics, March 2010",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): This document is a Defense Intelligence Reference Document (DIRD), a technical reference format used by the Defense Intelligence Agency (DIA) to capture baseline knowledge on a specific topic for later analytic use. DIRDs are best understood as reference and synthesis products rather than as original research. It is one of 38 DIRDs produced under the Advanced Aerospace Weapon System Applications Program (AAWSAP) between 2009 and 2011. Because AAWSAP\u2019s scope permitted a broad range of supporting topics, not every DIRD in the series directly concerns aerospace systems or future threat assessment. The following summary reflects the DIRD\u2019s scope and framing at the time of writing and should not be read as implying current validation of the concepts discussed. This DIRD surveys metallic spintronics, a branch of electronics that seeks to use both the electric charge and the magnetic spin of electrons to store, detect, and manipulate information, and argues that the field could lead to faster, lower-power, and more radiation-resistant devices than conventional semiconductor electronics. The report focuses on two main effects: giant magnetoresistance (GMR), which allows magnetic states to be read through changes in electrical resistance, and spin-transfer torque (STT), which allows electrical currents to change those magnetic states. The DIRD reviews their underlying physics, the experimental work then available, and possible applications in memory, sensors, oscillators, and logic devices. The document treats metallic spintronics as a promising field while emphasizing that many of its more advanced proposed applications still require substantial further development.",
+      "fingerprint": "cae5318daa15",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (blocked http 403)"
+      ]
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D130",
+      "title": "DOW-UAP-D130, AAWSAP DIRD, Technological Approaches to Controlling External Devices, March 2010",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D130: per the supplied text, ELLIERCE DEFE UNCLASSIFIED//FOR OFFICIAL USE ONLY Defense Intelligence Reference Document Acquisition Threat Support 23 March 2010 ICOD: 1 December 2009 DIA-08-",
+      "fingerprint": "64dba262f88d",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "ELLIERCE DEFE UNCLASSIFIED//FOR OFFICIAL USE ONLY Defense Intelligence Reference Document Acquisition Threat Support 23 March 2010 ICOD: 1 December 2009 DIA-08-",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D138",
+      "title": "DOW-UAP-D138, AAWSAP DIRD, Warp Drive, Dark Energy, and the Manipulation of Extra Dimensions, April 2010",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D138: per the supplied text, ELLIERCE 2 April 2010 ICOD: 1 December 2009 DIA-08-1004-001 UNCLASSIFIED//FOR OFFICIAL USE ONLY Defense Intelligence Reference Document Acquisition Threat Suppo",
+      "fingerprint": "add911d883b3",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "ELLIERCE 2 April 2010 ICOD: 1 December 2009 DIA-08-1004-001 UNCLASSIFIED//FOR OFFICIAL USE ONLY Defense Intelligence Reference Document Acquisition Threat Suppo",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D150",
+      "title": "DOW-UAP-D150, AAWSAP DIRD, Quantum Computing and Utilizing Organic Molecules in Automation Technology, December 2010",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D150: per the supplied text, ELLIERCE UNCLASSIFIED//FOR OFFICIAL USE ONLY Defense Intelligence Reference Document Defense Futures 10 December 2010 ICOD: 10 December 2010 DIA-08-1102-005 Qua",
+      "fingerprint": "e32f9245c9d4",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "ELLIERCE UNCLASSIFIED//FOR OFFICIAL USE ONLY Defense Intelligence Reference Document Defense Futures 10 December 2010 ICOD: 10 December 2010 DIA-08-1102-005 Qua",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "06",
+      "document": "DOW-UAP-D153",
+      "title": "DOW-UAP-D153, AAWSAP DIRD, Quantum Tomography of Negative Energy States in the Vacuum, January 2011",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): This document is a Defense Intelligence Reference Document (DIRD), a technical reference format used by the Defense Intelligence Agency (DIA) to capture baseline knowledge on a specific topic for later analytic use. DIRDs are best understood as reference and synthesis products rather than as original research. It is one of 38 DIRDs produced under the Advanced Aerospace Weapon System Applications Program (AAWSAP) between 2009 and 2011. Because AAWSAP\u2019s scope permitted a broad range of supporting topics, not every DIRD in the series directly concerns aerospace systems or future threat assessment. The following summary reflects the DIRD\u2019s scope and framing at the time of writing and should not be read as implying current validation of the concepts discussed. This DIRD examines how negative-energy, or \u201csub-vacuum,\u201d states in quantum fields might be detected and mapped. Its practical scope is limited to the laboratory-scale measurement of minute quantum effects, though it extrapolates from those effects to consider theoretical relevance to concepts such as warp drives, wormholes, or gravitational control. By reviewing previously identified laboratory examples such as the Casimir effect and squeezed light states, the report identifies the core technical challenge as mapping their spatial and temporal structures reliably. To address this, it proposes quantum optical homodyne tomography as a method to reconstruct and quantify the vacuum fluctuations associated with these states. The document acknowledges that only microscopic, transient negative-energy effects have been realized in laboratory settings. It remains unknown whether larger or longer-lived distributions of such effects can be generated or stabilized, particularly given the experimentally unresolved constraints imposed by quantum inequalities. Overall, this DIRD functions as a measurement- and diagnostics-oriented review intended to lay experimental groundwork for a far more ambitious, highly speculative negative-energy research agenda.",
+      "fingerprint": "219f35477082",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (blocked http 403)"
+      ]
+    },
+    {
+      "release": "07",
+      "document": "DOW-UAP-D155",
+      "title": "DOW-UAP-D155, Air Intelligence Information Report, Saudi Arabia, 1957",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D155: per the supplied text, AF FORM 112\u2014PART I APPROVED : JUNE 1948 COUNTRY SLGRE T (CLASSIFICATION) 1071367 U.S.A.",
+      "fingerprint": "88ca8f5430c3",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "AF FORM 112\u2014PART I APPROVED : JUNE 1948 COUNTRY SLGRE T (CLASSIFICATION) 1071367 U.S.A.",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "07",
+      "document": "DOW-UAP-D174",
+      "title": "DOW-UAP-D174, Utah Ranch Investigation Report, April 2010",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D174: per the supplied text, BAASS AENESPAGE HUANCE SPACE STUDIES- Utah Ranch Investigation Utah Task Force Investigation: March 22 - 26, April 19 - 23, 2010 AAP Person 7 (Task Force Direct",
+      "fingerprint": "a63694936d7d",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "BAASS AENESPAGE HUANCE SPACE STUDIES- Utah Ranch Investigation Utah Task Force Investigation: March 22 - 26, April 19 - 23, 2010 AAP Person 7 (Task Force Direct",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D172",
+      "title": "DOW-UAP-D172, BAASS Ten-Month Report, July 2009",
+      "coverage": "partial_text",
+      "summary": "DOW-UAP-D172: per the supplied text, BAASS BIGELOW AEROSPICE ADVANCED SPACE STUDIES\u00ae Ten Month Report July 30, 2009",
+      "fingerprint": "4211d10dea78",
+      "examined_pages": [
+        3,
+        5,
+        6,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        480,
+        481,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        534,
+        535,
+        536
+      ],
+      "omitted_ranges": "7-469, 479, 482, 492-533",
+      "claims": [
+        {
+          "statement": "BAASS BIGELOW AEROSPICE ADVANCED SPACE STUDIES\u00ae Ten Month Report July 30, 2009",
+          "type": "administrative",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "statement": "The plan proposes deploying psychics on the ranch.",
+          "type": "proposal",
+          "pages": [
+            484
+          ]
+        }
+      ],
+      "passage_pages": [
+        474,
+        475,
+        477,
+        478,
+        478,
+        480,
+        480,
+        481,
+        481,
+        483,
+        484,
+        484
+      ],
+      "flags": [],
+      "limitations": [
+        "pages with text not examined by the model: 7-469, 479, 482, 492-533",
+        "text is machine OCR from the archive; the scan is the record",
+        "5 of 538 pages have no extractable text: 1-2, 4, 537-538"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D182",
+      "title": "DOW-UAP-D182, AAWSAP Statement of Work, August 2008",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D182: per the supplied text, ADVANCED AEROSPACE WEAPON SYSTEM APPLICATIONS PROGRAM - HH...",
+      "fingerprint": "cf5596f2484f",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "ADVANCED AEROSPACE WEAPON SYSTEM APPLICATIONS PROGRAM - HH...",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D183",
+      "title": "DOW-UAP-D183-Correspondence from Senator Harry Reid, June 2009",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D183: per the supplied text, HARRY REID NEVADA MAJORITY LEADER United States Senate WASHINGTON.",
+      "fingerprint": "3d45273e8fd4",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "HARRY REID NEVADA MAJORITY LEADER United States Senate WASHINGTON.",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D184",
+      "title": "DOW-UAP-D184, AAWSAP Talking Paper for Senator Reid Engagement, May 2009",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a Defense Intelligence Agency (DIA)-administered program active from 2008 to 2012. AAWSAP\u2019s official scope of work identified 12 technical research areas relating to potential aerospace threats over a time horizon of more than 40 years. As an administrative record, the file documents how AAWSAP was scoped, organized, tasked, funded, or described at a particular point in time. This document is preparatory material for a scheduled senior-leadership meeting involving Senator Harry Reid (D-NV) in May 2009, intended to equip the Director of the DIA with concise status points on the AAWSAP contract should Reid raise the topic. The document states that Senators Daniel Inouye (D-HI) and Harry Reid sponsored the July 2008 supplemental-appropriations language directing DIA to investigate foreign advanced aerospace threats over a 40-year horizon, and it presents Reid\u2019s interest in unconventional aerospace technologies as part of the background for the engagement. It further notes that the request for proposals had sought work across 12 advanced technical areas, that Bigelow Aerospace Advanced Space Studies remained the sole bidder and contract awardee, and that Program Management Plans for all 12 areas had been approved. The talking points also state that approximately two research reports per technical area were expected by the end of July 2009 and that planning had begun for a prospective Fiscal Year 2010 university grant program in advanced aerospace research.",
+      "fingerprint": "24956dd356f2",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (blocked http 403)"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D185",
+      "title": "DOW-UAP-D185, Review of AAWSAP Special Access Program Request, November 2009",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D185: per the supplied text, UNCLASSIFIED/4949- DEFENSE INTELLIGENCE AGENCY WASHINGTON, D.C.",
+      "fingerprint": "c39c873158b8",
+      "examined_pages": [
+        1,
+        2,
+        3
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "UNCLASSIFIED/4949- DEFENSE INTELLIGENCE AGENCY WASHINGTON, D.C.",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D186",
+      "title": "DOW-UAP-D186, DIA Information Memorandum on AATIP (AAWSAP), December 2010",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a Defense Intelligence Agency (DIA)-administered program active from 2008 to 2012. AAWSAP\u2019s official scope of work identified 12 technical research areas relating to potential aerospace threats over a time horizon of more than 40 years. As an administrative record, the file documents how AAWSAP was scoped, organized, tasked, funded, or described at a particular point in time. This December 2010 DIA information memorandum provides a retrospective summary of the Advanced Aerospace Threat Identification Program (AATIP), describing its congressional origins, contract execution, and accumulated outputs through the end of Fiscal Year 2010. The memo states that the effort was first funded in the Fiscal Year 2008 Defense Supplemental Appropriation Act through a $10 million appropriation sponsored by Senators Harry Reid (D-NV) and Daniel Inouye (D-HI), and that DIA subsequently awarded the contract to Bigelow Aerospace Advanced Space Studies LLC (BAASS), the only bidder. It reports that BAASS produced 26 technical reports in the initial phase and that a further $12 million appropriation in Fiscal Year 2010 supported production of 12 additional reports. The memo also recounts Senator Reid\u2019s June 2009 request for special access protections for the program and DIA\u2019s subsequent conclusion that there were insufficient grounds to classify the program at that level. It concludes by recounting an earlier determination that the program offered limited value to DIA, but upon completion of the term of the contract, could be transitioned to another agency better suited to oversee it.",
+      "fingerprint": "a5650a7fec72",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (blocked http 403)"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D187",
+      "title": "DOW-UAP-D187, DIA Talking Paper for Senator Reid Engagement, January 2009",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): This document is an administrative or programmatic record related to the Advanced Aerospace Weapon System Applications Program (AAWSAP), a Defense Intelligence Agency (DIA)-administered program active from 2008 to 2012. AAWSAP\u2019s official scope of work identified 12 technical research areas relating to potential aerospace threats over a time horizon of more than 40 years. As an administrative record, the file documents how AAWSAP was scoped, organized, tasked, funded, or described at a particular point in time. This document is preparatory material for a scheduled senior leadership meeting involving Senator Harry Reid (D-NV) on 2 January 2009, intended to equip DIA leadership with concise status talking points on the AAWSAP contract in case he raised the subject. The document states that Senators Daniel Inouye (D-HI) and Harry Reid sponsored the July 2008 supplemental appropriations language directing DIA to investigate foreign advanced aerospace threats over a 40-year horizon, and it presents Reid\u2019s interest in aerospace technologies as part of the background for the engagement. It further notes that Bigelow Aerospace Advanced Space Studies had been the only respondent to the August 2008 request for proposals, that its proposal was judged responsive, and that the contract had been signed on 22 September 2008. The document notes that DIA assessed the program to have produced reports of limited value, along with a recommendation that AAWSAP be transitioned to another agency.",
+      "fingerprint": "90a35fb843d4",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (blocked http 403)"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D188",
+      "title": "DOW-UAP-D188, Review of AAWSAP Contract Deliverables October 2009",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D188: per the supplied text, 1 UNCLASSIFIED INFO MEMO U-429-09/DWO 30 October 2009 FOR: DIRECTOR, DEFENSE INTELLIGENCE AGENCY FROM: 1843(a)(3) _for Analysis, Defense Intelligence Agency SUB",
+      "fingerprint": "4755495f178d",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "1 UNCLASSIFIED INFO MEMO U-429-09/DWO 30 October 2009 FOR: DIRECTOR, DEFENSE INTELLIGENCE AGENCY FROM: 1843(a)(3) _for Analysis, Defense Intelligence Agency SUB",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D189",
+      "title": "DOW-UAP-D189, Air Intelligence Information Report, Virginia, 1957",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): This document is an Air Intelligence Information Report (AIIR), a standardized U.S. Air Force reporting form used to record raw information of potential intelligence value for later analysis. The form served as a primary vehicle for U.S. Air Force field intelligence collection throughout the early Cold War, until defense-wide reporting standards were established in the early 1960s. This AIIR records an October 13, 1957, incident approximately one half-mile south of Great Falls, Viginia, near the Potomac River. At approximately 2105Z (5:05 p.m. local time), two civilians reported observing an unidentified flying object (UFO) while attempting to locate Sputnik, a Soviet satellite. The report describes the object as a single, black, round \u201cdot\u201d with an approximate apparent size comparable to the head of a pin. The report characterizes the object as moving along a true course of 007 degrees directly overhead, as measured with a compass. It also indicates that the object remained in view for approximately 5-6 seconds before being obscured by trees. All descriptive and estimative language contained in this report reflects the reporter\u2019s subjective interpretation at the time of the event. Such characterizations should not be interpreted as a conclusive indication of the presence or absence of any intrinsic object features or performance characteristics.",
+      "fingerprint": "0c5ed0ba2b20",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (blocked http 403)"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D190",
+      "title": "DOW-UAP-D190, Air Intelligence Information Report, Massachusetts, 1957",
+      "coverage": "full_text",
+      "summary": "DOW-UAP-D190: per the supplied text, SOURCE.",
+      "fingerprint": "47fba8c16986",
+      "examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "omitted_ranges": "",
+      "claims": [
+        {
+          "statement": "SOURCE.",
+          "type": "administrative",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "text is machine OCR from the archive; the scan is the record"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-D191",
+      "title": "DOW-UAP-D191, Air Intelligence Information Report, Texas, 1957",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): This document is an Air Intelligence Information Report (AIIR), a standardized U.S. Air Force reporting form used to record raw information of potential intelligence value for later analysis. The form served as a primary vehicle for U.S. Air Force field intelligence collection throughout the early Cold War, until defense-wide reporting standards were established in the early 1960s. This AIIR records six observer accounts of incidents reportedly involving unidentified phenomena on November 2 and 3, 1957, in and around the municipalities of Levelland, Smyer, Shallowater, and Sundown, Texas. The report contains descriptions of bright, oval-shaped lights and objects; as well as temporary disruptions to vehicle engines, headlights, radios, and electrical systems. The file summarizes observer interviews and includes sketched depictions of reported objects. It also includes supplementary investigative materials such as a map of the area, weather data, and deconfliction with known aircraft traffic, weather-balloon activity, oil-field gas flaring, and downed power lines. The file also includes comments by the preparing officer, assessing the credibility of the individuals\u2019 reports. He noted inconsistencies among the reports and noted that meteorological explanations may account for a portion of the reported activity. Ultimately, the officer stated that available knowledge within his office and the available evidence were insufficient to resolve the incident. All descriptive and estimative language contained in this report reflects the reporter\u2019s subjective interpretation at the time of the event. Such characterizations should not be interpreted as a conclusive indication of the presence or absence of any intrinsic object features or performance characteristics.",
+      "fingerprint": "52b5aa862c87",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (blocked http 403)"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-PR166",
+      "title": "DOW-UAP-PR166, Unresolved UAP Report, Middle East, 2020",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon (UAP) to the All-domain Anomaly Resolution Office (AARO) consisting of 20 seconds of video footage from an infrared sensor aboard a U.S. Military platform in 2020. Video description: 00:00-00:09: An area of contrast enters the sensor field-of-view from the right edge of the frame, proceeding from right to left. 00:10-00:20: The sensor pans and cycles the level of magnification to track the area of contrast, keeping it generally within the center of the frame. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event\u2019s validity, nature, or significance.",
+      "fingerprint": "7e11b82de06c",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (skipped not allowlisted)"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-PR168",
+      "title": "DOW-UAP-PR168, Unresolved UAP Report, Middle East, 2026",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon (UAP) to the All-domain Anomaly Resolution Office (AARO) consisting of 54 seconds of video footage from an electro-optical and infrared system aboard a U.S. Military platform in 2026. Video description: 00:00-00:15: The sensor pans to track multiple areas of contrast, moving generally from right to left across the frame. 00:16-00:28: The sensor pans and adjusts its level of magnification several times. 00:29-00:54: The sensor zooms in to track two areas of contrast, panning up and to the left of the frame. The sensor intermittently loses contact with the areas of contrast. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event\u2019s validity, nature, or significance.",
+      "fingerprint": "e78836a6760c",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (skipped not allowlisted)"
+      ]
+    },
+    {
+      "release": "08",
+      "document": "DOW-UAP-PR169",
+      "title": "DOW-UAP-PR169, Unresolved UAP Report, Middle East, 2023",
+      "coverage": "catalog_only",
+      "summary": "Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon (UAP) to the All-domain Anomaly Resolution Office (AARO) consisting of 13 seconds of video footage from an electro-optical and infrared system aboard a U.S. Military platform in 2023. Video description: 00:00-00:13: The sensor pans to track an area of contrast, keeping it generally within the center of the frame. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event\u2019s validity, nature, or significance.",
+      "fingerprint": "f1085c2b3e83",
+      "examined_pages": [],
+      "omitted_ranges": "",
+      "claims": [],
+      "passage_pages": [],
+      "flags": [],
+      "limitations": [
+        "document text not examined (skipped not allowlisted)"
+      ]
+    }
+  ],
+  "quality_issues": {
+    "06": [],
+    "07": [],
+    "08": []
+  }
+}

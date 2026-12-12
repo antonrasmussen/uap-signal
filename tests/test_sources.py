@@ -72,6 +72,29 @@ def test_warufo_parses_archive_table(monkeypatch):
     assert len(only_05) == 1
     assert only_05[0].metadata["data_release"] == "05"
 
+
+def test_warufo_absolutizes_relative_document_links(monkeypatch):
+    fake_html = """
+    <html><body><table>
+    <tr><th>#</th><th>Agency</th><th>Title</th><th>Description</th><th>Date</th><th>Location</th><th>Link</th></tr>
+    <tr data-release="09">
+        <td>1</td><td>DoW</td>
+        <td><a href="/document/532">DOW-UAP-PR171, Press Conference Audio</a></td>
+        <td>Audio of a July 1952 press conference</td>
+        <td>7/29/52</td><td>Washington, D.C.</td>
+        <td><a href="/document/532">▶</a></td>
+    </tr>
+    </table></body></html>
+    """
+    from uap_signal.sources import warufo
+
+    monkeypatch.setattr(warufo, "get_text", lambda url: fake_html)
+    releases = warufo.fetch(date(2026, 12, 11), extract_content=False, release_filter="09")
+    assert len(releases) == 1
+    assert releases[0].url == "https://warufo.com/document/532"
+    assert releases[0].metadata["detail_page"] == "https://warufo.com/document/532"
+
+
 def test_fetch_all_rejects_unknown_source():
     with pytest.raises(ValueError, match="Unknown source"):
         fetch_all(date.today(), selected_sources=["missing"])

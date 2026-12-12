@@ -6,10 +6,12 @@ import logging
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from html import escape
 from pathlib import Path
 
 import httpx
 import markdown
+from bs4 import BeautifulSoup, NavigableString
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from uap_signal.config import Settings
@@ -18,11 +20,80 @@ logger = logging.getLogger(__name__)
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
+# Tags python-markdown emits for our report templates; everything else is unwrapped to text.
+_ALLOWED_EMAIL_TAGS = frozenset(
+    {
+        "p",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "ul",
+        "ol",
+        "li",
+        "a",
+        "table",
+        "thead",
+        "tbody",
+        "tr",
+        "th",
+        "td",
+        "code",
+        "pre",
+        "strong",
+        "em",
+        "blockquote",
+        "hr",
+        "br",
+    }
+)
+_ALLOWED_EMAIL_ATTRS = {
+    "a": frozenset({"href", "title"}),
+    "th": frozenset({"align"}),
+    "td": frozenset({"align"}),
+    "code": frozenset({"class"}),
+}
+
+
+def _sanitize_email_html(body_html: str) -> str:
+    """Keep only markdown-produced tags; unwrap the rest. No wrapper div (avoids ``</div>`` breakout)."""
+    soup = BeautifulSoup(body_html, "html.parser")
+    # An explicit <body> in a fragment would otherwise hide siblings outside it.
+    for body in list(soup.find_all("body")):
+        body.unwrap()
+    root = soup
+    for tag in list(root.find_all(True)):
+        name = (tag.name or "").lower()
+        if name not in _ALLOWED_EMAIL_TAGS:
+            tag.unwrap()
+            continue
+        allowed_attrs = _ALLOWED_EMAIL_ATTRS.get(name, frozenset())
+        for attr in list(tag.attrs):
+            key = str(attr).lower()
+            if key not in allowed_attrs or key.startswith("on"):
+                del tag.attrs[attr]
+        if name == "a":
+            href = str(tag.get("href") or "")
+            if not href.startswith(("http://", "https://", "mailto:")):
+                tag.attrs.pop("href", None)
+    # Top-level text must be escaped: str(NavigableString) re-emits decoded markup as live HTML.
+    return "".join(
+        escape(str(child), quote=False)
+        if isinstance(child, NavigableString)
+        else str(child)
+        for child in root.children
+        if getattr(child, "name", None) != "[document]"
+    )
+
 
 def markdown_to_email_html(md_text: str, title: str | None = None) -> str:
-    body_html = markdown.markdown(
-        md_text,
-        extensions=["tables", "fenced_code", "sane_lists"],
+    body_html = _sanitize_email_html(
+        markdown.markdown(
+            md_text,
+            extensions=["tables", "fenced_code", "sane_lists"],
+        )
     )
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),

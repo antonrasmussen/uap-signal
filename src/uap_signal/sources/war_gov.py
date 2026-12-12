@@ -2,38 +2,24 @@
 
 from __future__ import annotations
 
-import tempfile
 from datetime import UTC, date, datetime
 from urllib.parse import urljoin
 
-import pdfplumber
 from bs4 import BeautifulSoup
 
-from uap_signal.http import get_bytes, get_text
+from uap_signal.documents import Acquirer, apply_acquisition
+from uap_signal.http import get_text
 from uap_signal.models import ContentType, Release, SourceTrust
-from uap_signal.security import analyze_pdf_security, is_allowed_source_url
+from uap_signal.security import is_allowed_source_url
 
 BASE_URL = "https://www.war.gov/ufo"
-
-
-def _extract_pdf_text(pdf_bytes: bytes) -> str:
-    with tempfile.NamedTemporaryFile(suffix=".pdf") as temp:
-        temp.write(pdf_bytes)
-        temp.flush()
-        security_report = analyze_pdf_security(temp.name)
-        if not security_report.passed:
-            return ""
-        chunks: list[str] = []
-        with pdfplumber.open(temp.name) as doc:
-            for page in doc.pages[:25]:
-                chunks.append(page.extract_text() or "")
-        return "\n".join(chunks).strip()
 
 
 def fetch(target_date: date, extract_content: bool = True) -> list[Release]:
     html = get_text(BASE_URL)
     soup = BeautifulSoup(html, "html.parser")
     releases: list[Release] = []
+    acquirer = Acquirer(use_mirror=False) if extract_content else None
     for anchor in soup.select("a[href]"):
         href = anchor.get("href", "")
         title = anchor.get_text(strip=True) or "Untitled war.gov item"
@@ -45,24 +31,18 @@ def fetch(target_date: date, extract_content: bool = True) -> list[Release]:
         if not is_allowed_source_url(full_url):
             continue
 
-        raw_text = None
-        if extract_content:
-            try:
-                raw_text = _extract_pdf_text(get_bytes(full_url))
-            except Exception:
-                raw_text = None
-
-        releases.append(
-            Release(
-                url=full_url,
-                title=title,
-                source_name="war_gov",
-                source_trust=SourceTrust.OFFICIAL,
-                content_type=ContentType.PDF,
-                first_seen_date=target_date.isoformat(),
-                published_date=datetime.now(UTC).date().isoformat(),
-                raw_text=raw_text,
-                metadata={"parent_url": BASE_URL},
-            )
+        release = Release(
+            url=full_url,
+            title=title,
+            source_name="war_gov",
+            source_trust=SourceTrust.OFFICIAL,
+            content_type=ContentType.PDF,
+            first_seen_date=target_date.isoformat(),
+            published_date=datetime.now(UTC).date().isoformat(),
+            metadata={"parent_url": BASE_URL},
         )
+        if acquirer is not None:
+            # Records HTTP status, content type, bytes, page coverage; a 403/HTML block page is NOT document text.
+            apply_acquisition(release, acquirer.acquire(release))
+        releases.append(release)
     return releases

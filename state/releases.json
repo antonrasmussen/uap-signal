@@ -5,63 +5,81 @@
       "first_seen_at": "2026-05-08T00:00:00Z",
       "release_date": "2026-05-08",
       "release_id": "01",
-      "report_path": "reports/2026-05-08-pursue-release-01-report.md"
+      "report_path": "reports/2026-05-08-pursue-release-01-report.md",
+      "report_sha256": "c8f0c19350c8fab492552faf1dfab4d22ccadf58f0cf3b6c3b3b29c0fb8a6e13",
+      "run_id": "394b1e22d080"
     },
     "02": {
       "file_count": 64,
       "first_seen_at": "2026-05-22T00:00:00Z",
       "release_date": "2026-05-22",
       "release_id": "02",
-      "report_path": "reports/2026-05-22-pursue-release-02-report.md"
+      "report_path": "reports/2026-05-22-pursue-release-02-report.md",
+      "report_sha256": "88ffdc59838f46d50ed33d2b3860d3b4a1944096acb4ef764603d3b8f342db8d",
+      "run_id": "53a91a1a3412"
     },
     "03": {
       "file_count": 72,
       "first_seen_at": "2026-06-15T00:00:00Z",
       "release_date": "2026-06-12",
       "release_id": "03",
-      "report_path": "reports/2026-06-15-pursue-release-03-report.md"
+      "report_path": "reports/2026-06-15-pursue-release-03-report.md",
+      "report_sha256": "f647b214edc1eade9af53981afe24b69227fe8a308407d14a6ee22d697c8b874",
+      "run_id": "2d34f824c9fe"
     },
     "04": {
       "file_count": 40,
       "first_seen_at": "2026-07-31T00:00:00Z",
       "release_date": "2026-07-10",
       "release_id": "04",
-      "report_path": "reports/2026-07-31-pursue-release-04-report.md"
+      "report_path": "reports/2026-07-31-pursue-release-04-report.md",
+      "report_sha256": "d5bb5e59e4302d9287e8d5b0aa5283171d892f3b3bd0c67c83280cf8a08a4e53",
+      "run_id": "318563a5c936"
     },
     "05": {
       "file_count": 41,
       "first_seen_at": "2026-08-07T00:00:00Z",
       "release_date": "2026-08-07",
       "release_id": "05",
-      "report_path": "reports/2026-08-07-pursue-release-05-report.md"
+      "report_path": "reports/2026-08-07-pursue-release-05-report.md",
+      "report_sha256": "32feaa0e3fb039c1f9a506183b1b2d9fa02c8fb138abcec3b89f1d8257e40a48",
+      "run_id": "c850e2dcb250"
     },
     "06": {
-      "file_count": 72,
+      "file_count": 75,
       "first_seen_at": "2026-09-18T23:11:35Z",
       "release_date": "2026-09-18",
       "release_id": "06",
-      "report_path": "reports/2026-09-18-pursue-release-06-report.md"
+      "report_path": "reports/2026-09-18-pursue-release-06-report.md",
+      "report_sha256": "b614f668c49913fde7b01b138e8eefb6a027ba10c5a2528e022f60e51247feb6",
+      "run_id": "fd5c4ed11e75"
     },
     "07": {
       "file_count": 28,
       "first_seen_at": "2026-10-23T23:11:21Z",
       "release_date": "2026-10-23",
       "release_id": "07",
-      "report_path": "reports/2026-10-23-pursue-release-07-report.md"
+      "report_path": "reports/2026-10-23-pursue-release-07-report.md",
+      "report_sha256": "62f788eede3b50ade6ee011c338179b2b27cebee6ffd20d3b6044666c28d3147",
+      "run_id": "d34cc84b5cc3"
     },
     "08": {
       "file_count": 43,
       "first_seen_at": "2026-11-21T12:12:18Z",
       "release_date": "2026-11-21",
       "release_id": "08",
-      "report_path": "reports/2026-11-21-pursue-release-08-report.md"
+      "report_path": "reports/2026-11-21-pursue-release-08-report.md",
+      "report_sha256": "65c0b948013bce309387d9eb7fa703329dafb28fa0efa31ddcebbed5b86faeae",
+      "run_id": "6bf35e4f3d15"
     },
     "09": {
       "file_count": 81,
       "first_seen_at": "2026-12-11T23:12:29Z",
       "release_date": "2026-12-11",
       "release_id": "09",
-      "report_path": "reports/2026-12-11-pursue-release-09-report.md"
+      "report_path": "reports/2026-12-11-pursue-release-09-report.md",
+      "report_sha256": "d6aa1204ca8990bdbe45fcd2ab8e1426394454dad98a834ded5ee6427f70641a",
+      "run_id": "7f43ca2fa717"
     }
   }
 }

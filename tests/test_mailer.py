@@ -34,6 +34,40 @@ def test_markdown_to_email_html_wraps_body():
     assert "<!DOCTYPE html>" in html
 
 
+def test_markdown_to_email_html_strips_executable_markup():
+    html = markdown_to_email_html(
+        "Excerpt: <script>alert(1)</script> and <img src=x onerror=alert(1)> ok",
+        title="Test",
+    )
+    assert "<script>" not in html.lower()
+    assert "<img" not in html.lower()
+    assert "onerror" not in html.lower()
+    assert "ok" in html
+
+
+def test_markdown_to_email_html_escapes_text_decoded_from_entity_wrapped_markup():
+    from uap_signal.mailer import _sanitize_email_html
+
+    # After unwrap, a text node may contain literal "<img ...>"; serialization must escape it.
+    out = _sanitize_email_html("<div>&lt;img src=x onerror=alert(1)&gt; ok</div>")
+    assert "<img" not in out.lower()
+    assert "&lt;img" in out.lower()
+    assert "ok" in out
+
+
+def test_markdown_to_email_html_keeps_siblings_outside_an_embedded_body():
+    from uap_signal.mailer import _sanitize_email_html
+
+    out = _sanitize_email_html("<p>before</p><body>inside</body><p>after</p>")
+    assert "before" in out and "inside" in out and "after" in out
+
+
+def test_markdown_to_email_html_keeps_body_when_fragment_contains_closing_div():
+    html = markdown_to_email_html("before\n\n</div>\n\nafter the break", title="Test")
+    assert "before" in html
+    assert "after the break" in html
+
+
 def test_send_email_smtp_success(monkeypatch):
     calls = {}
 

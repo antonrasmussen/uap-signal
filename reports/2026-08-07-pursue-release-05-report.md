@@ -1,155 +1,446 @@
 # PURSUE Release 05 — UAP Signal Intelligence Report
 
-**Report date:** August 7, 2026  
+**Report date:** 2026-08-07  
+**Release date (publisher):** 2026-08-07  
 **Prepared by:** uap-signal automated analysis  
-**Subject:** Pentagon PURSUE Release 05 (August 7, 2026) and surrounding news cycle
+**Run ID:** `c850e2dcb250`  
+**Subject:** Pentagon PURSUE Release 05 and surrounding news cycle
 
 ---
 
 ## Executive Summary
 
-On **August 7, 2026**, the Department of War published **PURSUE Release 05** — the fifth batch of declassified UAP materials under the Presidential Unsealing and Reporting System for UAP Encounters. This release adds **41 files**, bringing the cumulative PURSUE archive to **375 files**.
+**Computed from this run's records:** 41 catalog records (41 distinct document identities), published by: DoW (19), FBI (17), CIA (2), DoS (2), Executive Office of the President (1). Coverage: 16 full text, 1 partial text, 24 catalog description only, 0 unavailable.
 
-Release 05 pairs **another tranche of AARO-unresolved military sensor videos** with a heavy **FBI domestic / triangle / 2026 eyewitness** package:
+> **Coverage limit:** 24 of 41 items were not read; their entries below repeat the catalog description only.
 
-| Dimension | Release 01 (May 8) | Release 02 (May 22) | Release 03 (Jun 12) | Release 04 (Jul 10) | Release 05 (Aug 7) |
-|-----------|-------------------|---------------------|---------------------|---------------------|---------------------|
-| **Focus** | Broad historical sweep | Military engagement footage | FBI/domestic eyewitness | AARO unresolved IR + nuclear sites | Unresolved sensor + FBI triangles / 2026 cases |
-| **Standout** | 158–162 files, Apollo | Lake Huron shootdown, transmedium | Mother-orb, Colorado Springs, Hoover | 19 unresolved IR, Pantex, Los Alamos | Gulf of Oman AC-130 cluster, FBI 2026 thermal + FD-302s, Brazil 1963 cables |
-| **Avg novelty (primary)** | ~5.1/10 | High (top 8) | ~5.3/10 | ~5.4/10 | **~6.9/10** |
-| **Agency emphasis** | Multi-agency | DoW / ODNI | **FBI** | DoW (28) + NASA + DOE | **DoW (19)** + **FBI (17)** + CIA/DoS/EOP |
+This PURSUE release compiles 41 documents primarily from the Department of War and the FBI, supplemented by materials from the CIA, Department of State, and the Executive Office of the President. The documents span a broad temporal range, including historical reports from the late 1940s and 1950s, Cold War-era diplomatic cables and intelligence assessments, as well as recent eyewitness interviews and sensor observations from 2021 through 2026. The collection highlights a variety of unidentified aerial phenomena (UAP) incidents, including high-speed objects tracked by radar and pilots in the 1960s near Puerto Rico, alleged crash events in Brazil in 1963, and multiple recent sightings of triangular and orb-shaped objects in the western United States.
 
-**Three findings dominate this release:**
+Key historical documents provide detailed analyses of early UAP reports, such as the 1947 'Ghost Rockets' over Scandinavia and photographic film analyses from the early 1950s. More recent FBI interviews document multiple credible eyewitness accounts of unusual aerial objects exhibiting advanced flight characteristics and thermal signatures. These include silent, fast-moving triangular craft and thermally elevated orbs observed with infrared and night optical devices. The release also includes diplomatic cables that question the veracity of some reported incidents, illustrating the complexity of verifying UAP reports. Overall, the release underscores ongoing government interest and investigation into UAP phenomena across decades, with a notable increase in detailed sensor and eyewitness data in recent years.
 
-1. **Gulf of Oman 2021 unresolved cluster (CENTCOM)** — IIR DOW-UAP-D101 plus six sensor videos (PR117–PR122). CBS coverage highlights an AC-130J gunship multi-UAP encounter; the catalog marks the set as AARO-unresolved.
+**Key findings (model-written overview; each names the documents it rests on):**
 
-2. **FBI 2026 western U.S. package** — Multiple FD-302s (slow-moving objects, thermally elevated aerial object, multiple red lights) plus Special Agent thermal video `FBI-UAP-PR007` and accompanying digital renderings. Highest novelty scores in this run (**8/10** on several FD-302s). Continues the Colorado Springs / western triangle thread from Release 03.
+1. CIA-UAP-D022, CIA-UAP-D023: Detailed radar and pilot observations of a high-speed, delta-shaped object near Puerto Rico in 1964, demonstrating advanced maneuvering and speeds exceeding Mach 3.
+2. FBI-UAP-D024, FBI-UAP-D026, FBI-UAP-D028, FBI-UAP-D030, FBI-UAP-D032, FBI-UAP-D033, FBI-UAP-D037, FBI-UAP-D040: Multiple recent eyewitness interviews and thermal imaging reports from 2023 to 2026 describing silent, triangular-shaped objects and thermally elevated orbs exhibiting unusual flight behaviors in the western United States.
+3. DOW-UAP-D099, DOW-UAP-D098, DOW-UAP-D100: Historical analyses of early UAP phenomena including the 1947 'Ghost Rockets' over Scandinavia and 1950s photographic film analyses, alongside a 1947-48 Project SIGN report categorizing hundreds of U.S. sightings with some unexplained cases.
 
-3. **Cold War diplomacy + early investigations** — First **DoS** PURSUE cables (Brazil, Nov 1963), EOP/NASC Bahia inquiry, CIA Puerto Rico 1965 memo, Walter Elder briefing notes (**8/10**), 1947 ghost-rocket intelligence review, and Project Sign-era Air Materiel Command file.
-
-News today centers on this drop plus a separate **UAP whistleblower reporting path** (July 31 ODNI memo) covered by NewsNation.
+Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
 ---
 
 ## Methodology
 
-| Run | Command / approach | Items analyzed |
-|-----|-------------------|----------------|
-| News/media sweep | `uap-signal check --date 2026-08-07 --source news_rss --max-items 12 --provider openai --model gpt-4.1-mini` | 12 CONTEXT items |
-| Primary documents | warufo `data-release="05"` filter + LLM analysis (archive catalog text; war.gov media URLs returned HTTP 403 to the scraper) | **41/41** Release 05 items |
-| Last prior run | July 31, 2026 (Release 04 report) | — |
+| Run | Approach | Result |
+|-----|----------|--------|
+| Primary items | warufo `data-release="05"` catalog; source text retrieved per item (original file, then archive OCR of the same file, then catalog description) | 41 items: 16 full text / 1 partial text / 24 catalog only / 0 unavailable |
+| News/media sweep | `news_rss` (Google News RSS) | 0 items analyzed |
 
-Classification: rule-based (`classifier.py`) + LLM summarization/novelty (`analyzer.py`). Scores ≥6 flagged as high-signal. Primary analysis used catalog descriptions because direct PDF fetches from `war.gov/medialink` were blocked (403).
+Classification is rule-based (`classifier.py`); summaries come from the model only where document text was obtained (`analyzer.py`). No score is assigned: coverage, catalog newness, and relevance are reported as separate labels. Prompt version 2026-11-evidence-v2; model settings {'temperature': 0, 'max_output_tokens': 1500}.
 
 ---
 
-## Release 05: Primary Document Analysis
+## Release 05: Primary Item Review (17 of 41 with document text)
 
-**Composition (per warufo):** 19 DoW, 17 FBI, 2 CIA, 2 DoS, 1 Executive Office of the President — by type: **22 PDFs**, **16 videos**, **3 images**. Avg novelty **6.85/10** (range 5–8).
+**Composition (publisher catalog):** DoW (19), FBI (17), CIA (2), DoS (2), Executive Office of the President (1) — by type: pdf (22), html (16), image (3).
 
-### Top signal (novelty 8/10)
+### Items with document text examined (17)
+
+#### CIA-UAP-D022 — Unidentified Flying Object Reported near Puerto Rico, 1965
+- **Document ID:** CIA-UAP-D022 | **Published by (catalog bucket):** Central Intelligence Agency | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 2/1/65 | **Place (catalog):** Caribbean Sea | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 6 page(s) with text supplied to the analysis (1-6)
+- **Summary:** The CIA memoranda from early 1965 discuss an incident involving an unidentified flying object near Puerto Rico in November 1964. A U.S. Navy pilot reported seeing a delta-shaped object estimated to be the size of a jet fighter and traveling at speeds exceeding Mach 3, while radar data from the USS Gyatt recorded tracks consistent with high-speed objects. The Assistant Director for Scientific Intelligence concluded that the object was likely a delta-wing fighter with performance superior to the F-104 at high altitude, and noted the possibility of missile test flights or reconnaissance activity in the area during that period. The Assistant Director for Special Activities requested a scientific evaluation of radar photography to extract further information about the high-speed, high-altitude object.
+- **Relevance to the research question:** This document contains official CIA analysis and correspondence regarding a high-speed aerial object observed near Puerto Rico, including pilot reports and radar data, relevant to UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] A U.S. Navy E-2C pilot reported distinguishing the object as delta-shaped, about the size of a jet fighter, with estimated speed in excess of Mach 3. (PDF p.3)
+  - [recorded account] The USS Gyatt reported a radar track in excess of 3800 knots, with radar photography showing a good track exceeding 300 units (presumably knots) for the object. (PDF p.3)
+  - [finding] The AN/SPS-49 radar aboard the Gyatt was undergoing an evaluation test program at the time, which included use of a recording camera. (PDF p.4)
+  - [assessment] It is concluded that the so-called UFO on 19 November was probably a delta-wing fighter with significantly higher climb performance than the F-104 at 50,000 feet altitude. (PDF p.4)
+  - [assessment] Missile test firings were scheduled for the AFWA during this time period, and the area could have been a target for reconnaissance; the USS Gyatt was within MiG-21 range, but there is no evidence to confirm or deny MiG-21 reconnaissance activity in Cuba. (PDF p.4)
+  - [proposal] The Assistant Director for Special Activities requested that the Assistant Director for Scientific Intelligence evaluate the radar photography scientifically to determine if further information could be obtained about the high-speed, high-altitude UFO. (PDF p.6)
+- **Limits:** No technical details of radar analysis results beyond summary conclusions; No direct identification or explanation of the object; No witness statements beyond the pilot's brief description; No information on subsequent investigations or follow-up; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/CIA-UAP-D022_Unidentified-Flying-Object-Reported-near-Puerto-Rico_1965.pdf)
+
 
 #### CIA-UAP-D023 — Briefing Notes for Mr. Walter Elder
-- **Content:** CIA briefing material prepared for Walter N. Elder, Executive Assistant to the DCI (undated in catalog).
-- **Significance:** Senior-leadership briefing product — rare window into how UAP material was packaged for CIA executive attention.
-- [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/CIA-UAP-D023_Briefing-Notes-for-Mr-Walter-Elder.pdf)
+- **Document ID:** CIA-UAP-D023 | **Published by (catalog bucket):** Central Intelligence Agency | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** Undated | **Place (catalog):** Caribbean Sea | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 2 page(s) with text supplied to the analysis (1-2)
+- **Summary:** The briefing notes prepared for Mr. Walter N. Elder describe an incident on November 19, 1964, involving a high-speed, high-altitude object detected by the USS Gyatt's radar and observed by an F-8 Crusader pilot near Puerto Rico. The object was tracked on radar for 21 minutes, exhibited speeds exceeding 3,800 knots, and demonstrated rapid acceleration and maneuvering relative to the fighter aircraft. Additional observations on November 24 involved a similar high-speed target evading another Crusader aircraft. The USS Gyatt's radar data was corroborated by motion picture recordings of the radar scope.
+- **Relevance to the research question:** This document contains detailed radar and pilot observations of a high-speed aerial phenomenon relevant to UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] On 19 November, the U.S.S. Gyatt picked up on its radar a contact tracking in excess of 3,800 knots while working with an F-8 (Crusader) Fighter Aircraft at 35,000 feet; the object slowed and maintained a position about nine miles from the Crusader before accelerating rapidly and pulling away. (PDF p.1)
+  - [recorded account] The Crusader pilot observed the UFO in full moonlight with good weather and visibility, identifying it as a Delta shaped object about the size of a jet fighter. (PDF p.1)
+  - [recorded account] The object appeared on the Gyatt's radar for twenty-one minutes and was confirmed by motion pictures of the radar scope presentation. (PDF p.2)
+  - [recorded account] On 24 November, the Atlantic Fleet Weapons Range held a high-speed, high-altitude target which rapidly pulled away from another Crusader aircraft flying at Mach 0.99 at 45,000 feet. (PDF p.1)
+  - [recorded account] The pilot estimated the object's speed to be in excess of Mach 3. (PDF p.2)
+  - [administrative] The U.S.S. Gyatt is a Navy Surface-to-Air Missile Destroyer equipped with the latest and most accurate radars. (PDF p.2)
+- **Limits:** No information on the object's origin or nature; No technical analysis beyond pilot estimates and radar tracking; No follow-up data or conclusions from ONI or other agencies; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/CIA-UAP-D023_Briefing-Notes-for-Mr-Walter-Elder.pdf)
 
-#### FBI-UAP-D032 / D033 / D037 — 2026 FD-302s (western U.S.)
-| ID | Topic | Link |
-|----|-------|------|
-| FBI-UAP-D032 | FD-302, “Slow-moving Objects,” 2026 | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D032_FD-302_Slow-moving-Objects_2026.pdf) |
-| FBI-UAP-D033 | FD-302, “Thermally Elevated Aerial Object,” 2026 | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D033_FD-302_Thermally-Elevated-Aerial-Object_2026.pdf) |
-| FBI-UAP-D037 | FD-302, “Multiple Red Lights,” 2026 | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D037_FD-302_Multiple-Red-Lights_2026.pdf) |
 
-- **Significance:** Same-year FBI interview records of western U.S. incidents, including thermal/optical characterization — strongest contemporaneous domestic package since Release 03’s Colorado Springs materials.
+#### DOS-UAP-D001 — Diplomatic Cable, Brazil, November 14, 1963
+- **Document ID:** DOS-UAP-D001 | **Published by (catalog bucket):** Department of State | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 11/14/63 | **Place (catalog):** Bahia, Brazil | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 1 page(s) with text supplied to the analysis (1)
+- **Summary:** The diplomatic cable from the U.S. Embassy in Rio de Janeiro dated November 14, 1963, requests confirmation or correction of the Department of State's assessment regarding a local newspaper report about a large metal manned balloon found near Salvador with a dead crewman in a uniform or spacesuit and a crater formed upon impact. The cable states the Embassy's understanding that an object sighted in the area around November 8 was tentatively identified as a weather-type balloon, but no such object was found on the ground. The cable was sent by the Science Attaché, Gordon Simonpietri, and passed through Defense and NASA channels.
+- **Relevance to the research question:** This document contains a diplomatic inquiry and assessment related to a reported anomalous aerial object and associated physical evidence, relevant to historical UAP reporting and investigation.
+- **Attributed claims (page-cited):**
+  - [recorded account] The cable requests confirmation or correction of the Department's unqualified negative on a local newspaper report that a large metal manned balloon had been found near Salvador approximately November 8, with a dead crewman aboard wearing a uniform or spacesuit with strange markings, and a four-meter-deep crater formed upon impact. (PDF p.1)
+  - [assessment] The Embassy understands that an object had been sighted aloft in the vicinity around that date, tentatively identified as a weather-type balloon, but that no such object had been found aground. (PDF p.1)
+  - [administrative] The cable was authored by Science Attaché Gordon Simonpietri and passed through Defense and NASA at 2:20 PM on November 14, 1963. (PDF p.1)
+- **Limits:** No follow-up or resolution to the inquiry is included; No additional eyewitness or technical details beyond the paraphrased newspaper report; No information on the origin or authenticity of the newspaper report; No corroborating evidence or investigation results beyond the tentative weather balloon identification; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOS-UAP-D001_Diplomatic-Cable_Brazil_November-14-1963.pdf)
 
-### High signal (novelty 7/10)
 
-#### Gulf of Oman 2021 — IIR + unresolved videos
-- **DOW-UAP-D101** — Intelligence Information Report on unresolved UAP, Gulf of Oman, Sept 8, 2021. [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOW-UAP-D101_IIR_Unresolved-UAP-Report-Gulf-of-Oman_2021.pdf)
-- Sensor videos (CENTCOM → AARO):
+#### DOS-UAP-D002 — Diplomatic Cable, Brazil, November 20, 1963
+- **Document ID:** DOS-UAP-D002 | **Published by (catalog bucket):** Department of State | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 11/20/63 | **Place (catalog):** Bahia, Brazil | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 2 page(s) with text supplied to the analysis (1-2)
+- **Summary:** This 1963 diplomatic cable from the U.S. Embassy in Rio de Janeiro to the Department of State relays the findings of the American Consul in Salvador, Bahia, regarding a reported UFO sighting near Salvador on November 8, 1963. The Consul, Harold Midkiff, states that the story of a strange object descending in the region of Conde, Bahia, appears to be fabricated in Rio de Janeiro, with no verified sightings or local reports supporting the claim. The cable includes references to local newspaper articles and a categorical denial from the Brazilian Ministry of Aeronautics about any strange object in Conde. The report concludes that the incident was likely a false report or misunderstanding.
+- **Relevance to the research question:** The document contains an official diplomatic assessment and local media review concerning a reported UFO sighting, concluding the report was unsubstantiated and likely fabricated.
+- **Attributed claims (page-cited):**
+  - [recorded account] Story of strange object descending in region of Conde Bahia apparently fabricated in Rio no such objects seen by anyone in the area according to newspaper reporters and others who rushed there before investigation reports were received (PDF p.1)
+  - [recorded account] Secretary Public Security speculated object might be weather balloon but no such sighting verified (PDF p.1)
+  - [recorded account] The Ministry of Aeronautics categorically denies that there was any 'strange object' in Conde (PDF p.1)
+  - [recorded account] The Jornal da Bahia reporter described the episode as producing an astounding by-product: he sent a telegram from the federal telegraphic office in Conde by an old morse code transmitter and received a reply from Salvador five minutes later (PDF p.1)
+- **Limits:** No detailed investigation report text included; No eyewitness testimony beyond secondhand newspaper and official statements; No photographic or physical evidence presented; No follow-up or later analysis included; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOS-UAP-D002_Diplomatic-Cable_Brazil_November-20-1963.pdf)
 
-| ID | DVIDS |
-|----|-------|
-| DOW-UAP-PR117 | [1017793](https://www.dvidshub.net/video/1017793) |
-| DOW-UAP-PR118 | [1017795](https://www.dvidshub.net/video/1017795) |
-| DOW-UAP-PR119 | [1017798](https://www.dvidshub.net/video/1017798) |
-| DOW-UAP-PR120 | [1017800](https://www.dvidshub.net/video/1017800) |
-| DOW-UAP-PR121 | [1017802](https://www.dvidshub.net/video/1017802) |
-| DOW-UAP-PR122 | [1017803](https://www.dvidshub.net/video/1017803) |
 
-#### Pacific Ocean 2019 unresolved videos (Navy UAPTF → AARO)
-| ID | DVIDS |
-|----|-------|
-| DOW-UAP-PR123 | [1017805](https://www.dvidshub.net/video/1017805) |
-| DOW-UAP-PR124 | [1017806](https://www.dvidshub.net/video/1017806) |
-| DOW-UAP-PR125 | [1017788](https://www.dvidshub.net/video/1017788) |
-| DOW-UAP-PR126 | [1017790](https://www.dvidshub.net/video/1017790) |
-| DOW-UAP-PR127 | [1017791](https://www.dvidshub.net/video/1017791) |
+#### DOW-UAP-D098 — Film Analysis of Unidentified Objects, 1953
+- **Document ID:** DOW-UAP-D098 | **Published by (catalog bucket):** Department of War | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 1950, 1952 | **Place (catalog):** Montana, Utah | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 22 page(s) with text supplied to the analysis (1-10, 12-23)
+- **Summary:** The document is a 1953 progress report from the U.S. Naval Photographic Interpretation Center to the Director of Naval Intelligence regarding the analysis of two films depicting unidentified airborne objects taken in Utah (1952) and Montana (1950). The report details the photogrammetric and densitometric methods used to analyze the films, including measurements of luminosity, size, velocity, and acceleration of the objects. The analysts concluded that the objects exhibited characteristics inconsistent with natural phenomena or known man-made objects, noting high velocities and accelerations, consistent shape and color, and group movement patterns. The report recommends further investigation with better resources and mentions a preliminary plan for spectrophotometric analysis of the Utah film.
+- **Relevance to the research question:** This document contains a detailed technical analysis of films showing unidentified airborne objects, including measurements and interpretations relevant to UAP research.
+- **Attributed claims (page-cited):**
+  - [administrative] The film exposed in Utah is in very poor condition; dry, brittle, and with a tendency to break. Duplication and color correction were performed to preserve and better view the film. (PDF p.3, 4)
+  - [assessment] The objects in the films were analyzed for luminosity and size, showing a correlation where increased luminosity corresponded to larger apparent size, suggesting they are light sources rather than reflective surfaces. (PDF p.6)
+  - [finding] Velocity and acceleration computations for the Utah film objects yielded maximum velocities up to 3780 mph and accelerations up to 1479 g, with similar high values found in the Montana film analysis using terrestrial objects as controls. (PDF p.7, 8)
+  - [assessment] The objects appeared oblate or disk-shaped, blue-white in color, with estimated sizes ranging from 16 to 98 feet assuming a distance of five miles from the observer. (PDF p.6)
+  - [assessment] Group and individual movements were observed, with objects moving counter-clockwise along elliptical tracks, sometimes appearing to fuse or separate due to crossing the camera line of sight. (PDF p.6, 7)
+  - [assessment] Experts in astronomy and physics consulted during the study could not explain the objects as natural phenomena or recognize them as man-made under the conditions of the photography. (PDF p.9)
+- **Limits:** No spectrophotometric analysis results included; No corroboration of opinions presented; Film condition and duplication may affect data accuracy; Assumptions about object distance and camera steadiness affect velocity and size estimates; text is machine OCR from the archive; the scan is the record; 1 of 23 pages have no extractable text: 11
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOW-UAP-D098_Film-Analysis-of-Unidentified-Objects_1953.pdf)
 
-#### Middle East unresolved videos (2023 / 2025)
-| ID | Year | DVIDS |
-|----|------|-------|
-| DOW-UAP-PR134 | 2025 | [1017792](https://www.dvidshub.net/video/1017792) |
-| DOW-UAP-PR136 | 2023 | [1017796](https://www.dvidshub.net/video/1017796) |
-| DOW-UAP-PR142 | 2025 | [1017797](https://www.dvidshub.net/video/1017797) |
-| DOW-UAP-PR149 | 2023 | [1017799](https://www.dvidshub.net/video/1017799) |
 
-#### FBI triangle / red-light case files + thermal video
-| ID | Topic | Link |
-|----|-------|------|
-| FBI-UAP-D024 | FD-302, Airborne Lights and Triangle (2002 / interviewed 2023–24) | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D024_FD-302_Airborne-Lights-and-Triangle_2002_2023-2024.pdf) |
-| FBI-UAP-D025 | Digital rendering, Airborne Triangle over Bagram, 2002 | [JPG](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D025_Digital-Rendering_Airborne-Triangle_2002.jpg) |
-| FBI-UAP-D026 / D027 | Dark Translucent Triangle, Colorado Springs 2023 (FD-302 + rendering) | [D026](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D026_FD-302_Dark-Translucent-Triangle_2023.pdf) · [D027](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D027_Digital-Rendering_Dark-Translucent-Triangle_2023.pdf) |
-| FBI-UAP-D028 | FD-302, Dark Triangle with Lights, 2011 | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D028_FD-302_Dark-Triangle-with-Lights_2011.pdf) |
-| FBI-UAP-D030 | FD-302, Large Triangle with Red Lights, Colorado Springs 2023 | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D030_FD-302_Large-Triangle-with-Red-Lights_2023.pdf) |
-| FBI-UAP-D040 | FD-302, Multiple Red Lights, 2026 | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D040_FD-302_Multiple-Red-Lights_2026.pdf) |
-| FBI-UAP-PR007 | Special Agent handheld thermal video, “Slow-moving Objects,” 2026 | [DVIDS](https://www.dvidshub.net/video/1017801) |
+#### DOW-UAP-D099 — Intelligence Review of “Ghost Rocket” Incidents, 1947
+- **Document ID:** DOW-UAP-D099 | **Published by (catalog bucket):** Department of War | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 1/9/47 | **Place (catalog):** Sweden | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 7 page(s) with text supplied to the analysis (1-7)
+- **Summary:** This 1947 U.S. Department of War Intelligence Review assesses reports of 'Ghost Rockets' over Scandinavia starting in May 1946, analyzing observational data, official Swedish investigations, and press coverage. The review notes widely varying descriptions from mostly untrained observers, a few more credible reports such as from a Swedish Air Force pilot, and a shift in the Swedish Defense Staff's public stance from unknown origin to celestial phenomena, possibly to avoid diplomatic conflict with the Soviet Union. The report concludes that only a few incidents likely involved low-flying missiles similar to German V-1 types, while most high-altitude sightings were probably meteors or fireworks.
+- **Relevance to the research question:** The document contains an early official intelligence assessment of multiple reported aerial phenomena over Scandinavia, including analysis of missile-like objects and official responses, relevant to historical UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] Flying missiles were first reported over southern Sweden in late May 1946 by the press, which gave the missiles the name of 'Ghost Rockets.' By July, the number of sightings over Sweden had greatly increased, with reports also from Finland, Denmark, and Norway, mostly from untrained observers with widely varying descriptions. (PDF p.3)
+  - [recorded account] A Swedish Air Force pilot reported on 14 August seeing a dark, cigar-shaped object about 50 feet long flying at 400 mph without visible wings or flame, maintaining constant altitude over terrain, though the report's reliability was questioned due to aerodynamic considerations. (PDF p.4)
+  - [assessment] The Swedish Defense Staff conducted official investigations starting in June 1946, receiving nearly 1,000 reports by July, and privately believed the rockets were Soviet-launched from Peenemünde, but could not produce evidence; no fragments or impact points were found by U.S. military personnel in Sweden. (PDF p.5)
+  - [assessment] The Swedish Defense Staff's public communiqués shifted from indicating unknown origin or non-meteorite status in August to attributing most incidents to celestial origin by October, suggesting a deliberate minimization possibly to avoid diplomatic repercussions with the Soviet Union. (PDF p.5, 6)
+  - [assessment] The report concludes that the Soviets likely tested V-1 type guided missiles capable of horizontal low-altitude flight, with some eyewitnesses noting characteristic sounds or appearances similar to German V-1s, but that only 2 to 10 incidents probably involved such missiles, while high-altitude sightings were likely meteors or fireworks. (PDF p.6)
+  - [assessment] The Swedish Defense Staff may have allowed the press to exaggerate the missile reports without admitting lack of evidence, possibly influenced by domestic defense budget debates. (PDF p.6)
+- **Limits:** No direct physical evidence or fragments described in the document; No detailed technical analysis of missile capabilities beyond general statements; No information on follow-up investigations after October 1946; No assessment of reports outside Scandinavia except brief mention; No identification of the authoring agency beyond Intelligence Division, WDGS; text is machine OCR from the archive; the scan is the record; 1 of 8 pages have no extractable text: 8
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOW-UAP-D099_Intelligence-Review-of-Ghost-Rocket-Incidents_1947.pdf)
 
-#### Historical / diplomatic
-| ID | Topic | Link |
-|----|-------|------|
-| CIA-UAP-D022 | UFO reported near Puerto Rico, 1965 (AD/SA correspondence) | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/CIA-UAP-D022_Unidentified-Flying-Object-Reported-near-Puerto-Rico_1965.pdf) |
-| DOS-UAP-D001 / D002 | Diplomatic cables, Brazil, Nov 14 & 20, 1963 | [D001](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOS-UAP-D001_Diplomatic-Cable_Brazil_November-14-1963.pdf) · [D002](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOS-UAP-D002_Diplomatic-Cable_Brazil_November-20-1963.pdf) |
-| EOP-UAP-D001 | NASC inquiry into Bahia, Brazil incident, Nov 13, 1963 | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/EOP-UAP-D001_NASC-Inquiry-into-Bahia-Brazil-Incident_November-13-1963.pdf) |
-| DOW-UAP-D099 | Intelligence review of “Ghost Rocket” incidents, 1947 | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOW-UAP-D099_Intelligence-Review-of-Ghost-Rocket-Incidents_1947.pdf) |
-| DOW-UAP-D100 | Air Materiel Command / Project Sign materials, 1947–1948 | [PDF](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOW-UAP-D100_Air-Materiel-Command-Report-on-UFOs_1947-1948.pdf) |
 
-### Mid signal (novelty 5–6/10)
+#### DOW-UAP-D100 — Air Materiel Command Report on Unidentified Flying Objects, 1947-1948
+- **Document ID:** DOW-UAP-D100 | **Published by (catalog bucket):** Department of War | **Coverage:** partial text
+- **Catalog date (encounter or document date, unspecified):** 1947-1948 | **Place (catalog):** N/A | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 62 page(s) with text supplied to the analysis (1-3, 5, 7-9, 15, 17-18, 20, 26, 31, 34, 36, 42, 45, 48, 54, 58-59, 71, 74, 80, 85, 92, 98, 102, 109, 112, 117, 121, 126, 132, 137, 143, 148, 154, 157, 162, 165, 170, 176, 181, 186, 192, 195, 200, 204, 208, 213, 216, 219, 222, 224, 228, 230, 238, 240, 243-245); text pages not examined: 4, 6, 10-14, 16, 19, 21-25, 27-30, 32-33, 35, 37-41, 43-44, 46-47, 49-53, 55-57, 60-70, 72-73, 75-79, 81-84, 86-91, 93-97, 99-101, 103-108, 110-111, 113-116, 118-120, 122-125, 127-131, 133-136, 138-142, 144-147, 149-153, 155-156, 158-161, 163-164, 166-169, 171-175, 177-180, 182-185, 187-191, 193-194, 196-199, 201-203, 205-207, 209-212, 214-215, 217-218, 220-221, 223, 225-227, 229, 231-237, 239, 241-242
+- **Summary:** The Air Materiel Command report from 1947-1948, prepared under Project SIGN, analyzes approximately 180 incidents of unidentified flying objects (UFOs) observed in the United States. The report categorizes sightings by shape, notes some identified as balloons or astronomical bodies, and acknowledges a subset of sightings lacking conventional explanations. It discusses the possibility of foreign origin or experimental aircraft, considers but finds no evidence for extraterrestrial origin, and recommends continued investigation and cautious public communication.
+- **Relevance to the research question:** This document contains early official U.S. Air Force assessments and investigations of UFO sightings, including classification, analysis, and hypotheses relevant to anomalous aerial phenomena research.
+- **Attributed claims (page-cited):**
+  - [assessment] The conclusion appears inescapable that some type of flying object has been observed, but identification and origin are not discernible; efforts must be increased to determine whether these objects are of domestic or foreign origin to enable appropriate countermeasures. (PDF p.1, 2, 3)
+  - [finding] The objects described fall into general classification groups: flat discs, torpedo or cigar-shaped aircraft with no wings or fins visible, spherical or balloon-shaped objects, and balls of light with no apparent form attached. (PDF p.7, 8)
+  - [assessment] Some objects have been identified as weather or upper air scientific balloons, and some sightings correspond to astronomical bodies such as the planet Venus; psychological factors including hallucinations, optical illusions, or hoaxes have been considered. (PDF p.7, 8)
+  - [assessment] No physical evidence of the existence of unidentified sightings has been obtained; prominent scientists including Dr. Irving Langmuir have been consulted but have not provided definitive explanations. (PDF p.8)
+  - [assessment] Engineering investigation indicates that disc or wingless aircraft could support themselves in flight aerodynamically, but with current U.S. power plants would have relatively poor climb, altitude, and range characteristics; all information indicates these objects are not of domestic origin. (PDF p.8)
+  - [assessment] The possibility that the reported objects are vehicles from another planet has been considered but tangible evidence to support this is completely lacking; a periodic variation in incident frequency appears to correlate with planetary approaches but may be coincidental. (PDF p.8)
+- **Limits:** No physical evidence or crash material described; No detailed technical data on specific sightings; No conclusions on specific incidents beyond general assessments; Limited information on follow-up investigations or outcomes; Partial text coverage with some pages missing; pages with text not examined by the model: 4, 6, 10-14, 16, 19, 21-25, 27-30, 32-33, 35, 37-41, 43-44, 46-47, 49-53, 55-57, 60-70, 72-73, 75-79, 81-84, 86-91, 93-97, 99-101, 103-108, 110-111, 113-116, 118-120, 122-125, 127-131, 133-136, 138-142, 144-147, 149-153, 155-156, 158-161, 163-164, 166-169, 171-175, 177-180, 182-185, 187-191, 193-194, 196-199, 201-203, 205-207, 209-212, 214-215, 217-218, 220-221, 223, 225-227, 229, 231-237, 239, 241-242; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOW-UAP-D100_Air-Materiel-Command-Report-on-UFOs_1947-1948.pdf)
 
-- **DOW-UAP-D098** — Naval Photographic Interpretation Center film analysis, 1953 (Montana/Utah films, 1950/1952) — novelty 6.
-- **FBI digital renderings** of triangles / red lights (D029, D031, D038–D042) — artistic interpretations paired with the FD-302s above; useful context, lower novelty than the interview records and thermal video.
+
+#### DOW-UAP-D101 — Intelligence Information Report, Unresolved UAP Report, Gulf of Oman, 2021
+- **Document ID:** DOW-UAP-D101 | **Published by (catalog bucket):** Department of War | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 9/8/21 | **Place (catalog):** N/A | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 7 page(s) with text supplied to the analysis (1-7)
+- **Summary:** This Intelligence Information Report (IIR) documents observations made by the aircrew of a U.S. Special Operations Forces AC-130 Gunship during a nighttime live-fire training exercise over the Gulf of Oman on September 8, 2021. The aircrew reported observing approximately 25 instances of unidentified aerial phenomena (UAP) described as cold orbs seen via infrared sensors, with some flying in coordinated formations and others maneuvering aggressively. The report includes details of an initial observation of two stationary cold orbs above the water surface near a dropped flare, which rapidly flew away upon firing of the aircraft's 105mm cannon. The report also notes that the aircraft's digital video recorder failed, resulting in corrupted video data of the UAP observations.
+- **Relevance to the research question:** The document contains detailed sensor and eyewitness observations of multiple UAP instances during a military training exercise, including descriptions of their behavior, formations, and estimated speeds.
+- **Attributed claims (page-cited):**
+  - [recorded account] On 8 September 2021 a USSOF AC-130 Gunship observed approximately 25 instances of UAPs while conducting a live fire exercise in the Gulf of Oman, described as cold orbs flying at lower altitudes between 250 to 1300 MPH in different formations as well as maneuvering aggressively. (PDF p.2, 5)
+  - [recorded account] The Combat Systems Officer observed two approximately four-foot diameter cold orbs between 0 to 20 feet above the surface of the water stationary over a water-activated flare for approximately 15 seconds, which rapidly flew away immediately upon firing the aircraft's 105mm cannon without changing altitude. (PDF p.2, 5)
+  - [recorded account] Two UAPs were observed flying in a loose but coordinated formation increasing and decreasing altitude like a wave while maneuvering around, over, and under each other in a manner similar to how dolphins playfully swim in a pod. (PDF p.2, 5)
+  - [finding] The AC-130 crew attempted to save the entirety of the EO/IR footage of the UAP observations but the aircraft's Digital Video Recorder (DVR) inexplicably failed and the video data became corrupted. (PDF p.2, 5)
+  - [recorded account] The CSO calculated the UAPs' approximate speeds using the aircraft's TACTOOL, clocking their maximum observed maneuvering speed at 1300 MPH and minimum observed speed at 250 MPH, with no means of propulsion observed. (PDF p.2)
+  - [administrative] The report was coordinated with USDAO Muscat and SOCCENT J2X without comment, and Source A is available for recontact about information in this report. (PDF p.5)
+- **Key passages found in the text (page-referenced; the cue describes wording, not truth):**
+  - PDF p.2 [recorded account]: “The AC-130 first observed Unidentified Aerial Phenomenon (UAPs) when the aircraft dropped a water-activated flare to use as a mock target.”
+- **Limits:** No final evaluation or analysis of the UAP observations is provided in the text; Video footage referenced is not included or assessable due to DVR failure; No information on environmental or sensor conditions beyond IR mode is detailed; No corroborating sensor data or external reports are included; The report does not specify the exact altitude of the aircraft during observations; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOW-UAP-D101_IIR_Unresolved-UAP-Report-Gulf-of-Oman_2021.pdf)
+
+
+#### EOP-UAP-D001 — NASC Inquiry into Bahia, Brazil Incident, November 13, 1963
+- **Document ID:** EOP-UAP-D001 | **Published by (catalog bucket):** Executive Office of the President | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 11/13/63 | **Place (catalog):** Bahia, Brazil | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 1 page(s) with text supplied to the analysis (1)
+- **Summary:** The document is a declassified Foreign Broadcast Information Service (FBIS) wire report from a Rio de Janeiro radio broadcast dated November 8, 1963, describing a large metal sphere that allegedly fell in Conde, Bahia, Brazil, creating a four-meter-deep hole. The sphere reportedly had window-shaped openings covered with thick glass and contained a human body dressed in heavy clothing with undecipherable inscriptions. The report notes local intrigue and that authorities were informed. Handwritten annotations indicate that the National Aeronautics and Space Council (NASC) requested the U.S. Department of State to verify the report through the U.S. Embassy in Rio de Janeiro.
+- **Relevance to the research question:** This document contains a contemporaneous foreign broadcast report and subsequent U.S. government inter-agency communication regarding an anomalous aerial object incident in Brazil, relevant to historical UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] A large metal sphere fell in the center of the city, gouging a hole four meters deep, with window-shaped openings covered with thick glass and containing a human body dressed in heavy clothing bearing inscriptions which cannot be deciphered. (PDF p.1)
+  - [recorded account] The population of Conde is intrigued, and the authorities have been informed. (PDF p.1)
+  - [administrative] Handwritten annotations dated November 13, 1963, document a NASC request to a State Department official to query the U.S. Embassy in Rio de Janeiro for local verification of the reporting. (PDF p.1)
+- **Limits:** No follow-up or verification results included; No technical analysis or explanation of the sphere; No information on the origin or nature of the inscriptions; No eyewitness testimony beyond the broadcast report; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/EOP-UAP-D001_NASC-Inquiry-into-Bahia-Brazil-Incident_November-13-1963.pdf)
+
+
+#### FBI-UAP-D024 — FD-302, “Airborne Lights and Triangle,” 2002, 2023-2024
+- **Document ID:** FBI-UAP-D024 | **Published by (catalog bucket):** Federal Bureau of Investigation | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 2002, 2023-2024 | **Place (catalog):** Northeastern U.S.; Afghanistan | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 3 page(s) with text supplied to the analysis (1-3)
+- **Summary:** This FBI FD-302 report documents a March 2024 interview with a former U.S. military pilot who described multiple sightings of unusual lights in the sky starting in October 2023, including a video recording of such lights in February 2024. The pilot also recounted a 2002 incident in Afghanistan involving a large silent equilateral triangle-shaped object moving overhead. The interviewee noted that these lights were observed by many pilots, typically between midnight and 3 AM, and that there was limited open discussion about these events among pilots.
+- **Relevance to the research question:** The document contains firsthand pilot observations and a video recording of aerial lights and a large triangular object, contributing to the body of UAP-related witness accounts and physical evidence.
+- **Attributed claims (page-cited):**
+  - [recorded account] Starting in October 2023, a lot of pilots have been seeing the same event occurring, namely seeing lights in the sky, typically between midnight and 3 AM. (PDF p.1)
+  - [recorded account] The pilot's first observation of the lights occurred in October 2023 while flying from Boston to Dublin, seeing white lights higher than 37,000 feet that brightened and faded over 10 seconds to one minute. (PDF p.1)
+  - [recorded account] The lights ranged from one to four at a time, some stationary and others moving in straight lines with occasional direction changes, not moving in a coordinated fashion. (PDF p.2)
+  - [recorded account] In February 2024, the pilot captured video on a Samsung Galaxy S22 phone showing white lights moving around in straight lines, sometimes ten or more at once, brighter in person than on camera. (PDF p.2)
+  - [recorded account] In June 2002, while deployed in Afghanistan, the pilot and another pilot observed a large silent equilateral triangle-shaped object moving overhead at approximately 150 knots with no visible lights, estimated to be 500 feet in size. (PDF p.3)
+  - [assessment] The pilot stated he never found information that could explain the 2002 Afghanistan sighting and was not aware of anything that would explain what he had seen. (PDF p.3)
+- **Limits:** No technical analysis or corroboration of the video footage; No information on other witnesses beyond the pilot's report; No details on radar or sensor data; No follow-up investigation results included; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D024_FD-302_Airborne-Lights-and-Triangle_2002_2023-2024.pdf)
+
+
+#### FBI-UAP-D026 — FD-302, “Dark Translucent Triangle,” 2023
+- **Document ID:** FBI-UAP-D026 | **Published by (catalog bucket):** Federal Bureau of Investigation | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 2023 | **Place (catalog):** Colorado Springs, Colorado | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 3 page(s) with text supplied to the analysis (1-3)
+- **Summary:** The FBI FD-302 report documents a January 2026 interview with a witness who observed a dark translucent triangular object flying over their residence in Colorado Springs, Colorado, in October 2023. The witness described the object as low in elevation, silent, moving quickly in a straight path, and having a translucent appearance with a band of silverish blue light on its back edge. The witness, familiar with aircraft, noted the object did not resemble any known USAF aircraft or drones and observed the event for approximately four seconds.
+- **Relevance to the research question:** This document contains a detailed eyewitness account of a UAP sighting, including physical description, movement, and environmental context, relevant to UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] On October 2023 at approximately 10:50 PM, the witness and his wife observed an object flying over their house from northeast to southwest at low elevation, estimated around 300 feet and roughly the size of a large SUV. (PDF p.1, 2)
+  - [recorded account] The witness described the object as almost see-through with a haze or distortion around it, resembling looking through mist or underwater ripples, and shaped like a perfect triangle with rounded edges and corners. (PDF p.2)
+  - [recorded account] The object had a band of silverish blue light on its back edge, which the witness hypothesized could be caused by its mode of propulsion. (PDF p.2)
+  - [recorded account] The UAP moved silently in a straight path at a consistent elevation, moving very quickly and covering a large distance in about four seconds, with a sudden banking maneuver on the left side before disappearing from sight. (PDF p.2)
+  - [recorded account] The witness was familiar with all USAF aircraft and drones and stated the observed UAP did not match any known aircraft, noting it lacked wings, fins, or engine housings. (PDF p.3)
+  - [recorded account] Immediately after the sighting, the witness and his wife separated indoors, with the wife recalling seeing a dark seam running around the edge of the UAP. (PDF p.3)
+- **Limits:** identity of the witness; exact date of interview and event (day missing); no photographic or video evidence; no corroborating witness statements beyond the wife; no technical analysis or conclusions; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D026_FD-302_Dark-Translucent-Triangle_2023.pdf)
+
+
+#### FBI-UAP-D028 — FD-302, “Dark Triangle with Lights,” 2011
+- **Document ID:** FBI-UAP-D028 | **Published by (catalog bucket):** Federal Bureau of Investigation | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 2011 | **Place (catalog):** N/A | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 3 page(s) with text supplied to the analysis (1-3)
+- **Summary:** The FBI FD-302 report documents an April 2025 interview with two former U.S. Army service members who described observing a large, black, isosceles or equilateral triangle-shaped object with three white lights at its corners in June or July 2011. The object was low to the ground, emitted a low pulsing humming sound, and moved slowly northward before disappearing behind trees. The witnesses estimated the object's size to be approximately 200 feet long and 100 feet wide and noted a grayish or graphite-colored area in the triangle's center. They also mentioned that neighbors might have witnessed the object and could provide statements to the FBI.
+- **Relevance to the research question:** This document contains a recorded witness account of a triangular aerial object with unusual characteristics, relevant to UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] On an evening in June or July 2011, it was dark outside when [the witness] saw three lights in the sky and a massive black isosceles triangle shaped object flying North with a car-sized white light in each of its three corners. (PDF p.1, 2)
+  - [recorded account] The object was low to the ground, creating a low humming noise that made a pulsing sound, and moved slowly and steadily before flying over the tree line and out of sight after approximately 10-15 seconds. (PDF p.2)
+  - [recorded account] [The witness] estimated the object was about 200 feet long and 100 feet wide, possibly 800 feet above the ground, and noted a grayish or graphite colored area in the middle of the triangle. (PDF p.2)
+  - [recorded account] Neither witness had a clear memory of the thickness or vertical profile of the triangle, and they believed they were initially underneath the object, limiting their view of its side profile. (PDF p.2)
+  - [recorded account] [The witnesses] believed a couple of people in the neighborhood also saw the object and stated they would try to see if those neighbors would be willing to write a statement or speak to the FBI about it. (PDF p.2)
+- **Limits:** No video or photographic evidence was obtained; No detailed description of the object's vertical profile or thickness; No follow-up statements from neighbors included; No conclusions or recommendations provided by the FBI in this document; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D028_FD-302_Dark-Triangle-with-Lights_2011.pdf)
+
+
+#### FBI-UAP-D030 — FD-302, “Large Triangle with Red Lights,” 2023
+- **Document ID:** FBI-UAP-D030 | **Published by (catalog bucket):** Federal Bureau of Investigation | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 2023 | **Place (catalog):** Colorado Springs, Colorado | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 3 page(s) with text supplied to the analysis (1-3)
+- **Summary:** The FBI FD-302 document records an October 2025 interview with a witness who described observing a large, solid black triangular object with red lights at each corner in the sky over Colorado Springs in October 2023. The witness reported the object emerging from a pixelated dark-gray cloud, moving initially at a steady speed comparable to a helicopter before accelerating rapidly and performing unusual banking maneuvers. The witness also noted a mirage-like wave effect around the object and experienced electronic interference during a subsequent phone call.
+- **Relevance to the research question:** This document contains a detailed eyewitness account of a large triangular aerial object exhibiting unusual flight characteristics and associated electronic interference, relevant to UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] The witness observed a solid black triangular object with a red light in each of the three corners emerging from a pixelated dark-gray cloud in the sky over Colorado Springs. (PDF p.2)
+  - [recorded account] The object was estimated to be very large, possibly as large as the parking lot where the witness was standing, and 3-5 stories thick. (PDF p.2)
+  - [recorded account] The object initially moved at a speed comparable to a helicopter at an altitude of 3000-5000 feet, then accelerated almost instantaneously to possibly Mach 1 or 2 and changed direction. (PDF p.2)
+  - [recorded account] The witness noticed waves surrounding and radiating from the object, similar to a mirage effect seen on a hot road. (PDF p.2)
+  - [recorded account] The object performed a banking maneuver opposite to that of a conventional aircraft and then returned to level flight before disappearing from view. (PDF p.2)
+  - [recorded account] The witness experienced electronic interference during a phone call made about 60 seconds after the sighting, with his wife reporting his voice sounded robotic. (PDF p.2)
+- **Limits:** identity of the witness; exact date and time of the sighting; details of the interviewers; any corroborating evidence or additional witness statements; technical analysis or conclusions about the object; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D030_FD-302_Large-Triangle-with-Red-Lights_2023.pdf)
+
+
+#### FBI-UAP-D032 — FD-302, “Slow-moving Objects,” 2026
+- **Document ID:** FBI-UAP-D032 | **Published by (catalog bucket):** Federal Bureau of Investigation | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 2026 | **Place (catalog):** Western United States | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 2 page(s) with text supplied to the analysis (1-2)
+- **Summary:** This FBI FD-302 document records a 2026 interview with a Special Agent who observed two slow-moving black objects in the sky using a thermal optical device in the western United States. The agent described the objects as moving together at the same speed above the mountain line, with an observation duration of approximately 5 to 10 minutes, but was unable to estimate their altitude or speed. The agent took photos and videos of the objects, which were later reviewed by another Special Agent. The document contains no FBI recommendations or conclusions.
+- **Relevance to the research question:** The document contains a firsthand account and photographic evidence related to slow-moving aerial objects observed under conditions relevant to UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] At approximately time 1604 he was alerted to an RE detection at 10K MSL for 5-10s at 90 burst with an unknown bearing. (PDF p.1)
+  - [recorded account] He used a Thermal optical device to look in the direction of 58 degrees and saw a black object in the sky that was not moving fast. (PDF p.1)
+  - [recorded account] He saw a second object to the right of the first and took additional photos/videos; both objects were moving together at the same speed and were black hot. (PDF p.1)
+  - [recorded account] The total observation time was approximately 5 - 10 minutes, and the objects were moving in the direction of SE, approximately 58 degrees to 62 degrees. (PDF p.1)
+  - [recorded account] He was unable to estimate an altitude or speed of the objects, which were above the mountain line. (PDF p.1)
+  - [administrative] The photos taken by the agent were provided to another Special Agent for review. (PDF p.2)
+- **Limits:** no information on the identities or qualifications of other observers; no technical analysis or conclusions about the objects; no details on the RE detection system or its data; no access to the referenced photos or videos; no information on follow-up investigation results; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D032_FD-302_Slow-moving-Objects_2026.pdf)
+
+
+#### FBI-UAP-D033 — FD-302, “Thermally Elevated Aerial Object,” 2026
+- **Document ID:** FBI-UAP-D033 | **Published by (catalog bucket):** Federal Bureau of Investigation | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 2026 | **Place (catalog):** Western United States | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 2 page(s) with text supplied to the analysis (1-2)
+- **Summary:** The FBI FD-302 report records a 2026 interview with a Special Agent who observed a thermally elevated aerial object in the western United States at approximately 9:00 PM. The agent noted the object was flying southbound, appeared hot on thermal imaging, and was about half the size of a U.S. Army Black Hawk helicopter used as a reference. Due to distance and terrain, the agent could not identify specific physical characteristics or propulsion type of the object.
+- **Relevance to the research question:** This document contains a firsthand observational report of an aerial object with thermal characteristics and size comparison relevant to UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] On 2026, at approximately 2100 hours, I, Special Agent, observed a thermally elevated aerial object in the same general western sector and along a similar heading as the object observed the previous night. (PDF p.1)
+  - [recorded account] The object presented as a hot aerial object through thermal observation and appeared to be flying southbound, consistent with the general direction of travel observed during the prior night's sighting. (PDF p.1)
+  - [recorded account] I also recorded video of a U.S. Army Black Hawk helicopter operating in the same general area to establish a visual and thermal reference point for scale, flight characteristics, and comparative size assessment. (PDF p.1)
+  - [recorded account] Based on my observation and comparison to the Black Hawk helicopter, the unidentified aerial object appeared to be approximately half the size of the Black Hawk. (PDF p.1)
+  - [recorded account] I was unable to determine the object's make, model, propulsion type, or whether it was a fixed-wing, rotary-wing, or other unmanned aerial system due to the distance and limited observable detail. (PDF p.2)
+  - [recorded account] The object continued southbound and was eventually lost from observation due to terrain and distance. (PDF p.2)
+- **Limits:** no physical description or detailed imagery of the object; no identification or classification of the object; no information on the object's origin or purpose; limited to a single observation event; no conclusions or recommendations provided; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D033_FD-302_Thermally-Elevated-Aerial-Object_2026.pdf)
+
+
+#### FBI-UAP-D037 — FD-302, “Multiple Red Lights,” 2026
+- **Document ID:** FBI-UAP-D037 | **Published by (catalog bucket):** Federal Bureau of Investigation | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 2026 | **Place (catalog):** Western United States | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 3 page(s) with text supplied to the analysis (1-3)
+- **Summary:** The FBI FD-302 document records a 2026 interview with a U.S. person who described observing multiple unidentified lights over a five-hour period in the western United States. The interviewee detailed three separate incidents involving lights that appeared dash-shaped to the naked eye but orb-like through night optical devices, with some lights moving near ground level and exhibiting unusual behavior. The interviewee also reported a time discrepancy on his mechanical watch coinciding with the sightings. The document includes the interviewee's assessments and observations but contains no FBI conclusions or recommendations.
+- **Relevance to the research question:** This document contains a detailed eyewitness account of multiple unidentified aerial lights with unusual movement and characteristics, relevant to UAP research.
+- **Attributed claims (page-cited):**
+  - [recorded account] Approximately 30 minutes after passing through the area, the interviewee saw two unidentified lights in the sky, described as dash-shaped and dull red to the naked eye, moving along the ridgeline of the mountains to the west. (PDF p.1)
+  - [recorded account] Through night optical devices, the lights appeared orb-like or circular with a characteristic halo, and the interviewee noted possible astigmatism affecting his perception of the shapes. (PDF p.1)
+  - [recorded account] Later, another similar unidentified light appeared directly above their location for approximately 10 minutes before disappearing. (PDF p.2)
+  - [recorded account] Between 10:00pm and 11:00pm, two unidentified lights appeared approximately 600 meters east of their position, with one light moving toward them and stopping about 400 meters away, and the second light appearing about 6 feet off the ground. (PDF p.2)
+  - [recorded account] The interviewee observed a glow emanating from a dry wash about 100 meters behind them, which moved through the wash, though the light source was not directly visible. (PDF p.2)
+  - [recorded account] The interviewee noted a 25-minute discrepancy between the time on his mechanical watch and the time on his phone and vehicle clock during the events, with the watch running fast and no prior history of such error. (PDF p.2)
+- **Limits:** No information on the second individual's account (FBI-UAP-D040); No technical analysis or corroborating sensor data; No conclusions or recommendations from the FBI; No details on exact geographic location; No follow-up on the watch time discrepancy beyond initial observation; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D037_FD-302_Multiple-Red-Lights_2026.pdf)
+
+
+#### FBI-UAP-D040 — FD-302, “Multiple Red Lights,” 2026
+- **Document ID:** FBI-UAP-D040 | **Published by (catalog bucket):** Federal Bureau of Investigation | **Coverage:** full text
+- **Catalog date (encounter or document date, unspecified):** 2026 | **Place (catalog):** Western United States | **Release date:** 2026-08-07
+- **Catalog newness:** first listing among releases recorded in this database.
+- **Source access:** archive mirror ocr; status text extracted; original file: blocked http 403 (HTTP 403)
+- **Pages examined:** 2 page(s) with text supplied to the analysis (1-2)
+- **Summary:** The FBI FD-302 document records a 2026 telephonic interview with a U.S. person who described two incidents involving multiple red lights observed in the western United States. The interviewee detailed seeing a red light moving over a mountain range, followed by multiple lights appearing overhead and moving in formation, as well as two ground-level lights observed later using Night Optical Devices. The witness also noted an anomalous time discrepancy on an analog watch compared to digital devices during the event. The interviewee reported no physiological effects from the incidents.
+- **Relevance to the research question:** This document contains a firsthand witness account of multiple red lights exhibiting unusual movement and formation, relevant to UAP research due to the detailed observational data and associated phenomena such as time discrepancy.
+- **Attributed claims (page-cited):**
+  - [recorded account] At approximately 2200, after they had gone approximately 25 miles, noticed a red light at the crest of the mountain range to their west and pulled over to investigate; the light began to move to the east and was estimated to be traveling between 5000 and 7000 feet above ground level. (PDF p.1)
+  - [recorded account] After approximately 15 minutes, multiple more (approximately 6 to 10) lights appeared directly over their position; these lights appeared to 'sync up' and traveled to the east/southeast, with one light descending rapidly about 1000 feet before disappearing. (PDF p.1)
+  - [recorded account] The lights were described as red and appeared as a single point of light at first, but upon closer observation or squinting, each light appeared to be three separate lights in a triangular or diamond-shaped pattern moving in tandem as if attached to the same object. (PDF p.1)
+  - [recorded account] At approximately 2350, two lights on or close to the ground to their east were observed only using Night Optical Devices; one light moved west toward their position and the other moved north and stopped near the first light, both stopping approximately 200-300 meters away. (PDF p.2)
+  - [recorded account] A rapidly moving streak of light was seen on the periphery of vision, described as analogous to a sparkler or flashlight moved quickly at night, with a visible light tail; the source emitted a bright hue of light that moved north following a defilade until fading out. (PDF p.2)
+  - [recorded account] The interviewee noted that their analog watch was 25 minutes fast compared to digital watches, cell phones, and vehicle clock, and stated that the watch had been accurate throughout the day and that the person wearing it was reliable and careful with gear. (PDF p.2)
+- **Limits:** identity of interviewee and interviewing agent not provided; no information on the second individual's account; no physical evidence or corroborating data included; no conclusions or analysis provided; limited to two pages of interview summary; text is machine OCR from the archive; the scan is the record
+- [Source link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D040_FD-302_Multiple-Red-Lights_2026.pdf)
+
+
+### Catalog description only — document text NOT examined (24)
+
+- **DOW-UAP-PR117** (Department of War; catalog date 9/8/21; N/A): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of 16 seconds of video footage. This footage is a secondary capture, recorded via a cellular device, of an infrared sensor display aboard a U.S. Special Operations Forces AC-130J Gunship. This footage does not represent native primary sensor data, and the secondary recording method introduces limitations in fidelity, resolution, and overall visual quality. Artifacts inherent to filming a screen, such as blurring or flickering, may be present. The footage contained within DOW-UAP-PR117 through DOW-UAP-PR122 was captured contemporaneously. An accompanying Intelligence Information Report, DOW-UAP-D101, describes the phenomena as “cold orbs” approximately four feet in diameter. Video description: 00:00-00:16: An area of contrast remains generally within the center of the sensor field-of-view. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/351))
+- **DOW-UAP-PR118** (Department of War; catalog date 9/8/21; N/A): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of 30 seconds of video footage. This footage is a secondary capture, recorded via a cellular device, of an infrared sensor display aboard a U.S. Special Operations Forces AC-130J Gunship. This footage does not represent native primary sensor data, and the secondary recording method introduces limitations in fidelity, resolution, and overall visual quality. Artifacts inherent to filming a screen, such as blurring or flickering, may be present. The footage contained within DOW-UAP-PR117 through DOW-UAP-PR122 was captured contemporaneously. An accompanying Intelligence Information Report, DOW-UAP-D101, describes the phenomena as “cold orbs” approximately four feet in diameter. Video description: 00:00-00:30: An area of contrast remains generally within the center of the sensor field-of-view, momentarily exiting the bottom of the frame. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/352))
+- **DOW-UAP-PR119** (Department of War; catalog date 9/8/21; N/A): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of two seconds of video footage. This footage is a secondary capture, recorded via a cellular device, of an infrared sensor display aboard a U.S. Special Operations Forces AC-130J Gunship. This footage does not represent native primary sensor data, and the secondary recording method introduces limitations in fidelity, resolution, and overall visual quality. Artifacts inherent to filming a screen, such as blurring or flickering, may be present. The footage contained within DOW-UAP-PR117 through DOW-UAP-PR122 was captured contemporaneously. An accompanying Intelligence Information Report, DOW-UAP-D101, describes the phenomena as “cold orbs” approximately four feet in diameter. Video description: 00:00-00:02: An area of contrast remains generally within the center of the sensor field-of-view. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/353))
+- **DOW-UAP-PR120** (Department of War; catalog date 9/8/21; N/A): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of 13 seconds of video footage. This footage is a secondary capture, recorded via a cellular device, of an infrared sensor display aboard a U.S. Special Operations Forces AC-130J Gunship. This footage does not represent native primary sensor data, and the secondary recording method introduces limitations in fidelity, resolution, and overall visual quality. Artifacts inherent to filming a screen, such as blurring or flickering, may be present. The footage contained within DOW-UAP-PR117 through DOW-UAP-PR122 was captured contemporaneously. An accompanying Intelligence Information Report, DOW-UAP-D101, describes the phenomena as “cold orbs” approximately four feet in diameter. Video description: 00:00-00:08: An area of contrast remains generally within the center of the sensor field-of-view. Visual elements of the sensor display enter and exit the frame throughout the duration of the video. 00:08-00:13: The sensor changes modalities twice and the area of contrast loses distinctiveness against the background. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/354))
+- **DOW-UAP-PR121** (Department of War; catalog date 9/8/21; N/A): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of 34 seconds of video footage. This footage is a secondary capture, recorded via a cellular device, of an infrared sensor display aboard a U.S. Special Operations Forces AC-130J Gunship. This footage does not represent native primary sensor data, and the secondary recording method introduces limitations in fidelity, resolution, and overall visual quality. Artifacts inherent to filming a screen, such as blurring or flickering, may be present. The footage contained within DOW-UAP-PR117 through DOW-UAP-PR122 was captured contemporaneously. An accompanying Intelligence Information Report, DOW-UAP-D101, describes the phenomena as “cold orbs” approximately four feet in diameter. Video description: 00:00-00:12: An area of contrast remains generally within the center of the sensor field-of-view. Visual elements of the sensor display enter and exit the frame throughout the duration of the video. 00:13-00:18: A relatively larger area of contrast transits from the bottom of the frame to the top of the sensor’s field-of-view, then re-enters from the top left to the bottom left of the frame. The relatively smaller area of contrast exits the bottom of the frame, and re-enters from the upper-right quarter of the frame. 00:19-00:34: The sensor adjusts, and an area of contrast enters the sensor field-of-view from the top of the frame, and remains generally within the center of the frame. AARO Comment: This video footage significantly overlaps in content with DOW-UAP-PR122. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/355))
+- **DOW-UAP-PR122** (Department of War; catalog date 9/8/21; N/A): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of 26 seconds of video footage. This footage is a secondary capture, recorded via a cellular device, of an infrared sensor display aboard a U.S. Special Operations Forces AC-130J Gunship. This footage does not represent native primary sensor data, and the secondary recording method introduces limitations in fidelity, resolution, and overall visual quality. Artifacts inherent to filming a screen, such as blurring or flickering, may be present. The footage contained within DOW-UAP-PR117 through DOW-UAP-PR122 was captured contemporaneously. An accompanying Intelligence Information Report, DOW-UAP-D101, describes the phenomena as “cold orbs” approximately four feet in diameter. Video description: 00:00-00:05: An area of contrast remains generally within the center of the sensor field-of-view. Visual elements of the sensor display enter and exit the frame throughout the duration of the video. 00:06-00:07: A relatively larger area of contrast transits from the bottom of the frame to the top of the sensor’s field-of-view, then re-enters from the top left to the bottom left of the frame. The relatively smaller area of contrast exits the bottom of the frame, and re-enters from the upper-right quarter of the frame. 00:08-00:26: The sensor adjusts, and an area of contrast enters the sensor field-of-view from the top of the frame, and remains generally within the center of the frame. AARO Comment: This video footage significantly overlaps in content with DOW-UAP-PR121. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/356))
+- **DOW-UAP-PR123** (Department of War; catalog date 2019; Pacific Ocean): Catalog description only (document text not examined): The United States Navy Unidentified Anomalous Phenomena Task Force (UAPTF) transferred this media to the All-domain Anomaly Resolution Office (AARO) in 2022. The video contains 1 minute and 4 seconds of footage. This footage is a secondary capture, recorded via a hand-held recording device, of an infrared sensor display aboard a U.S. military platform. This footage does not represent native primary sensor data, and the secondary recording method introduces limitations in fidelity, resolution, and overall visual quality. Artifacts inherent to filming a screen, such as blurring or flickering, may be present. The footage contained within DOW-UAP-PR123 through DOW-UAP-PR127 was captured contemporaneously. This media was digitally altered before being reported to AARO, and is presented as it was received. Video description: 00:00-00:03: An area of contrast is visible near the center of the frame. 00:04-00:07: The area of contrast loses distinctiveness against the background. 00:08-00:25: An area of contrast becomes visible near the center of the frame. The sensor pans and zooms in to focus on the area of contrast, keeping it generally within the center of the frame. 00:25-01:04: The area of contrast remains generally centered within the sensor field-of-view. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/357))
+- **DOW-UAP-PR124** (Department of War; catalog date 2019; Pacific Ocean): Catalog description only (document text not examined): The United States Navy Unidentified Anomalous Phenomena Task Force (UAPTF) transferred this media to the All-domain Anomaly Resolution Office (AARO) in 2022. The video contains 53 seconds of footage. This footage is a secondary capture, recorded via a hand-held recording device, of an infrared sensor display aboard a U.S. military platform. This footage does not represent native primary sensor data, and the secondary recording method introduces limitations in fidelity, resolution, and overall visual quality. Artifacts inherent to filming a screen, such as blurring or flickering, may be present. The footage contained within DOW-UAP-PR123 through DOW-UAP-PR127 was captured contemporaneously. This media was digitally altered before being reported to AARO, and is presented as it was received. Video description: 00:00-00:01: An area of contrast remains generally centered within the sensor field-of-view. 00:02-00:29: The sensor zooms in on the area of contrast. 00:30-00:53: The area of contrast loses distinctiveness against the background. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/358))
+- **DOW-UAP-PR125** (Department of War; catalog date 2019; Pacific Ocean): Catalog description only (document text not examined): The United States Navy Unidentified Anomalous Phenomena Task Force (UAPTF) transferred this media to the All-domain Anomaly Resolution Office (AARO) in 2022. The video contains 28 seconds of footage. This footage is a secondary capture, recorded via a hand-held recording device, of an infrared sensor display aboard a U.S. military platform. This footage does not represent native primary sensor data, and the secondary recording method introduces limitations in fidelity, resolution, and overall visual quality. Artifacts inherent to filming a screen, such as blurring or flickering, may be present. The footage contained within DOW-UAP-PR123 through DOW-UAP-PR127 was captured contemporaneously. This media was digitally altered before being reported to AARO, and is presented as it was received. Video description: 00:00-00:05: An area of contrast remains generally centered within the sensor field-of-view. 00:06-00:09: The area of contrast tracks left within the sensor field-of-view. 00:10-00:15: The area of contrast loses distinctiveness against the background. 00:16-00:22: An area of contrast appears in the sensor field-of-view. The sensor pans to track it, keeping it generally within the center of the frame. 00:23-00:28: The area of contrast remains generally centered within the sensor field-of-view. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/359))
+- **DOW-UAP-PR126** (Department of War; catalog date 2019; Pacific Ocean): Catalog description only (document text not examined): The United States Navy Unidentified Anomalous Phenomena Task Force (UAPTF) transferred this media to the All-domain Anomaly Resolution Office (AARO) in 2022. The video contains 2 minutes and 32 seconds of footage captured via hand-held recording device by a U.S. military service member in 2019. Low-light conditions at the time of capture influence the overall visual quality of the footage. The footage contained within DOW-UAP-PR123 through DOW-UAP-PR127 was captured contemporaneously. This media was digitally altered before being reported to AARO, and is presented as it was received. Video description: 00:00-00:08: The camera pans against the background, bringing two apparent light sources into frame from the top left corner. The recording device focuses on the light sources, keeping them generally within the center of the frame. 00:09-00:53: The camera pans against the background. As the camera pans, it repeatedly brings several apparent light sources into and out of the frame. 00:54-01:23: The sensor zooms in on the light source in the lower left quarter of the frame, focusing to bring it into the center of the field-of-view. 01:24-02:32: The sensor zooms out and continues to pan to track apparent light sources. As the camera pans, it repeatedly brings several apparent light sources into and out of the frame. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/360))
+- **DOW-UAP-PR127** (Department of War; catalog date 2019; Pacific Ocean): Catalog description only (document text not examined): The United States Navy Unidentified Anomalous Phenomena Task Force (UAPTF) transferred this media to the All-domain Anomaly Resolution Office (AARO) in 2022. The video contains 2 minutes and 29 seconds of footage captured via a hand-held recording device by a U.S. military service member in 2019. Low-light conditions at the time of capture influence the overall visual quality of the footage. The footage contained within DOW-UAP-PR123 through DOW-UAP-PR127 was captured contemporaneously. This media was digitally altered before being reported to AARO, and is presented as it was received. Video description: 00:00-00:17: The camera pans to track an apparent light source. 00:18-00:26: No content. 00:27-00:43: The camera pans to track an apparent light source. 00:44-00:47: No content. 00:47-00:49: The camera pans to track an apparent light source. 00:50-00:52: No content. 00:53-00:57: The camera pans to track an apparent light source. 00:57-01:02: No content. 01:02-02:28: The camera pans to track an apparent light source. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/361))
+- **DOW-UAP-PR134** (Department of War; catalog date 2025; Middle East): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of 1 minute and 39 seconds of video footage from an electro-optical and infrared sensor aboard a U.S. military platform in 2025. Video description: 00:00-01:39: The sensor pans to track an area of contrast from left to right across the background, keeping it generally centered within the frame. The sensor adjusts collection mode and level of magnification several times. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/362))
+- **DOW-UAP-PR136** (Department of War; catalog date 2023; Middle East): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of 30 seconds of video footage from an infrared sensor aboard a U.S. military platform in 2023. Video description: 00:00-00:08: The sensor pans to track an area of contrast, keeping it generally centered within the frame. The sensor is partially occluded by a component of the platform passing in front of it, obscuring the background. 00:09-00:33: The sensor zooms in on the area of contrast. A reticle briefly surrounds the area of contrast. The sensor is occluded by a component of the platform, obscuring the display. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/363))
+- **DOW-UAP-PR142** (Department of War; catalog date 2025; Middle East): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of 14 seconds of video footage from an infrared sensor aboard a U.S. military platform in 2025. Video description: 00:00-00:04: No content. 00:05-00:08: An area of contrast enters the sensor field-of-view from the left edge, transits from left to right, and exits the right edge of the frame. 00:09-00:14: No content. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/364))
+- **DOW-UAP-PR149** (Department of War; catalog date 2023; Middle East): Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon to the All-domain Anomaly Resolution Office (AARO) consisting of 51 seconds of video footage from an infrared sensor aboard a U.S. military platform in 2023. Video description: 00:00-00:04: An area of contrast transits the frame from the bottom right edge to the lower left edge of the sensor field-of-view. 00:05-00:51: The sensor pans to track the area of contrast, keeping it generally within the center of the frame. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event’s validity, nature, or significance. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/365))
+- **FBI-UAP-D025** (Federal Bureau of Investigation; catalog date 2002; Afghanistan): Catalog description only (document text not examined): This image is an artistic interpretation of a reported incident above Bagram Air Force Base, Afghanistan, potentially involving unidentified anomalous phenomena (UAP) in June 2002. This image is based upon a first-hand description provided by a former military service member, as described in FBI-UAP-D024. The Federal Bureau of Investigation prepared this digital rendering as a visual aid in 2026 in support of the PURSUE initiative. _[catalog full description; status catalog only]_ ([link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D025_Digital-Rendering_Airborne-Triangle_2002.jpg))
+- **FBI-UAP-D027** (Federal Bureau of Investigation; catalog date 2023; Colorado Springs, Colorado): Catalog description only (document text not examined): This image is an artistic interpretation of a reported incident near Colorado Springs, Colorado, potentially involving unidentified anomalous phenomena (UAP) in October 2023. This image is based upon a first-hand description provided by a former Department of War employee, as described in FBI-UAP-D026. The Federal Bureau of Investigation prepared this digital rendering in 2026 as a visual aid in support of the PURSUE initiative. _[catalog full description; status blocked http 403; original file: blocked http 403 (HTTP 403)]_ ([link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D027_Digital-Rendering_Dark-Translucent-Triangle_2023.pdf))
+- **FBI-UAP-D029** (Federal Bureau of Investigation; catalog date 2011; N/A): Catalog description only (document text not examined): This image is an artistic interpretation of a reported incident potentially involving unidentified anomalous phenomena (UAP) in June or July of 2011. This image is based upon a first-hand description provided by two former U.S. military service members, as described in FBI-UAP-D028. The Federal Bureau of Investigation prepared this digital rendering in 2026 as a visual aid in support of the PURSUE initiative. _[catalog full description; status catalog only]_ ([link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D029_Digital-Rendering_Dark-Triangle-with-Lights_2011.jpg))
+- **FBI-UAP-D031** (Federal Bureau of Investigation; catalog date 2023; Colorado Springs, Colorado): Catalog description only (document text not examined): This image is an artistic interpretation of a reported incident potentially involving unidentified anomalous phenomena (UAP) near Colorado Springs, Colorado in 2023. This image is based upon a first-hand description provided by a U.S. Person, as described in FBI-UAP-D030. The Federal Bureau of Investigation prepared this digital rendering in 2026 as a visual aid in support of the PURSUE initiative. _[catalog full description; status catalog only]_ ([link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D031_Digital-Rendering_Large-Triangle-with-Red-Lights_2023.jpg))
+- **FBI-UAP-D038** (Federal Bureau of Investigation; catalog date 2026; Western United States): Catalog description only (document text not examined): This image is an artistic interpretation of a reported incident potentially involving unidentified anomalous phenomena (UAP) in the western United States in 2026. This image is based upon a first-hand description provided by two U.S. persons, as described in FBI-UAP-D037. The Federal Bureau of Investigation prepared this digital rendering in 2026 as a visual aid in support of the PURSUE initiative. _[catalog full description; status blocked http 403; original file: blocked http 403 (HTTP 403)]_ ([link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D038_Digital-Rendering-1_Multiple-Red-Lights_2026.pdf))
+- **FBI-UAP-D039** (Federal Bureau of Investigation; catalog date 2026; Western United States): Catalog description only (document text not examined): This image is an artistic interpretation of a reported incident potentially involving unidentified anomalous phenomena (UAP) in the western United States in 2026. This image is based upon a first-hand description provided by two U.S. persons, as described in FBI-UAP-D037. The Federal Bureau of Investigation prepared this digital rendering in 2026 as a visual aid in support of the PURSUE initiative. _[catalog full description; status blocked http 403; original file: blocked http 403 (HTTP 403)]_ ([link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D039_Digital-Rendering-2_Multiple-Red-Lights_2026.pdf))
+- **FBI-UAP-D041** (Federal Bureau of Investigation; catalog date 2026; Western United States): Catalog description only (document text not examined): This image is an artistic interpretation of a reported incident potentially involving unidentified anomalous phenomena (UAP) in the western United States in 2026. This image is based upon a first-hand description provided by two U.S. persons, as described in FBI-UAP-D040. The Federal Bureau of Investigation (FBI) prepared this digital rendering in 2026 as a visual aid in support of the PURSUE initiative. _[catalog full description; status blocked http 403; original file: blocked http 403 (HTTP 403)]_ ([link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D041_Digital-Rendering-1_Multiple-Red-Lights_2026.pdf))
+- **FBI-UAP-D042** (Federal Bureau of Investigation; catalog date 2026; Western United States): Catalog description only (document text not examined): This image is an artistic interpretation of a reported incident potentially involving unidentified anomalous phenomena (UAP) in the western United States in 2026. This image is based upon a first-hand description provided by two U.S. persons, as described in FBI-UAP-D040. The Federal Bureau of Investigation prepared this digital rendering in 2026 as a visual aid in support of the PURSUE initiative. _[catalog full description; status blocked http 403; original file: blocked http 403 (HTTP 403)]_ ([link](https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/FBI-UAP-D042_Digital-Rendering-2_Multiple-Red-Lights_2026.pdf))
+- **FBI-UAP-PR007** (Federal Bureau of Investigation; catalog date 2026; Western United States): Catalog description only (document text not examined): A U.S. Government Special Agent captured this video footage via hand-held optical thermal imaging device during a 2026 incident in the western United States, as described in FBI-UAP-D032. The footage features two, slow-moving “black-hot” areas of contrast, visible in infrared imaging. _[catalog full description; status catalog only]_ ([link](https://warufo.com/document/375))
 
 ---
 
-## News Cycle (since July 31)
+## Quality Checks
 
-12 RSS items analyzed on Aug 7; all classified **CONTEXT**. Themes:
+0 error(s), 17 warning(s) from cross-document checks on this run:
 
-- **Release 05 coverage** — CBS (“Did you see that?”, 41 files; novelty 7) highlights Gulf of Oman / Afghanistan triangle; Gadget Review and others amplify the drop.
-- **Whistleblower channel** — NewsNation (novelty 7): July 31 principal deputy DNI memo outlining how UAP whistleblowers can report to AARO / Presidential UAP Task Force without breaching NDAs.
-- **Rehashes** — May 8 Release 01 retrospectives (LawStreet novelty 8 on framing; NBC/DoW historic releases), Virginia Beach AARO annual stats (WAVY), Greece IR clip PR34 (DVIDS).
-- **Advisory council / prosaic takes** — DefenseScoop / NY Post on Avi Loeb council; Loeb Medium piece arguing DOW-UAP-PR043 is likely a missile (novelty 4).
+- **WARNING** `summary_names_other_document` — FBI-UAP-D025: summary names FBI-UAP-D024 but not this document.
+- **WARNING** `summary_names_other_document` — FBI-UAP-D027: summary names FBI-UAP-D026 but not this document.
+- **WARNING** `summary_names_other_document` — FBI-UAP-D029: summary names FBI-UAP-D028 but not this document.
+- **WARNING** `summary_names_other_document` — FBI-UAP-D031: summary names FBI-UAP-D030 but not this document.
+- **WARNING** `summary_names_other_document` — FBI-UAP-D038: summary names FBI-UAP-D037 but not this document.
+- **WARNING** `summary_names_other_document` — FBI-UAP-D039: summary names FBI-UAP-D037 but not this document.
+- **WARNING** `summary_names_other_document` — FBI-UAP-D041: summary names FBI-UAP-D040 but not this document.
+- **WARNING** `summary_names_other_document` — FBI-UAP-D042: summary names FBI-UAP-D040 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR118: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR119: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR120: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR121: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR124: summary names DOW-UAP-PR123, DOW-UAP-PR127 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR125: summary names DOW-UAP-PR123, DOW-UAP-PR127 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR126: summary names DOW-UAP-PR123, DOW-UAP-PR127 but not this document.
+- **WARNING** `summary_names_other_document` — FBI-UAP-PR007: summary names FBI-UAP-D032 but not this document.
+- **WARNING** `identical_catalog_summary_across_documents` — 3 catalog-only or unavailable items share one summary from similar catalog text: FBI-UAP-D038, FBI-UAP-D039, FBI-UAP-D042
+
+---
+
+## News Cycle
+
+No news items were analyzed for this cycle.
 
 ---
 
 ## Cross-Release Comparison
 
-| Release | Date | Files added | Cumulative | Character |
-|---------|------|-------------|------------|-----------|
-| 01 | May 8, 2026 | ~158 | ~158 | Broad multi-agency opener |
-| 02 | May 22, 2026 | ~64 | ~222 | Engagement / transmedium / intel testimony |
-| 03 | June 12, 2026 | ~72 | ~294 | FBI domestic + CIA Cold War |
-| 04 | July 10, 2026 | 40 | ~334 | Unresolved IR mass + nuclear thread |
-| 05 | **Aug 7, 2026** | **41** | **375** | Unresolved CENTCOM/Pacific/ME videos + FBI 2026 triangles/thermal + DoS Brazil |
+| Release | Date | Files added | Character |
+|---------|------|-------------|-----------|
+| 01 | 2026-05-08 | 158 | Broad multi-agency opener |
+| 02 | 2026-05-22 | 64 | Engagement / transmedium / intel testimony |
+| 03 | 2026-06-12 | 72 | FBI domestic + CIA Cold War |
+| 04 | 2026-07-10 | 40 | Unresolved IR mass + nuclear thread |
+| 05 | 2026-08-07 | 41 | Comprehensive multi-decade UAP dossier with recent detailed eyewitness and sensor data |
 
-Release 05 looks like a **hybrid of Release 03 and 04**: another official-unresolved sensor tranche, plus the strongest same-year **FBI eyewitness + thermal** package yet. First appearance of dedicated **DoS** PURSUE document IDs. No new DOE nuclear-site files in this batch.
+Cumulative archive size after this release: **375** files.
 
 ---
 
 ## Suggested Next Steps
 
-1. Manually open the highest-signal PDFs in a browser (war.gov 403’d the headless fetcher): Elder briefing, D032/D033/D037 FD-302s, D101 IIR, Brazil cables.
-2. Watch PR117–PR122 (Gulf of Oman) against PR123–PR127 (Pacific 2019) and FBI-UAP-PR007 (2026 thermal).
-3. Track whether the July 31 whistleblower memo produces named referrals in later releases.
-4. Re-run `uap-signal check` on the next PURSUE cadence (~2–4 weeks) or when warufo indexes Release 06.
+1. Conduct technical analysis of recent thermal and infrared sensor data to characterize flight dynamics and physical properties of observed UAP.
+2. Cross-reference historical UAP incident reports with modern sightings to identify patterns or recurring phenomena.
+3. Enhance interagency collaboration to standardize data collection and reporting protocols for UAP encounters.
+4. Initiate targeted field investigations in regions with frequent recent sightings to gather additional sensor and eyewitness evidence.
+
+---
+
+_Run `c850e2dcb250` · report date 2026-08-07 · release 05 (2026-08-07)._

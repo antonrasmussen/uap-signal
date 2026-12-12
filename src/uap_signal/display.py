@@ -8,7 +8,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from uap_signal.models import AnalysisResult, Classification, Release
+from uap_signal.models import COVERAGE_LABELS, AnalysisResult, Classification, Release
 
 console = Console()
 
@@ -27,10 +27,10 @@ def print_report(date_label: str, rows: list[tuple[Release, AnalysisResult]]) ->
         for release, analysis in items[:10]:
             body = (
                 f"[bold]{release.title}[/bold]\n"
-                f"Source: {release.source_name} | Credibility: {analysis.source_credibility.value}\n\n"
+                f"Source: {release.source_name} | Credibility: {analysis.source_credibility.value}\n"
+                f"Coverage: {COVERAGE_LABELS[analysis.coverage]}\n\n"
                 f"Summary: {analysis.summary}\n"
-                f"Why it matters: {analysis.why_it_matters or '-'}\n"
-                f"Novelty: {analysis.novelty_score}/10\n"
+                f"Relevance: {analysis.why_it_matters or '-'}\n"
                 f"URL: {release.url}"
             )
             console.print(Panel(body, expand=False))

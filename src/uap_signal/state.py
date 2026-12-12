@@ -15,6 +15,8 @@ class SeenRelease:
     release_date: str | None = None
     report_path: str | None = None
     first_seen_at: str | None = None
+    run_id: str | None = None
+    report_sha256: str | None = None
 
 
 @dataclass
@@ -32,6 +34,8 @@ class ReleaseState:
         release_date: str | None = None,
         report_path: str | None = None,
         first_seen_at: str | None = None,
+        run_id: str | None = None,
+        report_sha256: str | None = None,
     ) -> None:
         existing = self.releases.get(release_id)
         self.releases[release_id] = SeenRelease(
@@ -40,6 +44,8 @@ class ReleaseState:
             release_date=release_date or (existing.release_date if existing else None),
             report_path=report_path or (existing.report_path if existing else None),
             first_seen_at=first_seen_at or (existing.first_seen_at if existing else None),
+            run_id=run_id or (existing.run_id if existing else None),
+            report_sha256=report_sha256 or (existing.report_sha256 if existing else None),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -62,6 +68,8 @@ class ReleaseState:
                 release_date=raw.get("release_date"),
                 report_path=raw.get("report_path"),
                 first_seen_at=raw.get("first_seen_at"),
+                run_id=raw.get("run_id"),
+                report_sha256=raw.get("report_sha256"),
             )
         return state
 
@@ -69,21 +77,31 @@ class ReleaseState:
 @dataclass
 class NewsState:
     urls: set[str] = field(default_factory=set)
+    failed_urls: set[str] = field(default_factory=set)
 
     def has(self, url: str) -> bool:
         return url in self.urls
 
+    def is_failed(self, url: str) -> bool:
+        return url in self.failed_urls and url not in self.urls
+
     def mark_many(self, urls: list[str]) -> None:
         self.urls.update(urls)
+        self.failed_urls.difference_update(urls)
+
+    def mark_failed(self, urls: list[str]) -> None:
+        for url in urls:
+            if url not in self.urls:
+                self.failed_urls.add(url)
 
     def to_dict(self) -> dict[str, Any]:
-        return {"urls": sorted(self.urls)}
+        return {"urls": sorted(self.urls), "failed_urls": sorted(self.failed_urls)}
 
     @classmethod
     def from_dict(cls, payload: dict[str, Any] | None) -> NewsState:
         if not payload:
             return cls()
-        return cls(urls=set(payload.get("urls") or []))
+        return cls(urls=set(payload.get("urls") or []), failed_urls=set(payload.get("failed_urls") or []))
 
 
 def _read_json(path: Path) -> dict[str, Any] | None:
