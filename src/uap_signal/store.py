@@ -13,12 +13,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Iterable
 
-from uap_signal.models import AnalysisResult, Classification, Release, SourceCoverage, SourceTrust
+from uap_signal.models import AnalysisResult, Classification, Release, SourceCoverage, SourceTrust, extract_document_id
 
 _TEXT_COVERAGE = {SourceCoverage.FULL_TEXT.value, SourceCoverage.PARTIAL_TEXT.value}
 
-# Catalog identity stays with the current fetch. Only the document text and its access trail are reused.
-_RESTORED_CATALOG_KEYS = ("catalog_description",)
+
+def _description_is_thin(text: str) -> bool:
+    stripped = text.strip()
+    return not stripped or stripped.endswith(("…", "..."))
 
 
 def _reuse_stored_text(metadata: dict, old_meta: dict) -> dict:
@@ -36,11 +38,21 @@ def _reuse_stored_text(metadata: dict, old_meta: dict) -> dict:
             notes.append(note)
         access["notes"] = notes
         merged["source_access"] = access
-    for key in _RESTORED_CATALOG_KEYS:
-        # The stored description is what the cached analysis was written against.
-        if key in old_meta:
-            merged[key] = old_meta[key]
+    current = str(merged.get("catalog_description") or "")
+    old = str(old_meta.get("catalog_description") or "")
+    # A new full description must stay, so a corrected catalog can invalidate the cached analysis.
+    if old and _description_is_thin(current):
+        merged["catalog_description"] = old_meta["catalog_description"]
     return merged
+
+
+def _same_document(old_meta: dict, old_title: str | None, release: Release) -> bool:
+    """Same URL is not enough: do not attach another document's text to this catalog entry."""
+    old_id = old_meta.get("document_id") or extract_document_id(old_title)
+    new_id = release.document_id
+    if old_id and new_id and str(old_id).upper() != str(new_id).upper():
+        return False
+    return True
 
 _ANALYSIS_EXTRA_COLUMNS = {
     "document_id": "TEXT",
@@ -134,60 +146,69 @@ class Store:
     # -- releases ---------------------------------------------------------------------------------------------
 
     def save_releases(self, releases: Iterable[Release]) -> None:
-        rows = []
-        for r in releases:
-            raw_text, content_hash, metadata = r.raw_text, r.content_hash, dict(r.metadata or {})
-            existing = self._conn.execute(
-                "SELECT raw_text, content_hash, metadata_json FROM releases WHERE url = ?",
-                (r.url,),
-            ).fetchone()
-            if existing:
-                old_meta = json.loads(existing["metadata_json"] or "{}")
-                old_cov = (old_meta.get("source_access") or {}).get("coverage")
-                new_cov = (metadata.get("source_access") or {}).get("coverage")
-                # A catalog-only or failed re-fetch must not wipe stored document text / access trail.
-                if old_cov in _TEXT_COVERAGE and new_cov not in _TEXT_COVERAGE:
-                    raw_text = existing["raw_text"]
-                    content_hash = existing["content_hash"]
-                    metadata = _reuse_stored_text(metadata, old_meta)
-                    # Keep the in-memory Release aligned with what we persist (reports/quality use both).
-                    r.raw_text = raw_text
-                    r.content_hash = content_hash
-                    r.metadata = metadata
-            rows.append(
-                (
-                    r.url,
-                    r.title,
-                    r.source_name,
-                    r.source_trust.value,
-                    r.content_type.value,
-                    r.fetched_at.isoformat(),
-                    r.first_seen_date,
-                    r.published_date,
-                    raw_text,
-                    content_hash,
-                    json.dumps(metadata),
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            rows = []
+            for r in releases:
+                raw_text, content_hash, metadata = r.raw_text, r.content_hash, dict(r.metadata or {})
+                existing = self._conn.execute(
+                    "SELECT title, raw_text, content_hash, metadata_json FROM releases WHERE url = ?",
+                    (r.url,),
+                ).fetchone()
+                if existing:
+                    old_meta = json.loads(existing["metadata_json"] or "{}")
+                    old_cov = (old_meta.get("source_access") or {}).get("coverage")
+                    new_cov = (metadata.get("source_access") or {}).get("coverage")
+                    # A catalog-only or failed re-fetch must not wipe stored document text / access trail.
+                    if (
+                        old_cov in _TEXT_COVERAGE
+                        and new_cov not in _TEXT_COVERAGE
+                        and _same_document(old_meta, existing["title"], r)
+                    ):
+                        raw_text = existing["raw_text"]
+                        content_hash = existing["content_hash"]
+                        metadata = _reuse_stored_text(metadata, old_meta)
+                        # Keep the in-memory Release aligned with what we persist (reports/quality use both).
+                        r.raw_text = raw_text
+                        r.content_hash = content_hash
+                        r.metadata = metadata
+                rows.append(
+                    (
+                        r.url,
+                        r.title,
+                        r.source_name,
+                        r.source_trust.value,
+                        r.content_type.value,
+                        r.fetched_at.isoformat(),
+                        r.first_seen_date,
+                        r.published_date,
+                        raw_text,
+                        content_hash,
+                        json.dumps(metadata),
+                    )
                 )
+            self._conn.executemany(
+                """
+                INSERT INTO releases
+                (url, title, source_name, source_trust, content_type, fetched_at, first_seen_date, published_date, raw_text, content_hash, metadata_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(url) DO UPDATE SET
+                    title=excluded.title,
+                    source_name=excluded.source_name,
+                    source_trust=excluded.source_trust,
+                    content_type=excluded.content_type,
+                    fetched_at=excluded.fetched_at,
+                    published_date=COALESCE(excluded.published_date, releases.published_date),
+                    raw_text=excluded.raw_text,
+                    content_hash=excluded.content_hash,
+                    metadata_json=excluded.metadata_json
+                """,
+                rows,
             )
-        self._conn.executemany(
-            """
-            INSERT INTO releases
-            (url, title, source_name, source_trust, content_type, fetched_at, first_seen_date, published_date, raw_text, content_hash, metadata_json)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(url) DO UPDATE SET
-                title=excluded.title,
-                source_name=excluded.source_name,
-                source_trust=excluded.source_trust,
-                content_type=excluded.content_type,
-                fetched_at=excluded.fetched_at,
-                published_date=COALESCE(excluded.published_date, releases.published_date),
-                raw_text=excluded.raw_text,
-                content_hash=excluded.content_hash,
-                metadata_json=excluded.metadata_json
-            """,
-            rows,
-        )
-        self._conn.commit()
+            self._conn.commit()
+        except Exception:
+            self._conn.rollback()
+            raise
 
     # -- release membership -----------------------------------------------------------------------------------
 
@@ -329,7 +350,7 @@ class Store:
         """If SQLite has stronger document text for this URL than ``release``, copy it onto the object."""
         try:
             row = self._conn.execute(
-                "SELECT raw_text, content_hash, metadata_json FROM releases WHERE url = ?",
+                "SELECT title, raw_text, content_hash, metadata_json FROM releases WHERE url = ?",
                 (release.url,),
             ).fetchone()
         except sqlite3.OperationalError:
@@ -340,6 +361,8 @@ class Store:
         old_cov = (old_meta.get("source_access") or {}).get("coverage")
         new_cov = ((release.metadata or {}).get("source_access") or {}).get("coverage")
         if old_cov not in _TEXT_COVERAGE or new_cov in _TEXT_COVERAGE:
+            return False
+        if not _same_document(old_meta, row["title"], release):
             return False
         release.raw_text = row["raw_text"]
         release.content_hash = row["content_hash"]

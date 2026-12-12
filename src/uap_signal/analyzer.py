@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from uap_signal.config import DEFAULT_MODELS, Settings
 from uap_signal.documents import SourceAccess, derive_access, split_tagged_pages
 from uap_signal.longdoc import PreparedInput, extract_passages, select_pages
-from uap_signal.models import AnalysisResult, Classification, Release, SourceCoverage
+from uap_signal.models import DOCUMENT_ID_RE, AnalysisResult, Classification, Release, SourceCoverage
 from uap_signal.quality import GLOSSARY_PROMPT, expand_agency, scrub_agency_expansions
 from uap_signal.store import Store
 
@@ -356,6 +356,23 @@ def _plan(
     return _Plan(access, coverage, prepared, passages, provider, model, fingerprint, user)
 
 
+def _matching_text_analysis(
+    store: Store,
+    release_url: str,
+    settings: Settings,
+    provider_override: str | None,
+    model_override: str | None,
+) -> AnalysisResult | None:
+    """Stored text analysis for this URL only when it was produced by the model and prompt in use now."""
+    stronger = store.get_text_analysis(release_url)
+    if stronger is None:
+        return None
+    provider, model = _provider_and_model(settings, provider_override, model_override)
+    if stronger.provider != provider or stronger.model_used != model or stronger.prompt_version != PROMPT_VERSION:
+        return None
+    return stronger
+
+
 def cached_analysis(
     release: Release,
     classification: Classification,
@@ -371,7 +388,8 @@ def cached_analysis(
     if hit is not None:
         return hit
     if plan.prepared is None:
-        return store.get_text_analysis(release.url)
+        stronger = _matching_text_analysis(store, release.url, settings, provider_override, model_override)
+        return stronger
     return None
 
 
@@ -409,7 +427,7 @@ def summarize_release(
 
     if prepared is None:
         # Fingerprint miss on a catalog-only pass must not hide a stored document-text analysis for this URL.
-        stronger = store.get_text_analysis(release.url)
+        stronger = _matching_text_analysis(store, release.url, settings, provider_override, model_override)
         if stronger is not None:
             stronger.from_cache = True
             return stronger
@@ -601,7 +619,7 @@ def synthesize_report(
         return []
 
     def _cited_ids(text: str) -> set[str]:
-        return {m.upper() for m in re.findall(r"\b[A-Za-z]{2,5}-UAP-[A-Za-z]{1,2}\d{1,4}\b", text)}
+        return {match.group(1) for match in DOCUMENT_ID_RE.finditer(text.upper())}
 
     known_ids = {i.upper() for i in known_ids if i}
     eligible_ids = {i.upper() for i in eligible_ids if i}

@@ -1,3 +1,5 @@
+import json
+
 from uap_signal.models import AnalysisResult, Classification, ContentType, Release, SourceTrust
 from uap_signal.store import Store
 
@@ -104,3 +106,36 @@ def test_weaker_refetch_replaces_latest_attempts_instead_of_stacking(tmp_path):
         row = store._conn.execute("SELECT metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
     access = json.loads(row["metadata_json"])["source_access"]
     assert access["latest_fetch_attempts"] == []
+
+
+def test_full_catalog_description_is_kept_when_ocr_fails(tmp_path):
+    db_path = tmp_path / "uap.db"
+    url = "https://example.gov/doc.pdf"
+    strong = Release(
+        url=url, title="DOW-UAP-D183 letter", source_name="war_gov", source_trust=SourceTrust.OFFICIAL,
+        content_type=ContentType.PDF, raw_text="[[PDF p.1]]\nbody",
+        metadata={"document_id": "DOW-UAP-D183", "catalog_description": "short old",
+                  "source_access": {"coverage": "full_text", "attempts": []}},
+    )
+    corrected = Release(
+        url=url, title="DOW-UAP-D183 letter", source_name="war_gov", source_trust=SourceTrust.OFFICIAL,
+        content_type=ContentType.PDF, raw_text="catalog",
+        metadata={"document_id": "DOW-UAP-D183", "catalog_description": "A corrected full catalog description of the letter.",
+                  "source_access": {"coverage": "catalog_only", "attempts": [{"kind": "origin_pdf", "outcome": "http_403"}]}},
+    )
+    other = Release(
+        url=url, title="CIA-UAP-002 panel", source_name="war_gov", source_trust=SourceTrust.OFFICIAL,
+        content_type=ContentType.PDF, raw_text="other catalog",
+        metadata={"document_id": "CIA-UAP-002", "source_access": {"coverage": "catalog_only", "attempts": []}},
+    )
+    with Store(str(db_path)) as store:
+        store.save_releases([strong])
+        store.save_releases([corrected])
+        row = store._conn.execute("SELECT raw_text, metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
+        meta = json.loads(row["metadata_json"])
+        assert "[[PDF p.1]]" in row["raw_text"]
+        assert meta["catalog_description"].startswith("A corrected full")
+        store.save_releases([other])
+        row = store._conn.execute("SELECT raw_text, metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
+    assert "other catalog" in row["raw_text"]
+    assert json.loads(row["metadata_json"])["document_id"] == "CIA-UAP-002"
