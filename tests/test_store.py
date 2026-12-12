@@ -67,3 +67,30 @@ def test_store_preserves_first_seen_on_release_update(tmp_path):
 
     assert rows[0]["title"] == "Updated"
     assert rows[0]["first_seen_date"] == "2026-01-01"
+
+
+def test_weaker_refetch_replaces_latest_attempts_instead_of_stacking(tmp_path):
+    import json
+
+    db_path = tmp_path / "uap.db"
+    url = "https://example.gov/doc.pdf"
+    strong = Release(
+        url=url, title="Document", source_name="war_gov", source_trust=SourceTrust.OFFICIAL,
+        content_type=ContentType.PDF, raw_text="[[PDF p.1]]\nbody",
+        metadata={"source_access": {"coverage": "full_text", "attempts": [{"kind": "origin_pdf", "outcome": "pdf_ok"}]}},
+    )
+    def weaker(outcome: str) -> Release:
+        return Release(
+            url=url, title="Document", source_name="war_gov", source_trust=SourceTrust.OFFICIAL,
+            content_type=ContentType.PDF, raw_text="catalog",
+            metadata={"source_access": {"coverage": "catalog_only", "attempts": [{"kind": "origin_pdf", "outcome": outcome}]}},
+        )
+
+    with Store(str(db_path)) as store:
+        store.save_releases([strong])
+        store.save_releases([weaker("http_403")])
+        store.save_releases([weaker("http_403_again")])
+        row = store._conn.execute("SELECT metadata_json FROM releases WHERE url = ?", (url,)).fetchone()
+    access = json.loads(row["metadata_json"])["source_access"]
+    assert access["attempts"] == [{"kind": "origin_pdf", "outcome": "pdf_ok"}]
+    assert access["latest_fetch_attempts"] == [{"kind": "origin_pdf", "outcome": "http_403_again"}]

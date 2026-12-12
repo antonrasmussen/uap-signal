@@ -29,7 +29,8 @@ def _reuse_stored_text(metadata: dict, old_meta: dict) -> dict:
         access = dict(old_access)
         new_attempts = (metadata.get("source_access") or {}).get("attempts") or []
         if new_attempts:
-            access["attempts"] = [*list(access.get("attempts") or []), *list(new_attempts)]
+            # Replace, do not append: each weaker refetch would otherwise grow this list forever.
+            access["latest_fetch_attempts"] = list(new_attempts)
         notes = list(access.get("notes") or [])
         note = "document text reused from a prior acquisition; this fetch did not obtain text"
         if note not in notes:
