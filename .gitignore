@@ -14,3 +14,4 @@ dist/
 build/
 dashboard/reconstructions/
 reconstructions/sources/
+reconstructions/.plate-staging/

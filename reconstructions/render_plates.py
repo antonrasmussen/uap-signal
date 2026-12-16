@@ -11,6 +11,7 @@ from openai import OpenAI
 
 ROOT = Path(__file__).resolve().parent
 PLATES = ROOT / "plates"
+STAGING = ROOT / ".plate-staging"
 STYLE = (
     "One three-quarter view, centered, plain light gray background, "
     "neutral reconstruction plate, soft even light. No text, no labels, no captions, "
@@ -367,8 +368,8 @@ def generate_one(client: OpenAI, spec: dict) -> dict:
     prompt = f"{STYLE} {spec['prompt']}"
     result = client.images.generate(model="gpt-image-2", prompt=prompt, size="1024x1024", n=1)
     raw = base64.b64decode(result.data[0].b64_json)
-    image_path = PLATES / f"{spec['id']}.png"
-    image_path.write_bytes(raw)
+    STAGING.mkdir(parents=True, exist_ok=True)
+    (STAGING / f"{spec['id']}.png").write_bytes(raw)
     sidecar = {
         "id": spec["id"],
         "title": spec["title"],
@@ -381,15 +382,23 @@ def generate_one(client: OpenAI, spec: dict) -> dict:
         "label": "Hypothetical reconstruction of a reported description.",
         "model": "gpt-image-2",
     }
-    (PLATES / f"{spec['id']}.json").write_text(json.dumps(sidecar, indent=2) + "\n")
+    (STAGING / f"{spec['id']}.json").write_text(json.dumps(sidecar, indent=2) + "\n")
     return sidecar
 
 
 def write_manifest(done: list[dict], failed: list[str]) -> None:
-    """Replace plates.json only when every requested plate was generated."""
+    """Publish staged plates only when every requested plate was generated."""
     if failed or len(done) != len(PLATE_SPECS):
         missing = ", ".join(failed) if failed else "incomplete plate set"
         raise SystemExit(f"refusing to replace plates.json; generation incomplete: {missing}")
+    PLATES.mkdir(parents=True, exist_ok=True)
+    for row in done:
+        plate_id = row["id"]
+        (PLATES / f"{plate_id}.png").write_bytes((STAGING / f"{plate_id}.png").read_bytes())
+        (PLATES / f"{plate_id}.json").write_text(
+            (STAGING / f"{plate_id}.json").read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
     order = {spec["id"]: index for index, spec in enumerate(PLATE_SPECS)}
     ordered = sorted(done, key=lambda row: order[row["id"]])
     (ROOT / "plates.json").write_text(json.dumps(ordered, indent=2) + "\n")

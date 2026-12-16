@@ -82,6 +82,10 @@ def test_negated_and_unrelated_attributes_are_not_scored():
     assert not any(color.lower() == "greenish" for color in oil["colors"])
     assert oil["sizes"] == []
     assert "protrusions" in _visual("The disc had three protrusions.")["appendages"]
+    assert "silver" in [color.lower() for color in _visual("No. 5 reported a silver disc.")["colors"]]
+    nearby = _visual("A silver disc 30 feet long was seen near the landing site beside an oil spot.")
+    assert "silver" in [color.lower() for color in nearby["colors"]]
+    assert "30 feet long" in nearby["sizes"]
 
 
 def test_dird_title_stays_a_physics_paper_when_a_shape_is_extracted():

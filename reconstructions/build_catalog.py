@@ -92,8 +92,10 @@ PHYSICS = re.compile(
     r"\b(wormhole|metamaterial|cloaking|antigravity|anti-gravity|DIRD)\b",
     re.I,
 )
-NEGATED = re.compile(r"\b(?:no|not|without|none)\b(?:\W+\w+){0,3}\W*$", re.I)
-UNRELATED_ENTITY = re.compile(r"\b(?:oil spot|landing site)\b", re.I)
+NEGATED = re.compile(
+    r"\b(?:no|not|without|none)\b(?!\.)(?:\s+[A-Za-z'-]+){0,2}\s*$",
+    re.I,
+)
 IDENTIFIED = re.compile(
     r"\b("
     r"looks like a balloon|"
@@ -139,8 +141,11 @@ def _negated(text: str, start: int) -> bool:
 
 
 def _unrelated(text: str, start: int, end: int) -> bool:
-    window = text[max(0, start - 40) : min(len(text), end + 48)]
-    return bool(UNRELATED_ENTITY.search(window))
+    before = text[max(0, start - 28) : start]
+    after = text[end : end + 20]
+    if re.match(r"\s+oil spot\b", after, re.I):
+        return True
+    return bool(re.search(r"\boil spot\b(?:\W+\w+){0,3}\W*$", before, re.I))
 
 
 def _matches(pattern: re.Pattern[str], text: str) -> list[str]:
