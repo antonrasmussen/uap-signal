@@ -3,8 +3,8 @@
   "rule": "Visual fields come from claims and passages. summary_only is not a drawable attribute.",
   "counts": {
     "documents": 602,
-    "tier_a": 41,
-    "tier_b": 42,
+    "tier_a": 40,
+    "tier_b": 43,
     "tier_c": 519,
     "with_shape": 85,
     "with_body": 8
@@ -740,7 +740,7 @@
         "The mission involved FMV and SIGINT collection with a total mission time of 20 hours 24 minutes and 14 hours 22 minutes on station, operating under clear weather conditions."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -779,7 +779,7 @@
         "The UAP was described as seemingly circular and too small to make out details, with unknown propulsion means and no indication of intelligent control."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -819,7 +819,7 @@
         "The mission took off from and landed at LGLR, with a total mission time of 20 hours and 1 minute."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2554,7 +2554,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2590,7 +2590,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2626,7 +2626,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2662,7 +2662,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2698,7 +2698,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2734,7 +2734,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2770,7 +2770,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2806,7 +2806,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2842,7 +2842,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2878,7 +2878,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2914,7 +2914,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2950,7 +2950,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -2986,7 +2986,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -3022,7 +3022,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -3058,7 +3058,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -3094,7 +3094,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -3130,7 +3130,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -3166,7 +3166,7 @@
       },
       "verbatim_claims": [],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -5989,7 +5989,7 @@
         "James Tuck referenced a 1976 book by James M. Becampbell titled 'UFOLOGY,' specifically noting a chapter on flight and propulsion that strengthened his conviction about pursuing a unified field theory approach to anomalous phenomena."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -9542,7 +9542,7 @@
         "The astronauts discussed visual observations of atmospheric phenomena such as ozone absorption bands and airglow effects, confirmed by motion picture photography taken during the mission."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -9781,7 +9781,7 @@
         "The 'McDivitt UFO' sighting during Gemini-4 was identified as the spacecraft's own booster stage, with photographic anomalies explained by sunlight glare and window contamination; the case is closed by NASA and NORAD officials."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -13087,7 +13087,7 @@
         "The report was coordinated with USDAO Muscat and SOCCENT J2X without comment, and Source A is available for recontact about information in this report."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -13425,7 +13425,7 @@
         "The object continued southbound and was eventually lost from observation due to terrain and distance."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -14746,7 +14746,7 @@
         "The contract term is anticipated to be five years, consisting of a base year plus four 12-month option years, under a firm fixed price contract type."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -19097,7 +19097,7 @@
         "The Utah ranch consciousness research initiative involves deploying scientific personnel, sensors, and calibrated psychics to study anomalous phenomena and potential interactions between human consciousness and advanced aerospace vehicles, with documented occurrences including temperature drops, multiple differently shaped bright objects observed simultaneously, and materialization/dematerialization of objects."
       ],
       "identified_later": true,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": "creatures",
       "tier": "C"
@@ -19138,7 +19138,7 @@
         "Security requirements specify that the contractor must obtain a Top Secret Facility Clearance granted by the Defense Security Service during the initial year of the contract, with personnel eligible for Top Secret clearance and Sensitive Compartmented Information access."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -19179,7 +19179,7 @@
         "Attachment 1 lists a preliminary Bigoted List of government and contractor personnel authorized for Restricted SAP access, including senior officials and personnel from Bigelow Aerospace Advanced Space Studies LLC (BAASS)."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -19220,7 +19220,7 @@
         "Planning for expansion in FY10 includes establishing a university grant program for advanced aerospace research focusing on top U.S. graduate schools."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -19301,7 +19301,7 @@
         "Deputy Secretary of Defense Lynn and Lieutenant General Burgess met with Senator Reid in November 2009 and concluded the reports were of limited value to DIA but could be of merit to other organizations, with a suggestion to transition the project to another agency after contract completion."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -19562,13 +19562,9 @@
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D192-Air_Intelligence_Information_Report_Nebraska-1957.pdf",
       "limitations": "No physical evidence analysis results included; No corroborating witness statements beyond SOURCE; No technical verification of described object features; No follow-up on SOURCE's mental health beyond initial commitment; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "24 inches in diameter"
-      ],
-      "size_kind": "stated",
-      "colors": [
-        "greenish"
-      ],
+      "sizes": [],
+      "size_kind": null,
+      "colors": [],
       "appendages": [
         "transparent walls"
       ],
@@ -19600,7 +19596,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "creatures",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D193",
@@ -20209,8 +20205,7 @@
       "size_kind": "apparent",
       "colors": [
         "golden",
-        "tan",
-        "metallic"
+        "tan"
       ],
       "appendages": [],
       "lights": [],
@@ -20592,9 +20587,7 @@
         "bright",
         "metallic"
       ],
-      "appendages": [
-        "protrusions"
-      ],
+      "appendages": [],
       "lights": [],
       "effects": [
         "no sound"
@@ -23059,7 +23052,7 @@
         "The report was compiled and forwarded by the Richmond Filter Center to various Air Force intelligence and defense commands for further evaluation."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"
@@ -23652,7 +23645,7 @@
         "Neither witness experienced physiological effects or observed any adverse environmental or technological interactions during or after the sighting."
       ],
       "identified_later": false,
-      "physics_paper": true,
+      "physics_paper": false,
       "radar_only": false,
       "family": null,
       "tier": "C"

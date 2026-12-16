@@ -89,9 +89,11 @@ BODY = re.compile(
 )
 RADAR_ONLY = re.compile(r"\b(radar only|radar track|radar targets?|no visual)\b", re.I)
 PHYSICS = re.compile(
-    r"\b(wormhole|propulsion|metamaterial|cloaking|antigravity|anti-gravity|DIRD)\b",
+    r"\b(wormhole|metamaterial|cloaking|antigravity|anti-gravity|DIRD)\b",
     re.I,
 )
+NEGATED = re.compile(r"\b(?:no|not|without|none)\b(?:\W+\w+){0,3}\W*$", re.I)
+UNRELATED_ENTITY = re.compile(r"\b(?:oil spot|landing site)\b", re.I)
 IDENTIFIED = re.compile(
     r"\b("
     r"looks like a balloon|"
@@ -132,6 +134,15 @@ def _uniq(items: list[str]) -> list[str]:
     return out
 
 
+def _negated(text: str, start: int) -> bool:
+    return bool(NEGATED.search(text[max(0, start - 32) : start]))
+
+
+def _unrelated(text: str, start: int, end: int) -> bool:
+    window = text[max(0, start - 40) : min(len(text), end + 48)]
+    return bool(UNRELATED_ENTITY.search(window))
+
+
 def _matches(pattern: re.Pattern[str], text: str) -> list[str]:
     return _uniq([m.group(0) for m in pattern.finditer(text)])
 
@@ -142,6 +153,8 @@ def _object_colors(text: str) -> list[str]:
         value = match.group(0)
         tail = text[match.end() : match.end() + 12]
         if value.lower() == "silver" and re.match(r"\s+Springs?\b", tail, re.I):
+            continue
+        if _negated(text, match.start()) or _unrelated(text, match.start(), match.end()):
             continue
         colors.append(value)
     return _uniq(colors)
@@ -158,6 +171,8 @@ def _object_appendages(text: str) -> list[str]:
                 r"\s+faced\b", after, re.I
             ):
                 continue
+        if _negated(text, match.start()):
+            continue
         appendages.append(value)
     return _uniq(appendages)
 
@@ -180,6 +195,8 @@ def _object_sizes(text: str) -> list[str]:
     sizes = []
     for match in SIZE.finditer(text):
         value = _trim_comparison(match.group(0))
+        if _unrelated(text, match.start(), match.end()):
+            continue
         window = text[max(0, match.start() - 36) : min(len(text), match.end() + 36)]
         if DIMENSION.search(value):
             sizes.append(value)

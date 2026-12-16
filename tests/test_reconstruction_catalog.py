@@ -51,13 +51,37 @@ def test_observer_window_and_place_name_are_not_object_attributes():
         color.lower() == "silver"
         for color in _visual("An egg-shaped object near Silver Spring, Maryland.")["colors"]
     )
-    assert "window" in _visual("The craft had no marking, without window frames.")["appendages"]
+    assert "window" not in _visual("The craft had no marking, without window frames.")["appendages"]
     assert "window" in _visual("A lookout window was visible on the hull.")["appendages"]
 
 
 def test_visual_keeps_standalone_red():
     assert "red" in _visual("Witnesses described black, silver, red, and blue.")["colors"]
     assert "red-orange" in _visual("The light was red-orange.")["colors"]
+
+
+def test_sighting_propulsion_wording_is_not_a_physics_paper():
+    assert _physics_paper(
+        "Smoke Object AARO Memorandum for Record, 2026",
+        "The object exhibited no discernible means of propulsion.",
+        [],
+    ) is False
+    assert _physics_paper(
+        "Mission Report, Syria, October 2024",
+        "The UAP physical state was recorded as plasma, with propulsion means unknown.",
+        [],
+    ) is False
+
+
+def test_negated_and_unrelated_attributes_are_not_scored():
+    pie = _visual("The object was much brighter than ordinary aircraft, with no protrusions or vapor trails.")
+    assert "protrusions" not in pie["appendages"]
+    oil = _visual(
+        "Investigators found a greenish oil spot about 24 inches in diameter at the alleged landing site."
+    )
+    assert not any(color.lower() == "greenish" for color in oil["colors"])
+    assert oil["sizes"] == []
+    assert "protrusions" in _visual("The disc had three protrusions.")["appendages"]
 
 
 def test_dird_title_stays_a_physics_paper_when_a_shape_is_extracted():
