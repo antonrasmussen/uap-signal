@@ -41,13 +41,9 @@ SIZE = re.compile(
     r"about the size of (?:a |an |the )?(?:(?!\d)[A-Za-z0-9][A-Za-z0-9'-]*\s+){0,3}(?!\d)[A-Za-z0-9][A-Za-z0-9'-]*|"
     r"size of (?:a |an |the )?(?:(?!\d)[A-Za-z0-9][A-Za-z0-9'-]*\s+){0,3}(?!\d)[A-Za-z0-9][A-Za-z0-9'-]*|"
     r"\d[\d,\.]*\s*(?:to|-|–)\s*\d[\d,\.]*\s*(?:feet|foot|ft\.?|yards?|meters?|metres|miles|inches|inch)"
-    r"\s*(?:long|wide|in diameter|diameter|high|tall|across|deep|in depth|by)?|"
-    r"\d[\d,\.]*\s*(?:feet|foot|ft\.?|yards?|meters?|metres|miles|inches|inch)\s*(?:long|wide|in diameter|diameter|high|tall|across|deep|in depth|by)?"
+    r"\s*(?:long|wide|in diameter|diameter|in circumference|circumference|high|tall|across|deep|in depth|by)?|"
+    r"\d[\d,\.]*\s*(?:feet|foot|ft\.?|yards?|meters?|metres|miles|inches|inch)\s*(?:long|wide|in diameter|diameter|in circumference|circumference|high|tall|across|deep|in depth|by)?"
     r")",
-    re.I,
-)
-APPARENT = re.compile(
-    r"\b(size of|apparent|pinhead|basketball|nickel|dime|golf|eraser|football-sized)\b",
     re.I,
 )
 COLOR = re.compile(
@@ -115,7 +111,7 @@ SIZE_CONTEXT = re.compile(
     re.I,
 )
 DIMENSION = re.compile(
-    r"\b(long|wide|diameter|high|tall|across|deep|depth|size of|in depth)\b",
+    r"\b(long|wide|diameter|circumference|high|tall|across|deep|depth|size of|in depth)\b",
     re.I,
 )
 LIGHT_ONLY_SHAPE = re.compile(
@@ -172,8 +168,10 @@ def _object_appendages(text: str) -> list[str]:
         if value.lower() in {"window", "windows"}:
             before = text[max(0, match.start() - 24) : match.start()]
             after = text[match.end() : match.end() + 16]
-            if re.search(r"\b(?:looking out|out(?: the)?)\s*$", before, re.I) or re.match(
-                r"\s+faced\b", after, re.I
+            if (
+                re.search(r"\b(?:looking out|out(?: the)?|screen of)\s*$", before, re.I)
+                or re.match(r"\s+faced\b", after, re.I)
+                or re.match(r"\s+of (?:the )?dwelling\b", after, re.I)
             ):
                 continue
         if _negated(text, match.start()):
@@ -196,17 +194,37 @@ def _trim_comparison(value: str) -> str:
     return COMPARE_STOP.sub("", value).strip(" .,;:")
 
 
+SUBJECT_SIZE = re.compile(
+    r"\bsize of the (?:object|objects|uaps?|cantilevers?)\b",
+    re.I,
+)
+
+
+def _context_applies(text: str, start: int, end: int) -> bool:
+    window_start = max(0, start - 36)
+    window_end = min(len(text), end + 36)
+    for found in SIZE_CONTEXT.finditer(text[window_start:window_end]):
+        context_start = window_start + found.start()
+        context_end = window_start + found.end()
+        if context_start >= end:
+            return True
+        if context_end <= start and not re.search(r"[,;.]|\bwith\b", text[context_end:start]):
+            return True
+    return False
+
+
 def _object_sizes(text: str) -> list[str]:
     sizes = []
     for match in SIZE.finditer(text):
         value = _trim_comparison(match.group(0))
+        if SUBJECT_SIZE.search(value):
+            continue
         if _unrelated(text, match.start(), match.end()):
             continue
-        window = text[max(0, match.start() - 36) : min(len(text), match.end() + 36)]
         if DIMENSION.search(value):
             sizes.append(value)
             continue
-        if SIZE_CONTEXT.search(window):
+        if _context_applies(text, match.start(), match.end()):
             continue
         if re.search(r"\bmiles?\b", value, re.I):
             continue
@@ -216,8 +234,6 @@ def _object_sizes(text: str) -> list[str]:
 
 def _size_kind(sizes: list[str], text: str) -> str | None:
     if not sizes:
-        if text and APPARENT.search(text) and not re.search(r"\d", text):
-            return "apparent"
         return None
     if all(re.search(r"\bsize of\b", size, re.I) for size in sizes):
         return "apparent"
@@ -261,8 +277,18 @@ def _claim_text(doc: dict) -> tuple[str, str, list[str]]:
     return cited, summary, claims
 
 
+def _object_shapes(text: str) -> list[str]:
+    shapes = []
+    for match in SHAPE.finditer(text):
+        after = text[match.end() : match.end() + 16]
+        if re.match(r"\s+(?:course|path)\b", after, re.I):
+            continue
+        shapes.append(match.group(0))
+    return _uniq(shapes)
+
+
 def _visual(text: str) -> dict:
-    shapes = _matches(SHAPE, text)
+    shapes = _object_shapes(text)
     sizes = _object_sizes(text)
     colors = _object_colors(text)
     appendages = _object_appendages(text)

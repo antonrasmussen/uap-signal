@@ -88,6 +88,39 @@ def test_negated_and_unrelated_attributes_are_not_scored():
     assert "30 feet long" in nearby["sizes"]
 
 
+def test_subject_size_phrases_are_not_comparisons():
+    assert _object_sizes("The size of the object comparable to that of a U.S. jet fighter.") == []
+    assert _object_sizes("The size of the UAPs were approximately 1-2 meters.") == ["1-2 meters"]
+    assert _object_sizes("The size of the cantilever decreases.") == []
+    assert _object_sizes("The object was roughly the size of a large SUV.") == ["size of a large SUV"]
+
+
+def test_observer_dwelling_window_is_not_an_appendage():
+    text = "She saw a ball of fire through screen of window of dwelling."
+    assert "window" not in _visual(text)["appendages"]
+    assert "window" in _visual("The craft had a round window.")["appendages"]
+
+
+def test_nearby_speed_or_altitude_does_not_drop_a_separate_size():
+    assert "1-2 meters" in _object_sizes(
+        "Traveling at speeds between 80-180 mph, with sizes approximately 1-2 meters."
+    )
+    assert "60 feet in circumference" in _object_sizes(
+        "The object descended through clouds about 100 feet off the ground, was about 60 feet in circumference."
+    )
+    assert "400 yards" not in _object_sizes("The sheriff estimated the object to be 800 feet long and 400 yards away.")
+
+
+def test_apparent_requires_a_recorded_size():
+    assert _size_kind([], "A cycle of reappearance is becoming apparent.") is None
+    assert _size_kind(["about the size of a basketball"], "about the size of a basketball") == "apparent"
+
+
+def test_triangular_course_is_not_a_craft_shape():
+    assert "triangular" not in _visual("The craft was flying a triangular course.")["shapes"]
+    assert "triangular" in _visual("A triangular object crossed the sky.")["shapes"]
+
+
 def test_dird_title_stays_a_physics_paper_when_a_shape_is_extracted():
     assert _physics_paper(
         "AAWSAP DIRD, Advanced Nuclear Propulsion for Manned Deep Space Missions, March 2010",

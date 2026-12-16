@@ -3,10 +3,10 @@
   "rule": "Visual fields come from claims and passages. summary_only is not a drawable attribute.",
   "counts": {
     "documents": 602,
-    "tier_a": 40,
+    "tier_a": 39,
     "tier_b": 43,
-    "tier_c": 519,
-    "with_shape": 85,
+    "tier_c": 520,
+    "with_shape": 84,
     "with_body": 8
   },
   "documents": [
@@ -8608,7 +8608,7 @@
         "Flying Discs"
       ],
       "sizes": [],
-      "size_kind": "apparent",
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -11178,10 +11178,8 @@
       "shapes": [
         "triangular"
       ],
-      "sizes": [
-        "size of the object"
-      ],
-      "size_kind": "apparent",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "greenish",
         "yellow",
@@ -11217,7 +11215,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "triangles",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "CIA-UAP-D021",
@@ -11379,7 +11377,7 @@
       "limitations": "No identifying information about the observer or squadron is provided; No specific date, time, or location details of the sighting are included in the supplied text; No sensor data or video evidence is included in the supplied pages; No analysis or conclusions about the nature of the contact are present; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [],
-      "size_kind": "apparent",
+      "size_kind": null,
       "colors": [
         "metallic"
       ],
@@ -13020,7 +13018,7 @@
         "disc"
       ],
       "sizes": [],
-      "size_kind": "apparent",
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [
@@ -14552,7 +14550,6 @@
       "limitations": "No altitude data for UAPs; No sensor raw data or imagery included; No detailed analysis or explanation of UAP nature; Limited contextual information on UAP behavior beyond speed and size; No information on follow-up investigations or conclusions; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "size of the UAPs",
         "1-2 meters"
       ],
       "size_kind": "stated",
@@ -14681,8 +14678,10 @@
       "source_url": "https://www.war.gov/medialink/ufo/sept-18/release-06/assets/DOW-UAP-D109_Mission-Report-Middle-East-2022.pdf",
       "limitations": "Exact altitude of UAPs could not be determined; Specific aircraft and location details are redacted; No detailed sensor data or imagery included; No information on UAP shape beyond size and sporadic flight; No follow-up analysis or conclusions provided; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [],
-      "size_kind": null,
+      "sizes": [
+        "1-2 meters"
+      ],
+      "size_kind": "stated",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -15819,10 +15818,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/sept-18/release-06/assets/DOW-UAP-D136_AAWSAP-DIRD-Biosensors-and-BioMEMS-A-Survey-of-the-Present-Field-March-31-2010.pdf",
       "limitations": "No direct discussion of UAP phenomena or specific applications to aerospace threat systems; No original experimental data or results presented; Partial text coverage excludes pages 5-42, limiting full context; No information on author identity beyond 'AAP Person 65'; pages with text not examined by the model: 5-42; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "size of the cantilever"
-      ],
-      "size_kind": "apparent",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -16631,7 +16628,7 @@
       "limitations": "No detailed analysis or conclusions about the UAP event; No accompanying narrative or contextual information beyond the image description; No information on the source platform or sensor specifics beyond infrared; No data on timing, location, or operational context of the sighting; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [],
-      "size_kind": "apparent",
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -21124,8 +21121,10 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D222-Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "limitations": "No visual confirmation details beyond radar observations; No follow-up investigation results included; No technical analysis of radar equipment performance beyond operational parameters; No information on possible explanations or identification attempts; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [],
-      "size_kind": null,
+      "sizes": [
+        "4,000 feet"
+      ],
+      "size_kind": "stated",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -21372,7 +21371,9 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [],
+        "sizes": [
+          "10,000 feet"
+        ],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -22091,9 +22092,7 @@
       "colors": [
         "orange"
       ],
-      "appendages": [
-        "window"
-      ],
+      "appendages": [],
       "lights": [
         "light"
       ],
@@ -22367,6 +22366,7 @@
       "limitations": "No technical analysis or conclusions about the object's nature or origin; No corroborating witness statements beyond the primary observer; No radar or instrumental data included; No follow-up investigation results or official evaluation outcomes; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
+        "60 feet in circumference",
         "size of a basketball",
         "15-20 feet"
       ],
@@ -22386,9 +22386,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "60 feet"
-        ],
+        "sizes": [],
         "colors": [
           "gray",
           "orange"
@@ -23610,8 +23608,10 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D276-MFR_Reviewed_UAP_Smoke.pdf",
       "limitations": "No information on the object's origin or nature beyond witness descriptions; No sensor data or corroborating physical evidence included; No follow-up investigation results or analysis beyond witness interviews; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [],
-      "size_kind": null,
+      "sizes": [
+        "200-300 feet"
+      ],
+      "size_kind": "stated",
       "colors": [
         "white",
         "mother-of-pearl",
@@ -23660,9 +23660,7 @@
       "location": "Washington, D.C.",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D277-Flying_Sacuers_March_1948_to_July_1952.pdf",
       "limitations": "No technical analysis or conclusions beyond witness reports and preliminary assessments; No photographic or physical evidence included in the supplied text; Partial coverage of the full document; some pages not supplied; No information on follow-up investigations or final determinations; pages with text not examined by the model: 5, 8-17, 19-27, 29-46, 48-51, 53-67, 69-72, 74, 76-81, 83-85, 88-89, 92-98, 101, 103, 105-122, 125, 127-128, 130-137, 139-147, 149-161, 163-165, 167-201, 205-277, 279-293, 295-302, 304-306, 308-311, 313-326, 328-332, 335-401, 403-404; text is machine OCR from the archive; the scan is the record; 13 of 407 pages have no extractable text: 4, 6-7, 52, 129, 162, 202-204, 294, 307, 312, 334",
-      "shapes": [
-        "triangular"
-      ],
+      "shapes": [],
       "sizes": [],
       "size_kind": null,
       "colors": [
@@ -23705,8 +23703,8 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "triangles",
-      "tier": "B"
+      "family": null,
+      "tier": "C"
     },
     {
       "listing_label": "FAA-UAP-D001",
