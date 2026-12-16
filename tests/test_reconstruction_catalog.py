@@ -1,4 +1,11 @@
-from reconstructions.build_catalog import _family, _identified, _object_sizes, _size_kind, _visual
+from reconstructions.build_catalog import (
+    _family,
+    _identified,
+    _object_sizes,
+    _physics_paper,
+    _size_kind,
+    _visual,
+)
 
 
 def test_family_does_not_treat_metallic_or_elliptical_as_tic_tac():
@@ -9,6 +16,23 @@ def test_family_does_not_treat_metallic_or_elliptical_as_tic_tac():
 
     tic_tac = {"shapes": ["tic-tac"], "bodies": [], "appendages": [], "colors": []}
     assert _family(tic_tac) == "elongated"
+    assert _family({"shapes": ["cylindrical"], "bodies": [], "appendages": [], "colors": []}) == "elongated"
+    assert _family({"shapes": ["diamond"], "bodies": [], "appendages": [], "colors": []}) == "structured"
+    assert _family({"shapes": ["rectangular"], "bodies": [], "appendages": [], "colors": []}) == "structured"
+
+
+def test_visual_keeps_standalone_red():
+    assert "red" in _visual("Witnesses described black, silver, red, and blue.")["colors"]
+    assert "red-orange" in _visual("The light was red-orange.")["colors"]
+
+
+def test_dird_title_stays_a_physics_paper_when_a_shape_is_extracted():
+    assert _physics_paper(
+        "AAWSAP DIRD, Advanced Nuclear Propulsion for Manned Deep Space Missions, March 2010",
+        "a slender cylindrical deuterium rod",
+        ["cylindrical"],
+    ) is True
+    assert _physics_paper("SkyWatch Incident Report, California, 2024", "cylindrical object", ["cylindrical"]) is False
 
 
 def test_object_sizes_drop_range_altitude_and_speed():

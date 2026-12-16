@@ -53,7 +53,7 @@ APPARENT = re.compile(
 COLOR = re.compile(
     r"\b("
     r"silver-gray|silver gray|silver|metallic-colored|metallic|white|black|"
-    r"red-orange|orange|blue-green|blue|greenish|green|yellow|gold|golden|"
+    r"red-orange|red|orange|blue-green|blue|greenish|green|yellow|gold|golden|"
     r"gray|grey|chrome|chromium|mother-of-pearl|bronze|tan|purple|purplish|"
     r"matte black|dark gray|dark grey|glowing|luminous|bright"
     r")\b",
@@ -183,6 +183,12 @@ def _size_kind(sizes: list[str], text: str) -> str | None:
     return "stated"
 
 
+def _physics_paper(title: str, blob: str, shapes: list[str]) -> bool:
+    if re.search(r"\bDIRD\b", title or "", re.I):
+        return True
+    return bool(PHYSICS.search(blob)) and not shapes
+
+
 def _identified(text: str) -> bool:
     if not text:
         return False
@@ -265,7 +271,7 @@ def _family(cited: dict) -> str | None:
         return "triangles"
     if re.search(r"\btic[- ]?tac\b", blob) or any(
         token in blob
-        for token in ("cylinder", "torpedo", "cigar", "carrot", "bell", "oblong")
+        for token in ("cylinder", "cylindrical", "torpedo", "cigar", "carrot", "bell", "oblong")
     ):
         return "elongated"
     if any(
@@ -279,6 +285,8 @@ def _family(cited: dict) -> str | None:
             "half-oval",
             "half oval",
             "protrusion",
+            "diamond",
+            "rectangular",
         )
     ):
         return "structured"
@@ -322,7 +330,7 @@ def build() -> dict:
             }
             blob = f"{cited_text}\n{summary}"
             identified = _identified(blob)
-            physics = bool(PHYSICS.search(blob)) and not cited["shapes"]
+            physics = _physics_paper(doc.get("title") or "", blob, cited["shapes"])
             radar_only = bool(RADAR_ONLY.search(cited_text)) and not cited["shapes"]
             coverage = doc.get("coverage") or "unavailable"
             tier = _tier(cited, coverage, identified)
