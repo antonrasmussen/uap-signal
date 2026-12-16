@@ -12,10 +12,11 @@ from openai import OpenAI
 ROOT = Path(__file__).resolve().parent
 PLATES = ROOT / "plates"
 STYLE = (
-    "One object only, one three-quarter view, centered, plain light gray background, "
+    "One three-quarter view, centered, plain light gray background, "
     "neutral reconstruction plate, soft even light. No text, no labels, no captions, "
     "no watermark, no multi-view sheet, no blueprint. Do not add rivets, seams, windows, "
-    "insignia, antennas, or propulsion hardware unless the description names them."
+    "insignia, antennas, or propulsion hardware unless the description names them. "
+    "Include every object and any scale figure named in the plate description."
 )
 
 PLATE_SPECS = [
@@ -384,10 +385,21 @@ def generate_one(client: OpenAI, spec: dict) -> dict:
     return sidecar
 
 
+def write_manifest(done: list[dict], failed: list[str]) -> None:
+    """Replace plates.json only when every requested plate was generated."""
+    if failed or len(done) != len(PLATE_SPECS):
+        missing = ", ".join(failed) if failed else "incomplete plate set"
+        raise SystemExit(f"refusing to replace plates.json; generation incomplete: {missing}")
+    order = {spec["id"]: index for index, spec in enumerate(PLATE_SPECS)}
+    ordered = sorted(done, key=lambda row: order[row["id"]])
+    (ROOT / "plates.json").write_text(json.dumps(ordered, indent=2) + "\n")
+
+
 def main() -> None:
     PLATES.mkdir(parents=True, exist_ok=True)
     client = OpenAI()
     done = []
+    failed = []
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures = {pool.submit(generate_one, client, spec): spec["id"] for spec in PLATE_SPECS}
         for future in as_completed(futures):
@@ -396,10 +408,11 @@ def main() -> None:
                 sidecar = future.result()
             except Exception as exc:  # noqa: BLE001
                 print(f"FAIL {plate_id}: {type(exc).__name__}: {exc}", flush=True)
+                failed.append(plate_id)
                 continue
             done.append(sidecar)
             print(f"OK {plate_id}", flush=True)
-    (ROOT / "plates.json").write_text(json.dumps(done, indent=2) + "\n")
+    write_manifest(done, failed)
     print(f"generated {len(done)} of {len(PLATE_SPECS)}")
 
 

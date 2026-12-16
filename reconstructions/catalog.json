@@ -3,9 +3,9 @@
   "rule": "Visual fields come from claims and passages. summary_only is not a drawable attribute.",
   "counts": {
     "documents": 602,
-    "tier_a": 52,
-    "tier_b": 30,
-    "tier_c": 520,
+    "tier_a": 42,
+    "tier_b": 46,
+    "tier_c": 514,
     "with_shape": 85,
     "with_body": 8
   },
@@ -481,7 +481,7 @@
         "The mission involved a two-ship F-15E flight taking off from Muwaffaq Salti Air Base (OJMS) to conduct DCA over ESSA, with multiple air refuelings recorded at 2345Z, 0134Z, and 0226Z with fuel quantities noted.",
         "The mission was not flown as originally fragged and included a 34-minute extension; the flight landed back at OJMS at 0435Z with no significant technical or mission issues reported."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -625,10 +625,8 @@
         "spherical",
         "cylindrical"
       ],
-      "sizes": [
-        "23,999 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "glowing"
       ],
@@ -932,9 +930,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "19,073 feet"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -1173,10 +1169,8 @@
       "shapes": [
         "TRIANGULAR"
       ],
-      "sizes": [
-        "24,989FT"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "METALLIC"
       ],
@@ -1188,9 +1182,7 @@
         "shapes": [
           "triangular"
         ],
-        "sizes": [
-          "24,989 feet"
-        ],
+        "sizes": [],
         "colors": [
           "metallic"
         ],
@@ -1207,7 +1199,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "triangles",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D055",
@@ -1371,7 +1363,7 @@
         "The first detection of the range foulers was at bearing/elevation ZIM 248/17.",
         "The contacts disappeared within 1/30th of a second after being observed."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -1777,7 +1769,7 @@
         "Conrad noted that on the first nightside pass, little bits and pieces were floating along with the module and were illuminated by the tracking light, but on a later pass, the tracking light was not flashing on them, indicating it had burnt out.",
         "The transcript includes dialogue between the crew and Houston discussing spacecraft operations and observations related to these phenomena."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -1906,7 +1898,7 @@
         "Sometimes a minute or two would go by and then you'd see the two within the space of 10 seconds. On an average, I'd say just as a guess it was maybe something like one a minute. Certainly more than enough to convince you that it wasn't an optical illusion. It did give you a rather funny feeling to contemplate that something was zapping through the cabin. There wasn't anything you could do about it. It could be something like Buzz suggested. Mainly a neutron or some kind of an atomic particle that would be in the visible spectrum.",
         "In lunar orbit, following ascent, we did note and mention to the ground that approaching CDH when the Earth came up above the lunar horizon, I observed what appeared to be a fairly bright light source which we tentatively ascribed to a possible laser. That seemed to be the best possible explanation until we were coming back in the command module approaching the Earth and were able to observe something that gave about the same appearance. When putting the monocular on the light source, it appeared as though it was the reflection of the Sun from a relatively smooth body of water such as a lake."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -3599,9 +3591,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "80 miles"
-        ],
+        "sizes": [],
         "colors": [
           "blue"
         ],
@@ -5826,9 +5816,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "20 miles"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [
@@ -6060,11 +6048,8 @@
         "discs",
         "diamond-shaped"
       ],
-      "sizes": [
-        "10 miles",
-        "1500 to 2000 feet"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "green",
         "bright",
@@ -8006,7 +7991,7 @@
         "bodies": []
       },
       "verbatim_claims": [],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -8260,10 +8245,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DOW-UAP-D078_Notional-Map_Western-United-States-Event.pdf",
       "limitations": "No precise geographic coordinates or timing details for each incident; No corroborating sensor data or additional witness reports; No analysis or explanation of the phenomena; Only one page available; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "1,000 yards"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "orange",
         "white"
@@ -8311,7 +8294,7 @@
         "20 feet",
         "1100 meters"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "glowing",
         "bright",
@@ -8470,10 +8453,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DoW-UAP-D082_Narrative-4_Western-US-Event.pdf",
       "limitations": "no information on corroborating witness accounts; no technical analysis or sensor data included; no identification or explanation of observed phenomena; no details on exact geographic locations; no follow-up investigation results; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "16 miles"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "bright",
         "white",
@@ -8525,7 +8506,6 @@
       "limitations": "No information on the identity or background of Witness 5 beyond being a federal law enforcement special agent; No corroborating data or sensor recordings included; No analysis or conclusions beyond the narrative provided; No details on other witnesses' accounts or official investigations; No geographic coordinates fully specified in the text; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "2-3 feet",
         "20 feet"
       ],
       "size_kind": "stated",
@@ -8606,11 +8586,11 @@
         "The Intelligence Division was unable to verify Walter Winchell's statement that flying saucers are definitely known to be guided missiles shot all the way from Russia and had no information on the basis for that statement.",
         "The study was prepared at the request of the Plans & Operations Division to determine if the reports stemmed from natural phenomena or foreign power activities, with coordination among various Army branches and the Air Force."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D086",
@@ -8626,7 +8606,7 @@
         "Flying Discs"
       ],
       "sizes": [],
-      "size_kind": null,
+      "size_kind": "apparent",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -8671,14 +8651,9 @@
         "cylindrical"
       ],
       "sizes": [
-        "8000 ft",
-        "10,000 ft",
-        "8,000 to 10,000 ft",
-        "7,800 ft",
-        "30 miles",
-        "1,300 ft"
+        "7,800 ft"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "silver",
         "white",
@@ -8708,7 +8683,7 @@
         "On 4 August 1947 at 1600, a pilot and navigator sighted a bright orange, cylindrical object about the length of a P-80 fuselage at approximately 7,800 ft near Everett, Massachusetts, traveling at about 150 MPH on a 200\u00b0 magnetic course, observed for about 30 seconds before being obscured by clouds.",
         "On 30 December 1947 at 1925 PST, a single unidentified flying object was observed 30 miles west of Lovelock, Nevada, at approximately 1,300 ft altitude, which exploded; no further details on speed, size, or shape were provided."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
@@ -8725,13 +8700,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DOW-UAP-D088_US-AirForce_Analysis-of-Flying-Objects-in-the-US_101-172.pdf",
       "limitations": "No information on the authorship or agency responsible for the document; No technical analysis or conclusions beyond witness reports and some military assessments; Incomplete coverage of pages limits full context for some incidents; No photographic or physical evidence included except mention of some photographs and sketches; No follow-up or final disposition of many incidents provided; pages with text not examined by the model: 6-7, 10-14, 17-19, 25, 27, 37-41, 43-49, 52-53, 57, 59, 62-63, 65, 67, 69-71, 77-118, 120-130, 132-135, 137-138, 141-195, 197-198, 201, 203-207; text is machine OCR from the archive; the scan is the record; 1 of 210 pages have no extractable text: 136",
       "shapes": [],
-      "sizes": [
-        "30-35 miles",
-        "20,000 feet",
-        "3 miles",
-        "1000 feet"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "white",
         "Green",
@@ -8767,7 +8737,7 @@
         "On 7 May 1948 in Memphis, Tennessee, about 50 to 60 shiny objects moving faster than any known aircraft were observed traveling easterly at extremely high altitude, mostly in straight lines with some zig-zagging; some appeared to have silvery tails possibly exhaust, and no sound was heard.",
         "On 17 July 1948 near San Acacia Dam, New Mexico, seven metallic objects flying at 20,000 feet altitude in formation were observed moving at an estimated speed of 1,500 MPH with no exhaust trails; the objects changed formation and emitted a regular pulsating flashing light after passing zenith."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -9156,11 +9126,9 @@
       "shapes": [],
       "sizes": [
         "size of a basketball",
-        "size of a beach",
-        "30 yards",
-        "20-30 feet"
+        "size of a beach"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "apparent",
       "colors": [
         "yellow",
         "white"
@@ -9207,10 +9175,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D011_DFBI-Correspondence-Referral_1949.pdf",
       "limitations": "No technical analysis or follow-up investigation results are included; No corroborating witness statements or additional evidence provided; No explanation or conclusion about the nature of the observed phenomenon; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "10,000 feet"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -9308,7 +9274,6 @@
         "football-shaped"
       ],
       "sizes": [
-        "1,000 feet",
         "30 feet in diameter"
       ],
       "size_kind": "stated",
@@ -9387,7 +9352,7 @@
         "Analyst notes describe altostratus clouds as mid-level clouds that can appear opaque but permit some sunlight to pass through, creating a luminous effect, and that backscattering occurs when sunlight reflects off snow-covered ground and illuminates low-level clouds, especially when the sun is low on the horizon.",
         "No aircraft or balloons were noted active in or around Cheyenne Mountain during the time of the observation."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -9547,10 +9512,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/NASA-UAP-D018_Gemini-4_Experiment-Debriefing_1967.pdf",
       "limitations": "No direct transcript of the astronauts' detailed visual observations of UAP or anomalous objects beyond general particle descriptions; Incomplete text on some pages limits full assessment of experiment results and astronaut commentary; No explicit analysis or conclusions about the nature of observed particles or phenomena; Limited information on post-mission data analysis or follow-up investigations; pages with text not examined by the model: 5-7, 9-10, 17, 24-25, 29, 32, 35-39, 42-51, 54, 56-78, 80-89, 91-121, 123-131, 134-163, 165-188, 190, 192-200, 202-203, 206-207, 209-211, 213-215, 217; text is machine OCR from the archive; the scan is the record; 13 of 224 pages have no extractable text: 122, 189, 191, 201, 204-205, 208, 212, 216, 219-221, 223",
       "shapes": [],
-      "sizes": [
-        "400 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "White"
       ],
@@ -9593,7 +9556,6 @@
       "limitations": "No detailed descriptions of visual sightings classified as UAP; No technical data or analysis beyond crew verbal reports; No information on post-mission analysis or conclusions; Partial text coverage with many pages not supplied; pages with text not examined by the model: 4, 6-19, 21, 25-27, 29, 32, 34-37, 39-41, 46-47, 51-57, 59-65, 69-76, 78-84, 87, 89-101, 104, 106-120, 123-126, 129-130, 134-143, 145-146, 148-149, 151-177, 180, 182, 184-185, 187-193, 195-200, 204-214, 216, 218; text is machine OCR from the archive; the scan is the record; 2 of 223 pages have no extractable text: 102-103",
       "shapes": [],
       "sizes": [
-        "375 miles",
         "70,000 feet"
       ],
       "size_kind": "stated",
@@ -9814,7 +9776,7 @@
         "NASA astronauts have reported phenomena not immediately explainable during space missions, but NASA determined these observations were not abnormal in the space environment and did not constitute evidence of extraterrestrial spacecraft.",
         "The 'McDivitt UFO' sighting during Gemini-4 was identified as the spacecraft's own booster stage, with photographic anomalies explained by sunlight glare and window contamination; the case is closed by NASA and NORAD officials."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": true,
       "radar_only": false,
       "family": null,
@@ -10874,9 +10836,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "2,000 feet"
-        ],
+        "sizes": [],
         "colors": [
           "bright",
           "luminous"
@@ -10917,9 +10877,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "2,500 feet"
-        ],
+        "sizes": [],
         "colors": [
           "bright",
           "luminous"
@@ -10963,9 +10921,7 @@
         "shapes": [
           "sphere"
         ],
-        "sizes": [
-          "2,700 feet"
-        ],
+        "sizes": [],
         "colors": [
           "luminous"
         ],
@@ -11011,11 +10967,7 @@
           "Triangle"
         ],
         "sizes": [
-          "25 feet",
-          "90 feet",
-          "size of a basketball",
-          "75 yards",
-          "25 miles"
+          "size of a basketball"
         ],
         "colors": [
           "bright",
@@ -11223,7 +11175,7 @@
       "sizes": [
         "size of the"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [
         "greenish",
         "yellow",
@@ -11255,7 +11207,7 @@
         "No observers saw any effects on the ground except for the source light, though one witness reported a triangular object with thin lights appearing to be ejected from a flashing alter.",
         "The memorandum concludes that the observations can probably be explained as steep climbing aircraft or missiles and that the evidence does not appear sufficiently firm to warrant the conclusion that the Soviets have developed a radically new type of aircraft."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "triangles",
@@ -11275,13 +11227,8 @@
         "flying saucers",
         "saucer"
       ],
-      "sizes": [
-        "100,000 feet",
-        "1,500 miles",
-        "1,000 miles",
-        "120,000 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [
@@ -11310,7 +11257,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOE-UAP-D004",
@@ -11376,9 +11323,7 @@
       ],
       "sizes": [
         "4 ft. tall",
-        "2 ft. wide",
-        "75-100 meters",
-        "100-200 ft."
+        "2 ft. wide"
       ],
       "size_kind": "stated",
       "colors": [
@@ -11427,7 +11372,7 @@
       "limitations": "No identifying information about the observer or squadron is provided; No specific date, time, or location details of the sighting are included in the supplied text; No sensor data or video evidence is included in the supplied pages; No analysis or conclusions about the nature of the contact are present; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [],
-      "size_kind": null,
+      "size_kind": "apparent",
       "colors": [
         "metallic"
       ],
@@ -11537,7 +11482,7 @@
         "We noted no maneuvers or change in direction from the object.",
         "All descriptive and estimative language contained in this report reflects the reporter\u2019s subjective interpretation at the time of the event."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -11626,11 +11571,11 @@
         "Possible Soviet reasons for flying such unconventional aircraft over the U.S. include undermining confidence in the atomic bomb, photographic reconnaissance, testing U.S. air defenses, and familiarization flights over U.S. territory.",
         "The study includes detailed selected reports of flying object incidents from 1947-1948, including observations by weather bureau personnel, military pilots, and civilians, some supported by photographs and radar detections."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "elongated",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D094",
@@ -11675,7 +11620,7 @@
         "Selected sighting reports include observations by Weather Bureau personnel in Richmond, Virginia in April 1947 of metallic disks; multiple reports of disk-shaped objects by pilots and civilians; and photographic evidence of disk-like objects taken by William Rhoads in Phoenix, Arizona.",
         "Investigations identified 18 of approximately 210 reported flying saucers as known objects such as celestial bodies, meteorological balloons, or cosmic ray equipment, eliminating about 9% of reports from further consideration."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "elongated",
@@ -11772,11 +11717,11 @@
         "A letter from a Mexican citizen, Santos Ruvalcaba Gonzalez, describes a personal sighting of a flying saucer near Mexicali, providing details on its size, speed, and hovering capability, and requests investigation by U.S. Air Force scientists.",
         "Correspondence from the Air Force Intelligence Directorate to civilians acknowledges receipt of UFO sighting reports, attaches summaries of events and information concerning the UFO program, and encourages voluntary submission of information for analysis."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D097",
@@ -12535,7 +12480,7 @@
         "bodies": []
       },
       "verbatim_claims": [],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -12801,10 +12746,9 @@
         "delta-wing"
       ],
       "sizes": [
-        "size of a jet",
-        "50,000 feet"
+        "size of a jet"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -12910,7 +12854,7 @@
         "The Embassy understands that an object had been sighted aloft in the vicinity around that date, tentatively identified as a weather-type balloon, but that no such object had been found aground.",
         "The cable was authored by Science Attach\u00e9 Gordon Simonpietri and passed through Defense and NASA at 2:20 PM on November 14, 1963."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -12949,7 +12893,7 @@
         "The Ministry of Aeronautics categorically denies that there was any 'strange object' in Conde",
         "The Jornal da Bahia reporter described the episode as producing an astounding by-product: he sent a telegram from the federal telegraphic office in Conde by an old morse code transmitter and received a reply from Salvador five minutes later"
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -12969,10 +12913,8 @@
         "disk-shaped",
         "elliptical"
       ],
-      "sizes": [
-        "16 to 98 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "blue",
         "white"
@@ -13003,7 +12945,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "elongated",
+      "family": "discs_and_spheres",
       "tier": "A"
     },
     {
@@ -13069,7 +13011,7 @@
         "disc"
       ],
       "sizes": [],
-      "size_kind": null,
+      "size_kind": "apparent",
       "colors": [],
       "appendages": [],
       "lights": [
@@ -13094,7 +13036,7 @@
         "Engineering investigation indicates that disc or wingless aircraft could support themselves in flight aerodynamically, but with current U.S. power plants would have relatively poor climb, altitude, and range characteristics; all information indicates these objects are not of domestic origin.",
         "The possibility that the reported objects are vehicles from another planet has been considered but tangible evidence to support this is completely lacking; a periodic variation in incident frequency appears to correlate with planetary approaches but may be coincidental."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "elongated",
@@ -13111,10 +13053,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/release_05/Aug_07/documents/DOW-UAP-D101_IIR_Unresolved-UAP-Report-Gulf-of-Oman_2021.pdf",
       "limitations": "No final evaluation or analysis of the UAP observations is provided in the text; Video footage referenced is not included or assessable due to DVR failure; No information on environmental or sensor conditions beyond IR mode is detailed; No corroborating sensor data or external reports are included; The report does not specify the exact altitude of the aircraft during observations; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "0 to 20 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -13202,7 +13142,7 @@
         "37,000 feet",
         "500 feet"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "white"
       ],
@@ -13281,7 +13221,7 @@
         "The witness was familiar with all USAF aircraft and drones and stated the observed UAP did not match any known aircraft, noting it lacked wings, fins, or engine housings.",
         "Immediately after the sighting, the witness and his wife separated indoors, with the wife recalling seeing a dark seam running around the edge of the UAP."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "triangles",
@@ -13302,8 +13242,7 @@
       ],
       "sizes": [
         "200 feet long",
-        "100 feet wide",
-        "800 feet"
+        "100 feet wide"
       ],
       "size_kind": "stated",
       "colors": [
@@ -13354,10 +13293,8 @@
       "shapes": [
         "triangular"
       ],
-      "sizes": [
-        "3000-5000 feet"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "black",
         "gray"
@@ -13391,7 +13328,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "triangles",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "FBI-UAP-D032",
@@ -13450,7 +13387,7 @@
       "sizes": [
         "size of the"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [
         "Black"
       ],
@@ -13494,8 +13431,6 @@
       "shapes": [],
       "sizes": [
         "600 meters",
-        "400 meters",
-        "6 feet",
         "100 meters"
       ],
       "size_kind": "stated",
@@ -13545,12 +13480,9 @@
         "diamond-shaped"
       ],
       "sizes": [
-        "25 miles",
-        "7000 feet",
-        "1000 feet",
-        "200-300 meters"
+        "1000 feet"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "bright"
       ],
@@ -14446,11 +14378,11 @@
         "A consensus opinion from a December 1952 meeting at the University of Minnesota with balloon experts was that the objects resembled pillow balloons in flight, though some experts noted the objects were somewhat too bright and maneuvered too fast for typical balloons.",
         "Newhouse and his family, all witnesses to the sighting, were interviewed and described as extremely honest and reliable; Newhouse stated he had never before reported unidentified flying objects and did not expect to join those ranks prior to this observation."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D103",
@@ -14486,7 +14418,7 @@
         "The objects were considered possibly pillow balloons or birds as explanations for the sighting.",
         "General Mills Research Laboratories provided example photographs of pillow balloons for comparison with the Tremonton sighting images."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -14551,10 +14483,9 @@
         "sphere"
       ],
       "sizes": [
-        "10,000 feet",
         "18 feet in diameter"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "bright",
         "gray"
@@ -14617,10 +14548,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "180 miles",
-          "1 to 2 meters"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -14652,11 +14580,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/sept-18/release-06/assets/DOW-UAP-D107_Mission-Report-Middle-East-2025.pdf",
       "limitations": "exact location details redacted; sensor specifics and data not fully disclosed; no corroborating third-party observations detailed; no technical analysis or conclusions on UAP nature; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "500 miles",
-        "22,500 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "white"
       ],
@@ -14700,10 +14625,8 @@
       "shapes": [
         "spherical"
       ],
-      "sizes": [
-        "480 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -14743,10 +14666,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/sept-18/release-06/assets/DOW-UAP-D109_Mission-Report-Middle-East-2022.pdf",
       "limitations": "Exact altitude of UAPs could not be determined; Specific aircraft and location details are redacted; No detailed sensor data or imagery included; No information on UAP shape beyond size and sporadic flight; No follow-up analysis or conclusions provided; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "1-2 meters"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -15888,7 +15809,7 @@
       "sizes": [
         "size of the"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -16301,7 +16222,7 @@
         "Several fusion propulsion projects and concepts have been explored, including magnetic confinement fusion (MCF), inertial confinement fusion (ICF), magnetized target fusion (MTF), inertial electrostatic confinement (IEC), and antimatter-catalyzed fusion, with nuclear pulse propulsion (Project Orion) being one of the few fusion technologies feasible with existing technology.",
         "For interstellar missions such as travel to Proxima Centauri, aneutronic fusion propulsion designs like the Bussard fusion drive could achieve specific impulses from 1,500 to 6,000 seconds, but require gigawatts of power and consume large fractions of the rocket mass as fuel; relativistic effects and fuel mass fractions limit maximum achievable velocities to a fraction of the speed of light."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": true,
       "radar_only": false,
       "family": null,
@@ -16588,7 +16509,7 @@
         "Negative masses may accumulate in gravitational potential wells such as the moon's center, where pressure and temperature conditions are manageable, and mining such negative matter could be achieved by constructing a tunnel through the moon using thermonuclear shape charges.",
         "The document concludes that negative mass propulsion as envisioned by Forward is unlikely, but the existence of ultra-light macroscopic matter with tensile strength similar to ordinary matter, composed of bound positive and negative masses, could reduce energy requirements for spaceflight."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": true,
       "radar_only": false,
       "family": null,
@@ -16648,11 +16569,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/sept-18/release-06/assets/DOW-UAP-D154_Transcript-of-a-Presentation-by-Captain-Edward-J-Ruppelt-1952.pdf",
       "limitations": "No information on pages 5-12 and 15-16; No technical data or photographic evidence details beyond descriptions; No definitive conclusions on the nature or origin of the phenomena; pages with text not examined by the model: 5-12, 15-16; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "1,000 miles",
-        "3,500 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "White",
         "silver"
@@ -16682,7 +16600,7 @@
         "The Air Force maintains the overall project as confidential but is attempting to downgrade classification to restricted to facilitate public communication, especially in light of upcoming media articles such as one by Life magazine.",
         "The official explanation for Captain Mantell's death is hypoxia due to lack of oxygen at high altitude, with the object he chased possibly being Venus or a large Skyhook balloon, though the exact cause remains open to discussion."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -16700,7 +16618,7 @@
       "limitations": "No detailed analysis or conclusions about the UAP event; No accompanying narrative or contextual information beyond the image description; No information on the source platform or sensor specifics beyond infrared; No data on timing, location, or operational context of the sighting; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [],
-      "size_kind": null,
+      "size_kind": "apparent",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -16907,10 +16825,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/sept-18/release-06/assets/LLE-UAP-D004_Transcript-of-an-Unresolved-UAP-Report-Colorado-January-2024.pdf",
       "limitations": "audio content of the original recording; visual details of the observed object; identity and background of the reporting officer; context beyond the single transcript page; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "300 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -16961,9 +16877,7 @@
         "shapes": [
           "rectangular"
         ],
-        "sizes": [
-          "500 miles"
-        ],
+        "sizes": [],
         "colors": [
           "white"
         ],
@@ -17001,9 +16915,7 @@
         "shapes": [
           "spherical"
         ],
-        "sizes": [
-          "480 miles"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -17037,9 +16949,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "80-180 miles"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -17073,9 +16983,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "80-180 miles"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -17352,9 +17260,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "3,500 miles"
-        ],
+        "sizes": [],
         "colors": [
           "Blue"
         ],
@@ -17546,10 +17452,8 @@
       "limitations": "No visual confirmation or additional sensor data beyond radar scope returns; No follow-up investigation or analysis included in the supplied pages; No identification or explanation of the unidentified aircraft provided; Limited to two similar radar contact incidents without broader context; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "39,000 feet",
         "6000 yard",
-        "5000 yard",
-        "30,000 feet"
+        "5000 yard"
       ],
       "size_kind": "stated",
       "colors": [],
@@ -17594,8 +17498,8 @@
       "limitations": "No radar or instrumentation data included; No corroborating witness reports beyond the pilot; No detailed technical analysis of the object's characteristics; No follow-up investigation results beyond balloon tracking; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "20,000 feet",
-        "21,500 feet"
+        "21,500 feet",
+        "20,000 feet"
       ],
       "size_kind": "stated",
       "colors": [
@@ -17624,7 +17528,7 @@
         "The balloon's ascension rate was slower than standard, normally reaching about 21,500 feet 28 minutes after launch, but it was lost from view at 20,000 feet at 1500Z.",
         "The report was prepared by Capt Alan G. Pound, Air Technical Intelligence Liaison Officer, and approved by a Colonel, USAF, Director of Collections."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -17694,7 +17598,6 @@
       "limitations": "no information on follow-up investigations or conclusions; no technical analysis or identification provided; no eyewitness statements beyond summary descriptions; no photographic or radar data included; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "150 feet",
         "300 feet"
       ],
       "size_kind": "stated",
@@ -17745,10 +17648,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/release-07/documents/DOW-UAP-D159-Air_Intelligence_Information_Report_Germany-1953.pdf",
       "limitations": "No information on follow-up investigations or conclusions beyond Soviet inability to account for the red light; No technical analysis or explanation of observed phenomena; No witness statements beyond pilot reports and air traffic control logs; No data on environmental or radar conditions at the time; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "5,000 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [
@@ -17790,10 +17691,9 @@
       "limitations": "No optical or photographic confirmation available; No height or elevation data due to height finder being out; No identifying information on the objects beyond radar return characteristics; No witness descriptions beyond radar operators' observations; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "20 to 40 miles",
         "8000 feet"
       ],
-      "size_kind": "stated",
+      "size_kind": "estimated_at_range",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -17836,7 +17736,7 @@
       "sizes": [
         "size of a nickel"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "apparent",
       "colors": [],
       "appendages": [],
       "lights": [
@@ -17881,8 +17781,7 @@
         "disk"
       ],
       "sizes": [
-        "10 inches in diameter",
-        "20 miles"
+        "10 inches in diameter"
       ],
       "size_kind": "stated",
       "colors": [
@@ -17931,10 +17830,8 @@
         "spherical",
         "elliptical"
       ],
-      "sizes": [
-        "600 meters"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "metallic"
       ],
@@ -17961,7 +17858,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "elongated",
+      "family": "discs_and_spheres",
       "tier": "A"
     },
     {
@@ -17977,10 +17874,8 @@
       "shapes": [
         "circular rings"
       ],
-      "sizes": [
-        "1 to 15 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "white",
         "bright"
@@ -18021,7 +17916,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "structured",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D166",
@@ -18222,11 +18117,8 @@
       "shapes": [
         "triangular"
       ],
-      "sizes": [
-        "35 miles",
-        "20 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "black"
       ],
@@ -18256,7 +18148,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "triangles",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D171",
@@ -18342,7 +18234,7 @@
         "Investigators found significant abnormal electro-static and electro-magnetic field readings on a witness's vehicle following a UAP sighting in Port Jervis, NY, while radiation levels at the site and vehicle were consistent with background.",
         "BAASS field investigators conducted multiple interviews and site investigations at the Utah ranch, documenting witness reports of unidentified flying objects, a large dog-like creature seen standing and running on hind legs, and environmental anomalies including bare patches of ground and compass deviations."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "creatures",
@@ -18437,11 +18329,11 @@
         "The BAASS Data Warehouse is an electronic repository designed to facilitate sophisticated analyses and data mining of UAP reports, using the CAPELLA database format based on a six-layer model capturing physical, anti-physical, psychological, physiological, psychic, and cultural characteristics of UAP events.",
         "Key assessments from the DIA report on the 'Tic Tac' AAV include that it was no known aircraft in any inventory, exhibited advanced low observable radar characteristics, advanced aerodynamic performance without visible control surfaces, advanced propulsion capabilities including hovering and rapid acceleration, and possibly the ability to cloak or become invisible to human observation."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "elongated",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D176",
@@ -18456,10 +18348,8 @@
       "shapes": [
         "triangular"
       ],
-      "sizes": [
-        "200 to 300 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "matte black"
       ],
@@ -18490,7 +18380,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "triangles",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D177",
@@ -18530,7 +18420,7 @@
         "The sighting was assessed as probably a meteor by Captain Clifford E. Brant, USAF Intelligence Officer, who recommended no further investigation.",
         "The report includes a checklist of possible explanations including balloon, aircraft, astronomical, meteor, and unknown, with meteor and astronomical marked as probable or possible."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -18767,12 +18657,8 @@
         "triangular",
         "delta wing"
       ],
-      "sizes": [
-        "3.2 miles",
-        "200 feet",
-        "1.5 miles"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "black"
       ],
@@ -18964,7 +18850,7 @@
         "It is strongly urged, however, that no indication of CIA interest be given to the public or the Government.",
         "The undersigned has arranged with the Commanding Officer of the Air Technical Intelligence Center at Wright Patterson Air Force Base, Ohio, for a thorough and comprehensive briefing related to this subject on 8 August 1952. Subsequent to obtaining full details, a detailed analysis will be prepared and forwarded."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -18985,10 +18871,8 @@
         "elliptical",
         "flying saucer"
       ],
-      "sizes": [
-        "18,000 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "bright",
         "metallic",
@@ -19025,7 +18909,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "elongated",
+      "family": "discs_and_spheres",
       "tier": "A"
     },
     {
@@ -19123,11 +19007,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D165-Unresolved_Radar_Detection_North_America-2023.pdf",
       "limitations": "No confirmation that detections are from a single object; Insufficient data for comprehensive kinematic characterization; Only one page of data available; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "55,000-70,000 feet",
-        "38.5 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -19135,9 +19016,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "55,000 to 70,000 feet"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -19168,10 +19047,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009.pdf",
       "limitations": "full technical details of scientific equipment and training; complete results of ongoing investigations; details of classified or redacted information; comprehensive data from all nine databases in the data warehouse; pages with text not examined by the model: 8-21, 23-54, 57-60, 63-85, 87-93, 95-114, 116-126, 128, 130-155, 158-159, 161-163, 165-177, 179-229, 231-313, 318-390, 392-477, 479, 482-483, 487-495, 497-501, 504-508, 510-532; text is machine OCR from the archive; the scan is the record; 8 of 538 pages have no extractable text: 1-2, 4, 6, 502, 536-538",
       "shapes": [],
-      "sizes": [
-        "300 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "bright"
       ],
@@ -19199,7 +19076,7 @@
         "Project Northern Tier investigates a series of UAP events near U.S. military installations along the U.S.-Canadian border in 1975, noting that approximately 48% of events occurred within 300 miles of nuclear sites and about 4.25% were witnessed by credible sources such as law enforcement and military personnel.",
         "The Utah ranch consciousness research initiative involves deploying scientific personnel, sensors, and calibrated psychics to study anomalous phenomena and potential interactions between human consciousness and advanced aerospace vehicles, with documented occurrences including temperature drops, multiple differently shaped bright objects observed simultaneously, and materialization/dematerialization of objects."
       ],
-      "identified_later": false,
+      "identified_later": true,
       "physics_paper": true,
       "radar_only": false,
       "family": "creatures",
@@ -19504,10 +19381,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D189-Air_Intelligence_Information_Report_Virginia-1957.pdf",
       "limitations": "No analysis or conclusion on the nature or origin of the object; No corroborating sensor or radar data included; No follow-up investigation details provided; Limited to eyewitness visual observation only; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "5,000 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "black"
       ],
@@ -19553,11 +19428,8 @@
       "shapes": [
         "cylindrical"
       ],
-      "sizes": [
-        "800 yards",
-        "15 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [
         "trihedral",
@@ -19609,9 +19481,7 @@
         "75 to 100 feet",
         "200 feet long",
         "6 feet wide",
-        "600 to 800 miles",
-        "800 feet long",
-        "400 yards"
+        "800 feet long"
       ],
       "size_kind": "estimated_at_range",
       "colors": [
@@ -19654,7 +19524,7 @@
         "Patrolman Lee Roy Hargrove observed a red to orange-red flash close to the ground lasting a fraction of a second while driving on Oklahoma Flats Highway around 1:15 a.m. on November 3, 1957.",
         "The preparing officer assessed that only one observer reported an object hovering on or near the ground, and that some sightings involved streaks of light or lightning; he found the account of Newel E. Wright, Jr. the most credible and suggested possible causes including weather phenomena such as St. Elmo's Fire, ball lightning, or reflection of burning gas from oil operations, but concluded the sighting was unresolved."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "elongated",
@@ -19726,10 +19596,9 @@
       ],
       "sizes": [
         "75 to 100 yards",
-        "2-3 miles",
         "200-300 feet"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "bright",
         "white"
@@ -19813,7 +19682,7 @@
         "The report notes inconsistencies in the observer's account, including contradictory statements about physical effects and the absence of corroborating reports from other witnesses or identification of two other motorists who allegedly observed or photographed the object.",
         "The source, James W. Stokes, is described as an electronics technician with 24 years of Navy service and a private pilot, but the report questions his reliability and carefulness as an observer due to contradictory statements and his self-description varying between 'engineer' and 'technician'."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
@@ -19831,13 +19700,10 @@
       "limitations": "No information on follow-up investigations beyond initial checks; No technical analysis of radar data included; No photographic or physical evidence presented; No detailed meteorological data beyond summary conditions; No witness statements beyond the two primary observers; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "150-200 miles",
-        "1500 feet",
         "15-18 feet",
-        "45,000 feet",
-        "7 to 10 miles"
+        "45,000 feet"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "white",
         "green"
@@ -19881,10 +19747,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D196-Air_Intelligence_Information_Report_Washington-1957.pdf",
       "limitations": "No radar data or photographic evidence included; No follow-up investigation or identification beyond initial assessment; Distance and size estimates are subjective and uncertain; No information on other possible explanations or corroborating reports; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "150 to 200 miles"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "bright",
         "silver",
@@ -19935,13 +19799,9 @@
         "bell-shaped"
       ],
       "sizes": [
-        "1500 ft",
-        "150 yards",
-        "size of a basketball",
-        "2000 feet",
-        "1500 feet"
+        "size of a basketball"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "apparent",
       "colors": [
         "silver gray"
       ],
@@ -19959,9 +19819,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "1,500 feet"
-        ],
+        "sizes": [],
         "colors": [
           "silver-gray"
         ],
@@ -20039,10 +19897,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D199-Air_Intelligence_Information_Report_Iran-1957.pdf",
       "limitations": "No direct observation of any object associated with the vapor trail; No sound detected from the phenomenon; No photographic or instrumental data included; No further analysis or follow-up investigation details provided; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "60,000 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -20113,11 +19969,11 @@
         "The reporting sources for both sightings appear educated and intelligent, according to the report's summary.",
         "The preparing officer commented that there had been a rash of flying object sightings within Peru following the launch of Sputnik I."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
-      "tier": "C"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D201",
@@ -20219,10 +20075,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D203-Air_Intelligence_Information_Report_California-1957.pdf",
       "limitations": "No information on observer's occupation or age; No physical evidence or corroborating data included; No detailed description of object shape or size; No follow-up analysis or conclusions beyond initial assessment; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "2,000 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "green"
       ],
@@ -20332,7 +20186,7 @@
       "sizes": [
         "size of a pencil"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [
         "golden",
         "tan",
@@ -20379,10 +20233,8 @@
         "elliptical",
         "flying saucers"
       ],
-      "sizes": [
-        "16,000 to 20,000 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "black"
       ],
@@ -20409,7 +20261,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "elongated",
+      "family": "discs_and_spheres",
       "tier": "A"
     },
     {
@@ -20473,10 +20325,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D208-Unresolved_UAP_Report_California-1965.pdf",
       "limitations": "No photographic evidence included or described in detail; No meteorological data or radar information provided; No follow-up investigation results or conclusions beyond initial Air Force assessment; No information on possible alternative explanations or corroborating witnesses beyond the two boys; text is machine OCR from the archive; the scan is the record; 1 of 14 pages have no extractable text: 14",
       "shapes": [],
-      "sizes": [
-        "18 to 20 miles"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "white",
         "blue",
@@ -20526,7 +20376,7 @@
       "sizes": [
         "size of a nickel"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [
         "bright",
         "orange"
@@ -20569,8 +20419,7 @@
       "limitations": "No radar or photographic evidence details provided; No follow-up investigation results beyond initial assessments; No information on atmospheric or environmental conditions beyond brief cloud descriptions; No technical analysis of object trajectories or speeds; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "20,000 to 75,000 feet",
-        "40 miles"
+        "20,000 to 75,000 feet"
       ],
       "size_kind": "stated",
       "colors": [
@@ -20620,7 +20469,7 @@
       "sizes": [
         "size of a basketball"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -20688,7 +20537,7 @@
         "The Air Force assessment recorded on the Project 100/3 Record Card concludes the object was a possible hot-air balloon.",
         "The file includes additional UFO sighting reports and questionnaires from other locations and dates, such as a November 15, 1955, sighting in Beverly, Massachusetts, and a November 1966 sighting in Arcadia, Wisconsin, with witness descriptions and evaluations."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -20709,11 +20558,9 @@
         "oval"
       ],
       "sizes": [
-        "size of a Douglas",
-        "4,000 feet",
-        "30 miles"
+        "size of a Douglas"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "apparent",
       "colors": [
         "chromium",
         "bright",
@@ -20902,7 +20749,7 @@
         "A detailed witness account from Dr. John J. Robinson describes observing on September 6, 1950, a silent, sausage-shaped, luminescent object about 80 feet long, rotating end over end, hovering nearly motionless, then moving rapidly and silently at speeds exceeding known aircraft, with no exhaust or flashes visible.",
         "Radar operators at Washington Airport observed multiple bright blips moving at speeds up to 7,200 mph over Washington D.C., including near the White House and Andrews Air Force Base; jet fighters scrambled but saw nothing, while some pilots and ground observers reported lights; other radars in the region reported no unusual activity."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
@@ -20919,12 +20766,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf",
       "limitations": "No physical evidence was available; No detailed radar data or technical analysis included; No follow-up investigation results or conclusions provided; Visual observations were inconsistent and subjective; No information on possible explanations or identification attempts beyond observer speculation; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "22,000 feet",
-        "10 miles",
-        "3 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "orange",
         "green"
@@ -20969,10 +20812,8 @@
       "shapes": [
         "disk"
       ],
-      "sizes": [
-        "3,000 feet"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "orange",
         "white",
@@ -21007,7 +20848,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D217",
@@ -21026,7 +20867,7 @@
       "sizes": [
         "size of a transport"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [
         "white"
       ],
@@ -21054,7 +20895,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "elongated",
+      "family": "discs_and_spheres",
       "tier": "A"
     },
     {
@@ -21069,14 +20910,10 @@
       "limitations": "Exact position and occupation of observers unknown; No follow-up investigation or corroboration details provided; Only one page of report available; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "2000 feet",
         "20,000 feet",
-        "size of a four",
-        "4500 feet",
-        "10 miles",
-        "11 miles"
+        "size of a four"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "orange"
       ],
@@ -21088,7 +20925,6 @@
         "shapes": [],
         "sizes": [
           "2,000 feet",
-          "15,000 to 20,000 feet",
           "size of a four-engine"
         ],
         "colors": [],
@@ -21105,7 +20941,7 @@
         "Weather was 4500 feet scattered, visibility 10 miles, temperature 90 degrees, dew point 71, winds West at 11 miles per hour.",
         "No known aircraft in the area at time of sighting."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -21122,11 +20958,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D219- Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "limitations": "No physical evidence or photographic documentation included; No information on size of the object; No follow-up investigation details from other agencies; No radar or instrumentation data provided; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "15 miles",
-        "1500 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "white"
       ],
@@ -21220,9 +21053,7 @@
       "shapes": [],
       "sizes": [
         "5000 feet",
-        "10,000 feet",
-        "12 miles",
-        "6000 feet"
+        "10,000 feet"
       ],
       "size_kind": "stated",
       "colors": [
@@ -21271,14 +21102,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D222-Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "limitations": "No visual confirmation details beyond radar observations; No follow-up investigation results included; No technical analysis of radar equipment performance beyond operational parameters; No information on possible explanations or identification attempts; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "2,600 miles",
-        "5,000 feet",
-        "12 miles",
-        "15 miles",
-        "4,000 feet"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -21319,13 +21144,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D223-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
       "limitations": "No information on physical evidence or radar data; No explanation or identification attempt documented; No details on the object's shape beyond light description; No follow-up investigation results included; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "60 miles",
-        "11,000 feet",
-        "2 miles",
-        "1,000 miles"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "blue",
         "white"
@@ -21342,7 +21162,9 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [],
+        "sizes": [
+          "11,000 feet"
+        ],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -21374,12 +21196,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D224-Air_Intelligence_Information_Report_ Virginia-1952.pdf",
       "limitations": "No information on the object's altitude; No physical evidence or instrumentation data; No follow-up investigation results included; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "4 miles",
-        "22,000 feet",
-        "8 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -21424,10 +21242,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D225-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
       "limitations": "No physical evidence was available to corroborate sightings; The exact number and size of objects remain unknown; No detailed radar data or photographic evidence included; No follow-up analysis or conclusions provided in the supplied pages; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "10 miles"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "yellow",
         "green",
@@ -21475,11 +21291,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D226-Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "limitations": "no information on follow-up investigations or conclusions; no technical analysis or corroborating sensor data; no witness statements beyond the single observer; no details on weather conditions beyond 'very bright' and 'good visibility'; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "5 to 10 miles",
-        "300 to 500 miles"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "bright"
       ],
@@ -21535,10 +21348,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "10,000 feet",
-          "10 miles"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -21571,15 +21381,11 @@
       "limitations": "No information on radar or other sensor data; No follow-up investigation results included; No witness statements beyond Captain and Mrs. Summers; No photographic or physical evidence presented; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "500 feet",
-        "400 miles",
         "3,000 to 4,000 feet",
         "7,000 feet",
-        "25,000 feet",
-        "6 miles",
         "6,000 feet"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "orange"
       ],
@@ -21720,7 +21526,7 @@
       "sizes": [
         "size of moon"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -21745,7 +21551,7 @@
         "Observed by Ars Conn 5009 Third St N.W. Wash 2.C. No witnesses.",
         "Weather ceiling 3000 scattered 25000 overcast, five miles visibility with haze, surface winds from east three knots, 5000 30\u00ba four knots, 10000 290\u00b0 nine knots."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -21762,10 +21568,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D232-Flying_Object_Report_Washington_DC-1952.pdf",
       "limitations": "no radar data details beyond negative report; no follow-up investigation results included; no analysis or conclusions about the nature of the objects; no photographic or physical evidence presented; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "25,000 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "luminous",
         "green",
@@ -21800,7 +21604,7 @@
         "Weather conditions at the time were clear with cirrus clouds at 25,000 feet, visibility of seven to nine miles, and surface and upper-level temperature inversions noted.",
         "Two pilots, one Navy over Patuxent River, Maryland, and one Air Force over Greensboro, North Carolina, reported seeing shooting stars around the time of the sightings."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -21830,9 +21634,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "1,000 miles"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -21865,9 +21667,8 @@
       "shapes": [],
       "sizes": [
         "1 ft across",
-        "1500 ft",
         "2000 ft",
-        "25 to 20 miles"
+        "1500 ft"
       ],
       "size_kind": "stated",
       "colors": [
@@ -21915,12 +21716,8 @@
       "shapes": [
         "dome-shaped"
       ],
-      "sizes": [
-        "4 miles",
-        "5,000 feet",
-        "4,000 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [
         "dome"
@@ -21952,7 +21749,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D236",
@@ -22185,10 +21982,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D241-Flying_Object_Report_Maryland-1952.pdf",
       "limitations": "No technical analysis or follow-up investigation details; No information on witness background or verification; No photographic or radar data included; No explanation or hypothesis about the object's nature; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "2000 - 3000 ft"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -22196,10 +21991,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "2,000 to 3,000 feet",
-          "200 to 300 miles"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -22229,11 +22021,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D242-Flying_Object_Report_Virginia-1952.pdf",
       "limitations": "No information on follow-up investigation or analysis; No corroborating radar or sensor data included; No details on observer background or reliability; No explanation or hypothesis provided in the text; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "4 to 5 miles",
-        "2000 ft."
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [
@@ -22246,9 +22035,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "2,000 feet"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -22430,10 +22217,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D246-Flying_Object_Report_Washington_DC-1952.pdf",
       "limitations": "No information on the exact date of the observation beyond the message date; No details on the object's shape or size; No follow-up analysis or conclusions included; Observer's reliability and experience not assessed in the text; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "2 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "silver"
       ],
@@ -22570,14 +22355,10 @@
       "limitations": "No technical analysis or conclusions about the object's nature or origin; No corroborating witness statements beyond the primary observer; No radar or instrumental data included; No follow-up investigation results or official evaluation outcomes; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "100 feet",
-        "60 feet",
         "size of a basketball",
-        "15-20 feet",
-        "600 feet",
-        "2000 feet"
+        "15-20 feet"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "blue",
         "glowing"
@@ -22592,7 +22373,9 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [],
+        "sizes": [
+          "60 feet"
+        ],
         "colors": [
           "gray",
           "orange"
@@ -22628,13 +22411,9 @@
       "shapes": [],
       "sizes": [
         "5,000 feet",
-        "10,000 feet",
-        "2,600 miles",
-        "12 miles",
-        "15 miles",
-        "6,000 feet"
+        "10,000 feet"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "luminous",
         "bright",
@@ -22683,10 +22462,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D251-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "limitations": "No analysis or conclusions about the nature of the objects; No corroborating official investigation results included; No photographic or radar data provided; Limited to the witness's subjective observations and questionnaire responses; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "40 miles"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "orange"
       ],
@@ -22761,7 +22538,7 @@
         "The observation was ground-based and visual, reported by a civilian woman residing in an apartment on the third floor in Washington, D.C.",
         "The report was submitted by Maj. McIntush on August 5, 1952."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -22855,7 +22632,7 @@
         "The sighting was reported by Mr. George Dette, a member of the Ground Observer Corps, at coordinates 36 degrees 54 minutes North latitude and 76 degrees 05 minutes West longitude.",
         "The official Project Blue Book record card includes options for conclusions such as balloon, aircraft, astronomical, or insufficient data, but no definitive conclusion was recorded for this sighting."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -22896,7 +22673,7 @@
         "The sighting was observed visually from the ground at approximately 22:05 local time on August 5, 1952.",
         "Project Blue Book categorized the report as 'Probably Balloon'."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -23015,7 +22792,7 @@
       "sizes": [
         "size of a fifty-cent"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [
         "bright"
       ],
@@ -23060,10 +22837,9 @@
       "limitations": "No information on speed or altitude of the object; No corroborating witnesses besides Mrs. Conn; No photographic or radar evidence included; No follow-up investigation results or conclusions beyond initial report; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "about the size of the",
-        "25,000 feet"
+        "about the size of the"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [
         "Blue"
       ],
@@ -23086,7 +22862,7 @@
         "Weather conditions included a ceiling of 25,000 feet scattered clouds, visibility about five miles with haze, surface winds from east at three knots, and normal air traffic in the Washington area.",
         "The sighting was documented in a Project Blue Book record card and communicated via official Air Force channels including HQ USAF Washington D.C. and ADC Ent AFB Colorado Springs."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -23143,13 +22919,9 @@
       "limitations": "No radar data or photographic evidence details included; No definitive identification or explanation of the objects; Limited information on other witness corroborations beyond Captain Summers and wife; No follow-up investigation results beyond initial Air Force interception attempts; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "500 feet",
-        "400 miles",
-        "7,000 feet",
-        "25,000 feet",
-        "6 miles"
+        "7,000 feet"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [
         "orange"
       ],
@@ -23196,8 +22968,7 @@
       "limitations": "No technical analysis or conclusions about the object's nature; No additional witness statements beyond Staff Sergeant Fayde and his wife; No photographic or radar data included; No follow-up investigation results or official assessment; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "60 feet in diameter",
-        "7,000 feet"
+        "60 feet in diameter"
       ],
       "size_kind": "stated",
       "colors": [],
@@ -23222,7 +22993,7 @@
         "Visual observation was made at a Ground Observer Corps post in Hopewell, Virginia, by Staff Sergeant James Fayde and his wife; Staff Sergeant Fayde was on leave and flying status at HQ TAC Langley AFB.",
         "Weather conditions at the time were cloudy with occasional rain and scattered thunderstorms; no other air activity was visible."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -23328,8 +23099,6 @@
       "limitations": "complete meteorological data for all sighting dates; full transcripts of all witness statements; detailed radar technical data and analysis methods; follow-up investigations or final official conclusions beyond August 1952; visual sighting corroborations beyond those included; context on broader Project Blue Book activities outside July 1952; pages with text not examined by the model: 4-17, 19-28, 30-34, 36-38, 40, 42-59, 61-64, 66-67, 69-70, 72, 74-75, 77-89, 92-101, 103-112, 114-115, 118-119, 122-142, 144-159, 162, 164, 167-178, 180-195, 197-199, 202-204, 206-225; text is machine OCR from the archive; the scan is the record; 2 of 228 pages have no extractable text: 65, 116",
       "shapes": [],
       "sizes": [
-        "800 feet",
-        "4,000 feet",
         "10,000 feet"
       ],
       "size_kind": "stated",
@@ -23379,10 +23148,8 @@
       "shapes": [
         "flying saucers"
       ],
-      "sizes": [
-        "2087 - 3303 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "bright"
       ],
@@ -23415,7 +23182,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D267",
@@ -23519,8 +23286,7 @@
       "limitations": "No detailed sensor data or pilot physiological data included; No information on the unidentified aircraft's origin or nature beyond pilot and radar observations; Weather data fields are incomplete or unspecified; No follow-up investigation results beyond initial postflight analysis; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "12,000 feet",
-        "10,000 feet"
+        "12,000 feet"
       ],
       "size_kind": "stated",
       "colors": [
@@ -23568,7 +23334,7 @@
         "15,000 feet",
         "12,000 feet"
       ],
-      "size_kind": "estimated_at_range",
+      "size_kind": "stated",
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -23701,7 +23467,7 @@
       "sizes": [
         "size of a suitcase"
       ],
-      "size_kind": "stated",
+      "size_kind": "apparent",
       "colors": [
         "metallic",
         "silver"
@@ -23772,7 +23538,7 @@
         "The report identifies the cause factor as a human factor involving failure to effectively communicate the weather balloon release to the appropriate channels.",
         "The report was submitted by AIR TEST AND EVALUATION SQUADRON 23 - VX-23 for tracking purposes."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -23813,7 +23579,7 @@
         "Brief to all activities operating within W-72, including TACAIR aircraft activities, amphibious ships, CG Class ships, CVN Class ships, DDG Class ships, FFG Class ships, rotary wing aircraft activities, and ATC activities.",
         "The operation of UAVs and other aerial devices must be properly coordinated and communicated to keep aircrew informed and safe."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,
@@ -23830,10 +23596,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D276-MFR_Reviewed_UAP_Smoke.pdf",
       "limitations": "No information on the object's origin or nature beyond witness descriptions; No sensor data or corroborating physical evidence included; No follow-up investigation results or analysis beyond witness interviews; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "200-300 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "white",
         "mother-of-pearl",
@@ -23850,7 +23614,6 @@
       "summary_only": {
         "shapes": [],
         "sizes": [
-          "3 to 4 feet",
           "200 to 300 feet"
         ],
         "colors": [],
@@ -23867,7 +23630,7 @@
         "The object executed a smooth left turn at the terminus of the parking awnings while remaining fixed along its original heading without yaw or rotational alignment into the turn.",
         "Neither witness experienced physiological effects or observed any adverse environmental or technological interactions during or after the sighting."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": true,
       "radar_only": false,
       "family": null,
@@ -23886,14 +23649,8 @@
       "shapes": [
         "triangular"
       ],
-      "sizes": [
-        "350 miles",
-        "5,000 feet",
-        "2000 miles",
-        "10 miles",
-        "30,000 to 40,000 feet"
-      ],
-      "size_kind": "estimated_at_range",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "bright",
         "metallic",
@@ -23931,11 +23688,11 @@
         "On May 12, 1952, an unidentified aerial object described as blue-green in color and traveling faster than jet aircraft was sighted about 10 miles west of Roswell, New Mexico, flying a triangular course at an estimated altitude of 30,000 to 40,000 feet.",
         "On May 20, 1952, S/Sgt James O. Maxwell and A/1C Milton A. Wallen observed a bright silvery, round object above George Air Force Base, California, which remained stationary for about five minutes before moving at great speed without leaving a vapor trail or exhaust."
       ],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": "triangles",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "FAA-UAP-D001",
@@ -24089,9 +23846,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [
-          "21,000 feet"
-        ],
+        "sizes": [],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -24120,10 +23875,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D005-SkyWatch_Incident_Report_Atlantic_Ocean-2020.pdf",
       "limitations": "No information on the aircraft type, callsign, or operator; No additional details on the object's speed, size, or behavior; No follow-up investigation or analysis included; No photographic or radar data provided; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "300 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "silver"
       ],
@@ -24207,7 +23960,6 @@
       "limitations": "No information on the identity or characteristics of the phenomenon; No visual or sensor data included; No follow-up investigation results provided; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "1200 feet",
         "1000 feet"
       ],
       "size_kind": "stated",
@@ -24336,7 +24088,6 @@
       "summary_only": {
         "shapes": [],
         "sizes": [
-          "20,000 feet",
           "19,000 feet"
         ],
         "colors": [],
@@ -24500,8 +24251,7 @@
         "saucers"
       ],
       "sizes": [
-        "1,500 feet high",
-        "500 miles"
+        "1,500 feet high"
       ],
       "size_kind": "stated",
       "colors": [
@@ -24603,7 +24353,7 @@
         "bodies": []
       },
       "verbatim_claims": [],
-      "identified_later": true,
+      "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
       "family": null,

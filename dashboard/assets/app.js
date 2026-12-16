@@ -737,7 +737,7 @@
   function plateCard(plate) {
     return `<article class="plate-card" id="${escapeHtml(plate.id)}">
       <a class="plate-image" href="${escapeHtml(plate.image)}">
-        <img src="${escapeHtml(plate.image)}" alt="${escapeHtml(plate.label + " " + plate.title)}" />
+        <img src="${escapeHtml(plate.image)}" alt="${escapeHtml(plate.label + " " + plate.title)}" width="1024" height="1024" loading="lazy" decoding="async" />
       </a>
       <div class="plate-body">
         <h3>${escapeHtml(plate.title)}</h3>
@@ -773,12 +773,14 @@
         .join("");
       gallery.innerHTML = groups;
       filters.querySelectorAll("button").forEach((btn) => {
-        btn.classList.toggle("active", (btn.dataset.family || "") === (family || ""));
+        const selected = (btn.dataset.family || "") === (family || "");
+        btn.classList.toggle("active", selected);
+        btn.setAttribute("aria-pressed", selected ? "true" : "false");
       });
     }
 
-    filters.innerHTML = [`<button type="button" data-family="">All plates</button>`]
-      .concat(families.map((item) => `<button type="button" data-family="${escapeHtml(item.id)}">${escapeHtml(item.label)}</button>`))
+    filters.innerHTML = [`<button type="button" data-family="" aria-pressed="true">All plates</button>`]
+      .concat(families.map((item) => `<button type="button" data-family="${escapeHtml(item.id)}" aria-pressed="false">${escapeHtml(item.label)}</button>`))
       .join("");
     filters.addEventListener("click", (event) => {
       const btn = event.target.closest("button");
@@ -786,6 +788,10 @@
       render(btn.dataset.family || "");
     });
     render("");
+    if (location.hash) {
+      const target = document.querySelector(location.hash);
+      if (target) target.scrollIntoView();
+    }
   }
 
   function boot() {

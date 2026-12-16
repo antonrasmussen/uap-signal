@@ -92,7 +92,33 @@ PHYSICS = re.compile(
     re.I,
 )
 IDENTIFIED = re.compile(
-    r"\b(venus|moonset|the moon|balloon|balloons|rc model|rc glider|known aircraft)\b",
+    r"\b("
+    r"looks like a balloon|"
+    r"likely a moonset|"
+    r"mistook the moonset|"
+    r"assessed the first patrol'?s object as likely a moonset|"
+    r"assessed that the first patrol likely mistook the moonset|"
+    r"assessed these objects as likely satellites or conventional aircraft"
+    r")\b",
+    re.I,
+)
+UNRESOLVED = re.compile(
+    r"\b("
+    r"unresolved|no identification|not identified|did not identify|"
+    r"left the sighting unresolved|identification was not made|"
+    r"identification and origin are not discernible"
+    r")\b",
+    re.I,
+)
+SIZE_CONTEXT = re.compile(
+    r"\b("
+    r"away|visibility|altitude|distance|below|above|overhead|"
+    r"per hour|mph|knots|speed|off"
+    r")\b",
+    re.I,
+)
+DIMENSION = re.compile(
+    r"\b(long|wide|diameter|high|tall|across|deep|depth|size of|in depth)\b",
     re.I,
 )
 LIGHT_ONLY_SHAPE = re.compile(
@@ -117,16 +143,45 @@ def _matches(pattern: re.Pattern[str], text: str) -> list[str]:
     return _uniq([m.group(0) for m in pattern.finditer(text)])
 
 
-def _size_kind(text: str) -> str | None:
-    if not text:
+def _object_sizes(text: str) -> list[str]:
+    sizes = []
+    for match in SIZE.finditer(text):
+        value = match.group(0)
+        window = text[max(0, match.start() - 36) : min(len(text), match.end() + 36)]
+        if DIMENSION.search(value):
+            sizes.append(value)
+            continue
+        if SIZE_CONTEXT.search(window):
+            continue
+        if re.search(r"\bmiles?\b", value, re.I):
+            continue
+        sizes.append(value)
+    return _uniq(sizes)
+
+
+def _size_kind(sizes: list[str], text: str) -> str | None:
+    if not sizes:
+        if text and APPARENT.search(text) and not re.search(r"\d", text):
+            return "apparent"
         return None
-    if APPARENT.search(text) and not re.search(r"\d", text):
+    if APPARENT.search(" ".join(sizes)) and not re.search(r"\d", " ".join(sizes)):
         return "apparent"
-    if re.search(r"\b(miles? away|yards? away|estimated to be|at about \d)", text, re.I):
-        return "estimated_at_range"
-    if SIZE.search(text):
-        return "stated"
-    return None
+    for size in sizes:
+        index = text.lower().find(size.lower())
+        if index < 0:
+            continue
+        window = text[max(0, index - 36) : min(len(text), index + len(size) + 36)]
+        if re.search(r"\b(away|at a distance|estimated at)\b", window, re.I):
+            return "estimated_at_range"
+    return "stated"
+
+
+def _identified(text: str) -> bool:
+    if not text:
+        return False
+    if UNRESOLVED.search(text) and not re.search(r"\bidentified as\b", text, re.I):
+        return False
+    return bool(IDENTIFIED.search(text))
 
 
 def _claim_text(doc: dict) -> tuple[str, str, list[str]]:
@@ -147,7 +202,7 @@ def _claim_text(doc: dict) -> tuple[str, str, list[str]]:
 
 def _visual(text: str) -> dict:
     shapes = _matches(SHAPE, text)
-    sizes = _matches(SIZE, text)
+    sizes = _object_sizes(text)
     colors = _matches(COLOR, text)
     appendages = _matches(APPENDAGE, text)
     lights = _matches(LIGHTS, text)
@@ -156,7 +211,7 @@ def _visual(text: str) -> dict:
     return {
         "shapes": shapes,
         "sizes": sizes,
-        "size_kind": _size_kind(" ".join(sizes) + " " + text if sizes else ""),
+        "size_kind": _size_kind(sizes, text),
         "colors": colors,
         "appendages": appendages,
         "lights": lights,
@@ -201,9 +256,9 @@ def _family(cited: dict) -> str | None:
         return "creatures"
     if any(token in blob for token in ("triangle", "triangular", "delta")):
         return "triangles"
-    if any(
+    if re.search(r"\btic[- ]?tac\b", blob) or any(
         token in blob
-        for token in ("cylinder", "torpedo", "cigar", "carrot", "bell", "oblong", "tic")
+        for token in ("cylinder", "torpedo", "cigar", "carrot", "bell", "oblong")
     ):
         return "elongated"
     if any(
@@ -255,7 +310,7 @@ def build() -> dict:
                 for key in ("shapes", "sizes", "colors", "appendages", "lights", "effects", "bodies")
             }
             blob = f"{cited_text}\n{summary}"
-            identified = bool(IDENTIFIED.search(blob))
+            identified = _identified(blob)
             physics = bool(PHYSICS.search(blob)) and not cited["shapes"]
             radar_only = bool(RADAR_ONLY.search(cited_text)) and not cited["shapes"]
             coverage = doc.get("coverage") or "unavailable"

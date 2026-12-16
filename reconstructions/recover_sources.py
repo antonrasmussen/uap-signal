@@ -10,10 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from uap_signal.documents import Acquirer, tag_pages
-from uap_signal.http import fetch_response
-from uap_signal.models import ContentType, Release, SourceTrust
-from uap_signal.security import is_allowed_source_url
+from uap_signal.documents import Acquirer, tag_pages  # noqa: E402
+from uap_signal.http import fetch_response  # noqa: E402
+from uap_signal.models import ContentType, Release, SourceTrust  # noqa: E402
+from uap_signal.security import is_allowed_source_url  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "sources"
 CATALOG = Path(__file__).resolve().parent / "catalog.json"
