@@ -8,6 +8,7 @@ from dashboard.parser import (
     parse_catalog_year,
     parse_report,
     validate_newness,
+    validate_publisher_counts,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,6 +82,23 @@ def test_anchor_unique():
 def test_all_nine_reports_load(path, rid, total):
     report = parse_report(path, rid)
     assert report["coverage"]["total"] == total
+
+
+def test_unavailable_rows_can_account_for_publisher_shortfall():
+    docs = [
+        {"publisher": "Department of War"},
+        {"publisher": ""},
+    ]
+    validate_publisher_counts(docs, {"Department of War": 2}, "10")
+
+
+def test_publisher_excess_still_fails():
+    docs = [
+        {"publisher": "Department of War"},
+        {"publisher": "Department of War"},
+    ]
+    with pytest.raises(ValueError, match="publisher Department of War"):
+        validate_publisher_counts(docs, {"Department of War": 1, "FBI": 1}, "10")
 
 
 def test_first_listing_allows_later_repeat():

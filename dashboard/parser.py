@@ -379,15 +379,7 @@ def parse_report(path: Path, release_id: str | None = None) -> dict[str, Any]:
                 f"release {release_id}: {key} {coverage_actual.get(key, 0)} != {expected_counts[key]}"
             )
 
-    publisher_actual: Counter[str] = Counter()
-    for doc in documents:
-        if doc["publisher"]:
-            publisher_actual[doc["publisher"]] += 1
-    for pub, count in publisher_expected.items():
-        if publisher_actual.get(pub, 0) != count:
-            raise ValueError(
-                f"release {release_id}: publisher {pub} {publisher_actual.get(pub, 0)} != {count}"
-            )
+    validate_publisher_counts(documents, publisher_expected, release_id)
 
     key_findings: list[dict[str, Any]] = []
     kf_section = re.search(
@@ -508,6 +500,37 @@ def dedupe_for_home(all_docs: list[dict[str, Any]]) -> tuple[list[dict[str, Any]
         merged["other_releases"] = sorted(set(winner.get("other_releases", []) + others))
         kept.append(merged)
     return kept, by_label
+
+
+def validate_publisher_counts(
+    documents: list[dict[str, Any]],
+    publisher_expected: dict[str, int],
+    release_id: str,
+) -> None:
+    publisher_actual: Counter[str] = Counter()
+    unknown = 0
+    for doc in documents:
+        if doc["publisher"]:
+            publisher_actual[doc["publisher"]] += 1
+        else:
+            unknown += 1
+    if sum(publisher_expected.values()) != len(documents):
+        raise ValueError(
+            f"release {release_id}: publisher totals {sum(publisher_expected.values())} != {len(documents)}"
+        )
+    missing = 0
+    for pub, count in publisher_expected.items():
+        actual = publisher_actual.get(pub, 0)
+        if actual > count:
+            raise ValueError(f"release {release_id}: publisher {pub} {actual} != {count}")
+        missing += count - actual
+    extra = [pub for pub in publisher_actual if pub not in publisher_expected]
+    if extra:
+        raise ValueError(f"release {release_id}: unexpected publisher {extra[0]}")
+    if missing != unknown:
+        raise ValueError(
+            f"release {release_id}: publisher shortfall {missing} != unknown-publisher rows {unknown}"
+        )
 
 
 def validate_newness(all_by_release: dict[str, list[dict[str, Any]]], by_label: dict[str, list[dict[str, Any]]]) -> None:
