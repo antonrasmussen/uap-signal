@@ -141,7 +141,7 @@ def _object_colors(text: str) -> list[str]:
     for match in COLOR.finditer(text):
         value = match.group(0)
         tail = text[match.end() : match.end() + 12]
-        if value.lower() == "silver" and re.match(r"\s+Springs\b", tail, re.I):
+        if value.lower() == "silver" and re.match(r"\s+Springs?\b", tail, re.I):
             continue
         colors.append(value)
     return _uniq(colors)
@@ -154,7 +154,7 @@ def _object_appendages(text: str) -> list[str]:
         if value.lower() in {"window", "windows"}:
             before = text[max(0, match.start() - 24) : match.start()]
             after = text[match.end() : match.end() + 16]
-            if re.search(r"(?:looking out|out(?: the)?)\s*$", before, re.I) or re.match(
+            if re.search(r"\b(?:looking out|out(?: the)?)\s*$", before, re.I) or re.match(
                 r"\s+faced\b", after, re.I
             ):
                 continue

@@ -47,6 +47,12 @@ def test_observer_window_and_place_name_are_not_object_attributes():
     assert "greenish" in visual["colors"]
     assert "window" in _visual("The craft had a round window.")["appendages"]
     assert "silver" in [color.lower() for color in _visual("A silver disc.")["colors"]]
+    assert not any(
+        color.lower() == "silver"
+        for color in _visual("An egg-shaped object near Silver Spring, Maryland.")["colors"]
+    )
+    assert "window" in _visual("The craft had no marking, without window frames.")["appendages"]
+    assert "window" in _visual("A lookout window was visible on the hull.")["appendages"]
 
 
 def test_visual_keeps_standalone_red():
