@@ -1,0 +1,51 @@
+name: Publish dashboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - dashboard/**
+      - reports/**
+      - state/releases.json
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Daily UAP Signal Watch"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: >
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild dashboard from reports
+        run: python dashboard/build.py
+      - name: Add .nojekyll
+        run: touch dashboard/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard
+      - id: deployment
+        uses: actions/deploy-pages@v4

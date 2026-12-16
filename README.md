@@ -74,6 +74,19 @@ Manual backfill of existing reports (5 separate emails):
 1. Configure secrets/variables (see DEPLOYMENT.md)
 2. Actions → **Daily UAP Signal Watch** → Run workflow → set `backfill=true`
 
+## Dashboard
+
+A static dark-themed site under `dashboard/` visualizes the committed PURSUE reports (`reports/*-pursue-release-*-report.md`): coverage, publishing bucket, catalog year and place, claim types, and page-cited claims linked to source URLs.
+
+Published site: [https://antonrasmussen.github.io/uap-signal/](https://antonrasmussen.github.io/uap-signal/)
+
+```bash
+python dashboard/build.py
+cd dashboard && python -m http.server 8766
+```
+
+Open `http://127.0.0.1:8766/` locally, or the GitHub Pages URL above. Do not open `index.html` as a file; the UI loads JSON via `fetch`. Chart.js is loaded from a CDN on first view. Re-run `python dashboard/build.py` from the repo root after regenerating reports. Pushes to `main` that change `dashboard/`, `reports/`, or `state/releases.json` rebuild and publish the site.
+
 ## Notes
 
 - Date semantics are **first seen by us**, not necessarily publisher timestamp.
