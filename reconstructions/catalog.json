@@ -3,8 +3,8 @@
   "rule": "Visual fields come from claims and passages. summary_only is not a drawable attribute.",
   "counts": {
     "documents": 602,
-    "tier_a": 42,
-    "tier_b": 41,
+    "tier_a": 41,
+    "tier_b": 42,
     "tier_c": 519,
     "with_shape": 85,
     "with_body": 8
@@ -656,7 +656,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "elongated",
+      "family": "discs_and_spheres",
       "tier": "A"
     },
     {
@@ -6082,7 +6082,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "structured",
+      "family": "discs_and_spheres",
       "tier": "A"
     },
     {
@@ -8688,7 +8688,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "elongated",
+      "family": "discs_and_spheres",
       "tier": "A"
     },
     {
@@ -9260,7 +9260,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "structured",
+      "family": "discs_and_spheres",
       "tier": "A"
     },
     {
@@ -9755,8 +9755,7 @@
         "WHITE"
       ],
       "appendages": [
-        "window",
-        "windows"
+        "window"
       ],
       "lights": [
         "glowing",
@@ -19481,7 +19480,7 @@
       "identified_later": false,
       "physics_paper": false,
       "radar_only": false,
-      "family": "elongated",
+      "family": "structured",
       "tier": "A"
     },
     {
@@ -22191,12 +22190,9 @@
       "size_kind": null,
       "colors": [
         "black",
-        "greenish",
-        "Silver"
+        "greenish"
       ],
-      "appendages": [
-        "window"
-      ],
+      "appendages": [],
       "lights": [
         "light"
       ],
@@ -22209,7 +22205,9 @@
           "egg-shaped"
         ],
         "sizes": [],
-        "colors": [],
+        "colors": [
+          "Silver"
+        ],
         "appendages": [],
         "lights": [],
         "effects": [],
@@ -22227,7 +22225,7 @@
       "physics_paper": false,
       "radar_only": false,
       "family": "discs_and_spheres",
-      "tier": "A"
+      "tier": "B"
     },
     {
       "listing_label": "DOW-UAP-D246",

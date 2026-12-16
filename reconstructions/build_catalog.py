@@ -136,6 +136,32 @@ def _matches(pattern: re.Pattern[str], text: str) -> list[str]:
     return _uniq([m.group(0) for m in pattern.finditer(text)])
 
 
+def _object_colors(text: str) -> list[str]:
+    colors = []
+    for match in COLOR.finditer(text):
+        value = match.group(0)
+        tail = text[match.end() : match.end() + 12]
+        if value.lower() == "silver" and re.match(r"\s+Springs\b", tail, re.I):
+            continue
+        colors.append(value)
+    return _uniq(colors)
+
+
+def _object_appendages(text: str) -> list[str]:
+    appendages = []
+    for match in APPENDAGE.finditer(text):
+        value = match.group(0)
+        if value.lower() in {"window", "windows"}:
+            before = text[max(0, match.start() - 24) : match.start()]
+            after = text[match.end() : match.end() + 16]
+            if re.search(r"(?:looking out|out(?: the)?)\s*$", before, re.I) or re.match(
+                r"\s+faced\b", after, re.I
+            ):
+                continue
+        appendages.append(value)
+    return _uniq(appendages)
+
+
 COMPARE_STOP = re.compile(
     r"\s+(?:and|or|but|behind|near|with|from|that|which|while|as|"
     r"held|moving|suspended|floated|seen|observed|decreases|comparable|"
@@ -216,8 +242,8 @@ def _claim_text(doc: dict) -> tuple[str, str, list[str]]:
 def _visual(text: str) -> dict:
     shapes = _matches(SHAPE, text)
     sizes = _object_sizes(text)
-    colors = _matches(COLOR, text)
-    appendages = _matches(APPENDAGE, text)
+    colors = _object_colors(text)
+    appendages = _object_appendages(text)
     lights = _matches(LIGHTS, text)
     effects = _matches(EFFECTS, text)
     bodies = _matches(BODY, text)
@@ -271,7 +297,7 @@ def _family(cited: dict) -> str | None:
         return "triangles"
     if re.search(r"\btic[- ]?tac\b", blob) or any(
         token in blob
-        for token in ("cylinder", "cylindrical", "torpedo", "cigar", "carrot", "bell", "oblong")
+        for token in ("cylinder", "torpedo", "cigar", "carrot", "bell", "oblong")
     ):
         return "elongated"
     if any(
@@ -285,8 +311,6 @@ def _family(cited: dict) -> str | None:
             "half-oval",
             "half oval",
             "protrusion",
-            "diamond",
-            "rectangular",
         )
     ):
         return "structured"
@@ -306,6 +330,11 @@ def _family(cited: dict) -> str | None:
         )
     ):
         return "discs_and_spheres"
+    shapes = " ".join(cited["shapes"]).lower()
+    if "cylindrical" in shapes:
+        return "elongated"
+    if "diamond" in shapes or "rectangular" in shapes:
+        return "structured"
     return None
 
 

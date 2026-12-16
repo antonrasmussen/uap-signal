@@ -19,6 +19,34 @@ def test_family_does_not_treat_metallic_or_elliptical_as_tic_tac():
     assert _family({"shapes": ["cylindrical"], "bodies": [], "appendages": [], "colors": []}) == "elongated"
     assert _family({"shapes": ["diamond"], "bodies": [], "appendages": [], "colors": []}) == "structured"
     assert _family({"shapes": ["rectangular"], "bodies": [], "appendages": [], "colors": []}) == "structured"
+    sphere = {
+        "shapes": ["spherical", "cylindrical"],
+        "bodies": [],
+        "appendages": ["cylindrical pole"],
+        "colors": [],
+    }
+    assert _family(sphere) == "discs_and_spheres"
+    saucer = {
+        "shapes": ["diamond-shaped", "saucer"],
+        "bodies": [],
+        "appendages": [],
+        "colors": [],
+    }
+    assert _family(saucer) == "discs_and_spheres"
+
+
+def test_observer_window_and_place_name_are_not_object_attributes():
+    text = (
+        "Observer looking out window did not know direction window faced. "
+        "Observation from Silver Springs, Md. The object had a black edge and a greenish hue."
+    )
+    visual = _visual(text)
+    assert "window" not in visual["appendages"]
+    assert not any(color.lower() == "silver" for color in visual["colors"])
+    assert "black" in visual["colors"]
+    assert "greenish" in visual["colors"]
+    assert "window" in _visual("The craft had a round window.")["appendages"]
+    assert "silver" in [color.lower() for color in _visual("A silver disc.")["colors"]]
 
 
 def test_visual_keeps_standalone_red():
