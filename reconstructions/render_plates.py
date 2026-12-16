@@ -287,7 +287,7 @@ PLATE_SPECS = [
         "documents": ["DOW-UAP-D168"],
         "quote": "Bodies under a canvas tarpaulin. Only the heads extended beyond the covering. Features could not be made out. The heads appeared larger than normal, and the covered form suggested the size of a ten-year-old child.",
         "assessment": "A 2002 affidavit quoted inside a 2008 BAASS project plan. The witness said he could not make out facial features.",
-        "inferred": "Facial features were not visible. Heads appear only as larger-than-normal shapes under canvas.",
+        "inferred": "The heads extend beyond the covering. Facial features were not visible.",
         "prompt": "Two small covered forms under a canvas tarpaulin, only the heads extending past the cloth. Heads larger than a normal proportion. No visible facial features, faces turned away or obscured. Dim hangar light. No text.",
     },
     {

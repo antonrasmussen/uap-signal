@@ -38,9 +38,10 @@ SHAPE = re.compile(
 )
 SIZE = re.compile(
     r"(?:"
-    r"about the size of [^. ,;]{3,40}|"
-    r"size of (?:a |an )?[^. ,;]{3,40}|"
-    r"\d[\d,\.]*\s*(?:to|-|–)\s*\d[\d,\.]*\s*(?:feet|foot|ft\.?|yards?|meters?|metres|miles|inches|inch)|"
+    r"about the size of (?:a |an |the )?(?:(?!\d)[A-Za-z0-9][A-Za-z0-9'-]*\s+){0,3}(?!\d)[A-Za-z0-9][A-Za-z0-9'-]*|"
+    r"size of (?:a |an |the )?(?:(?!\d)[A-Za-z0-9][A-Za-z0-9'-]*\s+){0,3}(?!\d)[A-Za-z0-9][A-Za-z0-9'-]*|"
+    r"\d[\d,\.]*\s*(?:to|-|–)\s*\d[\d,\.]*\s*(?:feet|foot|ft\.?|yards?|meters?|metres|miles|inches|inch)"
+    r"\s*(?:long|wide|in diameter|diameter|high|tall|across|deep|in depth|by)?|"
     r"\d[\d,\.]*\s*(?:feet|foot|ft\.?|yards?|meters?|metres|miles|inches|inch)\s*(?:long|wide|in diameter|diameter|high|tall|across|deep|in depth|by)?"
     r")",
     re.I,
@@ -102,18 +103,10 @@ IDENTIFIED = re.compile(
     r")\b",
     re.I,
 )
-UNRESOLVED = re.compile(
-    r"\b("
-    r"unresolved|no identification|not identified|did not identify|"
-    r"left the sighting unresolved|identification was not made|"
-    r"identification and origin are not discernible"
-    r")\b",
-    re.I,
-)
 SIZE_CONTEXT = re.compile(
     r"\b("
     r"away|visibility|altitude|distance|below|above|overhead|"
-    r"per hour|mph|knots|speed|off"
+    r"per hour|per minute|mph|knots|speed|off|msl|agl|separation"
     r")\b",
     re.I,
 )
@@ -143,10 +136,24 @@ def _matches(pattern: re.Pattern[str], text: str) -> list[str]:
     return _uniq([m.group(0) for m in pattern.finditer(text)])
 
 
+COMPARE_STOP = re.compile(
+    r"\s+(?:and|or|but|behind|near|with|from|that|which|while|as|"
+    r"held|moving|suspended|floated|seen|observed|decreases|comparable|"
+    r"were|was|is|are|appeared|at|on|in|to)\b.*$",
+    re.I,
+)
+
+
+def _trim_comparison(value: str) -> str:
+    if not re.search(r"\bsize of\b", value, re.I):
+        return value
+    return COMPARE_STOP.sub("", value).strip(" .,;:")
+
+
 def _object_sizes(text: str) -> list[str]:
     sizes = []
     for match in SIZE.finditer(text):
-        value = match.group(0)
+        value = _trim_comparison(match.group(0))
         window = text[max(0, match.start() - 36) : min(len(text), match.end() + 36)]
         if DIMENSION.search(value):
             sizes.append(value)
@@ -164,7 +171,7 @@ def _size_kind(sizes: list[str], text: str) -> str | None:
         if text and APPARENT.search(text) and not re.search(r"\d", text):
             return "apparent"
         return None
-    if APPARENT.search(" ".join(sizes)) and not re.search(r"\d", " ".join(sizes)):
+    if all(re.search(r"\bsize of\b", size, re.I) for size in sizes):
         return "apparent"
     for size in sizes:
         index = text.lower().find(size.lower())
@@ -179,9 +186,9 @@ def _size_kind(sizes: list[str], text: str) -> str | None:
 def _identified(text: str) -> bool:
     if not text:
         return False
-    if UNRESOLVED.search(text) and not re.search(r"\bidentified as\b", text, re.I):
-        return False
-    return bool(IDENTIFIED.search(text))
+    if IDENTIFIED.search(text):
+        return True
+    return False
 
 
 def _claim_text(doc: dict) -> tuple[str, str, list[str]]:
@@ -304,7 +311,11 @@ def build() -> dict:
             cited = _visual(cited_text)
             summary_visual = _visual(summary)
             summary_only = {
-                key: [item for item in summary_visual[key] if item not in cited[key]]
+                key: [
+                    item
+                    for item in summary_visual[key]
+                    if item.lower().strip() not in {value.lower().strip() for value in cited[key]}
+                ]
                 if isinstance(summary_visual[key], list)
                 else summary_visual[key]
                 for key in ("shapes", "sizes", "colors", "appendages", "lights", "effects", "bodies")

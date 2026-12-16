@@ -173,10 +173,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d7-mission-report-arabian-gulf-2020.pdf",
       "limitations": "No information on the exact date or time of the observation; No detailed description of the UAP beyond the balloon comparison; No information on subsequent analysis or conclusions; No data on other sensor modalities or corroborating observations; text is machine OCR from the archive; the scan is the record; 5 of 6 pages have no extractable text",
       "shapes": [],
-      "sizes": [
-        "31,000 FT"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -1179,13 +1177,9 @@
       "effects": [],
       "bodies": [],
       "summary_only": {
-        "shapes": [
-          "triangular"
-        ],
+        "shapes": [],
         "sizes": [],
-        "colors": [
-          "metallic"
-        ],
+        "colors": [],
         "appendages": [],
         "lights": [],
         "effects": [],
@@ -1434,9 +1428,7 @@
         "sizes": [],
         "colors": [],
         "appendages": [],
-        "lights": [
-          "light"
-        ],
+        "lights": [],
         "effects": [],
         "bodies": []
       },
@@ -8568,8 +8560,7 @@
       "bodies": [],
       "summary_only": {
         "shapes": [
-          "Flying Saucer",
-          "flying saucers"
+          "Flying Saucer"
         ],
         "sizes": [],
         "colors": [],
@@ -9125,8 +9116,8 @@
       "limitations": "identity of the witness and agents; exact dates of the sightings; details of the photos attached; any follow-up investigation or analysis; context of the interview beyond the two pages; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "size of a basketball",
-        "size of a beach"
+        "about the size of a basketball",
+        "about the size of a beach ball"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -9479,9 +9470,7 @@
       "summary_only": {
         "shapes": [],
         "sizes": [],
-        "colors": [
-          "White"
-        ],
+        "colors": [],
         "appendages": [],
         "lights": [],
         "effects": [],
@@ -10967,7 +10956,7 @@
           "Triangle"
         ],
         "sizes": [
-          "size of a basketball"
+          "about the size of a basketball"
         ],
         "colors": [
           "bright",
@@ -11173,7 +11162,7 @@
         "triangular"
       ],
       "sizes": [
-        "size of the"
+        "size of the object"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -12746,7 +12735,7 @@
         "delta-wing"
       ],
       "sizes": [
-        "size of a jet"
+        "about the size of a jet fighter"
       ],
       "size_kind": "apparent",
       "colors": [],
@@ -12756,7 +12745,9 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [],
+        "sizes": [
+          "size of a jet fighter"
+        ],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -12790,7 +12781,7 @@
       "shapes": [],
       "sizes": [
         "35,000 feet",
-        "size of a jet",
+        "about the size of a jet fighter",
         "45,000 feet"
       ],
       "size_kind": "stated",
@@ -13190,7 +13181,7 @@
       ],
       "sizes": [
         "300 feet",
-        "size of a large"
+        "size of a large SUV"
       ],
       "size_kind": "stated",
       "colors": [
@@ -13385,7 +13376,7 @@
       "limitations": "no physical description or detailed imagery of the object; no identification or classification of the object; no information on the object's origin or purpose; limited to a single observation event; no conclusions or recommendations provided; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "size of the"
+        "size of the Black Hawk"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -13397,7 +13388,9 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [],
+        "sizes": [
+          "size of a U"
+        ],
         "colors": [],
         "appendages": [],
         "lights": [],
@@ -14537,7 +14530,7 @@
       "limitations": "No altitude data for UAPs; No sensor raw data or imagery included; No detailed analysis or explanation of UAP nature; Limited contextual information on UAP behavior beyond speed and size; No information on follow-up investigations or conclusions; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "size of the",
+        "size of the UAPs",
         "1-2 meters"
       ],
       "size_kind": "stated",
@@ -14995,9 +14988,7 @@
       "summary_only": {
         "shapes": [],
         "sizes": [],
-        "colors": [
-          "metallic"
-        ],
+        "colors": [],
         "appendages": [],
         "lights": [],
         "effects": [],
@@ -15807,7 +15798,7 @@
       "limitations": "No direct discussion of UAP phenomena or specific applications to aerospace threat systems; No original experimental data or results presented; Partial text coverage excludes pages 5-42, limiting full context; No information on author identity beyond 'AAP Person 65'; pages with text not examined by the model: 5-42; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "size of the"
+        "size of the cantilever"
       ],
       "size_kind": "apparent",
       "colors": [],
@@ -16737,7 +16728,7 @@
         "triangular"
       ],
       "sizes": [
-        "size of the"
+        "size of the light"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -17734,7 +17725,7 @@
       "limitations": "No information on any follow-up investigation or corroboration; No technical analysis or explanation of the light source; No details on other possible witnesses or sensor data; Limited to a single brief observation report; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "size of a nickel"
+        "size of a nickel coin"
       ],
       "size_kind": "apparent",
       "colors": [],
@@ -17899,8 +17890,7 @@
         "lights": [],
         "effects": [
           "vapor trail",
-          "hovering",
-          "no sound"
+          "hovering"
         ],
         "bodies": []
       },
@@ -18502,9 +18492,7 @@
         "colors": [],
         "appendages": [],
         "lights": [],
-        "effects": [
-          "no sound"
-        ],
+        "effects": [],
         "bodies": []
       },
       "verbatim_claims": [
@@ -19393,7 +19381,7 @@
       "summary_only": {
         "shapes": [],
         "sizes": [
-          "size of a pinhead"
+          "about the size of a pinhead"
         ],
         "colors": [],
         "appendages": [],
@@ -19478,7 +19466,7 @@
         "torpedo-shaped"
       ],
       "sizes": [
-        "75 to 100 feet",
+        "75 to 100 feet long",
         "200 feet long",
         "6 feet wide",
         "800 feet long"
@@ -19595,10 +19583,10 @@
         "egg-shaped"
       ],
       "sizes": [
-        "75 to 100 yards",
-        "200-300 feet"
+        "75 to 100 yards in diameter",
+        "200-300 feet long"
       ],
-      "size_kind": "stated",
+      "size_kind": "estimated_at_range",
       "colors": [
         "bright",
         "white"
@@ -19613,9 +19601,7 @@
       "summary_only": {
         "shapes": [],
         "sizes": [],
-        "colors": [
-          "White"
-        ],
+        "colors": [],
         "appendages": [],
         "lights": [
           "lights",
@@ -19700,8 +19686,7 @@
       "limitations": "No information on follow-up investigations beyond initial checks; No technical analysis of radar data included; No photographic or physical evidence presented; No detailed meteorological data beyond summary conditions; No witness statements beyond the two primary observers; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "15-18 feet",
-        "45,000 feet"
+        "15-18 feet high"
       ],
       "size_kind": "stated",
       "colors": [
@@ -19799,7 +19784,7 @@
         "bell-shaped"
       ],
       "sizes": [
-        "size of a basketball"
+        "about the size of a basketball"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -20124,7 +20109,7 @@
         "diamond-shaped"
       ],
       "sizes": [
-        "12-14 feet",
+        "12-14 feet long",
         "2 feet wide"
       ],
       "size_kind": "stated",
@@ -20151,9 +20136,7 @@
         "colors": [],
         "appendages": [],
         "lights": [],
-        "effects": [
-          "no sound"
-        ],
+        "effects": [],
         "bodies": []
       },
       "verbatim_claims": [
@@ -20184,7 +20167,7 @@
         "sphere"
       ],
       "sizes": [
-        "size of a pencil"
+        "about the size of a pencil eraser"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -20558,7 +20541,7 @@
         "oval"
       ],
       "sizes": [
-        "size of a Douglas"
+        "about the size of a Douglas DC-4 aircraft"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -20865,7 +20848,7 @@
         "disks"
       ],
       "sizes": [
-        "size of a transport"
+        "size of a transport aircraft"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -20911,7 +20894,7 @@
       "shapes": [],
       "sizes": [
         "20,000 feet",
-        "size of a four"
+        "about the size of a four engine aircraft"
       ],
       "size_kind": "stated",
       "colors": [
@@ -20925,7 +20908,7 @@
         "shapes": [],
         "sizes": [
           "2,000 feet",
-          "size of a four-engine"
+          "about the size of a four-engine aircraft"
         ],
         "colors": [],
         "appendages": [],
@@ -21443,9 +21426,7 @@
       "effects": [],
       "bodies": [],
       "summary_only": {
-        "shapes": [
-          "oval"
-        ],
+        "shapes": [],
         "sizes": [],
         "colors": [],
         "appendages": [],
@@ -21535,7 +21516,7 @@
       "summary_only": {
         "shapes": [],
         "sizes": [
-          "about the size of the"
+          "about the size of the moon"
         ],
         "colors": [],
         "appendages": [],
@@ -21779,9 +21760,7 @@
         "colors": [],
         "appendages": [],
         "lights": [],
-        "effects": [
-          "no sound"
-        ],
+        "effects": [],
         "bodies": []
       },
       "verbatim_claims": [
@@ -21909,9 +21888,7 @@
       "summary_only": {
         "shapes": [],
         "sizes": [],
-        "colors": [
-          "orange"
-        ],
+        "colors": [],
         "appendages": [],
         "lights": [],
         "effects": [],
@@ -22088,9 +22065,7 @@
         "colors": [],
         "appendages": [],
         "lights": [],
-        "effects": [
-          "no sound"
-        ],
+        "effects": [],
         "bodies": []
       },
       "verbatim_claims": [
@@ -22132,9 +22107,7 @@
       "summary_only": {
         "shapes": [],
         "sizes": [],
-        "colors": [
-          "bright"
-        ],
+        "colors": [],
         "appendages": [],
         "lights": [],
         "effects": [],
@@ -22524,8 +22497,7 @@
         "shapes": [],
         "sizes": [],
         "colors": [
-          "Blue",
-          "orange"
+          "Blue"
         ],
         "appendages": [],
         "lights": [],
@@ -22572,8 +22544,7 @@
         "shapes": [],
         "sizes": [],
         "colors": [
-          "Blue",
-          "bright"
+          "Blue"
         ],
         "appendages": [],
         "lights": [],
@@ -22790,7 +22761,7 @@
         "discs"
       ],
       "sizes": [
-        "size of a fifty-cent"
+        "size of a fifty-cent piece"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -22837,7 +22808,7 @@
       "limitations": "No information on speed or altitude of the object; No corroborating witnesses besides Mrs. Conn; No photographic or radar evidence included; No follow-up investigation results or conclusions beyond initial report; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
       "sizes": [
-        "about the size of the"
+        "about the size of the moon"
       ],
       "size_kind": "apparent",
       "colors": [
@@ -23374,10 +23345,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D271-US-Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
       "limitations": "No information on the object's origin or identification beyond visual description; No radar or sensor data beyond the absence of radar returns; No follow-up investigation results beyond initial radar and agency inquiries; No details on aircrew communications or exact maneuvers beyond the visual sighting; No information on environmental or atmospheric conditions affecting visibility beyond basic weather data; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "200 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [
         "white"
       ],
@@ -23388,7 +23357,7 @@
       "summary_only": {
         "shapes": [],
         "sizes": [
-          "17,000 feet"
+          "200 feet"
         ],
         "colors": [],
         "appendages": [],
@@ -23512,10 +23481,8 @@
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D274-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2019.pdf",
       "limitations": "No detailed environmental or weather data provided; No information on follow-up investigations or corrective actions beyond recommendations; No audio, video, or sensor data included; No identification of the agency responsible for the balloon release; text is machine OCR from the archive; the scan is the record",
       "shapes": [],
-      "sizes": [
-        "27,000 feet"
-      ],
-      "size_kind": "stated",
+      "sizes": [],
+      "size_kind": null,
       "colors": [],
       "appendages": [],
       "lights": [],
@@ -23523,7 +23490,9 @@
       "bodies": [],
       "summary_only": {
         "shapes": [],
-        "sizes": [],
+        "sizes": [
+          "27,000 feet"
+        ],
         "colors": [],
         "appendages": [],
         "lights": [],

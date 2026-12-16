@@ -29,6 +29,13 @@ def test_object_sizes_drop_range_altitude_and_speed():
     assert not any("miles" in size for size in sizes)
 
 
+def test_comparison_size_stays_apparent_beside_a_distance():
+    text = "A round object about the size of a Douglas DC-4 aircraft, approximately four miles away."
+    sizes = _object_sizes(text)
+    assert sizes == ["about the size of a Douglas DC-4 aircraft"]
+    assert _size_kind(sizes, text) == "apparent"
+
+
 def test_size_kind_ignores_unrelated_range_wording():
     text = "A disk estimated to be a solid object at about 3000 feet altitude, about 50 feet in diameter."
     sizes = _object_sizes(text)
@@ -45,3 +52,28 @@ def test_identified_requires_an_affirmative_assessment():
     assert _identified("LOOKS LIKE A BALLOON, SIMILAR TO PREVIOUSLY REPORTED UAP.") is True
     assert _identified("AARO assessed foreign intelligence activity as highly unlikely, while finding military aircraft dispensing flares partially plausible.") is False
     assert _identified("The preparing officer assessed the object as too fast to be a known type of aircraft.") is False
+    assert _identified("The crew did not identify the light. The officer later assessed the first patrol's object as likely a moonset.") is True
+
+
+def test_size_comparison_keeps_the_full_phrase():
+    assert _object_sizes("The object was roughly the size of a large SUV.") == ["size of a large SUV"]
+    assert _object_sizes("It was about the size of a basketball and a larger ball of light.") == [
+        "about the size of a basketball"
+    ]
+    assert _object_sizes("A size of a beach ball behind a row of trees near the road.") == [
+        "size of a beach ball"
+    ]
+    assert _object_sizes("It was the size of a dime held at arm's length.") == ["size of a dime"]
+    assert _object_sizes("A pendulum the size of a basketball suspended 15-20 feet beneath it.") == [
+        "size of a basketball",
+        "15-20 feet",
+    ]
+
+
+def test_ranged_object_length_is_kept_and_msl_altitude_is_dropped():
+    text = "The craft was 75 to 100 feet long and 400 yards away. The track was at 31,000 FT MSL."
+    sizes = _object_sizes(text)
+    assert "75 to 100 feet long" in sizes
+    assert not any("31,000" in size or "31000" in size for size in sizes)
+    assert _object_sizes("The aircraft had 200 feet of lateral separation at 17,000 MSL.") == []
+    assert _object_sizes("It climbed at 45,000 feet per minute.") == []
