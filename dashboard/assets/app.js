@@ -280,8 +280,39 @@
   function makeChartPanel(title, caption, tall) {
     const el = document.createElement("section");
     el.className = `panel chart-panel${tall ? " tall" : ""}`;
-    el.innerHTML = `<h3>${title}</h3><p class="caption">${caption}</p><canvas></canvas>`;
+    el.innerHTML = `<h3>${escapeHtml(title)}</h3><p class="caption">${escapeHtml(caption)}</p><canvas role="img" aria-label="${escapeHtml(title)}"></canvas>`;
     return el;
+  }
+
+  function attachChartTable(panel, headers, rows) {
+    const details = document.createElement("details");
+    details.className = "chart-data";
+    const summary = document.createElement("summary");
+    summary.textContent = "Chart data";
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    headers.forEach((h) => {
+      const th = document.createElement("th");
+      th.textContent = h;
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    const tbody = document.createElement("tbody");
+    rows.forEach((row) => {
+      const tr = document.createElement("tr");
+      row.forEach((cell) => {
+        const td = document.createElement("td");
+        td.textContent = String(cell ?? "");
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    details.appendChild(summary);
+    details.appendChild(table);
+    panel.appendChild(details);
   }
 
   function createFilterBar(container, onChange) {
@@ -450,18 +481,42 @@
     );
     charts.appendChild(p1);
     stackedPublisherChart(p1.querySelector("canvas"), aggr.publisher_coverage, onChartFilter);
+    attachChartTable(
+      p1,
+      ["Publisher", "Coverage", "Listings"],
+      Object.entries(aggr.publisher_coverage).flatMap(([pub, counts]) =>
+        COV_ORDER.filter((k) => counts[k]).map((k) => [pub, fmtCov(k), counts[k]]),
+      ),
+    );
 
     const p2 = makeChartPanel("Catalog year", "Encounter or document date from the catalog. Unknown includes N/A and undated.");
     charts.appendChild(p2);
     yearHistogram(p2.querySelector("canvas"), aggr.catalog_year_counts, onChartFilter);
+    attachChartTable(
+      p2,
+      ["Year", "Listings"],
+      Object.entries(aggr.catalog_year_counts).sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true })),
+    );
 
     const p3 = makeChartPanel("Catalog place", "Top places; Western and Westen United States are separate catalog strings.");
     charts.appendChild(p3);
     placeBar(p3.querySelector("canvas"), aggr.place_counts, onChartFilter);
+    attachChartTable(
+      p3,
+      ["Place", "Listings"],
+      Object.entries(aggr.place_counts).sort((a, b) => b[1] - a[1]),
+    );
 
     const p4 = makeChartPanel("Coverage by release", "Per-release listing counts.");
     charts.appendChild(p4);
     coverageByRelease(p4.querySelector("canvas"), data.coverage_by_release);
+    attachChartTable(
+      p4,
+      ["Release", "Coverage", "Listings"],
+      Object.keys(data.coverage_by_release)
+        .sort((a, b) => parseInt(a, 10) - parseInt(b, 10))
+        .flatMap((id) => COV_ORDER.filter((k) => data.coverage_by_release[id][k]).map((k) => [id, fmtCov(k), data.coverage_by_release[id][k]])),
+    );
 
     const p5 = makeChartPanel(
       "PURSUE publication",
@@ -470,6 +525,11 @@
     );
     charts.appendChild(p5);
     publicationLine(p5.querySelector("canvas"), data.publication_series);
+    attachChartTable(
+      p5,
+      ["Release", "Date", "Files added", "Cumulative"],
+      data.publication_series.map((r) => [r.release_id, r.date, r.files_added, r.cumulative]),
+    );
 
     const cards = document.getElementById("release-cards");
     cards.innerHTML = data.releases
@@ -542,24 +602,65 @@
     const c1 = makeChartPanel("This batch: publisher x coverage", "All listings in this release.");
     charts.appendChild(c1);
     stackedPublisherChart(c1.querySelector("canvas"), data.publisher_coverage, onChartFilter);
+    attachChartTable(
+      c1,
+      ["Publisher", "Coverage", "Listings"],
+      Object.entries(data.publisher_coverage).flatMap(([pub, counts]) =>
+        COV_ORDER.filter((k) => counts[k]).map((k) => [pub, fmtCov(k), counts[k]]),
+      ),
+    );
     const c2 = makeChartPanel("Catalog year", "Dates on catalog records in this release.");
     charts.appendChild(c2);
     yearHistogram(c2.querySelector("canvas"), data.catalog_year_counts, onChartFilter);
+    attachChartTable(
+      c2,
+      ["Year", "Listings"],
+      Object.entries(data.catalog_year_counts).sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true })),
+    );
     const c3 = makeChartPanel("Catalog place", "Place strings from the catalog.");
     charts.appendChild(c3);
     placeBar(c3.querySelector("canvas"), data.place_counts, onChartFilter);
+    attachChartTable(
+      c3,
+      ["Place", "Listings"],
+      Object.entries(data.place_counts).sort((a, b) => b[1] - a[1]),
+    );
     const c4 = makeChartPanel("Coverage", "How much text was examined.");
     charts.appendChild(c4);
     doughnut(c4.querySelector("canvas"), data.coverage, onChartFilter);
+    attachChartTable(
+      c4,
+      ["Coverage", "Listings"],
+      COV_ORDER.filter((k) => data.coverage[k]).map((k) => [fmtCov(k), data.coverage[k]]),
+    );
     const c5 = makeChartPanel("Claim types", "Attributed claim kinds with page citations.");
     charts.appendChild(c5);
     simpleBar(c5.querySelector("canvas"), data.claim_type_counts, "Claims", null, "type");
+    attachChartTable(
+      c5,
+      ["Claim type", "Claims"],
+      Object.entries(data.claim_type_counts || {}).sort((a, b) => b[1] - a[1]),
+    );
     const c6 = makeChartPanel("Source access", "How document text was obtained.");
     charts.appendChild(c6);
     simpleBar(c6.querySelector("canvas"), data.source_method_counts, "Method", null, "method");
+    attachChartTable(
+      c6,
+      ["Method", "Listings"],
+      Object.entries(data.source_method_counts || {}).sort((a, b) => b[1] - a[1]),
+    );
     const c7 = makeChartPanel("Pages examined", "Documents with page counts (top 40).");
     charts.appendChild(c7);
     pagesBar(c7.querySelector("canvas"), data.documents);
+    attachChartTable(
+      c7,
+      ["Document", "Pages examined"],
+      data.documents
+        .filter((d) => d.pages_examined)
+        .sort((a, b) => b.pages_examined - a.pages_examined)
+        .slice(0, 40)
+        .map((d) => [d.listing_label, d.pages_examined]),
+    );
 
     const qp = document.getElementById("quality-panel");
     if (Array.isArray(data.quality_checks)) {
@@ -608,6 +709,7 @@
             <p>${escapeHtml(d.summary)}</p>
             ${d.relevance ? `<p><em>${escapeHtml(d.relevance)}</em></p>` : ""}
             ${claims ? `<h4>Attributed claims</h4><ul class="claims">${claims}</ul>` : ""}
+            ${d.limitations ? `<p><strong>Limits:</strong> ${escapeHtml(d.limitations)}</p>` : ""}
             <p><a href="${safeHref(d.source_url)}" target="_blank" rel="noopener">Open source</a></p>
           </article>`;
         })

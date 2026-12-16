@@ -335,6 +335,25 @@ a {
   text-decoration: none;
 }
 
+.chart-data {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chart-data table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.chart-data th,
+.chart-data td {
+  text-align: left;
+  padding: 0.25rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
 .finding-chips {
   display: flex;
   flex-wrap: wrap;

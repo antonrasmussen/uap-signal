@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from dashboard.parser import (
+    CATALOG_LINE,
     make_anchor,
     parse_catalog_year,
     parse_report,
@@ -47,6 +48,22 @@ def test_fbi_uap_d014_repeat():
     assert d3["coverage"] == "catalog_only"
     assert d4["coverage"] == "full_text"
     assert "03" in d4["newness"]
+
+
+def test_catalog_line_also_listed_outside_parens():
+    line = (
+        "- **FBI-UAP-D014** (Federal Bureau of Investigation; catalog date 10/10/74; Various)"
+        "; also listed in release(s) 03: Catalog description only. "
+        "([link](https://www.war.gov/example file.pdf))"
+    )
+    match = CATALOG_LINE.match(line)
+    assert match is not None
+    label, inner, also_listed, summary, url = match.groups()
+    assert label == "FBI-UAP-D014"
+    assert "Various" in inner
+    assert also_listed.strip() == "03"
+    assert summary.startswith("Catalog description only.")
+    assert url.endswith("example file.pdf")
 
 
 def test_anchor_unique():

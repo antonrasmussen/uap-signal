@@ -53,7 +53,9 @@ META_RELEASE_DATE = re.compile(r"\*\*Release date \(publisher\):\*\* (\S+)")
 META_RUN_ID = re.compile(r"\*\*Run ID:\*\* `([^`]+)`")
 META_RELEASE_ID = re.compile(r"# PURSUE Release (\d+) —")
 
-CATALOG_LINE = re.compile(r"^- \*\*(.+?)\*\* \((.+?)\): (.+) \(\[link\]\((.+)\)\)\s*$")
+CATALOG_LINE = re.compile(
+    r"^- \*\*(.+?)\*\* \((.+?)\)(?:; also listed in release\(s\) ([^:]+))?: (.+) \(\[link\]\((.+)\)\)\s*$"
+)
 UNAVAIL_LINE = re.compile(r"^- \*\*(.+?)\*\*: (.+) \(\[link\]\((.+)\)\)\s*$")
 
 
@@ -307,8 +309,10 @@ def parse_report(path: Path, release_id: str | None = None) -> dict[str, Any]:
             m = CATALOG_LINE.match(line.strip())
             if not m:
                 continue
-            label, inner, summary, url = m.groups()
+            label, inner, also_listed, summary, url = m.groups()
             publisher, catalog_date, location, other = _parse_catalog_paren(inner)
+            if also_listed:
+                other = [x.strip() for x in also_listed.split(",") if x.strip()]
             documents.append(
                 {
                     "listing_label": label.strip(),
