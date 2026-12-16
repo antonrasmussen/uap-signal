@@ -106,8 +106,7 @@
         plugins: { legend: { display: false } },
         onClick: (_e, elems) => {
           if (!elems.length || !onSelect) return;
-          const y = labels[elems[0].index];
-          onSelect({ year: y === "unknown" ? null : parseInt(y, 10) });
+          onSelect({ year: labels[elems[0].index] });
         },
       },
     });
@@ -267,11 +266,11 @@
 
   function createFilterBar(container, onChange) {
     container.innerHTML = `
-      <input type="search" id="filter-search" placeholder="Search label..." />
-      <select id="filter-publisher"><option value="">All publishers</option></select>
-      <select id="filter-year"><option value="">All years</option></select>
-      <select id="filter-place"><option value="">All places</option></select>
-      <select id="filter-coverage"><option value="">All coverage</option></select>
+      <input type="search" id="filter-search" placeholder="Search label..." aria-label="Search label" />
+      <select id="filter-publisher" aria-label="Publisher"><option value="">All publishers</option></select>
+      <select id="filter-year" aria-label="Catalog year"><option value="">All years</option></select>
+      <select id="filter-place" aria-label="Catalog place"><option value="">All places</option></select>
+      <select id="filter-coverage" aria-label="Coverage"><option value="">All coverage</option></select>
       <button type="button" id="filter-clear">Clear</button>`;
     const state = { publisher: "", year: "", place: "", coverage: "", q: "" };
     const apply = () => onChange({ ...state });
@@ -309,7 +308,7 @@
               .join("");
           sel.value = cur;
         };
-        fill("#filter-publisher", new Set(docs.map((d) => d.publisher).filter(Boolean)));
+        fill("#filter-publisher", new Set(docs.map((d) => d.publisher || "unknown")));
         fill(
           "#filter-year",
           new Set(docs.map((d) => (d.catalog_year == null ? "unknown" : String(d.catalog_year)))),
@@ -319,27 +318,49 @@
       },
       setFilter(patch) {
         Object.assign(state, patch);
-        if (patch.publisher) container.querySelector("#filter-publisher").value = patch.publisher;
-        if (patch.coverage) container.querySelector("#filter-coverage").value = patch.coverage;
-        if (patch.year === null) container.querySelector("#filter-year").value = "unknown";
-        else if (patch.year) container.querySelector("#filter-year").value = String(patch.year);
-        if (patch.place) container.querySelector("#filter-place").value = patch.place;
+        const setSelect = (id, value) => {
+          const sel = container.querySelector(id);
+          const next = value || "";
+          if (next && ![...sel.options].some((o) => o.value === next)) {
+            const opt = document.createElement("option");
+            opt.value = next;
+            opt.textContent = next;
+            sel.appendChild(opt);
+          }
+          sel.value = next;
+        };
+        if ("publisher" in patch) setSelect("#filter-publisher", patch.publisher);
+        if ("coverage" in patch) setSelect("#filter-coverage", patch.coverage);
+        if ("year" in patch) {
+          const y = patch.year;
+          setSelect("#filter-year", y == null || y === "" ? (y === null ? "unknown" : "") : String(y));
+        }
+        if ("place" in patch) setSelect("#filter-place", patch.place);
         apply();
       },
       getState: () => ({ ...state }),
     };
   }
 
+  function publisherOf(doc) {
+    return doc.publisher || "unknown";
+  }
+
+  function placeOf(doc) {
+    return doc.location || "unknown";
+  }
+
   function matchFilters(doc, f, topSet) {
     if (f.q && !doc.listing_label.toLowerCase().includes(f.q)) return false;
-    if (f.publisher && doc.publisher !== f.publisher) return false;
+    if (f.publisher && publisherOf(doc) !== f.publisher) return false;
     if (f.coverage && doc.coverage !== f.coverage) return false;
     const y = doc.catalog_year == null ? "unknown" : String(doc.catalog_year);
-    if (f.year && y !== f.year) return false;
+    if (f.year && y !== String(f.year)) return false;
     if (f.place) {
+      const place = placeOf(doc);
       if (f.place === "Other" && topSet) {
-        if (doc.location === "N/A" || topSet.has(doc.location)) return false;
-      } else if (doc.location !== f.place) return false;
+        if (place === "N/A" || topSet.has(place)) return false;
+      } else if (place !== f.place) return false;
     }
     return true;
   }
@@ -357,21 +378,19 @@
 
     const charts = document.getElementById("home-charts");
     const aggr = data.home_aggregates;
-    let chartFilter = {};
     let topPlaceSet = null;
 
     function renderTable(f) {
-      const merged = { ...f, ...chartFilter, topSet: topPlaceSet };
       const body = document.getElementById("corpus-body");
-      const rows = data.documents.filter((d) => matchFilters(d, merged, topPlaceSet));
+      const rows = data.documents.filter((d) => matchFilters(d, f, f.place === "Other" ? topPlaceSet : null));
       body.innerHTML = rows
         .map(
           (d) => `<tr>
           <td><a href="release-${d.release_id}.html#${d.anchor}">${d.listing_label}</a></td>
           <td>${d.release_id}</td>
-          <td>${d.publisher || "-"}</td>
+          <td>${publisherOf(d)}</td>
           <td>${d.catalog_year ?? "unknown"}</td>
-          <td>${d.location || "-"}</td>
+          <td>${placeOf(d)}</td>
           <td>${covBadge(d.coverage)}</td>
         </tr>`,
         )
@@ -383,23 +402,22 @@
 
     function onChartFilter(patch) {
       const cur = filters.getState();
+      const yearStr = patch.year !== undefined ? String(patch.year) : "";
       const same =
         (patch.publisher && patch.publisher === cur.publisher && patch.coverage === cur.coverage) ||
-        (patch.year !== undefined && String(patch.year ?? "unknown") === (cur.year || "")) ||
+        (patch.year !== undefined && yearStr === (cur.year || "")) ||
         (patch.place && patch.place === cur.place);
       if (same) {
-        filters.setFilter({ publisher: "", coverage: "", year: "", place: "" });
-        chartFilter = {};
         topPlaceSet = null;
+        filters.setFilter({ publisher: "", coverage: "", year: "", place: "" });
       } else {
-        chartFilter = { ...patch };
-        topPlaceSet = patch.topSet || null;
-        const f = {};
-        if (patch.publisher) f.publisher = patch.publisher;
-        if (patch.coverage) f.coverage = patch.coverage;
-        if (patch.year !== undefined) f.year = patch.year;
-        if (patch.place) f.place = patch.place;
-        filters.setFilter(f);
+        topPlaceSet = patch.place === "Other" ? patch.topSet || null : null;
+        filters.setFilter({
+          publisher: patch.publisher || "",
+          coverage: patch.coverage || "",
+          year: patch.year !== undefined ? String(patch.year) : "",
+          place: patch.place || "",
+        });
       }
       document.getElementById("corpus-section").scrollIntoView({ behavior: "smooth" });
     }
@@ -486,17 +504,18 @@
     const charts = document.getElementById("release-charts");
     destroyCharts();
     charts.innerHTML = "";
+    let topPlaceSet = null;
     const filters = createFilterBar(document.getElementById("release-filters"), renderCards);
     filters.setOptions(data.documents);
 
     function onChartFilter(patch) {
-      const f = {};
-      if (patch.publisher) f.publisher = patch.publisher;
-      if (patch.coverage) f.coverage = patch.coverage;
-      if (patch.year !== undefined) f.year = patch.year;
-      if (patch.place) f.place = patch.place;
-      if (patch.type) f.type = patch.type;
-      filters.setFilter(f);
+      topPlaceSet = patch.place === "Other" ? patch.topSet || null : null;
+      filters.setFilter({
+        publisher: patch.publisher || "",
+        coverage: patch.coverage || "",
+        year: patch.year !== undefined ? String(patch.year) : "",
+        place: patch.place || "",
+      });
       document.getElementById("release-list-section").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -541,7 +560,7 @@
 
     function renderCards(f) {
       const host = document.getElementById("document-cards");
-      const docs = data.documents.filter((d) => matchFilters(d, f));
+      const docs = data.documents.filter((d) => matchFilters(d, f, f.place === "Other" ? topPlaceSet : null));
       host.innerHTML = docs
         .map((d) => {
           const claims = (d.claims || [])
@@ -559,9 +578,9 @@
               </div>
             </header>
             <div class="meta-grid">
-              <span>Publisher: ${d.publisher || "-"}</span>
+              <span>Publisher: ${publisherOf(d)}</span>
               <span>Date: ${d.catalog_date || "-"}</span>
-              <span>Place: ${d.location || "-"}</span>
+              <span>Place: ${placeOf(d)}</span>
               <span>${covBadge(d.coverage)}</span>
               ${d.newness ? `<span>${d.newness}</span>` : ""}
             </div>

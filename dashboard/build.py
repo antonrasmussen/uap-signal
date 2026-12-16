@@ -42,7 +42,7 @@ INDEX_SHELL = """<!DOCTYPE html>
 <body class="page-home" data-page="home">
   <header class="site-header">
     <div class="hero">
-      <p class="eyebrow">PURSUE releases 01–09</p>
+      <p class="eyebrow">PURSUE releases {release_range}</p>
       <h1>UAP Signal</h1>
       <p class="lede">Browse regenerated intelligence reports with coverage, catalog context, and page-cited claims linked to sources.</p>
       <div id="stat-line" class="stat-line" aria-live="polite"></div>
@@ -131,8 +131,8 @@ def attach_anchors(docs: list[dict], used: set[str]) -> None:
 def main() -> None:
     state = load_state()
     paths = report_paths()
-    if len(paths) != 9:
-        raise SystemExit(f"expected 9 reports, found {len(paths)}")
+    if not paths:
+        raise SystemExit("expected at least one PURSUE report")
 
     parsed: list[dict] = []
     all_docs_flat: list[dict] = []
@@ -165,8 +165,8 @@ def main() -> None:
     validate_newness(by_release, by_label)
     home_aggr = build_aggregates(kept_home)
 
-    r09 = next(r for r in parsed if r["release_id"] == "09")
-    cross = r09["cross_release_rows"]
+    latest = parsed[-1]
+    cross = latest["cross_release_rows"]
     cumulative = 0
     cross_series = []
     for row in sorted(cross, key=lambda x: int(x["id"])):
@@ -211,7 +211,9 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    (DASH / "index.html").write_text(INDEX_SHELL, encoding="utf-8")
+    ids = [r["release_id"] for r in parsed]
+    release_range = ids[0] if len(ids) == 1 else f"{ids[0]}–{ids[-1]}"
+    (DASH / "index.html").write_text(INDEX_SHELL.format(release_range=release_range), encoding="utf-8")
     print(f"Wrote dashboard for {len(all_docs_flat)} listings ({len(by_label)} distinct labels)")
 
 
