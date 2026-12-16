@@ -1,0 +1,14 @@
+{
+  "id": "d174-troll",
+  "title": "Utah hairy troll-like figure",
+  "family": "creatures",
+  "documents": [
+    "DOW-UAP-D174"
+  ],
+  "quote": "Small, hairy, three-foot tall troll-like creatures with long arms, running somewhat like chimpanzees.",
+  "assessment": "Witness summaries in a BAASS field report, not a measured specimen.",
+  "inferred": "Hairy bodies and long arms are on the recovered source page. Face is not described; any facial detail is model fill.",
+  "image": "plates/d174-troll.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

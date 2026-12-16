@@ -1,0 +1,14 @@
+{
+  "id": "d174-biped",
+  "title": "Utah bipedal dog- or wolf-like figure",
+  "family": "creatures",
+  "documents": [
+    "DOW-UAP-D174"
+  ],
+  "quote": "A large dog- or wolf-like bipedal creature, six to seven feet tall when standing on two legs.",
+  "assessment": "Witness summaries in a BAASS field report, not a measured specimen. DNA results are not in the claims used here.",
+  "inferred": "Face, eyes, and skin are not described. Any such detail is model fill.",
+  "image": "plates/d174-biped.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

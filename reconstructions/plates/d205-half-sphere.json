@@ -1,0 +1,14 @@
+{
+  "id": "d205-half-sphere",
+  "title": "Japan golden-tan half sphere, 1956",
+  "family": "discs_and_spheres",
+  "documents": [
+    "DOW-UAP-D205"
+  ],
+  "quote": "The upper half of a sphere, golden tan, circular on the bottom, with no metallic reflection despite sunlight.",
+  "assessment": "No identification is in the claims. Radar interference was noted.",
+  "inferred": "Apparent size was a pencil eraser on the windscreen, so no scale figure.",
+  "image": "plates/d205-half-sphere.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

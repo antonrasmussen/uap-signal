@@ -1,0 +1,479 @@
+[
+  {
+    "id": "d191-torpedo",
+    "title": "Levelland blue torpedo, 1957",
+    "family": "elongated",
+    "documents": [
+      "DOW-UAP-D191"
+    ],
+    "quote": "Pedro Saucedo described seeing a torpedo-shaped blue object with yellow flame and white smoke, about 200 feet long and 6 feet wide.",
+    "assessment": "The preparing officer treated this as part of the Levelland reports and did not identify the object.",
+    "inferred": "Length and width are witness estimates.",
+    "image": "plates/d191-torpedo.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d191-oval",
+    "title": "Levelland white-green oval, 1957",
+    "family": "elongated",
+    "documents": [
+      "DOW-UAP-D191"
+    ],
+    "quote": "He then saw a white object with a greenish tint, oval shaped and estimated 75 to 100 feet long.",
+    "assessment": "The preparing officer found Newel Wright's account the most credible and left the sighting unresolved.",
+    "inferred": "Length is a witness estimate. No surface detail beyond white with a greenish tint.",
+    "image": "plates/d191-oval.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d190-cylinder",
+    "title": "Martha's Vineyard cylinder, 1957",
+    "family": "structured",
+    "documents": [
+      "DOW-UAP-D190"
+    ],
+    "quote": "Cylindrical. Nickel. Aluminum. Trihedral protrusions on front, rear and sides (exact number unknown).",
+    "assessment": "No further investigation was conducted; the reporting office assumed action had already been taken.",
+    "inferred": "Exact protrusion count and cylinder length were not stated. The recovered source page names the surface as nickel and aluminum.",
+    "image": "plates/d190-cylinder.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d194-pearl-egg",
+    "title": "New Mexico mother-of-pearl egg, 1957",
+    "family": "discs_and_spheres",
+    "documents": [
+      "DOW-UAP-D194"
+    ],
+    "quote": "James W. Stokes reported seeing an egg-shaped object with a mother-of-pearl color and faint purplish tinge.",
+    "assessment": "The preparing officer assessed the sighting as possibly an optical phenomenon or mirage.",
+    "inferred": "No physical size was stated.",
+    "image": "plates/d194-pearl-egg.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d197-bell",
+    "title": "Michigan silver-gray bell, 1957",
+    "family": "elongated",
+    "documents": [
+      "DOW-UAP-D197"
+    ],
+    "quote": "The object was described as bell-shaped, silver gray, about the size of a basketball, with four lights possibly port holes (two only half visible), and a heavy line dividing top and bottom.",
+    "assessment": "No follow-up conclusion is in the supplied claims. The basketball size is apparent, not a measured hull.",
+    "inferred": "Portholes are labeled possible. No scale figure, because the size is apparent.",
+    "image": "plates/d197-bell.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d204-carrot",
+    "title": "Virginia vertical carrot, 1957",
+    "family": "elongated",
+    "documents": [
+      "DOW-UAP-D204"
+    ],
+    "quote": "Charles N. Booth observed a carrot-shaped, bright red-orange object approximately 12-14 feet long and 2 feet wide, maintaining a vertical position with the narrow end up.",
+    "assessment": "No identification was made. Other witnesses described an elongated egg with a trailing blast area and an elongated diamond-shaped light.",
+    "inferred": "Drawn as Booth described it. The other two witness shapes are not merged into this object.",
+    "image": "plates/d204-carrot.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d193-bright-egg",
+    "title": "White Sands bright egg, 1957",
+    "family": "discs_and_spheres",
+    "documents": [
+      "DOW-UAP-D193"
+    ],
+    "quote": "A very bright, egg-shaped object descending to about fifty yards altitude; estimated 75 to 100 yards in diameter and about 2-3 miles away.",
+    "assessment": "The preparing officer assessed the first patrol's object as likely a moonset.",
+    "inferred": "The yard estimate is at long range. The plate does not pretend to a measured hull, and no scale figure is shown.",
+    "image": "plates/d193-bright-egg.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d213-pie-tin",
+    "title": "La Jolla chromium pie tin, 1949",
+    "family": "structured",
+    "documents": [
+      "DOW-UAP-D213"
+    ],
+    "quote": "Mrs. Selby described a large, bright, round object resembling a chromium plated pie tin, about the size of a Douglas DC-4, with no protrusions.",
+    "assessment": "The file records the interview and does not identify the object in the claims used here.",
+    "inferred": "DC-4 size is a comparison at about four miles, not a measured diameter. No scale figure.",
+    "image": "plates/d213-pie-tin.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d213-ovals",
+    "title": "Glendale metallic ovals, 1949",
+    "family": "discs_and_spheres",
+    "documents": [
+      "DOW-UAP-D213"
+    ],
+    "quote": "Charles E. Whitton reported two bright metallic oval objects that reflected sunlight, with no visible projections.",
+    "assessment": "The file records the interview and sketches; no identification is in the claims used here.",
+    "inferred": "No size was stated.",
+    "image": "plates/d213-ovals.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d164-rings",
+    "title": "Indiana cloudy rings, 1953",
+    "family": "structured",
+    "documents": [
+      "DOW-UAP-D164"
+    ],
+    "quote": "Two large white cloudy circular ring-shaped objects, each with four bright equidistant points of light rotating slowly clockwise, and a bluish-white vapor trail.",
+    "assessment": "No physical evidence was found. The report does not identify the objects.",
+    "inferred": "No physical size was stated. The mile figures in the claims are distances, not object size.",
+    "image": "plates/d164-rings.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d163-ellipse",
+    "title": "Sweden metallic ellipse, 1953",
+    "family": "discs_and_spheres",
+    "documents": [
+      "DOW-UAP-D163"
+    ],
+    "quote": "A shining metal, nearly round and slightly elliptical object, producing no visible exhaust or condensation trail.",
+    "assessment": "A Swedish Air Board source described the witness as untrustworthy. No identification is recorded in the claims.",
+    "inferred": "600 meters is the reported distance below the aircraft, not the object's size.",
+    "image": "plates/d163-ellipse.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d105-discs",
+    "title": "Great Falls aluminum discs, 1950",
+    "family": "discs_and_spheres",
+    "documents": [
+      "DOW-UAP-D105"
+    ],
+    "quote": "Two bright disc-shaped objects of bright clean aluminum, about fifty feet in diameter and three feet in depth, with no exhaust and no wings.",
+    "assessment": "The file records the Mariana film. The claims used here do not give a later identification.",
+    "inferred": "Diameter and depth are the observer's estimates.",
+    "image": "plates/d105-discs.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d027-sphere-bar",
+    "title": "Glowing sphere with lower bar, 2023",
+    "family": "discs_and_spheres",
+    "documents": [
+      "DOW-UAP-D027"
+    ],
+    "quote": "A glowing hot spherical object with a vertical unwavering cylindrical pole or bar attached on the bottom, possibly reflecting in the water.",
+    "assessment": "The observer assessed the UAP as benign. No material was recovered.",
+    "inferred": "The bar is shown, and the caption states it may have been a reflection rather than a solid structure.",
+    "image": "plates/d027-sphere-bar.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d176-triangle",
+    "title": "Matte black featureless triangle, 2026",
+    "family": "triangles",
+    "documents": [
+      "DOW-UAP-D176",
+      "FBI-UAP-D043"
+    ],
+    "quote": "A matte black triangular craft with no visible propulsion or structural features, ascending vertically and then hovering.",
+    "assessment": "A ground survey the next morning found no wreckage. The reports do not identify the craft.",
+    "inferred": "Drawn as a featureless triangle. The FBI account estimates a much smaller wingspan than the AARO 200 to 300 foot altitude figure; altitude is not hull size.",
+    "image": "plates/d176-triangle.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "pr046-sensor",
+    "title": "Indo-Pacific sensor shape, 2024",
+    "family": "structured",
+    "documents": [
+      "DOW-UAP-PR046"
+    ],
+    "quote": "A football-shaped body with three radial projections: one oriented vertically, and two oriented downward at 45 degrees.",
+    "assessment": "The catalog text says this is a video description, not an identification.",
+    "inferred": "Catalog-only. The origin file was not a PDF. Drawn from the catalog sentence.",
+    "image": "plates/pr046-sensor.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d216-orange-disk",
+    "title": "Washington orange disk, 1952",
+    "family": "discs_and_spheres",
+    "documents": [
+      "DOW-UAP-D216"
+    ],
+    "quote": "Washington National Airport controllers visually observed an orange disk at about 3,000 feet altitude.",
+    "assessment": "The file records the visual report. The 3,000 feet is altitude, not diameter.",
+    "inferred": "No physical size was stated.",
+    "image": "plates/d216-orange-disk.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "fbi-2023-ellipsoid",
+    "title": "Bronze metallic ellipsoid, September 2023",
+    "family": "elongated",
+    "documents": [
+      "FBI September 2023 Sighting - Composite Sketch"
+    ],
+    "quote": "An apparent ellipsoid bronze metallic object materializing out of a bright light, 130-195 feet in length.",
+    "assessment": "Catalog description only. The sketch itself was not available, so the plate is drawn from that sentence.",
+    "inferred": "Length is the catalog range. The sketch itself was not retrieved.",
+    "image": "plates/fbi-2023-ellipsoid.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "atic-daylight",
+    "title": "ATIC daylight metallic sphere or ellipse",
+    "family": "discs_and_spheres",
+    "documents": [
+      "CIA-UAP-D027"
+    ],
+    "quote": "ATIC classifies daylight reports as spherical or elliptical objects with bright metallic luster of varying sizes.",
+    "assessment": "This is a 1952 taxonomy composite, not a single sighting.",
+    "inferred": "Composite plate. No single size.",
+    "image": "plates/atic-daylight.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "atic-night",
+    "title": "ATIC night fireball",
+    "family": "discs_and_spheres",
+    "documents": [
+      "CIA-UAP-D027"
+    ],
+    "quote": "Night reports of lights and various luminosities such as green, flaming-red or blue-white fireballs.",
+    "assessment": "This is a 1952 taxonomy composite, not a single sighting.",
+    "inferred": "Composite plate of the night category. Shown as a luminous fireball with no hull.",
+    "image": "plates/atic-night.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d174-biped",
+    "title": "Utah bipedal dog- or wolf-like figure",
+    "family": "creatures",
+    "documents": [
+      "DOW-UAP-D174"
+    ],
+    "quote": "A large dog- or wolf-like bipedal creature, six to seven feet tall when standing on two legs.",
+    "assessment": "Witness summaries in a BAASS field report, not a measured specimen. DNA results are not in the claims used here.",
+    "inferred": "Face, eyes, and skin are not described. Any such detail is model fill.",
+    "image": "plates/d174-biped.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d174-troll",
+    "title": "Utah hairy troll-like figure",
+    "family": "creatures",
+    "documents": [
+      "DOW-UAP-D174"
+    ],
+    "quote": "Small, hairy, three-foot tall troll-like creatures with long arms, running somewhat like chimpanzees.",
+    "assessment": "Witness summaries in a BAASS field report, not a measured specimen.",
+    "inferred": "Hairy bodies and long arms are on the recovered source page. Face is not described; any facial detail is model fill.",
+    "image": "plates/d174-troll.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d174-worm",
+    "title": "Utah worm-like creature",
+    "family": "creatures",
+    "documents": [
+      "DOW-UAP-D174"
+    ],
+    "quote": "Large worm-like creatures; one account gives a maggot about 8 feet long and 2 to 3 feet in diameter.",
+    "assessment": "Witness summaries in a BAASS field report, not a measured specimen.",
+    "inferred": "The 8-foot length is from one recovered account.",
+    "image": "plates/d174-worm.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d174-bird",
+    "title": "Utah pterodactyl-like bird",
+    "family": "creatures",
+    "documents": [
+      "DOW-UAP-D174"
+    ],
+    "quote": "A prehistoric bird-like creature, described as similar to a pterodactyl and large enough that witnesses feared it could pick them up.",
+    "assessment": "Witness summaries in a BAASS field report, not a measured specimen.",
+    "inferred": "Wingspan was not measured. Face detail beyond a bird-like body plan is model fill.",
+    "image": "plates/d174-bird.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d173-figure",
+    "title": "Versailles striped figure, 2009",
+    "family": "creatures",
+    "documents": [
+      "DOW-UAP-D173"
+    ],
+    "quote": "A figure about five feet tall wearing something horizontally striped, black and white, loose like a down jacket, holding an object to its mouth. Face and hands appeared white; the witness was unsure if that was skin or a mask.",
+    "assessment": "BAASS monthly report of a MUFON witness account. Not independently confirmed in the claims.",
+    "inferred": "White face and hands are reported, with the witness's own uncertainty. The backpack on the ground is from the recovered source page.",
+    "image": "plates/d173-figure.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d173-triangle",
+    "title": "Versailles upright triangle, 2009",
+    "family": "triangles",
+    "documents": [
+      "DOW-UAP-D173"
+    ],
+    "quote": "A large upright triangular craft with several different colored flashing lights: silver, green, blue, orange, and red.",
+    "assessment": "BAASS monthly report of a MUFON witness account.",
+    "inferred": "Shown separately from the striped figure.",
+    "image": "plates/d173-triangle.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d168-egg-craft",
+    "title": "Affidavit egg-shaped craft",
+    "family": "affidavit",
+    "documents": [
+      "DOW-UAP-D168"
+    ],
+    "quote": "An object about 12 to 15 feet long, not quite as wide, about 6 feet high, more of an egg shape, surface appearing metallic. No windows, portholes, wings, tail, or landing gear visible.",
+    "assessment": "A 2002 affidavit quoted inside a 2008 BAASS project plan, describing a 1947 observation.",
+    "inferred": "Sparse affidavit description. Lighting was poor.",
+    "image": "plates/d168-egg-craft.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d168-bodies",
+    "title": "Affidavit bodies with larger heads",
+    "family": "affidavit",
+    "documents": [
+      "DOW-UAP-D168"
+    ],
+    "quote": "Bodies under a canvas tarpaulin. Only the heads extended beyond the covering. Features could not be made out. The heads appeared larger than normal, and the covered form suggested the size of a ten-year-old child.",
+    "assessment": "A 2002 affidavit quoted inside a 2008 BAASS project plan. The witness said he could not make out facial features.",
+    "inferred": "Facial features were not visible. Heads appear only as larger-than-normal shapes under canvas.",
+    "image": "plates/d168-bodies.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d192-craft",
+    "title": "Kearney ship on stilts, 1957",
+    "family": "structured",
+    "documents": [
+      "DOW-UAP-D192"
+    ],
+    "quote": "A ship on stilts, shiny metal with no seams or rivets, sides and floor transparent, resting on four legs capped with black pads about 12 inches across. About 12 feet in diameter.",
+    "assessment": "The preparing officer concluded the incident had no factual basis and attributed it to hallucination.",
+    "inferred": "Drawn from the recovered source page. The diameter line is damaged in the scan; 12 feet is the readable figure.",
+    "image": "plates/d192-craft.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "doe-d005-diamond",
+    "title": "Pantex diamond-shaped object, 2015",
+    "family": "structured",
+    "documents": [
+      "DOE-UAP-D005"
+    ],
+    "quote": "A diamond shape, more round at the top, approximately 4 feet tall and 2 feet wide at the bottom, colors reported as black, silver, red, and blue. No sound and no identifiable propulsion.",
+    "assessment": "No technical conclusion is in the claims. Video was sent for study and showed little detail.",
+    "inferred": "Witnesses disagreed on color, so the plate uses a muted mix and the caption says the colors conflicted.",
+    "image": "plates/doe-d005-diamond.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d192-occupants",
+    "title": "Kearney occupants, 1957",
+    "family": "creatures",
+    "documents": [
+      "DOW-UAP-D192"
+    ],
+    "quote": "Four men about 5 feet tall, dark complected, in subdued browns and blues, brown shoes, narrow-brim hats, and full-length ties. Two women in white blouses and brown skirts, lipstick, short brown hair, matching silver chain necklaces.",
+    "assessment": "The preparing officer concluded the incident had no factual basis.",
+    "inferred": "Clothing, height, and complexion are from the recovered source page. Fine facial structure beyond those points is model fill.",
+    "image": "plates/d192-occupants.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d205-half-sphere",
+    "title": "Japan golden-tan half sphere, 1956",
+    "family": "discs_and_spheres",
+    "documents": [
+      "DOW-UAP-D205"
+    ],
+    "quote": "The upper half of a sphere, golden tan, circular on the bottom, with no metallic reflection despite sunlight.",
+    "assessment": "No identification is in the claims. Radar interference was noted.",
+    "inferred": "Apparent size was a pencil eraser on the windscreen, so no scale figure.",
+    "image": "plates/d205-half-sphere.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d245-egg",
+    "title": "Silver Spring egg, 1952",
+    "family": "elongated",
+    "documents": [
+      "DOW-UAP-D245"
+    ],
+    "quote": "An egg-shaped object, reddish pink in the middle with black dots, a greenish hue around the edges, and a stream of reddish light from the bottom toward the ground.",
+    "assessment": "No follow-up identification is in the claims. Diameter was unknown.",
+    "inferred": "No physical size, so no scale figure.",
+    "image": "plates/d245-egg.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "fbi-d028-triangle",
+    "title": "Black triangle with corner lights, 2011",
+    "family": "triangles",
+    "documents": [
+      "FBI-UAP-D028"
+    ],
+    "quote": "A massive black isosceles triangle, about 200 feet long and 100 feet wide, with a car-sized white light in each of its three corners and a grayish graphite area in the middle.",
+    "assessment": "No video was obtained and no conclusion is in the claims.",
+    "inferred": "Distinct from the featureless 2026 triangle because the corner lights and center patch are stated.",
+    "image": "plates/fbi-d028-triangle.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  },
+  {
+    "id": "d217-ellipses",
+    "title": "Four white elliptical objects, 1952",
+    "family": "discs_and_spheres",
+    "documents": [
+      "DOW-UAP-D217"
+    ],
+    "quote": "Four elliptical-shaped objects, about one-third the size of a transport aircraft, white, four abreast in close formation, noiseless.",
+    "assessment": "The observer was assessed as apparently sincere. No identification is in the claims.",
+    "inferred": "Size is comparative, not a measured length. No scale figure.",
+    "image": "plates/d217-ellipses.png",
+    "label": "Hypothetical reconstruction of a reported description.",
+    "model": "gpt-image-2"
+  }
+]

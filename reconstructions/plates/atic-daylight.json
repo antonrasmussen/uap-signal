@@ -1,0 +1,14 @@
+{
+  "id": "atic-daylight",
+  "title": "ATIC daylight metallic sphere or ellipse",
+  "family": "discs_and_spheres",
+  "documents": [
+    "CIA-UAP-D027"
+  ],
+  "quote": "ATIC classifies daylight reports as spherical or elliptical objects with bright metallic luster of varying sizes.",
+  "assessment": "This is a 1952 taxonomy composite, not a single sighting.",
+  "inferred": "Composite plate. No single size.",
+  "image": "plates/atic-daylight.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

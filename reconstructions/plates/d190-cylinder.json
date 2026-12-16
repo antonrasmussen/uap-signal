@@ -1,0 +1,14 @@
+{
+  "id": "d190-cylinder",
+  "title": "Martha's Vineyard cylinder, 1957",
+  "family": "structured",
+  "documents": [
+    "DOW-UAP-D190"
+  ],
+  "quote": "Cylindrical. Nickel. Aluminum. Trihedral protrusions on front, rear and sides (exact number unknown).",
+  "assessment": "No further investigation was conducted; the reporting office assumed action had already been taken.",
+  "inferred": "Exact protrusion count and cylinder length were not stated. The recovered source page names the surface as nickel and aluminum.",
+  "image": "plates/d190-cylinder.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

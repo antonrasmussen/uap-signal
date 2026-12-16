@@ -1,0 +1,14 @@
+{
+  "id": "d245-egg",
+  "title": "Silver Spring egg, 1952",
+  "family": "elongated",
+  "documents": [
+    "DOW-UAP-D245"
+  ],
+  "quote": "An egg-shaped object, reddish pink in the middle with black dots, a greenish hue around the edges, and a stream of reddish light from the bottom toward the ground.",
+  "assessment": "No follow-up identification is in the claims. Diameter was unknown.",
+  "inferred": "No physical size, so no scale figure.",
+  "image": "plates/d245-egg.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "d163-ellipse",
+  "title": "Sweden metallic ellipse, 1953",
+  "family": "discs_and_spheres",
+  "documents": [
+    "DOW-UAP-D163"
+  ],
+  "quote": "A shining metal, nearly round and slightly elliptical object, producing no visible exhaust or condensation trail.",
+  "assessment": "A Swedish Air Board source described the witness as untrustworthy. No identification is recorded in the claims.",
+  "inferred": "600 meters is the reported distance below the aircraft, not the object's size.",
+  "image": "plates/d163-ellipse.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

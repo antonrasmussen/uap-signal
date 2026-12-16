@@ -1,0 +1,14 @@
+{
+  "id": "d105-discs",
+  "title": "Great Falls aluminum discs, 1950",
+  "family": "discs_and_spheres",
+  "documents": [
+    "DOW-UAP-D105"
+  ],
+  "quote": "Two bright disc-shaped objects of bright clean aluminum, about fifty feet in diameter and three feet in depth, with no exhaust and no wings.",
+  "assessment": "The file records the Mariana film. The claims used here do not give a later identification.",
+  "inferred": "Diameter and depth are the observer's estimates.",
+  "image": "plates/d105-discs.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

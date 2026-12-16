@@ -80,12 +80,14 @@ A static dark-themed site under `dashboard/` visualizes the committed PURSUE rep
 
 Published site: [https://antonrasmussen.github.io/uap-signal/](https://antonrasmussen.github.io/uap-signal/)
 
+The same build also publishes a separate gallery of hypothetical reconstructions at `reconstructions.html`. Those plates are drawn from reported descriptions. They are not recovered photographs, and they stay labeled as reconstructions on the site.
+
 ```bash
 python dashboard/build.py
 cd dashboard && python -m http.server 8766
 ```
 
-Open `http://127.0.0.1:8766/` locally, or the GitHub Pages URL above. Do not open `index.html` as a file; the UI loads JSON via `fetch`. Chart.js is loaded from a CDN on first view. Re-run `python dashboard/build.py` from the repo root after regenerating reports. Pushes to `main` that change `dashboard/`, `reports/`, or `state/releases.json` rebuild and publish the site.
+Open `http://127.0.0.1:8766/` locally, or the GitHub Pages URL above. Do not open `index.html` as a file; the UI loads JSON via `fetch`. Chart.js is loaded from a CDN on first view. Re-run `python dashboard/build.py` from the repo root after regenerating reports. Pushes to `main` that change `dashboard/`, `reports/`, `reconstructions/`, or `state/releases.json` rebuild and publish the site.
 
 ## Notes
 

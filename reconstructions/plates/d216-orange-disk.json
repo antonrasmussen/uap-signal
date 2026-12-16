@@ -1,0 +1,14 @@
+{
+  "id": "d216-orange-disk",
+  "title": "Washington orange disk, 1952",
+  "family": "discs_and_spheres",
+  "documents": [
+    "DOW-UAP-D216"
+  ],
+  "quote": "Washington National Airport controllers visually observed an orange disk at about 3,000 feet altitude.",
+  "assessment": "The file records the visual report. The 3,000 feet is altitude, not diameter.",
+  "inferred": "No physical size was stated.",
+  "image": "plates/d216-orange-disk.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

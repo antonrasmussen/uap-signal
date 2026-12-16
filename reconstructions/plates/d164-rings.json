@@ -1,0 +1,14 @@
+{
+  "id": "d164-rings",
+  "title": "Indiana cloudy rings, 1953",
+  "family": "structured",
+  "documents": [
+    "DOW-UAP-D164"
+  ],
+  "quote": "Two large white cloudy circular ring-shaped objects, each with four bright equidistant points of light rotating slowly clockwise, and a bluish-white vapor trail.",
+  "assessment": "No physical evidence was found. The report does not identify the objects.",
+  "inferred": "No physical size was stated. The mile figures in the claims are distances, not object size.",
+  "image": "plates/d164-rings.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

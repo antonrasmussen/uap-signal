@@ -12,3 +12,5 @@ __pycache__/
 *.sqlite3
 dist/
 build/
+dashboard/reconstructions/
+reconstructions/sources/

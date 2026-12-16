@@ -1,0 +1,14 @@
+{
+  "id": "d213-ovals",
+  "title": "Glendale metallic ovals, 1949",
+  "family": "discs_and_spheres",
+  "documents": [
+    "DOW-UAP-D213"
+  ],
+  "quote": "Charles E. Whitton reported two bright metallic oval objects that reflected sunlight, with no visible projections.",
+  "assessment": "The file records the interview and sketches; no identification is in the claims used here.",
+  "inferred": "No size was stated.",
+  "image": "plates/d213-ovals.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

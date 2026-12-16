@@ -1,0 +1,14 @@
+{
+  "id": "doe-d005-diamond",
+  "title": "Pantex diamond-shaped object, 2015",
+  "family": "structured",
+  "documents": [
+    "DOE-UAP-D005"
+  ],
+  "quote": "A diamond shape, more round at the top, approximately 4 feet tall and 2 feet wide at the bottom, colors reported as black, silver, red, and blue. No sound and no identifiable propulsion.",
+  "assessment": "No technical conclusion is in the claims. Video was sent for study and showed little detail.",
+  "inferred": "Witnesses disagreed on color, so the plate uses a muted mix and the caption says the colors conflicted.",
+  "image": "plates/doe-d005-diamond.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

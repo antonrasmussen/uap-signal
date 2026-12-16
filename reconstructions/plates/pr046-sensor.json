@@ -1,0 +1,14 @@
+{
+  "id": "pr046-sensor",
+  "title": "Indo-Pacific sensor shape, 2024",
+  "family": "structured",
+  "documents": [
+    "DOW-UAP-PR046"
+  ],
+  "quote": "A football-shaped body with three radial projections: one oriented vertically, and two oriented downward at 45 degrees.",
+  "assessment": "The catalog text says this is a video description, not an identification.",
+  "inferred": "Catalog-only. The origin file was not a PDF. Drawn from the catalog sentence.",
+  "image": "plates/pr046-sensor.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "d174-bird",
+  "title": "Utah pterodactyl-like bird",
+  "family": "creatures",
+  "documents": [
+    "DOW-UAP-D174"
+  ],
+  "quote": "A prehistoric bird-like creature, described as similar to a pterodactyl and large enough that witnesses feared it could pick them up.",
+  "assessment": "Witness summaries in a BAASS field report, not a measured specimen.",
+  "inferred": "Wingspan was not measured. Face detail beyond a bird-like body plan is model fill.",
+  "image": "plates/d174-bird.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

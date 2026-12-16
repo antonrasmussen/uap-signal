@@ -1,0 +1,14 @@
+{
+  "id": "fbi-2023-ellipsoid",
+  "title": "Bronze metallic ellipsoid, September 2023",
+  "family": "elongated",
+  "documents": [
+    "FBI September 2023 Sighting - Composite Sketch"
+  ],
+  "quote": "An apparent ellipsoid bronze metallic object materializing out of a bright light, 130-195 feet in length.",
+  "assessment": "Catalog description only. The sketch itself was not available, so the plate is drawn from that sentence.",
+  "inferred": "Length is the catalog range. The sketch itself was not retrieved.",
+  "image": "plates/fbi-2023-ellipsoid.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "atic-night",
+  "title": "ATIC night fireball",
+  "family": "discs_and_spheres",
+  "documents": [
+    "CIA-UAP-D027"
+  ],
+  "quote": "Night reports of lights and various luminosities such as green, flaming-red or blue-white fireballs.",
+  "assessment": "This is a 1952 taxonomy composite, not a single sighting.",
+  "inferred": "Composite plate of the night category. Shown as a luminous fireball with no hull.",
+  "image": "plates/atic-night.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

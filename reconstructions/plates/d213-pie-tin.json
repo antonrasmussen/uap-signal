@@ -1,0 +1,14 @@
+{
+  "id": "d213-pie-tin",
+  "title": "La Jolla chromium pie tin, 1949",
+  "family": "structured",
+  "documents": [
+    "DOW-UAP-D213"
+  ],
+  "quote": "Mrs. Selby described a large, bright, round object resembling a chromium plated pie tin, about the size of a Douglas DC-4, with no protrusions.",
+  "assessment": "The file records the interview and does not identify the object in the claims used here.",
+  "inferred": "DC-4 size is a comparison at about four miles, not a measured diameter. No scale figure.",
+  "image": "plates/d213-pie-tin.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "d191-torpedo",
+  "title": "Levelland blue torpedo, 1957",
+  "family": "elongated",
+  "documents": [
+    "DOW-UAP-D191"
+  ],
+  "quote": "Pedro Saucedo described seeing a torpedo-shaped blue object with yellow flame and white smoke, about 200 feet long and 6 feet wide.",
+  "assessment": "The preparing officer treated this as part of the Levelland reports and did not identify the object.",
+  "inferred": "Length and width are witness estimates.",
+  "image": "plates/d191-torpedo.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

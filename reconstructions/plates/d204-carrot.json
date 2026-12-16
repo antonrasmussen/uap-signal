@@ -1,0 +1,14 @@
+{
+  "id": "d204-carrot",
+  "title": "Virginia vertical carrot, 1957",
+  "family": "elongated",
+  "documents": [
+    "DOW-UAP-D204"
+  ],
+  "quote": "Charles N. Booth observed a carrot-shaped, bright red-orange object approximately 12-14 feet long and 2 feet wide, maintaining a vertical position with the narrow end up.",
+  "assessment": "No identification was made. Other witnesses described an elongated egg with a trailing blast area and an elongated diamond-shaped light.",
+  "inferred": "Drawn as Booth described it. The other two witness shapes are not merged into this object.",
+  "image": "plates/d204-carrot.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}
