@@ -1,0 +1,14 @@
+{
+  "id": "d217-ellipses",
+  "title": "Four white elliptical objects, 1952",
+  "family": "discs_and_spheres",
+  "documents": [
+    "DOW-UAP-D217"
+  ],
+  "quote": "Four elliptical-shaped objects, about one-third the size of a transport aircraft, white, four abreast in close formation, noiseless.",
+  "assessment": "The observer was assessed as apparently sincere. No identification is in the claims.",
+  "inferred": "Size is comparative, not a measured length. No scale figure.",
+  "image": "plates/d217-ellipses.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

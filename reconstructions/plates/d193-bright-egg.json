@@ -1,0 +1,14 @@
+{
+  "id": "d193-bright-egg",
+  "title": "White Sands bright egg, 1957",
+  "family": "discs_and_spheres",
+  "documents": [
+    "DOW-UAP-D193"
+  ],
+  "quote": "A very bright, egg-shaped object descending to about fifty yards altitude; estimated 75 to 100 yards in diameter and about 2-3 miles away.",
+  "assessment": "The preparing officer assessed the first patrol's object as likely a moonset.",
+  "inferred": "The yard estimate is at long range. The plate does not pretend to a measured hull, and no scale figure is shown.",
+  "image": "plates/d193-bright-egg.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

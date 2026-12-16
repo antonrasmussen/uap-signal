@@ -723,12 +723,87 @@
     }
   }
 
+  function documentLinks(plate) {
+    return (plate.links || [])
+      .map((link) => {
+        if (link.href) {
+          return `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`;
+        }
+        return escapeHtml(link.label);
+      })
+      .join(" · ");
+  }
+
+  function plateCard(plate) {
+    return `<article class="plate-card" id="${escapeHtml(plate.id)}">
+      <a class="plate-image" href="${escapeHtml(plate.image)}">
+        <img src="${escapeHtml(plate.image)}" alt="${escapeHtml(plate.label + " " + plate.title)}" width="1024" height="1024" loading="lazy" decoding="async" />
+      </a>
+      <div class="plate-body">
+        <h3>${escapeHtml(plate.title)}</h3>
+        <p class="plate-docs">${documentLinks(plate)}</p>
+        <blockquote>${escapeHtml(plate.quote)}</blockquote>
+        <p><strong>Assessment:</strong> ${escapeHtml(plate.assessment)}</p>
+        <p class="caption">${escapeHtml(plate.inferred)}</p>
+        <p class="plate-label">${escapeHtml(plate.label)}</p>
+      </div>
+    </article>`;
+  }
+
+  async function initReconstructions() {
+    const data = await fetch("data/reconstructions.json").then((r) => r.json());
+    const notice = document.getElementById("recon-notice");
+    if (notice && data.notice) notice.textContent = data.notice;
+
+    const gallery = document.getElementById("recon-gallery");
+    const filters = document.getElementById("recon-filters");
+    const families = data.families || [];
+
+    function render(family) {
+      const plates = family ? data.plates.filter((plate) => plate.family === family) : data.plates;
+      const groups = families
+        .map((item) => {
+          const rows = plates.filter((plate) => plate.family === item.id);
+          if (!rows.length) return "";
+          return `<section class="plate-section" id="${escapeHtml(item.id)}">
+            <h2>${escapeHtml(item.label)}</h2>
+            <div class="plate-grid">${rows.map(plateCard).join("")}</div>
+          </section>`;
+        })
+        .join("");
+      gallery.innerHTML = groups;
+      filters.querySelectorAll("button").forEach((btn) => {
+        const selected = (btn.dataset.family || "") === (family || "");
+        btn.classList.toggle("active", selected);
+        btn.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+    }
+
+    filters.innerHTML = [`<button type="button" data-family="" aria-pressed="true">All plates</button>`]
+      .concat(families.map((item) => `<button type="button" data-family="${escapeHtml(item.id)}" aria-pressed="false">${escapeHtml(item.label)}</button>`))
+      .join("");
+    filters.addEventListener("click", (event) => {
+      const btn = event.target.closest("button");
+      if (!btn) return;
+      render(btn.dataset.family || "");
+    });
+    render("");
+    if (location.hash) {
+      const target = document.querySelector(location.hash);
+      if (target) target.scrollIntoView();
+    }
+  }
+
   function boot() {
+    const page = document.body.dataset.page;
+    if (page === "reconstructions") {
+      initReconstructions().catch((err) => console.error(err));
+      return;
+    }
     if (typeof Chart === "undefined") {
       console.error("Chart.js did not load");
       return;
     }
-    const page = document.body.dataset.page;
     if (page === "home") initHome().catch((err) => console.error(err));
     if (page === "release") initRelease().catch((err) => console.error(err));
   }

@@ -1,0 +1,15 @@
+{
+  "id": "d176-triangle",
+  "title": "Matte black featureless triangle, 2026",
+  "family": "triangles",
+  "documents": [
+    "DOW-UAP-D176",
+    "FBI-UAP-D043"
+  ],
+  "quote": "A matte black triangular craft with no visible propulsion or structural features, ascending vertically and then hovering.",
+  "assessment": "A ground survey the next morning found no wreckage. The reports do not identify the craft.",
+  "inferred": "Drawn as a featureless triangle. The FBI account estimates a much smaller wingspan than the AARO 200 to 300 foot altitude figure; altitude is not hull size.",
+  "image": "plates/d176-triangle.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

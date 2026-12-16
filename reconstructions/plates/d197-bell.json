@@ -1,0 +1,14 @@
+{
+  "id": "d197-bell",
+  "title": "Michigan silver-gray bell, 1957",
+  "family": "elongated",
+  "documents": [
+    "DOW-UAP-D197"
+  ],
+  "quote": "The object was described as bell-shaped, silver gray, about the size of a basketball, with four lights possibly port holes (two only half visible), and a heavy line dividing top and bottom.",
+  "assessment": "No follow-up conclusion is in the supplied claims. The basketball size is apparent, not a measured hull.",
+  "inferred": "Portholes are labeled possible. No scale figure, because the size is apparent.",
+  "image": "plates/d197-bell.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

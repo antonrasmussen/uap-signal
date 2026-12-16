@@ -1,0 +1,14 @@
+{
+  "id": "d174-worm",
+  "title": "Utah worm-like creature",
+  "family": "creatures",
+  "documents": [
+    "DOW-UAP-D174"
+  ],
+  "quote": "Large worm-like creatures; one account gives a maggot about 8 feet long and 2 to 3 feet in diameter.",
+  "assessment": "Witness summaries in a BAASS field report, not a measured specimen.",
+  "inferred": "The 8-foot length is from one recovered account.",
+  "image": "plates/d174-worm.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

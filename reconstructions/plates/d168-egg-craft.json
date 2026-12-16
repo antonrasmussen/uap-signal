@@ -1,0 +1,14 @@
+{
+  "id": "d168-egg-craft",
+  "title": "Affidavit egg-shaped craft",
+  "family": "affidavit",
+  "documents": [
+    "DOW-UAP-D168"
+  ],
+  "quote": "An object about 12 to 15 feet long, not quite as wide, about 6 feet high, more of an egg shape, surface appearing metallic. No windows, portholes, wings, tail, or landing gear visible.",
+  "assessment": "A 2002 affidavit quoted inside a 2008 BAASS project plan, describing a 1947 observation.",
+  "inferred": "Sparse affidavit description. Lighting was poor.",
+  "image": "plates/d168-egg-craft.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

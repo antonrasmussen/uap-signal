@@ -1,0 +1,14 @@
+{
+  "id": "fbi-d028-triangle",
+  "title": "Black triangle with corner lights, 2011",
+  "family": "triangles",
+  "documents": [
+    "FBI-UAP-D028"
+  ],
+  "quote": "A massive black isosceles triangle, about 200 feet long and 100 feet wide, with a car-sized white light in each of its three corners and a grayish graphite area in the middle.",
+  "assessment": "No video was obtained and no conclusion is in the claims.",
+  "inferred": "Distinct from the featureless 2026 triangle because the corner lights and center patch are stated.",
+  "image": "plates/fbi-d028-triangle.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

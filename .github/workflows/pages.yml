@@ -6,6 +6,7 @@ on:
     paths:
       - dashboard/**
       - reports/**
+      - reconstructions/**
       - state/releases.json
       - .github/workflows/pages.yml
   workflow_dispatch:

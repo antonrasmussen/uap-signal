@@ -1,0 +1,26 @@
+{
+  "dome": {
+    "document": "DOW-UAP-D235",
+    "decision": "dropped",
+    "reason": "Recovered OCR still says only dome-shaped, very high speed, about 4,000 feet. No second visual attribute."
+  },
+  "brazil_occupants": {
+    "document": "DOW-UAP-D169",
+    "decision": "dropped",
+    "reason": "Recovered OCR gives aggregate counts and says features were usually not clearly visible. No single body plan or clothing description."
+  },
+  "kearney": {
+    "document": "DOW-UAP-D192",
+    "decision": "render occupants and the craft",
+    "reason": "Recovered OCR specifies clothing, height, complexion, and a ship on stilts about 12 feet across with a shiny metal exterior and transparent sides. The file concludes the account had no factual basis."
+  },
+  "martha_vineyard_surface": {
+    "document": "DOW-UAP-D190",
+    "decision": "draw nickel and aluminum",
+    "reason": "Claims do not say metallic. Recovered OCR lists color as Nickel and Aluminum."
+  },
+  "sketches": {
+    "decision": "not used as references",
+    "reason": "Origin PDFs returned HTTP 403. The scan host media.declassifieduap.org is not allowlisted and also returned HTTP 403. Saved record-page images were routing slips, not the enclosure sketches."
+  }
+}

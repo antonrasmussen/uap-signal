@@ -1,0 +1,14 @@
+{
+  "id": "d027-sphere-bar",
+  "title": "Glowing sphere with lower bar, 2023",
+  "family": "discs_and_spheres",
+  "documents": [
+    "DOW-UAP-D027"
+  ],
+  "quote": "A glowing hot spherical object with a vertical unwavering cylindrical pole or bar attached on the bottom, possibly reflecting in the water.",
+  "assessment": "The observer assessed the UAP as benign. No material was recovered.",
+  "inferred": "The bar is shown, and the caption states it may have been a reflection rather than a solid structure.",
+  "image": "plates/d027-sphere-bar.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

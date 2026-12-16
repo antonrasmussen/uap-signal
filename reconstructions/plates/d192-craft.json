@@ -1,0 +1,14 @@
+{
+  "id": "d192-craft",
+  "title": "Kearney ship on stilts, 1957",
+  "family": "structured",
+  "documents": [
+    "DOW-UAP-D192"
+  ],
+  "quote": "A ship on stilts, shiny metal with no seams or rivets, sides and floor transparent, resting on four legs capped with black pads about 12 inches across. About 12 feet in diameter.",
+  "assessment": "The preparing officer concluded the incident had no factual basis and attributed it to hallucination.",
+  "inferred": "Drawn from the recovered source page. The diameter line is damaged in the scan; 12 feet is the readable figure.",
+  "image": "plates/d192-craft.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

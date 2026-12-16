@@ -1,0 +1,14 @@
+{
+  "id": "d192-occupants",
+  "title": "Kearney occupants, 1957",
+  "family": "creatures",
+  "documents": [
+    "DOW-UAP-D192"
+  ],
+  "quote": "Four men about 5 feet tall, dark complected, in subdued browns and blues, brown shoes, narrow-brim hats, and full-length ties. Two women in white blouses and brown skirts, lipstick, short brown hair, matching silver chain necklaces.",
+  "assessment": "The preparing officer concluded the incident had no factual basis.",
+  "inferred": "Clothing, height, and complexion are from the recovered source page. Fine facial structure beyond those points is model fill.",
+  "image": "plates/d192-occupants.png",
+  "label": "Hypothetical reconstruction of a reported description.",
+  "model": "gpt-image-2"
+}

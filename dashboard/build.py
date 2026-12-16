@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -27,6 +28,18 @@ STATE = ROOT / "state" / "releases.json"
 DASH = Path(__file__).resolve().parent
 DATA = DASH / "data"
 ASSETS = DASH / "assets"
+RECON = ROOT / "reconstructions"
+PLATES_JSON = RECON / "plates.json"
+PLATE_DIR = RECON / "plates"
+
+FAMILY_ORDER = [
+    ("discs_and_spheres", "Discs and spheres"),
+    ("elongated", "Elongated"),
+    ("triangles", "Triangles"),
+    ("structured", "Structured oddities"),
+    ("creatures", "Creatures"),
+    ("affidavit", "Affidavit-only"),
+]
 
 INDEX_SHELL = """<!DOCTYPE html>
 <html lang="en">
@@ -45,6 +58,12 @@ INDEX_SHELL = """<!DOCTYPE html>
       <p class="eyebrow">PURSUE releases {release_range}</p>
       <h1>UAP Signal</h1>
       <p class="lede">Browse regenerated intelligence reports with coverage, catalog context, and page-cited claims linked to sources.</p>
+      <a class="gallery-callout" href="reconstructions.html">
+        <span class="gallery-callout-kicker">Also on this site</span>
+        <strong class="gallery-callout-title">Look through the reconstruction gallery</strong>
+        <span class="gallery-callout-copy">34 hypothetical plates drawn from the reports. Not recovered photographs.</span>
+        <span class="gallery-callout-cta">Open the gallery</span>
+      </a>
       <div id="stat-line" class="stat-line" aria-live="polite"></div>
     </div>
   </header>
@@ -126,6 +145,62 @@ def report_paths() -> list[Path]:
 def attach_anchors(docs: list[dict], used: set[str]) -> None:
     for doc in docs:
         doc["anchor"] = make_anchor(doc["listing_label"], used)
+
+
+def publish_reconstructions(documents: list[dict]) -> int:
+    """Copy reconstruction plates into the dashboard and write their public JSON."""
+    if not PLATES_JSON.exists():
+        return 0
+
+    plates = json.loads(PLATES_JSON.read_text(encoding="utf-8"))
+    by_label: dict[str, dict] = {}
+    for doc in documents:
+        by_label.setdefault(doc["listing_label"], doc)
+
+    out_dir = DASH / "reconstructions" / "plates"
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    published = []
+    for plate in plates:
+        image_name = f"{plate['id']}.png"
+        src = PLATE_DIR / image_name
+        if not src.is_file():
+            raise SystemExit(f"missing reconstruction plate: {src}")
+        shutil.copy2(src, out_dir / image_name)
+        links = []
+        for label in plate["documents"]:
+            doc = by_label.get(label)
+            href = None
+            if doc:
+                href = f"release-{doc['release_id']}.html#{doc['anchor']}"
+            links.append({"label": label, "href": href})
+        published.append(
+            {
+                "id": plate["id"],
+                "title": plate["title"],
+                "family": plate["family"],
+                "documents": plate["documents"],
+                "quote": plate["quote"],
+                "assessment": plate["assessment"],
+                "inferred": plate["inferred"],
+                "label": plate.get("label") or "Hypothetical reconstruction of a reported description.",
+                "image": f"reconstructions/plates/{image_name}",
+                "links": links,
+            }
+        )
+
+    payload = {
+        "notice": (
+            "These plates are hypothetical reconstructions of reported descriptions. "
+            "They are not recovered photographs, and they do not override the investigating office's assessment."
+        ),
+        "families": [{"id": key, "label": label} for key, label in FAMILY_ORDER],
+        "plates": published,
+    }
+    (DATA / "reconstructions.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return len(published)
 
 
 def main() -> None:
@@ -214,7 +289,10 @@ def main() -> None:
     ids = [r["release_id"] for r in parsed]
     release_range = ids[0] if len(ids) == 1 else f"{ids[0]}–{ids[-1]}"
     (DASH / "index.html").write_text(INDEX_SHELL.format(release_range=release_range), encoding="utf-8")
+    plate_count = publish_reconstructions(all_docs_flat)
     print(f"Wrote dashboard for {len(all_docs_flat)} listings ({len(by_label)} distinct labels)")
+    if plate_count:
+        print(f"Wrote {plate_count} hypothetical reconstruction plates")
 
 
 if __name__ == "__main__":
