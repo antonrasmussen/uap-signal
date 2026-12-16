@@ -106,7 +106,8 @@ IDENTIFIED = re.compile(
 SIZE_CONTEXT = re.compile(
     r"\b("
     r"away|visibility|altitude|distance|below|above|overhead|"
-    r"per hour|per minute|mph|knots|speed|off|msl|agl|separation"
+    r"per hour|per minute|mph|knots|speed|off|msl|agl|separation|"
+    r"clouds?|ceiling"
     r")\b",
     re.I,
 )
@@ -208,7 +209,7 @@ def _context_applies(text: str, start: int, end: int) -> bool:
         context_end = window_start + found.end()
         if context_start >= end:
             return True
-        if context_end <= start and not re.search(r"[,;.]|\bwith\b", text[context_end:start]):
+        if context_end <= start and not re.search(r"\bsizes?\b", text[context_end:start], re.I):
             return True
     return False
 
@@ -223,6 +224,9 @@ def _object_sizes(text: str) -> list[str]:
             continue
         if DIMENSION.search(value):
             sizes.append(value)
+            continue
+        before = text[max(0, match.start() - 16) : match.start()]
+        if re.search(r"\bmoving\s*$", before, re.I):
             continue
         if _context_applies(text, match.start(), match.end()):
             continue

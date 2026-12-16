@@ -109,6 +109,10 @@ def test_nearby_speed_or_altitude_does_not_drop_a_separate_size():
         "The object descended through clouds about 100 feet off the ground, was about 60 feet in circumference."
     )
     assert "400 yards" not in _object_sizes("The sheriff estimated the object to be 800 feet long and 400 yards away.")
+    assert _object_sizes("A few cumulus clouds at 4,000 feet.") == []
+    assert _object_sizes(
+        "The object flew at an altitude of three to four feet above the pavement, moving 200-300 feet before disappearing."
+    ) == []
 
 
 def test_apparent_requires_a_recorded_size():
