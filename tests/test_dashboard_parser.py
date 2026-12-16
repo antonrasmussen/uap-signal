@@ -6,6 +6,7 @@ from dashboard.parser import (
     make_anchor,
     parse_catalog_year,
     parse_report,
+    validate_newness,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,3 +64,22 @@ def test_anchor_unique():
 def test_all_nine_reports_load(path, rid, total):
     report = parse_report(path, rid)
     assert report["coverage"]["total"] == total
+
+
+def test_first_listing_allows_later_repeat():
+    by_release = {
+        "09": [{"listing_label": "DOW-UAP-D999", "release_id": "09", "newness": "first listing"}],
+        "10": [{"listing_label": "DOW-UAP-D999", "release_id": "10", "newness": "already listed in release(s) 09"}],
+    }
+    by_label = {"DOW-UAP-D999": by_release["09"] + by_release["10"]}
+    validate_newness(by_release, by_label)
+
+
+def test_first_listing_rejects_earlier_repeat():
+    by_release = {
+        "08": [{"listing_label": "DOW-UAP-D999", "release_id": "08", "newness": "already listed in release(s) 09"}],
+        "09": [{"listing_label": "DOW-UAP-D999", "release_id": "09", "newness": "first listing"}],
+    }
+    by_label = {"DOW-UAP-D999": by_release["08"] + by_release["09"]}
+    with pytest.raises(ValueError, match="earlier release"):
+        validate_newness(by_release, by_label)

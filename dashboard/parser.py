@@ -508,7 +508,7 @@ def dedupe_for_home(all_docs: list[dict[str, Any]]) -> tuple[list[dict[str, Any]
 
 def validate_newness(all_by_release: dict[str, list[dict[str, Any]]], by_label: dict[str, list[dict[str, Any]]]) -> None:
     label_to_releases = {label: {d["release_id"] for d in docs} for label, docs in by_label.items()}
-    for _release_id, docs in all_by_release.items():
+    for release_id, docs in all_by_release.items():
         for doc in docs:
             label = doc["listing_label"]
             newness = doc.get("newness", "")
@@ -518,8 +518,10 @@ def validate_newness(all_by_release: dict[str, list[dict[str, Any]]], by_label: 
                     for rid in [x.strip() for x in m.group(1).split(",")]:
                         if rid not in label_to_releases.get(label, set()):
                             raise ValueError(f"{label}: newness cites missing release {rid}")
-            if newness.startswith("first listing") and len(label_to_releases.get(label, [])) > 1:
-                raise ValueError(f"{label}: first listing but appears in multiple releases")
+            if newness.startswith("first listing") and any(
+                rid < release_id for rid in label_to_releases.get(label, set())
+            ):
+                raise ValueError(f"{label}: first listing but appears in an earlier release")
 
 
 def extract_document_ids_from_finding(text: str) -> list[str]:

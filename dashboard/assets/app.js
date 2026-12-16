@@ -9,6 +9,26 @@
 
   const chartInstances = [];
 
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[ch]);
+  }
+
+  function safeHref(url) {
+    try {
+      const parsed = new URL(url, window.location.href);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") return escapeHtml(parsed.href);
+    } catch {
+      return "#";
+    }
+    return "#";
+  }
+
   function fmtCov(key) {
     return COV[key]?.label || key;
   }
@@ -28,7 +48,7 @@
       .map((p) => {
         const href = pdf ? `${sourceUrl}#page=${p}` : sourceUrl;
         const target = pdf ? ` target="_blank" rel="noopener"` : "";
-        return `<a href="${href}"${target}>PDF p.${p}</a>`;
+        return `<a href="${safeHref(href)}"${target}>PDF p.${escapeHtml(p)}</a>`;
       })
       .join("");
   }
@@ -304,7 +324,7 @@
             rest +
             [...values]
               .sort()
-              .map((v) => `<option value="${v}">${v}</option>`)
+              .map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`)
               .join("");
           sel.value = cur;
         };
@@ -374,7 +394,7 @@
     statEl.innerHTML = `
       <span>${stats.listings} listings</span>
       <span>${stats.distinct_labels} distinct labels</span>
-      <span>${stats.repeated_labels.length ? "Repeat: " + repeat : "No cross-release repeats"}</span>`;
+      <span>${stats.repeated_labels.length ? "Repeat: " + escapeHtml(repeat) : "No cross-release repeats"}</span>`;
 
     const charts = document.getElementById("home-charts");
     const aggr = data.home_aggregates;
@@ -386,11 +406,11 @@
       body.innerHTML = rows
         .map(
           (d) => `<tr>
-          <td><a href="release-${d.release_id}.html#${d.anchor}">${d.listing_label}</a></td>
-          <td>${d.release_id}</td>
-          <td>${publisherOf(d)}</td>
-          <td>${d.catalog_year ?? "unknown"}</td>
-          <td>${placeOf(d)}</td>
+          <td><a href="release-${escapeHtml(d.release_id)}.html#${escapeHtml(d.anchor)}">${escapeHtml(d.listing_label)}</a></td>
+          <td>${escapeHtml(d.release_id)}</td>
+          <td>${escapeHtml(publisherOf(d))}</td>
+          <td>${escapeHtml(d.catalog_year ?? "unknown")}</td>
+          <td>${escapeHtml(placeOf(d))}</td>
           <td>${covBadge(d.coverage)}</td>
         </tr>`,
         )
@@ -459,11 +479,11 @@
         const segs = COV_ORDER.map(
           (k) => `<span style="width:${((c[k] || 0) / total) * 100}%;background:${COV[k].color}"></span>`,
         ).join("");
-        return `<a class="release-card" href="release-${r.release_id}.html">
-          <h3>Release ${r.release_id}</h3>
-          <div class="meta">${r.release_date} / run ${r.run_id}</div>
+        return `<a class="release-card" href="release-${escapeHtml(r.release_id)}.html">
+          <h3>Release ${escapeHtml(r.release_id)}</h3>
+          <div class="meta">${escapeHtml(r.release_date)} / run ${escapeHtml(r.run_id)}</div>
           <div class="mini-coverage">${segs}</div>
-          <div>${c.total} files</div>
+          <div>${escapeHtml(c.total)} files</div>
         </a>`;
       })
       .join("");
@@ -481,18 +501,18 @@
     const rid = document.body.dataset.releaseId;
     const data = await fetch(`data/release-${rid}.json`).then((r) => r.json());
     document.getElementById("release-meta").innerHTML = `
-      Report ${data.report_date} / Published ${data.release_date} / Run <code>${data.run_id}</code>`;
-    document.getElementById("exec-summary").innerHTML = `<h2>Executive summary</h2><p>${data.executive_summary || ""}</p>`;
+      Report ${escapeHtml(data.report_date)} / Published ${escapeHtml(data.release_date)} / Run <code>${escapeHtml(data.run_id)}</code>`;
+    document.getElementById("exec-summary").innerHTML = `<h2>Executive summary</h2><p>${escapeHtml(data.executive_summary || "")}</p>`;
 
     const findings = document.getElementById("key-findings");
     if (data.key_findings?.length) {
       findings.innerHTML = `<h2>Key findings</h2>${data.key_findings
         .map(
           (f) =>
-            `<div class="finding-block"><p>${f.text}</p><div class="finding-chips">${(f.document_ids || [])
+            `<div class="finding-block"><p>${escapeHtml(f.text)}</p><div class="finding-chips">${(f.document_ids || [])
               .map((id) => {
                 const a = idToAnchor(data.documents, id);
-                return a ? `<a href="#${a}">${id}</a>` : `<span>${id}</span>`;
+                return a ? `<a href="#${escapeHtml(a)}">${escapeHtml(id)}</a>` : `<span>${escapeHtml(id)}</span>`;
               })
               .join("")}</div></div>`,
         )
@@ -545,7 +565,7 @@
     if (Array.isArray(data.quality_checks)) {
       qp.innerHTML = `<h2>Quality checks</h2><ul>${data.quality_checks
         .slice(0, 40)
-            .map((i) => `<li><strong>${i.severity}</strong> <code>${i.code}</code> - ${i.message}</li>`)
+            .map((i) => `<li><strong>${escapeHtml(i.severity)}</strong> <code>${escapeHtml(i.code)}</code> - ${escapeHtml(i.message)}</li>`)
         .join("")}${data.quality_checks.length > 40 ? "<li>...</li>" : ""}</ul>`;
     } else {
       qp.innerHTML = `<h2>Quality checks</h2><p>No duplicate-summary, mismatched-identity, or analysis-flag issues were detected.</p>`;
@@ -553,7 +573,7 @@
 
     const news = document.getElementById("news-body");
     if (data.news?.length) {
-      news.innerHTML = `<ul>${data.news.map((n) => `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a> - ${n.summary}</li>`).join("")}</ul>`;
+      news.innerHTML = `<ul>${data.news.map((n) => `<li><a href="${safeHref(n.url)}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a> - ${escapeHtml(n.summary)}</li>`).join("")}</ul>`;
     } else {
       news.innerHTML = "<p>No news items for this cycle.</p>";
     }
@@ -565,30 +585,30 @@
         .map((d) => {
           const claims = (d.claims || [])
             .map(
-              (c) => `<li><span class="claim-type">${c.type.replace(/_/g, " ")}</span> ${c.statement}
+              (c) => `<li><span class="claim-type">${escapeHtml((c.type || "").replace(/_/g, " "))}</span> ${escapeHtml(c.statement)}
               <div class="page-chips">${pageChips(c, d.source_url)}</div></li>`,
             )
             .join("");
-          return `<article class="doc-card" id="${d.anchor}">
+          return `<article class="doc-card" id="${escapeHtml(d.anchor)}">
             <header>
-              <div class="doc-glyph" style="border-color:${COV[d.coverage].color}">PDF</div>
+              <div class="doc-glyph" style="border-color:${COV[d.coverage]?.color || "#6b7c93"}">PDF</div>
               <div>
-                <h3>${d.listing_label}</h3>
-                <div class="meta">${d.title !== d.listing_label ? d.title : ""}</div>
+                <h3>${escapeHtml(d.listing_label)}</h3>
+                <div class="meta">${d.title !== d.listing_label ? escapeHtml(d.title) : ""}</div>
               </div>
             </header>
             <div class="meta-grid">
-              <span>Publisher: ${publisherOf(d)}</span>
-              <span>Date: ${d.catalog_date || "-"}</span>
-              <span>Place: ${placeOf(d)}</span>
+              <span>Publisher: ${escapeHtml(publisherOf(d))}</span>
+              <span>Date: ${escapeHtml(d.catalog_date || "-")}</span>
+              <span>Place: ${escapeHtml(placeOf(d))}</span>
               <span>${covBadge(d.coverage)}</span>
-              ${d.newness ? `<span>${d.newness}</span>` : ""}
+              ${d.newness ? `<span>${escapeHtml(d.newness)}</span>` : ""}
             </div>
-            ${d.source_access?.raw ? `<p><strong>Source access:</strong> ${d.source_access.raw}</p>` : ""}
-            <p>${d.summary}</p>
-            ${d.relevance ? `<p><em>${d.relevance}</em></p>` : ""}
+            ${d.source_access?.raw ? `<p><strong>Source access:</strong> ${escapeHtml(d.source_access.raw)}</p>` : ""}
+            <p>${escapeHtml(d.summary)}</p>
+            ${d.relevance ? `<p><em>${escapeHtml(d.relevance)}</em></p>` : ""}
             ${claims ? `<h4>Attributed claims</h4><ul class="claims">${claims}</ul>` : ""}
-            <p><a href="${d.source_url}" target="_blank" rel="noopener">Open source</a></p>
+            <p><a href="${safeHref(d.source_url)}" target="_blank" rel="noopener">Open source</a></p>
           </article>`;
         })
         .join("");
