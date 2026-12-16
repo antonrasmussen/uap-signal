@@ -1,0 +1,1 @@
+"""Static dashboard build for PURSUE markdown reports."""

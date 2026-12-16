@@ -1,0 +1,596 @@
+(() => {
+  const COV = {
+    full_text: { label: "full text", color: "#3ddc97" },
+    partial_text: { label: "partial text", color: "#f0b429" },
+    catalog_only: { label: "catalog only", color: "#6b7c93" },
+    unavailable: { label: "unavailable", color: "#e85d5d" },
+  };
+  const COV_ORDER = ["full_text", "partial_text", "catalog_only", "unavailable"];
+
+  const chartInstances = [];
+
+  function fmtCov(key) {
+    return COV[key]?.label || key;
+  }
+
+  function covBadge(key) {
+    return `<span class="cov-badge cov-${key}">${fmtCov(key)}</span>`;
+  }
+
+  function isPdfUrl(url) {
+    return /\.pdf(\?|#|$)/i.test(url || "");
+  }
+
+  function pageChips(claim, sourceUrl) {
+    if (!claim.pages?.length) return "";
+    const pdf = isPdfUrl(sourceUrl);
+    return claim.pages
+      .map((p) => {
+        const href = pdf ? `${sourceUrl}#page=${p}` : sourceUrl;
+        const target = pdf ? ` target="_blank" rel="noopener"` : "";
+        return `<a href="${href}"${target}>PDF p.${p}</a>`;
+      })
+      .join("");
+  }
+
+  function destroyCharts() {
+    while (chartInstances.length) chartInstances.pop().destroy();
+  }
+
+  function chartDefaults() {
+    Chart.defaults.color = "#9aa8b8";
+    Chart.defaults.borderColor = "#2a3544";
+    Chart.defaults.font.family = "'Syne', system-ui, sans-serif";
+  }
+
+  function stackedPublisherChart(canvas, publisherCoverage, onSelect) {
+    const pubs = Object.entries(publisherCoverage).sort((a, b) => {
+      const ta = COV_ORDER.reduce((s, k) => s + (a[1][k] || 0), 0);
+      const tb = COV_ORDER.reduce((s, k) => s + (b[1][k] || 0), 0);
+      return tb - ta;
+    });
+    const labels = pubs.map(([p]) => p);
+    const datasets = COV_ORDER.map((key) => ({
+      label: fmtCov(key),
+      data: pubs.map(([, c]) => c[key] || 0),
+      backgroundColor: COV[key].color,
+      stack: "cov",
+    }));
+    const ch = new Chart(canvas, {
+      type: "bar",
+      data: { labels, datasets },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: { mode: "index" },
+        },
+        scales: { x: { stacked: true }, y: { stacked: true } },
+        onClick: (_e, elems) => {
+          if (!elems.length || !onSelect) return;
+          const pub = labels[elems[0].index];
+          const ds = COV_ORDER[elems[0].datasetIndex];
+          onSelect({ publisher: pub, coverage: ds });
+        },
+      },
+    });
+    chartInstances.push(ch);
+  }
+
+  function yearHistogram(canvas, yearCounts, onSelect) {
+    const known = Object.entries(yearCounts).filter(([y]) => y !== "unknown");
+    const years = known.map(([y]) => parseInt(y, 10)).sort((a, b) => a - b);
+    if (!years.length) return;
+    const min = years[0];
+    const max = years[years.length - 1];
+    const labels = [];
+    const data = [];
+    for (let y = min; y <= max; y += 1) {
+      labels.push(String(y));
+      data.push(yearCounts[String(y)] || 0);
+    }
+    const unknown = yearCounts.unknown || 0;
+    if (unknown) {
+      labels.push("unknown");
+      data.push(unknown);
+    }
+    const ch = new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{ label: "Listings", data, backgroundColor: "#7eb6ff" }],
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        onClick: (_e, elems) => {
+          if (!elems.length || !onSelect) return;
+          const y = labels[elems[0].index];
+          onSelect({ year: y === "unknown" ? null : parseInt(y, 10) });
+        },
+      },
+    });
+    chartInstances.push(ch);
+  }
+
+  function placeBar(canvas, placeCounts, onSelect) {
+    const entries = Object.entries(placeCounts).sort((a, b) => b[1] - a[1]);
+    const na = entries.find(([p]) => p === "N/A");
+    const rest = entries.filter(([p]) => p !== "N/A");
+    const top = rest.slice(0, 15);
+    const otherSum = rest.slice(15).reduce((s, [, c]) => s + c, 0);
+    const labels = top.map(([p]) => p);
+    const data = top.map(([, c]) => c);
+    if (na) {
+      labels.push("N/A");
+      data.push(na[1]);
+    }
+    if (otherSum) {
+      labels.push("Other");
+      data.push(otherSum);
+    }
+    const topSet = new Set(top.map(([p]) => p));
+    const ch = new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{ label: "Listings", data, backgroundColor: "#3ddc97" }],
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        plugins: { legend: { display: false } },
+        onClick: (_e, elems) => {
+          if (!elems.length || !onSelect) return;
+          const place = labels[elems[0].index];
+          onSelect({ place, topSet });
+        },
+      },
+    });
+    chartInstances.push(ch);
+  }
+
+  function coverageByRelease(canvas, byRelease) {
+    const ids = Object.keys(byRelease).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+    const datasets = COV_ORDER.map((key) => ({
+      label: fmtCov(key),
+      data: ids.map((id) => byRelease[id][key] || 0),
+      backgroundColor: COV[key].color,
+    }));
+    const ch = new Chart(canvas, {
+      type: "bar",
+      data: { labels: ids.map((id) => `R${id}`), datasets },
+      options: {
+        responsive: true,
+        scales: { x: { stacked: true }, y: { stacked: true } },
+        plugins: { legend: { position: "bottom" } },
+      },
+    });
+    chartInstances.push(ch);
+  }
+
+  function publicationLine(canvas, series) {
+    const ch = new Chart(canvas, {
+      type: "line",
+      data: {
+        labels: series.map((r) => `R${r.release_id}`),
+        datasets: [
+          {
+            label: "Files added",
+            data: series.map((r) => r.files_added),
+            borderColor: "#7eb6ff",
+            tension: 0.25,
+          },
+          {
+            label: "Cumulative",
+            data: series.map((r) => r.cumulative),
+            borderColor: "#f0b429",
+            tension: 0.25,
+          },
+        ],
+      },
+      options: { responsive: true, plugins: { legend: { position: "bottom" } } },
+    });
+    chartInstances.push(ch);
+  }
+
+  function doughnut(canvas, coverage, onSelect) {
+    const keys = COV_ORDER.filter((k) => coverage[k]);
+    const ch = new Chart(canvas, {
+      type: "doughnut",
+      data: {
+        labels: keys.map(fmtCov),
+        datasets: [
+          {
+            data: keys.map((k) => coverage[k]),
+            backgroundColor: keys.map((k) => COV[k].color),
+          },
+        ],
+      },
+      options: {
+        onClick: (_e, elems) => {
+          if (!elems.length || !onSelect) return;
+          onSelect({ coverage: keys[elems[0].index] });
+        },
+      },
+    });
+    chartInstances.push(ch);
+  }
+
+  function simpleBar(canvas, counts, label, onSelect, keyName) {
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const ch = new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels: entries.map(([k]) => k.replace(/_/g, " ")),
+        datasets: [{ label, data: entries.map(([, v]) => v), backgroundColor: "#7eb6ff" }],
+      },
+      options: {
+        indexAxis: "y",
+        plugins: { legend: { display: false } },
+        onClick: (_e, elems) => {
+          if (!elems.length || !onSelect) return;
+          onSelect({ [keyName]: entries[elems[0].index][0] });
+        },
+      },
+    });
+    chartInstances.push(ch);
+  }
+
+  function pagesBar(canvas, documents) {
+    const rows = documents
+      .filter((d) => d.pages_examined)
+      .sort((a, b) => b.pages_examined - a.pages_examined)
+      .slice(0, 40);
+    const ch = new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels: rows.map((d) => d.listing_label),
+        datasets: [{ label: "Pages examined", data: rows.map((d) => d.pages_examined), backgroundColor: "#6b7c93" }],
+      },
+      options: {
+        indexAxis: "y",
+        plugins: { legend: { display: false } },
+        scales: { y: { ticks: { font: { size: 9 } } } },
+      },
+    });
+    chartInstances.push(ch);
+  }
+
+  function makeChartPanel(title, caption, tall) {
+    const el = document.createElement("section");
+    el.className = `panel chart-panel${tall ? " tall" : ""}`;
+    el.innerHTML = `<h3>${title}</h3><p class="caption">${caption}</p><canvas></canvas>`;
+    return el;
+  }
+
+  function createFilterBar(container, onChange) {
+    container.innerHTML = `
+      <input type="search" id="filter-search" placeholder="Search label..." />
+      <select id="filter-publisher"><option value="">All publishers</option></select>
+      <select id="filter-year"><option value="">All years</option></select>
+      <select id="filter-place"><option value="">All places</option></select>
+      <select id="filter-coverage"><option value="">All coverage</option></select>
+      <button type="button" id="filter-clear">Clear</button>`;
+    const state = { publisher: "", year: "", place: "", coverage: "", q: "" };
+    const apply = () => onChange({ ...state });
+    container.querySelector("#filter-search").addEventListener("input", (e) => {
+      state.q = e.target.value.toLowerCase();
+      apply();
+    });
+    ["publisher", "year", "place", "coverage"].forEach((key) => {
+      container.querySelector(`#filter-${key}`).addEventListener("change", (e) => {
+        state[key] = e.target.value;
+        apply();
+      });
+    });
+    container.querySelector("#filter-clear").addEventListener("click", () => {
+      Object.keys(state).forEach((k) => {
+        state[k] = "";
+      });
+      container.querySelector("#filter-search").value = "";
+      container.querySelectorAll("select").forEach((s) => {
+        s.value = "";
+      });
+      apply();
+    });
+    return {
+      setOptions(docs) {
+        const fill = (id, values) => {
+          const sel = container.querySelector(id);
+          const cur = sel.value;
+          const rest = sel.innerHTML.split("</option>")[0] + "</option>";
+          sel.innerHTML =
+            rest +
+            [...values]
+              .sort()
+              .map((v) => `<option value="${v}">${v}</option>`)
+              .join("");
+          sel.value = cur;
+        };
+        fill("#filter-publisher", new Set(docs.map((d) => d.publisher).filter(Boolean)));
+        fill(
+          "#filter-year",
+          new Set(docs.map((d) => (d.catalog_year == null ? "unknown" : String(d.catalog_year)))),
+        );
+        fill("#filter-place", new Set(docs.map((d) => d.location || "unknown")));
+        fill("#filter-coverage", new Set(docs.map((d) => d.coverage)));
+      },
+      setFilter(patch) {
+        Object.assign(state, patch);
+        if (patch.publisher) container.querySelector("#filter-publisher").value = patch.publisher;
+        if (patch.coverage) container.querySelector("#filter-coverage").value = patch.coverage;
+        if (patch.year === null) container.querySelector("#filter-year").value = "unknown";
+        else if (patch.year) container.querySelector("#filter-year").value = String(patch.year);
+        if (patch.place) container.querySelector("#filter-place").value = patch.place;
+        apply();
+      },
+      getState: () => ({ ...state }),
+    };
+  }
+
+  function matchFilters(doc, f, topSet) {
+    if (f.q && !doc.listing_label.toLowerCase().includes(f.q)) return false;
+    if (f.publisher && doc.publisher !== f.publisher) return false;
+    if (f.coverage && doc.coverage !== f.coverage) return false;
+    const y = doc.catalog_year == null ? "unknown" : String(doc.catalog_year);
+    if (f.year && y !== f.year) return false;
+    if (f.place) {
+      if (f.place === "Other" && topSet) {
+        if (doc.location === "N/A" || topSet.has(doc.location)) return false;
+      } else if (doc.location !== f.place) return false;
+    }
+    return true;
+  }
+
+  async function initHome() {
+    chartDefaults();
+    const data = await fetch("data/index.json").then((r) => r.json());
+    const stats = data.stats;
+    const statEl = document.getElementById("stat-line");
+    const repeat = stats.repeated_labels[0];
+    statEl.innerHTML = `
+      <span>${stats.listings} listings</span>
+      <span>${stats.distinct_labels} distinct labels</span>
+      <span>${stats.repeated_labels.length ? "Repeat: " + repeat : "No cross-release repeats"}</span>`;
+
+    const charts = document.getElementById("home-charts");
+    const aggr = data.home_aggregates;
+    let chartFilter = {};
+    let topPlaceSet = null;
+
+    function renderTable(f) {
+      const merged = { ...f, ...chartFilter, topSet: topPlaceSet };
+      const body = document.getElementById("corpus-body");
+      const rows = data.documents.filter((d) => matchFilters(d, merged, topPlaceSet));
+      body.innerHTML = rows
+        .map(
+          (d) => `<tr>
+          <td><a href="release-${d.release_id}.html#${d.anchor}">${d.listing_label}</a></td>
+          <td>${d.release_id}</td>
+          <td>${d.publisher || "-"}</td>
+          <td>${d.catalog_year ?? "unknown"}</td>
+          <td>${d.location || "-"}</td>
+          <td>${covBadge(d.coverage)}</td>
+        </tr>`,
+        )
+        .join("");
+    }
+
+    const filters = createFilterBar(document.getElementById("corpus-filters"), renderTable);
+    filters.setOptions(data.documents);
+
+    function onChartFilter(patch) {
+      const cur = filters.getState();
+      const same =
+        (patch.publisher && patch.publisher === cur.publisher && patch.coverage === cur.coverage) ||
+        (patch.year !== undefined && String(patch.year ?? "unknown") === (cur.year || "")) ||
+        (patch.place && patch.place === cur.place);
+      if (same) {
+        filters.setFilter({ publisher: "", coverage: "", year: "", place: "" });
+        chartFilter = {};
+        topPlaceSet = null;
+      } else {
+        chartFilter = { ...patch };
+        topPlaceSet = patch.topSet || null;
+        const f = {};
+        if (patch.publisher) f.publisher = patch.publisher;
+        if (patch.coverage) f.coverage = patch.coverage;
+        if (patch.year !== undefined) f.year = patch.year;
+        if (patch.place) f.place = patch.place;
+        filters.setFilter(f);
+      }
+      document.getElementById("corpus-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    destroyCharts();
+    charts.innerHTML = "";
+    const p1 = makeChartPanel(
+      "Publisher x coverage",
+      "Publishing bucket from the catalog (distinct labels). Click a segment to filter the list.",
+    );
+    charts.appendChild(p1);
+    stackedPublisherChart(p1.querySelector("canvas"), aggr.publisher_coverage, onChartFilter);
+
+    const p2 = makeChartPanel("Catalog year", "Encounter or document date from the catalog. Unknown includes N/A and undated.");
+    charts.appendChild(p2);
+    yearHistogram(p2.querySelector("canvas"), aggr.catalog_year_counts, onChartFilter);
+
+    const p3 = makeChartPanel("Catalog place", "Top places; Western and Westen United States are separate catalog strings.");
+    charts.appendChild(p3);
+    placeBar(p3.querySelector("canvas"), aggr.place_counts, onChartFilter);
+
+    const p4 = makeChartPanel("Coverage by release", "Per-release listing counts.");
+    charts.appendChild(p4);
+    coverageByRelease(p4.querySelector("canvas"), data.coverage_by_release);
+
+    const p5 = makeChartPanel(
+      "PURSUE publication",
+      "When each batch was published (2026), not catalog year.",
+      true,
+    );
+    charts.appendChild(p5);
+    publicationLine(p5.querySelector("canvas"), data.publication_series);
+
+    const cards = document.getElementById("release-cards");
+    cards.innerHTML = data.releases
+      .map((r) => {
+        const c = r.coverage;
+        const total = c.total || 1;
+        const segs = COV_ORDER.map(
+          (k) => `<span style="width:${((c[k] || 0) / total) * 100}%;background:${COV[k].color}"></span>`,
+        ).join("");
+        return `<a class="release-card" href="release-${r.release_id}.html">
+          <h3>Release ${r.release_id}</h3>
+          <div class="meta">${r.release_date} / run ${r.run_id}</div>
+          <div class="mini-coverage">${segs}</div>
+          <div>${c.total} files</div>
+        </a>`;
+      })
+      .join("");
+
+    renderTable(filters.getState());
+  }
+
+  function idToAnchor(documents, docId) {
+    const hit = documents.find((d) => d.listing_label.toUpperCase() === docId.toUpperCase());
+    return hit?.anchor;
+  }
+
+  async function initRelease() {
+    chartDefaults();
+    const rid = document.body.dataset.releaseId;
+    const data = await fetch(`data/release-${rid}.json`).then((r) => r.json());
+    document.getElementById("release-meta").innerHTML = `
+      Report ${data.report_date} / Published ${data.release_date} / Run <code>${data.run_id}</code>`;
+    document.getElementById("exec-summary").innerHTML = `<h2>Executive summary</h2><p>${data.executive_summary || ""}</p>`;
+
+    const findings = document.getElementById("key-findings");
+    if (data.key_findings?.length) {
+      findings.innerHTML = `<h2>Key findings</h2>${data.key_findings
+        .map(
+          (f) =>
+            `<div class="finding-block"><p>${f.text}</p><div class="finding-chips">${(f.document_ids || [])
+              .map((id) => {
+                const a = idToAnchor(data.documents, id);
+                return a ? `<a href="#${a}">${id}</a>` : `<span>${id}</span>`;
+              })
+              .join("")}</div></div>`,
+        )
+        .join("")}`;
+    } else {
+      findings.innerHTML = "";
+    }
+
+    const charts = document.getElementById("release-charts");
+    destroyCharts();
+    charts.innerHTML = "";
+    const filters = createFilterBar(document.getElementById("release-filters"), renderCards);
+    filters.setOptions(data.documents);
+
+    function onChartFilter(patch) {
+      const f = {};
+      if (patch.publisher) f.publisher = patch.publisher;
+      if (patch.coverage) f.coverage = patch.coverage;
+      if (patch.year !== undefined) f.year = patch.year;
+      if (patch.place) f.place = patch.place;
+      if (patch.type) f.type = patch.type;
+      filters.setFilter(f);
+      document.getElementById("release-list-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    const c1 = makeChartPanel("This batch: publisher x coverage", "All listings in this release.");
+    charts.appendChild(c1);
+    stackedPublisherChart(c1.querySelector("canvas"), data.publisher_coverage, onChartFilter);
+    const c2 = makeChartPanel("Catalog year", "Dates on catalog records in this release.");
+    charts.appendChild(c2);
+    yearHistogram(c2.querySelector("canvas"), data.catalog_year_counts, onChartFilter);
+    const c3 = makeChartPanel("Catalog place", "Place strings from the catalog.");
+    charts.appendChild(c3);
+    placeBar(c3.querySelector("canvas"), data.place_counts, onChartFilter);
+    const c4 = makeChartPanel("Coverage", "How much text was examined.");
+    charts.appendChild(c4);
+    doughnut(c4.querySelector("canvas"), data.coverage, onChartFilter);
+    const c5 = makeChartPanel("Claim types", "Attributed claim kinds with page citations.");
+    charts.appendChild(c5);
+    simpleBar(c5.querySelector("canvas"), data.claim_type_counts, "Claims", null, "type");
+    const c6 = makeChartPanel("Source access", "How document text was obtained.");
+    charts.appendChild(c6);
+    simpleBar(c6.querySelector("canvas"), data.source_method_counts, "Method", null, "method");
+    const c7 = makeChartPanel("Pages examined", "Documents with page counts (top 40).");
+    charts.appendChild(c7);
+    pagesBar(c7.querySelector("canvas"), data.documents);
+
+    const qp = document.getElementById("quality-panel");
+    if (Array.isArray(data.quality_checks)) {
+      qp.innerHTML = `<h2>Quality checks</h2><ul>${data.quality_checks
+        .slice(0, 40)
+            .map((i) => `<li><strong>${i.severity}</strong> <code>${i.code}</code> - ${i.message}</li>`)
+        .join("")}${data.quality_checks.length > 40 ? "<li>...</li>" : ""}</ul>`;
+    } else {
+      qp.innerHTML = `<h2>Quality checks</h2><p>No duplicate-summary, mismatched-identity, or analysis-flag issues were detected.</p>`;
+    }
+
+    const news = document.getElementById("news-body");
+    if (data.news?.length) {
+      news.innerHTML = `<ul>${data.news.map((n) => `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a> - ${n.summary}</li>`).join("")}</ul>`;
+    } else {
+      news.innerHTML = "<p>No news items for this cycle.</p>";
+    }
+
+    function renderCards(f) {
+      const host = document.getElementById("document-cards");
+      const docs = data.documents.filter((d) => matchFilters(d, f));
+      host.innerHTML = docs
+        .map((d) => {
+          const claims = (d.claims || [])
+            .map(
+              (c) => `<li><span class="claim-type">${c.type.replace(/_/g, " ")}</span> ${c.statement}
+              <div class="page-chips">${pageChips(c, d.source_url)}</div></li>`,
+            )
+            .join("");
+          return `<article class="doc-card" id="${d.anchor}">
+            <header>
+              <div class="doc-glyph" style="border-color:${COV[d.coverage].color}">PDF</div>
+              <div>
+                <h3>${d.listing_label}</h3>
+                <div class="meta">${d.title !== d.listing_label ? d.title : ""}</div>
+              </div>
+            </header>
+            <div class="meta-grid">
+              <span>Publisher: ${d.publisher || "-"}</span>
+              <span>Date: ${d.catalog_date || "-"}</span>
+              <span>Place: ${d.location || "-"}</span>
+              <span>${covBadge(d.coverage)}</span>
+              ${d.newness ? `<span>${d.newness}</span>` : ""}
+            </div>
+            ${d.source_access?.raw ? `<p><strong>Source access:</strong> ${d.source_access.raw}</p>` : ""}
+            <p>${d.summary}</p>
+            ${d.relevance ? `<p><em>${d.relevance}</em></p>` : ""}
+            ${claims ? `<h4>Attributed claims</h4><ul class="claims">${claims}</ul>` : ""}
+            <p><a href="${d.source_url}" target="_blank" rel="noopener">Open source</a></p>
+          </article>`;
+        })
+        .join("");
+    }
+    renderCards(filters.getState());
+
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) el.scrollIntoView();
+    }
+  }
+
+  function boot() {
+    if (typeof Chart === "undefined") {
+      console.error("Chart.js did not load");
+      return;
+    }
+    const page = document.body.dataset.page;
+    if (page === "home") initHome().catch((err) => console.error(err));
+    if (page === "release") initRelease().catch((err) => console.error(err));
+  }
+
+  boot();
+})();
