@@ -170,7 +170,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D214-US_Air_Force_Flying_Discs_File-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d214"
+      "anchor": "dow-uap-d214",
+      "document_slug": "dow-uap-d214",
+      "document_href": "document/dow-uap-d214.html"
     },
     {
       "listing_label": "DOW-UAP-D215",
@@ -254,7 +256,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d215"
+      "anchor": "dow-uap-d215",
+      "document_slug": "dow-uap-d215",
+      "document_href": "document/dow-uap-d215.html"
     },
     {
       "listing_label": "DOW-UAP-D216",
@@ -335,7 +339,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D216- Air_Intelligence_Information_Report_Washington_ DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d216"
+      "anchor": "dow-uap-d216",
+      "document_slug": "dow-uap-d216",
+      "document_href": "document/dow-uap-d216.html"
     },
     {
       "listing_label": "DOW-UAP-D217",
@@ -410,7 +416,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D217-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d217"
+      "anchor": "dow-uap-d217",
+      "document_slug": "dow-uap-d217",
+      "document_href": "document/dow-uap-d217.html"
     },
     {
       "listing_label": "DOW-UAP-D218",
@@ -483,7 +491,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D218-Air_Intelligence_Information_Report_Maryland-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d218"
+      "anchor": "dow-uap-d218",
+      "document_slug": "dow-uap-d218",
+      "document_href": "document/dow-uap-d218.html"
     },
     {
       "listing_label": "DOW-UAP-D219",
@@ -565,7 +575,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D219- Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d219"
+      "anchor": "dow-uap-d219",
+      "document_slug": "dow-uap-d219",
+      "document_href": "document/dow-uap-d219.html"
     },
     {
       "listing_label": "DOW-UAP-D220",
@@ -639,7 +651,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D220-Air_Intelligence_Information_Report_Maryland-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d220"
+      "anchor": "dow-uap-d220",
+      "document_slug": "dow-uap-d220",
+      "document_href": "document/dow-uap-d220.html"
     },
     {
       "listing_label": "DOW-UAP-D221",
@@ -718,7 +732,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D221-Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d221"
+      "anchor": "dow-uap-d221",
+      "document_slug": "dow-uap-d221",
+      "document_href": "document/dow-uap-d221.html"
     },
     {
       "listing_label": "DOW-UAP-D222",
@@ -786,7 +802,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D222-Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d222"
+      "anchor": "dow-uap-d222",
+      "document_slug": "dow-uap-d222",
+      "document_href": "document/dow-uap-d222.html"
     },
     {
       "listing_label": "DOW-UAP-D223",
@@ -860,7 +878,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D223-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d223"
+      "anchor": "dow-uap-d223",
+      "document_slug": "dow-uap-d223",
+      "document_href": "document/dow-uap-d223.html"
     },
     {
       "listing_label": "DOW-UAP-D224",
@@ -935,7 +955,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D224-Air_Intelligence_Information_Report_ Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d224"
+      "anchor": "dow-uap-d224",
+      "document_slug": "dow-uap-d224",
+      "document_href": "document/dow-uap-d224.html"
     },
     {
       "listing_label": "DOW-UAP-D225",
@@ -1019,7 +1041,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D225-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d225"
+      "anchor": "dow-uap-d225",
+      "document_slug": "dow-uap-d225",
+      "document_href": "document/dow-uap-d225.html"
     },
     {
       "listing_label": "DOW-UAP-D226",
@@ -1091,7 +1115,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D226-Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d226"
+      "anchor": "dow-uap-d226",
+      "document_slug": "dow-uap-d226",
+      "document_href": "document/dow-uap-d226.html"
     },
     {
       "listing_label": "DOW-UAP-D227",
@@ -1188,7 +1214,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D227-Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d227"
+      "anchor": "dow-uap-d227",
+      "document_slug": "dow-uap-d227",
+      "document_href": "document/dow-uap-d227.html"
     },
     {
       "listing_label": "DOW-UAP-D228",
@@ -1266,7 +1294,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D228-Air_Intelligence_Information_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d228"
+      "anchor": "dow-uap-d228",
+      "document_slug": "dow-uap-d228",
+      "document_href": "document/dow-uap-d228.html"
     },
     {
       "listing_label": "DOW-UAP-D229",
@@ -1343,7 +1373,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D229-Flying_Object_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d229"
+      "anchor": "dow-uap-d229",
+      "document_slug": "dow-uap-d229",
+      "document_href": "document/dow-uap-d229.html"
     },
     {
       "listing_label": "DOW-UAP-D230",
@@ -1420,7 +1452,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D230-Flying_Object_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d230"
+      "anchor": "dow-uap-d230",
+      "document_slug": "dow-uap-d230",
+      "document_href": "document/dow-uap-d230.html"
     },
     {
       "listing_label": "DOW-UAP-D231",
@@ -1497,7 +1531,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D231-Flying_Object_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d231"
+      "anchor": "dow-uap-d231",
+      "document_slug": "dow-uap-d231",
+      "document_href": "document/dow-uap-d231.html"
     },
     {
       "listing_label": "DOW-UAP-D232",
@@ -1581,7 +1617,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D232-Flying_Object_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d232"
+      "anchor": "dow-uap-d232",
+      "document_slug": "dow-uap-d232",
+      "document_href": "document/dow-uap-d232.html"
     },
     {
       "listing_label": "DOW-UAP-D233",
@@ -1650,7 +1688,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D233-Excerpt_from_USAF_UFO_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d233"
+      "anchor": "dow-uap-d233",
+      "document_slug": "dow-uap-d233",
+      "document_href": "document/dow-uap-d233.html"
     },
     {
       "listing_label": "DOW-UAP-D234",
@@ -1720,7 +1760,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D234-Flying_Object_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d234"
+      "anchor": "dow-uap-d234",
+      "document_slug": "dow-uap-d234",
+      "document_href": "document/dow-uap-d234.html"
     },
     {
       "listing_label": "DOW-UAP-D235",
@@ -1796,7 +1838,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D235-Flying_Object_Report_Virginia_and_West_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d235"
+      "anchor": "dow-uap-d235",
+      "document_slug": "dow-uap-d235",
+      "document_href": "document/dow-uap-d235.html"
     },
     {
       "listing_label": "DOW-UAP-D236",
@@ -1865,7 +1909,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D236-Flying_Object_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d236"
+      "anchor": "dow-uap-d236",
+      "document_slug": "dow-uap-d236",
+      "document_href": "document/dow-uap-d236.html"
     },
     {
       "listing_label": "DOW-UAP-D237",
@@ -1941,7 +1987,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D237-Flying_Object_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d237"
+      "anchor": "dow-uap-d237",
+      "document_slug": "dow-uap-d237",
+      "document_href": "document/dow-uap-d237.html"
     },
     {
       "listing_label": "DOW-UAP-D238",
@@ -1990,7 +2038,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D238- Flying_Object_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d238"
+      "anchor": "dow-uap-d238",
+      "document_slug": "dow-uap-d238",
+      "document_href": "document/dow-uap-d238.html"
     },
     {
       "listing_label": "DOW-UAP-D239",
@@ -2045,7 +2095,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D239-Flying_Object_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d239"
+      "anchor": "dow-uap-d239",
+      "document_slug": "dow-uap-d239",
+      "document_href": "document/dow-uap-d239.html"
     },
     {
       "listing_label": "DOW-UAP-D240",
@@ -2121,7 +2173,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D240-Flying_Object_Report_Maryland-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d240"
+      "anchor": "dow-uap-d240",
+      "document_slug": "dow-uap-d240",
+      "document_href": "document/dow-uap-d240.html"
     },
     {
       "listing_label": "DOW-UAP-D241",
@@ -2183,7 +2237,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D241-Flying_Object_Report_Maryland-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d241"
+      "anchor": "dow-uap-d241",
+      "document_slug": "dow-uap-d241",
+      "document_href": "document/dow-uap-d241.html"
     },
     {
       "listing_label": "DOW-UAP-D242",
@@ -2260,7 +2316,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D242-Flying_Object_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d242"
+      "anchor": "dow-uap-d242",
+      "document_slug": "dow-uap-d242",
+      "document_href": "document/dow-uap-d242.html"
     },
     {
       "listing_label": "DOW-UAP-D243",
@@ -2321,7 +2379,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D243-Flying_Object_Report_Maryland-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d243"
+      "anchor": "dow-uap-d243",
+      "document_slug": "dow-uap-d243",
+      "document_href": "document/dow-uap-d243.html"
     },
     {
       "listing_label": "DOW-UAP-D244",
@@ -2378,7 +2438,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D244-Flying_Object_Report_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d244"
+      "anchor": "dow-uap-d244",
+      "document_slug": "dow-uap-d244",
+      "document_href": "document/dow-uap-d244.html"
     },
     {
       "listing_label": "DOW-UAP-D245",
@@ -2454,7 +2516,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D245-Flying_Object_Report_Maryland-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d245"
+      "anchor": "dow-uap-d245",
+      "document_slug": "dow-uap-d245",
+      "document_href": "document/dow-uap-d245.html"
     },
     {
       "listing_label": "DOW-UAP-D246",
@@ -2529,7 +2593,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D246-Flying_Object_Report_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d246"
+      "anchor": "dow-uap-d246",
+      "document_slug": "dow-uap-d246",
+      "document_href": "document/dow-uap-d246.html"
     },
     {
       "listing_label": "DOW-UAP-D247",
@@ -2596,7 +2662,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D247-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d247"
+      "anchor": "dow-uap-d247",
+      "document_slug": "dow-uap-d247",
+      "document_href": "document/dow-uap-d247.html"
     },
     {
       "listing_label": "DOW-UAP-D248",
@@ -2666,7 +2734,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D248-Project_Blue_Book_Case_File_Maryland-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d248"
+      "anchor": "dow-uap-d248",
+      "document_slug": "dow-uap-d248",
+      "document_href": "document/dow-uap-d248.html"
     },
     {
       "listing_label": "DOW-UAP-D249",
@@ -2747,7 +2817,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D249-Project_Blue_Book_Case_File_Maryland-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d249"
+      "anchor": "dow-uap-d249",
+      "document_slug": "dow-uap-d249",
+      "document_href": "document/dow-uap-d249.html"
     },
     {
       "listing_label": "DOW-UAP-D250",
@@ -2842,7 +2914,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D250-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d250"
+      "anchor": "dow-uap-d250",
+      "document_slug": "dow-uap-d250",
+      "document_href": "document/dow-uap-d250.html"
     },
     {
       "listing_label": "DOW-UAP-D251",
@@ -2927,7 +3001,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D251-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d251"
+      "anchor": "dow-uap-d251",
+      "document_slug": "dow-uap-d251",
+      "document_href": "document/dow-uap-d251.html"
     },
     {
       "listing_label": "DOW-UAP-D252",
@@ -2988,7 +3064,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D252-Project_Blue_Book_Case_File_Washington_ DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d252"
+      "anchor": "dow-uap-d252",
+      "document_slug": "dow-uap-d252",
+      "document_href": "document/dow-uap-d252.html"
     },
     {
       "listing_label": "DOW-UAP-D253",
@@ -3062,7 +3140,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D253-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d253"
+      "anchor": "dow-uap-d253",
+      "document_slug": "dow-uap-d253",
+      "document_href": "document/dow-uap-d253.html"
     },
     {
       "listing_label": "DOW-UAP-D254",
@@ -3124,7 +3204,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D254-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d254"
+      "anchor": "dow-uap-d254",
+      "document_slug": "dow-uap-d254",
+      "document_href": "document/dow-uap-d254.html"
     },
     {
       "listing_label": "DOW-UAP-D255",
@@ -3176,7 +3258,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D255-Project_Blue_Book_Case_File_Washington_ DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d255"
+      "anchor": "dow-uap-d255",
+      "document_slug": "dow-uap-d255",
+      "document_href": "document/dow-uap-d255.html"
     },
     {
       "listing_label": "DOW-UAP-D256",
@@ -3242,7 +3326,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D256-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d256"
+      "anchor": "dow-uap-d256",
+      "document_slug": "dow-uap-d256",
+      "document_href": "document/dow-uap-d256.html"
     },
     {
       "listing_label": "DOW-UAP-D257",
@@ -3326,7 +3412,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D257-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d257"
+      "anchor": "dow-uap-d257",
+      "document_slug": "dow-uap-d257",
+      "document_href": "document/dow-uap-d257.html"
     },
     {
       "listing_label": "DOW-UAP-D258",
@@ -3402,7 +3490,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D258-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d258"
+      "anchor": "dow-uap-d258",
+      "document_slug": "dow-uap-d258",
+      "document_href": "document/dow-uap-d258.html"
     },
     {
       "listing_label": "DOW-UAP-D259",
@@ -3465,7 +3555,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D259-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d259"
+      "anchor": "dow-uap-d259",
+      "document_slug": "dow-uap-d259",
+      "document_href": "document/dow-uap-d259.html"
     },
     {
       "listing_label": "DOW-UAP-D260",
@@ -3528,7 +3620,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D260-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d260"
+      "anchor": "dow-uap-d260",
+      "document_slug": "dow-uap-d260",
+      "document_href": "document/dow-uap-d260.html"
     },
     {
       "listing_label": "DOW-UAP-D261",
@@ -3626,7 +3720,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d261"
+      "anchor": "dow-uap-d261",
+      "document_slug": "dow-uap-d261",
+      "document_href": "document/dow-uap-d261.html"
     },
     {
       "listing_label": "DOW-UAP-D262",
@@ -3686,7 +3782,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D262-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d262"
+      "anchor": "dow-uap-d262",
+      "document_slug": "dow-uap-d262",
+      "document_href": "document/dow-uap-d262.html"
     },
     {
       "listing_label": "DOW-UAP-D263",
@@ -3750,7 +3848,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D263-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d263"
+      "anchor": "dow-uap-d263",
+      "document_slug": "dow-uap-d263",
+      "document_href": "document/dow-uap-d263.html"
     },
     {
       "listing_label": "DOW-UAP-D264",
@@ -3819,7 +3919,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D264-Project_Blue_Book_Case_File_Washington_ DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d264"
+      "anchor": "dow-uap-d264",
+      "document_slug": "dow-uap-d264",
+      "document_href": "document/dow-uap-d264.html"
     },
     {
       "listing_label": "DOW-UAP-D265",
@@ -3934,7 +4036,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D265-Project_Blue_Book_July_1952_File_Folder_1_ Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d265"
+      "anchor": "dow-uap-d265",
+      "document_slug": "dow-uap-d265",
+      "document_href": "document/dow-uap-d265.html"
     },
     {
       "listing_label": "DOW-UAP-D266",
@@ -4105,7 +4209,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D266- Project_Blue_Book_July_1952_File_Folder_2_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d266"
+      "anchor": "dow-uap-d266",
+      "document_slug": "dow-uap-d266",
+      "document_href": "document/dow-uap-d266.html"
     },
     {
       "listing_label": "DOW-UAP-D267",
@@ -4198,7 +4304,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D267-General_Samford_Press_Conference_Transcript_Washington_DC-1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d267"
+      "anchor": "dow-uap-d267",
+      "document_slug": "dow-uap-d267",
+      "document_href": "document/dow-uap-d267.html"
     },
     {
       "listing_label": "DOW-UAP-D268",
@@ -4284,7 +4392,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D268-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d268"
+      "anchor": "dow-uap-d268",
+      "document_slug": "dow-uap-d268",
+      "document_href": "document/dow-uap-d268.html"
     },
     {
       "listing_label": "DOW-UAP-D269",
@@ -4368,7 +4478,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D269-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d269"
+      "anchor": "dow-uap-d269",
+      "document_slug": "dow-uap-d269",
+      "document_href": "document/dow-uap-d269.html"
     },
     {
       "listing_label": "DOW-UAP-D270",
@@ -4453,7 +4565,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D270-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d270"
+      "anchor": "dow-uap-d270",
+      "document_slug": "dow-uap-d270",
+      "document_href": "document/dow-uap-d270.html"
     },
     {
       "listing_label": "DOW-UAP-D271",
@@ -4529,7 +4643,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D271-US-Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d271"
+      "anchor": "dow-uap-d271",
+      "document_slug": "dow-uap-d271",
+      "document_href": "document/dow-uap-d271.html"
     },
     {
       "listing_label": "DOW-UAP-D272",
@@ -4614,7 +4730,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D272- US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d272"
+      "anchor": "dow-uap-d272",
+      "document_slug": "dow-uap-d272",
+      "document_href": "document/dow-uap-d272.html"
     },
     {
       "listing_label": "DOW-UAP-D273",
@@ -4690,7 +4808,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D273-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d273"
+      "anchor": "dow-uap-d273",
+      "document_slug": "dow-uap-d273",
+      "document_href": "document/dow-uap-d273.html"
     },
     {
       "listing_label": "DOW-UAP-D274",
@@ -4765,7 +4885,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D274-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2019.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d274"
+      "anchor": "dow-uap-d274",
+      "document_slug": "dow-uap-d274",
+      "document_href": "document/dow-uap-d274.html"
     },
     {
       "listing_label": "DOW-UAP-D275",
@@ -4842,7 +4964,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D275-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d275"
+      "anchor": "dow-uap-d275",
+      "document_slug": "dow-uap-d275",
+      "document_href": "document/dow-uap-d275.html"
     },
     {
       "listing_label": "DOW-UAP-D276",
@@ -4923,7 +5047,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D276-MFR_Reviewed_UAP_Smoke.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d276"
+      "anchor": "dow-uap-d276",
+      "document_slug": "dow-uap-d276",
+      "document_href": "document/dow-uap-d276.html"
     },
     {
       "listing_label": "DOW-UAP-D277",
@@ -5049,7 +5175,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D277-Flying_Sacuers_March_1948_to_July_1952.pdf",
       "release_id": "09",
-      "anchor": "dow-uap-d277"
+      "anchor": "dow-uap-d277",
+      "document_slug": "dow-uap-d277",
+      "document_href": "document/dow-uap-d277.html"
     },
     {
       "listing_label": "FAA-UAP-D001",
@@ -5115,7 +5243,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D001-SkyWatch_Incident_Report_Atlantic_Ocean-2015.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d001"
+      "anchor": "faa-uap-d001",
+      "document_slug": "faa-uap-d001",
+      "document_href": "document/faa-uap-d001.html"
     },
     {
       "listing_label": "FAA-UAP-D002",
@@ -5188,7 +5318,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D002-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d002"
+      "anchor": "faa-uap-d002",
+      "document_slug": "faa-uap-d002",
+      "document_href": "document/faa-uap-d002.html"
     },
     {
       "listing_label": "FAA-UAP-D003",
@@ -5240,7 +5372,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D003-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d003"
+      "anchor": "faa-uap-d003",
+      "document_slug": "faa-uap-d003",
+      "document_href": "document/faa-uap-d003.html"
     },
     {
       "listing_label": "FAA-UAP-D004",
@@ -5292,7 +5426,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D004-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d004"
+      "anchor": "faa-uap-d004",
+      "document_slug": "faa-uap-d004",
+      "document_href": "document/faa-uap-d004.html"
     },
     {
       "listing_label": "FAA-UAP-D005",
@@ -5337,7 +5473,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D005-SkyWatch_Incident_Report_Atlantic_Ocean-2020.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d005"
+      "anchor": "faa-uap-d005",
+      "document_slug": "faa-uap-d005",
+      "document_href": "document/faa-uap-d005.html"
     },
     {
       "listing_label": "FAA-UAP-D006",
@@ -5396,7 +5534,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D006-SkyWatch_Incident_Report_Pacific_Ocean-2022.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d006"
+      "anchor": "faa-uap-d006",
+      "document_slug": "faa-uap-d006",
+      "document_href": "document/faa-uap-d006.html"
     },
     {
       "listing_label": "FAA-UAP-D007",
@@ -5462,7 +5602,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D007-SkyWatch_Incident_Report_Virginia-2023.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d007"
+      "anchor": "faa-uap-d007",
+      "document_slug": "faa-uap-d007",
+      "document_href": "document/faa-uap-d007.html"
     },
     {
       "listing_label": "FAA-UAP-D008",
@@ -5514,7 +5656,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D008-SkyWatch_Incident_Report_Vermont-2023.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d008"
+      "anchor": "faa-uap-d008",
+      "document_slug": "faa-uap-d008",
+      "document_href": "document/faa-uap-d008.html"
     },
     {
       "listing_label": "FAA-UAP-D009",
@@ -5552,7 +5696,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D009-SkyWatch_Incident_Report_Arizona-2023.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d009"
+      "anchor": "faa-uap-d009",
+      "document_slug": "faa-uap-d009",
+      "document_href": "document/faa-uap-d009.html"
     },
     {
       "listing_label": "FAA-UAP-D010",
@@ -5597,7 +5743,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D010-SkyWatch_Incident_Report_California-2023.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d010"
+      "anchor": "faa-uap-d010",
+      "document_slug": "faa-uap-d010",
+      "document_href": "document/faa-uap-d010.html"
     },
     {
       "listing_label": "FAA-UAP-D011",
@@ -5656,7 +5804,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D011-SkyWatch_Incident_Report_Florida-2024.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d011"
+      "anchor": "faa-uap-d011",
+      "document_slug": "faa-uap-d011",
+      "document_href": "document/faa-uap-d011.html"
     },
     {
       "listing_label": "FAA-UAP-D012",
@@ -5708,7 +5858,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D012-SkyWatch_Incident_Report_California-2024.pdf",
       "release_id": "09",
-      "anchor": "faa-uap-d012"
+      "anchor": "faa-uap-d012",
+      "document_slug": "faa-uap-d012",
+      "document_href": "document/faa-uap-d012.html"
     },
     {
       "listing_label": "NARA-UAP-D001",
@@ -5767,7 +5919,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/NARA-UAP-D001-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_UFO_Recovery_2006.pdf",
       "release_id": "09",
-      "anchor": "nara-uap-d001"
+      "anchor": "nara-uap-d001",
+      "document_slug": "nara-uap-d001",
+      "document_href": "document/nara-uap-d001.html"
     },
     {
       "listing_label": "NARA-UAP-D002",
@@ -5840,7 +5994,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/121126/release-09/documents/NARA-UAP-D002-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_a_Flying_Disk_Observation_2004.pdf",
       "release_id": "09",
-      "anchor": "nara-uap-d002"
+      "anchor": "nara-uap-d002",
+      "document_slug": "nara-uap-d002",
+      "document_href": "document/nara-uap-d002.html"
     },
     {
       "listing_label": "DOW-UAP-PR171",
@@ -5863,7 +6019,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/532",
       "release_id": "09",
-      "anchor": "dow-uap-pr171"
+      "anchor": "dow-uap-pr171",
+      "document_slug": "dow-uap-pr171",
+      "document_href": "document/dow-uap-pr171.html"
     },
     {
       "listing_label": "DOW-UAP-PR172",
@@ -5886,7 +6044,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/533",
       "release_id": "09",
-      "anchor": "dow-uap-pr172"
+      "anchor": "dow-uap-pr172",
+      "document_slug": "dow-uap-pr172",
+      "document_href": "document/dow-uap-pr172.html"
     },
     {
       "listing_label": "DOW-UAP-PR173",
@@ -5909,7 +6069,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/534",
       "release_id": "09",
-      "anchor": "dow-uap-pr173"
+      "anchor": "dow-uap-pr173",
+      "document_slug": "dow-uap-pr173",
+      "document_href": "document/dow-uap-pr173.html"
     }
   ],
   "quality_checks": {

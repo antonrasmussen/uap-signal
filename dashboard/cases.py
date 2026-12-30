@@ -8,6 +8,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from dashboard.display import canonical_url, document_slug
+
 STATUSES = {
     "explained_by_investigators": "Explained by investigators",
     "explanation_proposed": "Explanation proposed",
@@ -202,7 +204,8 @@ def _page_links(document: dict[str, Any], pages: list[int], href_prefix: str) ->
         bits.append(
             f'<a href="{html.escape(pdf, quote=True)}">PDF p.{page}</a>'
         )
-    doc_href = f"{href_prefix}release-{document['release_id']}.html#{document['anchor']}"
+    slug = document.get("document_slug") or document_slug(document["listing_label"])
+    doc_href = f"{href_prefix}document/{slug}.html"
     return (
         f'<a href="{html.escape(doc_href, quote=True)}">{html.escape(document["listing_label"])}</a>'
         + (" · " + " · ".join(bits) if bits else "")
@@ -242,10 +245,24 @@ def render_case_html(
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(case["title"])} — UAP Signal</title>
   <meta name="description" content="{html.escape(case["hook"], quote=True)}" />
+  <link rel="canonical" href="{html.escape(canonical_url('case/' + case['slug'] + '.html'), quote=True)}" />
+  <meta property="og:title" content="{html.escape(case["title"], quote=True)} — UAP Signal" />
+  <meta property="og:description" content="{html.escape(case["hook"], quote=True)}" />
+  <meta property="og:url" content="{html.escape(canonical_url('case/' + case['slug'] + '.html'), quote=True)}" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="{href_prefix}assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="{href_prefix}assets/theme.css" />
 </head>
-<body class="page-case" data-page="case">
+<body class="page-case" data-page="case" data-prerendered="true">
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header compact">
+    <nav class="site-nav" aria-label="Site">
+      <a href="{href_prefix}index.html">Home</a>
+      <a href="{href_prefix}how-this-works.html">How this works</a>
+      <a href="{href_prefix}reconstructions.html">Gallery</a>
+      <a href="{href_prefix}data.html">Data</a>
+      <a href="{href_prefix}search.html">Search</a>
+    </nav>
     <p class="back"><a href="{href_prefix}index.html">← UAP Signal</a></p>
     <p class="eyebrow">{html.escape(case["place"])} · {html.escape(str(case["date_of_event"]))}</p>
     <h1>{html.escape(case["title"])}</h1>
@@ -253,7 +270,7 @@ def render_case_html(
     <p class="status"><strong>Status:</strong> {html.escape(STATUSES[case["status"]])}</p>
     <p class="cite">The file's conclusion: {_page_links(status_doc, list(case["status_citation"]["pages"]), href_prefix)} (PDF p.{html.escape(status_pages)})</p>
   </header>
-  <main class="layout case-story">
+  <main id="content" class="layout case-story">
     <section class="prose panel">
       <h2>What was reported</h2>
       <p>{html.escape(case["what_was_reported"])}</p>

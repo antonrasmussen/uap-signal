@@ -87,4 +87,5 @@ def test_case_pages_render_without_javascript():
         assert "Evidence" in page
         assert "What was reported" in page
         assert "<script" not in page
-        assert "https://www.war.gov/" in page or "warufo.com" in page
+        assert "document/" in page
+    assert "PDF p." in page

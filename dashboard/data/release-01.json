@@ -89,7 +89,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d3-mission-report-arabian-gulf-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d003"
+      "anchor": "dow-uap-d003",
+      "document_slug": "dow-uap-d003",
+      "document_href": "document/dow-uap-d003.html"
     },
     {
       "listing_label": "DOW-UAP-D004",
@@ -148,7 +150,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d4-mission-report-arabian-gulf-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d004"
+      "anchor": "dow-uap-d004",
+      "document_slug": "dow-uap-d004",
+      "document_href": "document/dow-uap-d004.html"
     },
     {
       "listing_label": "DOW-UAP-D005",
@@ -194,7 +198,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d5-mission-report-arabian-gulf-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d005"
+      "anchor": "dow-uap-d005",
+      "document_slug": "dow-uap-d005",
+      "document_href": "document/dow-uap-d005.html"
     },
     {
       "listing_label": "DOW-UAP-D006",
@@ -239,7 +245,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d6-mission-report-arabian-gulf-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d006"
+      "anchor": "dow-uap-d006",
+      "document_slug": "dow-uap-d006",
+      "document_href": "document/dow-uap-d006.html"
     },
     {
       "listing_label": "DOW-UAP-D007",
@@ -284,7 +292,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d7-mission-report-arabian-gulf-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d007"
+      "anchor": "dow-uap-d007",
+      "document_slug": "dow-uap-d007",
+      "document_href": "document/dow-uap-d007.html"
     },
     {
       "listing_label": "DOW-UAP-D008",
@@ -322,7 +332,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d8-mission-report-djibouti-2025.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d008"
+      "anchor": "dow-uap-d008",
+      "document_slug": "dow-uap-d008",
+      "document_href": "document/dow-uap-d008.html"
     },
     {
       "listing_label": "DOW-UAP-D010",
@@ -402,7 +414,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d10-mission-report-middle-east-may-2022.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d010"
+      "anchor": "dow-uap-d010",
+      "document_slug": "dow-uap-d010",
+      "document_href": "document/dow-uap-d010.html"
     },
     {
       "listing_label": "DOW-UAP-D012",
@@ -474,7 +488,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d12-mission-report-iraq-may-2022.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d012"
+      "anchor": "dow-uap-d012",
+      "document_slug": "dow-uap-d012",
+      "document_href": "document/dow-uap-d012.html"
     },
     {
       "listing_label": "DOW-UAP-D014",
@@ -562,7 +578,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d14-mission-report-iraq-may-2022.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d014"
+      "anchor": "dow-uap-d014",
+      "document_slug": "dow-uap-d014",
+      "document_href": "document/dow-uap-d014.html"
     },
     {
       "listing_label": "DOW-UAP-D016",
@@ -647,7 +665,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d16-mission-report-syria-july-2022.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d016"
+      "anchor": "dow-uap-d016",
+      "document_slug": "dow-uap-d016",
+      "document_href": "document/dow-uap-d016.html"
     },
     {
       "listing_label": "DOW-UAP-D018",
@@ -725,7 +745,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d18-mission-report-iraq-december-2022.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d018"
+      "anchor": "dow-uap-d018",
+      "document_slug": "dow-uap-d018",
+      "document_href": "document/dow-uap-d018.html"
     },
     {
       "listing_label": "DOW-UAP-D019",
@@ -807,7 +829,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d19-mission-report-syria-february-21-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d019"
+      "anchor": "dow-uap-d019",
+      "document_slug": "dow-uap-d019",
+      "document_href": "document/dow-uap-d019.html"
     },
     {
       "listing_label": "DOW-UAP-D020",
@@ -880,7 +904,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d20-mission-report-iraq-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d020"
+      "anchor": "dow-uap-d020",
+      "document_slug": "dow-uap-d020",
+      "document_href": "document/dow-uap-d020.html"
     },
     {
       "listing_label": "DOW-UAP-D023",
@@ -965,7 +991,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d23-mission-report-united-arab-emirates-october-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d023"
+      "anchor": "dow-uap-d023",
+      "document_slug": "dow-uap-d023",
+      "document_href": "document/dow-uap-d023.html"
     },
     {
       "listing_label": "DOW-UAP-D025",
@@ -1040,7 +1068,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d25-mission-report-greece-january-2024.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d025"
+      "anchor": "dow-uap-d025",
+      "document_slug": "dow-uap-d025",
+      "document_href": "document/dow-uap-d025.html"
     },
     {
       "listing_label": "DOW-UAP-D027",
@@ -1132,7 +1162,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d27-mission-report-united-arab-emirates-october-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d027"
+      "anchor": "dow-uap-d027",
+      "document_slug": "dow-uap-d027",
+      "document_href": "document/dow-uap-d027.html"
     },
     {
       "listing_label": "DOW-UAP-D028",
@@ -1215,7 +1247,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d28-mission-report-east-china-sea-2024.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d028"
+      "anchor": "dow-uap-d028",
+      "document_slug": "dow-uap-d028",
+      "document_href": "document/dow-uap-d028.html"
     },
     {
       "listing_label": "DOW-UAP-D032",
@@ -1305,7 +1339,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d32-mission-report,-syria-october-2024.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d032"
+      "anchor": "dow-uap-d032",
+      "document_slug": "dow-uap-d032",
+      "document_href": "document/dow-uap-d032.html"
     },
     {
       "listing_label": "DOW-UAP-D033",
@@ -1376,7 +1412,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d33-mission-report-greece-october-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d033"
+      "anchor": "dow-uap-d033",
+      "document_slug": "dow-uap-d033",
+      "document_href": "document/dow-uap-d033.html"
     },
     {
       "listing_label": "DOW-UAP-D035",
@@ -1451,7 +1489,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d35-mission-report-greece-october-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d035"
+      "anchor": "dow-uap-d035",
+      "document_slug": "dow-uap-d035",
+      "document_href": "document/dow-uap-d035.html"
     },
     {
       "listing_label": "DOW-UAP-D038",
@@ -1510,7 +1550,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d38-range-fouler-debrief-middle-east-may-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d038"
+      "anchor": "dow-uap-d038",
+      "document_slug": "dow-uap-d038",
+      "document_href": "document/dow-uap-d038.html"
     },
     {
       "listing_label": "DOW-UAP-D042",
@@ -1562,7 +1604,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/DOW-UAP-D042-Range-Fouler-Debrief-Arabian-Gulf-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d042"
+      "anchor": "dow-uap-d042",
+      "document_slug": "dow-uap-d042",
+      "document_href": "document/dow-uap-d042.html"
     },
     {
       "listing_label": "DOW-UAP-D044",
@@ -1621,7 +1665,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d44-range-fouler-arabian-sea-october-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d044"
+      "anchor": "dow-uap-d044",
+      "document_slug": "dow-uap-d044",
+      "document_href": "document/dow-uap-d044.html"
     },
     {
       "listing_label": "DOW-UAP-D048",
@@ -1701,7 +1747,9 @@
       "flags": "claim dropped: cites page(s) [7, 8] that were not supplied; claim dropped: cites page(s) [79, 80] that were not supplied; claim dropped: cites page(s) [7, 8] that were not supplied; claim dropped: cites page(s) [74, 75] that were not supplied; claim dropped: cites page(s) [80, 81] that were not supplied",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d48-report-september-1996.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d048"
+      "anchor": "dow-uap-d048",
+      "document_slug": "dow-uap-d048",
+      "document_href": "document/dow-uap-d048.html"
     },
     {
       "listing_label": "DOW-UAP-D049",
@@ -1787,7 +1835,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d49-launch-summary-february-2000.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d049"
+      "anchor": "dow-uap-d049",
+      "document_slug": "dow-uap-d049",
+      "document_href": "document/dow-uap-d049.html"
     },
     {
       "listing_label": "DOW-UAP-D050",
@@ -1847,7 +1897,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d50-email-correspondence-indopacom-april-2025.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d050"
+      "anchor": "dow-uap-d050",
+      "document_slug": "dow-uap-d050",
+      "document_href": "document/dow-uap-d050.html"
     },
     {
       "listing_label": "DOW-UAP-D051",
@@ -1925,7 +1977,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d51-email-correspondence-pacific-time-zone-march-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d051"
+      "anchor": "dow-uap-d051",
+      "document_slug": "dow-uap-d051",
+      "document_href": "document/dow-uap-d051.html"
     },
     {
       "listing_label": "DOW-UAP-D052",
@@ -1972,7 +2026,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d52-email-correspondance-na-august-2024.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d052"
+      "anchor": "dow-uap-d052",
+      "document_slug": "dow-uap-d052",
+      "document_href": "document/dow-uap-d052.html"
     },
     {
       "listing_label": "DOW-UAP-D054",
@@ -2017,7 +2073,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d54-mission-report-mediterranean-sea-na.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d054"
+      "anchor": "dow-uap-d054",
+      "document_slug": "dow-uap-d054",
+      "document_href": "document/dow-uap-d054.html"
     },
     {
       "listing_label": "DOW-UAP-D055",
@@ -2083,7 +2141,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d55-mission-report-syria-november-2016.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d055"
+      "anchor": "dow-uap-d055",
+      "document_slug": "dow-uap-d055",
+      "document_href": "document/dow-uap-d055.html"
     },
     {
       "listing_label": "DOW-UAP-D056",
@@ -2156,7 +2216,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d56-range-fouler-debrief-arabian-sea-august-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d056"
+      "anchor": "dow-uap-d056",
+      "document_slug": "dow-uap-d056",
+      "document_href": "document/dow-uap-d056.html"
     },
     {
       "listing_label": "DOW-UAP-D057",
@@ -2222,7 +2284,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d57-mission-report-gulf-of-aden-september-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d057"
+      "anchor": "dow-uap-d057",
+      "document_slug": "dow-uap-d057",
+      "document_href": "document/dow-uap-d057.html"
     },
     {
       "listing_label": "DOW-UAP-D058",
@@ -2295,7 +2359,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d58-range-fouler-debrief-na-october-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d058"
+      "anchor": "dow-uap-d058",
+      "document_slug": "dow-uap-d058",
+      "document_href": "document/dow-uap-d058.html"
     },
     {
       "listing_label": "DOW-UAP-D060",
@@ -2367,7 +2433,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d60-mission-report-persian-gulf-august-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d060"
+      "anchor": "dow-uap-d060",
+      "document_slug": "dow-uap-d060",
+      "document_href": "document/dow-uap-d060.html"
     },
     {
       "listing_label": "DOW-UAP-D061",
@@ -2440,7 +2508,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d61-mission-report-persian-gulf-august-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d061"
+      "anchor": "dow-uap-d061",
+      "document_slug": "dow-uap-d061",
+      "document_href": "document/dow-uap-d061.html"
     },
     {
       "listing_label": "DOW-UAP-D062",
@@ -2517,7 +2587,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d62-mission-report-strait-of-hormuz-september-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d062"
+      "anchor": "dow-uap-d062",
+      "document_slug": "dow-uap-d062",
+      "document_href": "document/dow-uap-d062.html"
     },
     {
       "listing_label": "DOW-UAP-D063",
@@ -2600,7 +2672,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d63-mission-report-strait-of-hormuz-october-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d063"
+      "anchor": "dow-uap-d063",
+      "document_slug": "dow-uap-d063",
+      "document_href": "document/dow-uap-d063.html"
     },
     {
       "listing_label": "DOW-UAP-D064",
@@ -2680,7 +2754,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d64-mission-report-iran-november-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d064"
+      "anchor": "dow-uap-d064",
+      "document_slug": "dow-uap-d064",
+      "document_href": "document/dow-uap-d064.html"
     },
     {
       "listing_label": "DOW-UAP-D065",
@@ -2775,7 +2851,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d65-mission-report-persian-gulf-july-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d065"
+      "anchor": "dow-uap-d065",
+      "document_slug": "dow-uap-d065",
+      "document_href": "document/dow-uap-d065.html"
     },
     {
       "listing_label": "DOW-UAP-D074",
@@ -2864,7 +2942,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d74-mission-report-syria-november-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d074"
+      "anchor": "dow-uap-d074",
+      "document_slug": "dow-uap-d074",
+      "document_href": "document/dow-uap-d074.html"
     },
     {
       "listing_label": "DOW-UAP-D075",
@@ -2947,7 +3027,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d75-mission-report-gulf-of-aden-july-2024.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-d075"
+      "anchor": "dow-uap-d075",
+      "document_slug": "dow-uap-d075",
+      "document_href": "document/dow-uap-d075.html"
     },
     {
       "listing_label": "DOW-UAP-PR020",
@@ -2992,7 +3074,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-pr20.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr020"
+      "anchor": "dow-uap-pr020",
+      "document_slug": "dow-uap-pr020",
+      "document_href": "document/dow-uap-pr020.html"
     },
     {
       "listing_label": "NASA-UAP-D001",
@@ -3057,7 +3141,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-d1-apollo-12-transcript-1969.pdf",
       "release_id": "01",
-      "anchor": "nasa-uap-d001"
+      "anchor": "nasa-uap-d001",
+      "document_slug": "nasa-uap-d001",
+      "document_href": "document/nasa-uap-d001.html"
     },
     {
       "listing_label": "NASA-UAP-D002",
@@ -3144,7 +3230,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-d2-apollo-17-transcript-1972.pdf",
       "release_id": "01",
-      "anchor": "nasa-uap-d002"
+      "anchor": "nasa-uap-d002",
+      "document_slug": "nasa-uap-d002",
+      "document_href": "document/nasa-uap-d002.html"
     },
     {
       "listing_label": "NASA-UAP-D003",
@@ -3207,7 +3295,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/255_t_763_r1b_transcripts.pdf",
       "release_id": "01",
-      "anchor": "nasa-uap-d003"
+      "anchor": "nasa-uap-d003",
+      "document_slug": "nasa-uap-d003",
+      "document_href": "document/nasa-uap-d003.html"
     },
     {
       "listing_label": "NASA-UAP-D004",
@@ -3283,7 +3373,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-d4-apollo-11-technical-crew-debriefing-1969.pdf",
       "release_id": "01",
-      "anchor": "nasa-uap-d004"
+      "anchor": "nasa-uap-d004",
+      "document_slug": "nasa-uap-d004",
+      "document_href": "document/nasa-uap-d004.html"
     },
     {
       "listing_label": "NASA-UAP-D005",
@@ -3351,7 +3443,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-d5-apollo-17-crew-debriefing-for-science-1973.pdf",
       "release_id": "01",
-      "anchor": "nasa-uap-d005"
+      "anchor": "nasa-uap-d005",
+      "document_slug": "nasa-uap-d005",
+      "document_href": "document/nasa-uap-d005.html"
     },
     {
       "listing_label": "NASA-UAP-D006",
@@ -3418,7 +3512,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-d6-apollo-17-technical-crew-debriefing-1973.pdf",
       "release_id": "01",
-      "anchor": "nasa-uap-d006"
+      "anchor": "nasa-uap-d006",
+      "document_slug": "nasa-uap-d006",
+      "document_href": "document/nasa-uap-d006.html"
     },
     {
       "listing_label": "NASA-UAP-D007",
@@ -3499,7 +3595,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-d7-skylab-technical-crew-debriefing-1973.pdf",
       "release_id": "01",
-      "anchor": "nasa-uap-d007"
+      "anchor": "nasa-uap-d007",
+      "document_slug": "nasa-uap-d007",
+      "document_href": "document/nasa-uap-d007.html"
     },
     {
       "listing_label": "18_100754_ General 1946-7_Vol_2",
@@ -3522,7 +3620,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/18_100754_ general 1946-7_vol_2.pdf",
       "release_id": "01",
-      "anchor": "doc-18-100754-general-1946-7-vol-2"
+      "anchor": "doc-18-100754-general-1946-7-vol-2",
+      "document_slug": "doc-18-100754-general-1946-7-vol-2",
+      "document_href": "document/doc-18-100754-general-1946-7-vol-2.html"
     },
     {
       "listing_label": "18_6369445_General_1948_Vol_1",
@@ -3545,7 +3645,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/18_6369445_general_1948_vol_1.pdf",
       "release_id": "01",
-      "anchor": "doc-18-6369445-general-1948-vol-1"
+      "anchor": "doc-18-6369445-general-1948-vol-1",
+      "document_slug": "doc-18-6369445-general-1948-vol-1",
+      "document_href": "document/doc-18-6369445-general-1948-vol-1.html"
     },
     {
       "listing_label": "255_413270_UFO's_and_Defense_What_Should_we_Prepare_For",
@@ -3568,7 +3670,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/255_413270_ufo's_and_defense_what_should_we_prepare_for.pdf",
       "release_id": "01",
-      "anchor": "doc-255-413270-ufo-s-and-defense-what-should-we-prepare-for"
+      "anchor": "doc-255-413270-ufo-s-and-defense-what-should-we-prepare-for",
+      "document_slug": "doc-255-413270-ufo-s-and-defense-what-should-we-prepare-for",
+      "document_href": "document/doc-255-413270-ufo-s-and-defense-what-should-we-prepare-for.html"
     },
     {
       "listing_label": "331_120752_Numeric_Files_1944\u20131945_37153_German_Armament_Equipment_Documents",
@@ -3591,7 +3695,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/331_120752_numeric_files_1944\u20131945_37153_german_armament_equipment_documents.pdf",
       "release_id": "01",
-      "anchor": "doc-331-120752-numeric-files-1944-1945-37153-german-armament-equipment-documents"
+      "anchor": "doc-331-120752-numeric-files-1944-1945-37153-german-armament-equipment-documents",
+      "document_slug": "doc-331-120752-numeric-files-1944-1945-37153-german-armament-equipment-documents",
+      "document_href": "document/doc-331-120752-numeric-files-1944-1945-37153-german-armament-equipment-documents.html"
     },
     {
       "listing_label": "341_110448_Records_Relating_to_the_Collection_and_Dissemination_of_Intelligence_1948-1955-TS_CONT_No.2_2-5300-2-5399",
@@ -3614,7 +3720,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/341_110448_records_relating_to_the_collection_and_dissemination_of_intelligence_1948-1955-ts_cont_no.2_2-5300-2-5399.pdf",
       "release_id": "01",
-      "anchor": "doc-341-110448-records-relating-to-the-collection-and-dissemination-of-intelligence-1948-1955-ts-cont-no-2-2-5300-2-5399"
+      "anchor": "doc-341-110448-records-relating-to-the-collection-and-dissemination-of-intelligence-1948-1955-ts-cont-no-2-2-5300-2-5399",
+      "document_slug": "doc-341-110448-records-relating-to-the-collection-and-dissemination-of-intelligence-1948-1955-ts-cont-no-2-2-5300-2-5399",
+      "document_href": "document/doc-341-110448-records-relating-to-the-collection-and-dissemination-of-intelligence-1948-1955-ts-cont-no-2-2-5300-2-5399.html"
     },
     {
       "listing_label": "341_110677_Numerical_File,_5-2500",
@@ -3637,7 +3745,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/341_110677_numerical_file_5-2500.pdf",
       "release_id": "01",
-      "anchor": "doc-341-110677-numerical-file-5-2500"
+      "anchor": "doc-341-110677-numerical-file-5-2500",
+      "document_slug": "doc-341-110677-numerical-file-5-2500",
+      "document_href": "document/doc-341-110677-numerical-file-5-2500.html"
     },
     {
       "listing_label": "342_HS1-416511228_319.1 Flying Discs 1949",
@@ -3660,7 +3770,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/342_hs1-416511228_box186_319.1-flying-discs-1949.pdf",
       "release_id": "01",
-      "anchor": "doc-342-hs1-416511228-319-1-flying-discs-1949"
+      "anchor": "doc-342-hs1-416511228-319-1-flying-discs-1949",
+      "document_slug": "doc-342-hs1-416511228-319-1-flying-discs-1949",
+      "document_href": "document/doc-342-hs1-416511228-319-1-flying-discs-1949.html"
     },
     {
       "listing_label": "38_143685_box7_Incident_Summaries_1-100",
@@ -3683,7 +3795,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/38_143685_box7_incident_summaries_1-100.pdf",
       "release_id": "01",
-      "anchor": "doc-38-143685-box7-incident-summaries-1-100"
+      "anchor": "doc-38-143685-box7-incident-summaries-1-100",
+      "document_slug": "doc-38-143685-box7-incident-summaries-1-100",
+      "document_href": "document/doc-38-143685-box7-incident-summaries-1-100.html"
     },
     {
       "listing_label": "38_143685_box_Incident_Summaries_101-172",
@@ -3706,7 +3820,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/38_143685_box7_incident_summaries_101-172.pdf",
       "release_id": "01",
-      "anchor": "doc-38-143685-box-incident-summaries-101-172"
+      "anchor": "doc-38-143685-box-incident-summaries-101-172",
+      "document_slug": "doc-38-143685-box-incident-summaries-101-172",
+      "document_href": "document/doc-38-143685-box-incident-summaries-101-172.html"
     },
     {
       "listing_label": "38_143685_box_Incident_Summaries_173-233",
@@ -3729,7 +3845,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/38_143685_box7_incident_summaries_173-233.pdf",
       "release_id": "01",
-      "anchor": "doc-38-143685-box-incident-summaries-173-233"
+      "anchor": "doc-38-143685-box-incident-summaries-173-233",
+      "document_slug": "doc-38-143685-box-incident-summaries-173-233",
+      "document_href": "document/doc-38-143685-box-incident-summaries-173-233.html"
     },
     {
       "listing_label": "59_214434_SP 16 [7.18.1963]",
@@ -3752,7 +3870,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/59_214434_sp_16_[7.18.1963].pdf",
       "release_id": "01",
-      "anchor": "doc-59-214434-sp-16-7-18-1963"
+      "anchor": "doc-59-214434-sp-16-7-18-1963",
+      "document_slug": "doc-59-214434-sp-16-7-18-1963",
+      "document_href": "document/doc-59-214434-sp-16-7-18-1963.html"
     },
     {
       "listing_label": "59_64634_711.5612[7-2852",
@@ -3775,7 +3895,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/59_64634_711.5612[7-2852.pdf",
       "release_id": "01",
-      "anchor": "doc-59-64634-711-5612-7-2852"
+      "anchor": "doc-59-64634-711-5612-7-2852",
+      "document_slug": "doc-59-64634-711-5612-7-2852",
+      "document_href": "document/doc-59-64634-711-5612-7-2852.html"
     },
     {
       "listing_label": "65_HS1-101634279_100-DE-18221_Serial_844",
@@ -3798,7 +3920,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-101634279_100-de-18221_serial_844.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-101634279-100-de-18221-serial-844"
+      "anchor": "doc-65-hs1-101634279-100-de-18221-serial-844",
+      "document_slug": "doc-65-hs1-101634279-100-de-18221-serial-844",
+      "document_href": "document/doc-65-hs1-101634279-100-de-18221-serial-844.html"
     },
     {
       "listing_label": "65_HS1-101634279_100-DE-26505",
@@ -3821,7 +3945,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-101634279_100-de-26505.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-101634279-100-de-26505"
+      "anchor": "doc-65-hs1-101634279-100-de-26505",
+      "document_slug": "doc-65-hs1-101634279-100-de-26505",
+      "document_href": "document/doc-65-hs1-101634279-100-de-26505.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_001",
@@ -3844,7 +3970,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_1.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-001"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-001",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-001",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-001.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_002",
@@ -3867,7 +3995,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_2.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-002"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-002",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-002",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-002.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_003",
@@ -3890,7 +4020,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_3.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-003"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-003",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-003",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-003.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_004",
@@ -3913,7 +4045,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_4.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-004"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-004",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-004",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-004.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_005",
@@ -3936,7 +4070,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_5.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-005"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-005",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-005",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-005.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_006",
@@ -3959,7 +4095,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_6.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-006"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-006",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-006",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-006.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_007",
@@ -3982,7 +4120,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_7.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-007"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-007",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-007",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-007.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_008",
@@ -4005,7 +4145,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_8.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-008"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-008",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-008",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-008.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_009",
@@ -4028,7 +4170,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_9.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-009"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-009",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-009",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-009.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Section_010",
@@ -4051,7 +4195,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_10.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-010"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-section-010",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-section-010",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-section-010.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Serial_130",
@@ -4074,7 +4220,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_serial_130.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-130"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-130",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-serial-130",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-serial-130.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Serial_153",
@@ -4097,7 +4245,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_serial_153.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-153"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-153",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-serial-153",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-serial-153.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Serial_164",
@@ -4120,7 +4270,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_serial_164.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-164"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-164",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-serial-164",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-serial-164.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Serial_220",
@@ -4143,7 +4295,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_serial_220.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-220"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-220",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-serial-220",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-serial-220.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Serial_403",
@@ -4166,7 +4320,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_serial_403.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-403"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-403",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-serial-403",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-serial-403.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Serial_438",
@@ -4189,7 +4345,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_serial_438.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-438"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-438",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-serial-438",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-serial-438.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_Serial_449",
@@ -4212,7 +4370,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_serial_449.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-449"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-serial-449",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-serial-449",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-serial-449.html"
     },
     {
       "listing_label": "65_HS1-834228961_62-HQ-83894_SUB_A",
@@ -4235,7 +4395,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_sub_a.pdf",
       "release_id": "01",
-      "anchor": "doc-65-hs1-834228961-62-hq-83894-sub-a"
+      "anchor": "doc-65-hs1-834228961-62-hq-83894-sub-a",
+      "document_slug": "doc-65-hs1-834228961-62-hq-83894-sub-a",
+      "document_href": "document/doc-65-hs1-834228961-62-hq-83894-sub-a.html"
     },
     {
       "listing_label": "DOW-UAP-PR019",
@@ -4258,7 +4420,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d10-mission-report-middle-east-may-2022.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr019"
+      "anchor": "dow-uap-pr019",
+      "document_slug": "dow-uap-pr019",
+      "document_href": "document/dow-uap-pr019.html"
     },
     {
       "listing_label": "DOW-UAP-PR021",
@@ -4281,7 +4445,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d14-mission-report-iraq-may-2022.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr021"
+      "anchor": "dow-uap-pr021",
+      "document_slug": "dow-uap-pr021",
+      "document_href": "document/dow-uap-pr021.html"
     },
     {
       "listing_label": "DOW-UAP-PR022",
@@ -4304,7 +4470,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d16-mission-report-syria-july-2022.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr022"
+      "anchor": "dow-uap-pr022",
+      "document_slug": "dow-uap-pr022",
+      "document_href": "document/dow-uap-pr022.html"
     },
     {
       "listing_label": "DOW-UAP-PR023",
@@ -4327,7 +4495,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d18-mission-report-iraq-december-2022.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr023"
+      "anchor": "dow-uap-pr023",
+      "document_slug": "dow-uap-pr023",
+      "document_href": "document/dow-uap-pr023.html"
     },
     {
       "listing_label": "DOW-UAP-PR026",
@@ -4350,7 +4520,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d23-mission-report-united-arab-emirates-october-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr026"
+      "anchor": "dow-uap-pr026",
+      "document_slug": "dow-uap-pr026",
+      "document_href": "document/dow-uap-pr026.html"
     },
     {
       "listing_label": "DOW-UAP-PR027",
@@ -4373,7 +4545,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d23-mission-report-united-arab-emirates-october-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr027"
+      "anchor": "dow-uap-pr027",
+      "document_slug": "dow-uap-pr027",
+      "document_href": "document/dow-uap-pr027.html"
     },
     {
       "listing_label": "DOW-UAP-PR028",
@@ -4396,7 +4570,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/124",
       "release_id": "01",
-      "anchor": "dow-uap-pr028"
+      "anchor": "dow-uap-pr028",
+      "document_slug": "dow-uap-pr028",
+      "document_href": "document/dow-uap-pr028.html"
     },
     {
       "listing_label": "DOW-UAP-PR029",
@@ -4419,7 +4595,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/125",
       "release_id": "01",
-      "anchor": "dow-uap-pr029"
+      "anchor": "dow-uap-pr029",
+      "document_slug": "dow-uap-pr029",
+      "document_href": "document/dow-uap-pr029.html"
     },
     {
       "listing_label": "DOW-UAP-PR031",
@@ -4442,7 +4620,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d32-mission-report,-syria-october-2024.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr031"
+      "anchor": "dow-uap-pr031",
+      "document_slug": "dow-uap-pr031",
+      "document_href": "document/dow-uap-pr031.html"
     },
     {
       "listing_label": "DOW-UAP-PR032",
@@ -4465,7 +4645,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d32-mission-report,-syria-october-2024.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr032"
+      "anchor": "dow-uap-pr032",
+      "document_slug": "dow-uap-pr032",
+      "document_href": "document/dow-uap-pr032.html"
     },
     {
       "listing_label": "DOW-UAP-PR033",
@@ -4488,7 +4670,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d32-mission-report,-syria-october-2024.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr033"
+      "anchor": "dow-uap-pr033",
+      "document_slug": "dow-uap-pr033",
+      "document_href": "document/dow-uap-pr033.html"
     },
     {
       "listing_label": "DOW-UAP-PR034",
@@ -4511,7 +4695,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d33-mission-report-greece-october-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr034"
+      "anchor": "dow-uap-pr034",
+      "document_slug": "dow-uap-pr034",
+      "document_href": "document/dow-uap-pr034.html"
     },
     {
       "listing_label": "DOW-UAP-PR035",
@@ -4534,7 +4720,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d35-mission-report-greece-october-2023.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr035"
+      "anchor": "dow-uap-pr035",
+      "document_slug": "dow-uap-pr035",
+      "document_href": "document/dow-uap-pr035.html"
     },
     {
       "listing_label": "DOW-UAP-PR036",
@@ -4557,7 +4745,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dow-uap-d38-range-fouler-debrief-middle-east-may-2020.pdf",
       "release_id": "01",
-      "anchor": "dow-uap-pr036"
+      "anchor": "dow-uap-pr036",
+      "document_slug": "dow-uap-pr036",
+      "document_href": "document/dow-uap-pr036.html"
     },
     {
       "listing_label": "DOW-UAP-PR037",
@@ -4580,7 +4770,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/132",
       "release_id": "01",
-      "anchor": "dow-uap-pr037"
+      "anchor": "dow-uap-pr037",
+      "document_slug": "dow-uap-pr037",
+      "document_href": "document/dow-uap-pr037.html"
     },
     {
       "listing_label": "DOW-UAP-PR038",
@@ -4603,7 +4795,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/133",
       "release_id": "01",
-      "anchor": "dow-uap-pr038"
+      "anchor": "dow-uap-pr038",
+      "document_slug": "dow-uap-pr038",
+      "document_href": "document/dow-uap-pr038.html"
     },
     {
       "listing_label": "DOW-UAP-PR039",
@@ -4626,7 +4820,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/134",
       "release_id": "01",
-      "anchor": "dow-uap-pr039"
+      "anchor": "dow-uap-pr039",
+      "document_slug": "dow-uap-pr039",
+      "document_href": "document/dow-uap-pr039.html"
     },
     {
       "listing_label": "DOW-UAP-PR040",
@@ -4649,7 +4845,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/135",
       "release_id": "01",
-      "anchor": "dow-uap-pr040"
+      "anchor": "dow-uap-pr040",
+      "document_slug": "dow-uap-pr040",
+      "document_href": "document/dow-uap-pr040.html"
     },
     {
       "listing_label": "DOW-UAP-PR041",
@@ -4672,7 +4870,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/136",
       "release_id": "01",
-      "anchor": "dow-uap-pr041"
+      "anchor": "dow-uap-pr041",
+      "document_slug": "dow-uap-pr041",
+      "document_href": "document/dow-uap-pr041.html"
     },
     {
       "listing_label": "DOW-UAP-PR042",
@@ -4695,7 +4895,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/137",
       "release_id": "01",
-      "anchor": "dow-uap-pr042"
+      "anchor": "dow-uap-pr042",
+      "document_slug": "dow-uap-pr042",
+      "document_href": "document/dow-uap-pr042.html"
     },
     {
       "listing_label": "DOW-UAP-PR043",
@@ -4718,7 +4920,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/138",
       "release_id": "01",
-      "anchor": "dow-uap-pr043"
+      "anchor": "dow-uap-pr043",
+      "document_slug": "dow-uap-pr043",
+      "document_href": "document/dow-uap-pr043.html"
     },
     {
       "listing_label": "DOW-UAP-PR044",
@@ -4741,7 +4945,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/139",
       "release_id": "01",
-      "anchor": "dow-uap-pr044"
+      "anchor": "dow-uap-pr044",
+      "document_slug": "dow-uap-pr044",
+      "document_href": "document/dow-uap-pr044.html"
     },
     {
       "listing_label": "DOW-UAP-PR045",
@@ -4764,7 +4970,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/140",
       "release_id": "01",
-      "anchor": "dow-uap-pr045"
+      "anchor": "dow-uap-pr045",
+      "document_slug": "dow-uap-pr045",
+      "document_href": "document/dow-uap-pr045.html"
     },
     {
       "listing_label": "DOW-UAP-PR046",
@@ -4787,7 +4995,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/141",
       "release_id": "01",
-      "anchor": "dow-uap-pr046"
+      "anchor": "dow-uap-pr046",
+      "document_slug": "dow-uap-pr046",
+      "document_href": "document/dow-uap-pr046.html"
     },
     {
       "listing_label": "DOW-UAP-PR047",
@@ -4810,7 +5020,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/142",
       "release_id": "01",
-      "anchor": "dow-uap-pr047"
+      "anchor": "dow-uap-pr047",
+      "document_slug": "dow-uap-pr047",
+      "document_href": "document/dow-uap-pr047.html"
     },
     {
       "listing_label": "DOW-UAP-PR048",
@@ -4833,7 +5045,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/143",
       "release_id": "01",
-      "anchor": "dow-uap-pr048"
+      "anchor": "dow-uap-pr048",
+      "document_slug": "dow-uap-pr048",
+      "document_href": "document/dow-uap-pr048.html"
     },
     {
       "listing_label": "DOW-UAP-PR049",
@@ -4856,7 +5070,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/144",
       "release_id": "01",
-      "anchor": "dow-uap-pr049"
+      "anchor": "dow-uap-pr049",
+      "document_slug": "dow-uap-pr049",
+      "document_href": "document/dow-uap-pr049.html"
     },
     {
       "listing_label": "FBI Photo A001",
@@ -4879,7 +5095,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-a1.png",
       "release_id": "01",
-      "anchor": "fbi-photo-a001"
+      "anchor": "fbi-photo-a001",
+      "document_slug": "fbi-photo-a001",
+      "document_href": "document/fbi-photo-a001.html"
     },
     {
       "listing_label": "FBI Photo A002",
@@ -4902,7 +5120,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-a2.png",
       "release_id": "01",
-      "anchor": "fbi-photo-a002"
+      "anchor": "fbi-photo-a002",
+      "document_slug": "fbi-photo-a002",
+      "document_href": "document/fbi-photo-a002.html"
     },
     {
       "listing_label": "FBI Photo A003",
@@ -4925,7 +5145,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-a3.png",
       "release_id": "01",
-      "anchor": "fbi-photo-a003"
+      "anchor": "fbi-photo-a003",
+      "document_slug": "fbi-photo-a003",
+      "document_href": "document/fbi-photo-a003.html"
     },
     {
       "listing_label": "FBI Photo A004",
@@ -4948,7 +5170,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-a4.png",
       "release_id": "01",
-      "anchor": "fbi-photo-a004"
+      "anchor": "fbi-photo-a004",
+      "document_slug": "fbi-photo-a004",
+      "document_href": "document/fbi-photo-a004.html"
     },
     {
       "listing_label": "FBI Photo A005",
@@ -4971,7 +5195,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-a5.png",
       "release_id": "01",
-      "anchor": "fbi-photo-a005"
+      "anchor": "fbi-photo-a005",
+      "document_slug": "fbi-photo-a005",
+      "document_href": "document/fbi-photo-a005.html"
     },
     {
       "listing_label": "FBI Photo A006",
@@ -4994,7 +5220,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-a6.png",
       "release_id": "01",
-      "anchor": "fbi-photo-a006"
+      "anchor": "fbi-photo-a006",
+      "document_slug": "fbi-photo-a006",
+      "document_href": "document/fbi-photo-a006.html"
     },
     {
       "listing_label": "FBI Photo A007",
@@ -5017,7 +5245,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-a7.png",
       "release_id": "01",
-      "anchor": "fbi-photo-a007"
+      "anchor": "fbi-photo-a007",
+      "document_slug": "fbi-photo-a007",
+      "document_href": "document/fbi-photo-a007.html"
     },
     {
       "listing_label": "FBI Photo A008",
@@ -5040,7 +5270,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-a8.png",
       "release_id": "01",
-      "anchor": "fbi-photo-a008"
+      "anchor": "fbi-photo-a008",
+      "document_slug": "fbi-photo-a008",
+      "document_href": "document/fbi-photo-a008.html"
     },
     {
       "listing_label": "FBI Photo B001",
@@ -5063,7 +5295,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b1.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b001"
+      "anchor": "fbi-photo-b001",
+      "document_slug": "fbi-photo-b001",
+      "document_href": "document/fbi-photo-b001.html"
     },
     {
       "listing_label": "FBI Photo B002",
@@ -5086,7 +5320,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b2.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b002"
+      "anchor": "fbi-photo-b002",
+      "document_slug": "fbi-photo-b002",
+      "document_href": "document/fbi-photo-b002.html"
     },
     {
       "listing_label": "FBI Photo B003",
@@ -5109,7 +5345,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b3.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b003"
+      "anchor": "fbi-photo-b003",
+      "document_slug": "fbi-photo-b003",
+      "document_href": "document/fbi-photo-b003.html"
     },
     {
       "listing_label": "FBI Photo B004",
@@ -5132,7 +5370,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b4.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b004"
+      "anchor": "fbi-photo-b004",
+      "document_slug": "fbi-photo-b004",
+      "document_href": "document/fbi-photo-b004.html"
     },
     {
       "listing_label": "FBI Photo B005",
@@ -5155,7 +5395,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b5.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b005"
+      "anchor": "fbi-photo-b005",
+      "document_slug": "fbi-photo-b005",
+      "document_href": "document/fbi-photo-b005.html"
     },
     {
       "listing_label": "FBI Photo B006",
@@ -5178,7 +5420,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b6.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b006"
+      "anchor": "fbi-photo-b006",
+      "document_slug": "fbi-photo-b006",
+      "document_href": "document/fbi-photo-b006.html"
     },
     {
       "listing_label": "FBI Photo B007",
@@ -5201,7 +5445,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b7.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b007"
+      "anchor": "fbi-photo-b007",
+      "document_slug": "fbi-photo-b007",
+      "document_href": "document/fbi-photo-b007.html"
     },
     {
       "listing_label": "FBI Photo B008",
@@ -5224,7 +5470,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b8.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b008"
+      "anchor": "fbi-photo-b008",
+      "document_slug": "fbi-photo-b008",
+      "document_href": "document/fbi-photo-b008.html"
     },
     {
       "listing_label": "FBI Photo B009",
@@ -5247,7 +5495,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b9.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b009"
+      "anchor": "fbi-photo-b009",
+      "document_slug": "fbi-photo-b009",
+      "document_href": "document/fbi-photo-b009.html"
     },
     {
       "listing_label": "FBI Photo B010",
@@ -5270,7 +5520,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b10.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b010"
+      "anchor": "fbi-photo-b010",
+      "document_slug": "fbi-photo-b010",
+      "document_href": "document/fbi-photo-b010.html"
     },
     {
       "listing_label": "FBI Photo B011",
@@ -5293,7 +5545,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b11.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b011"
+      "anchor": "fbi-photo-b011",
+      "document_slug": "fbi-photo-b011",
+      "document_href": "document/fbi-photo-b011.html"
     },
     {
       "listing_label": "FBI Photo B012",
@@ -5316,7 +5570,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b12.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b012"
+      "anchor": "fbi-photo-b012",
+      "document_slug": "fbi-photo-b012",
+      "document_href": "document/fbi-photo-b012.html"
     },
     {
       "listing_label": "FBI Photo B013",
@@ -5339,7 +5595,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b13.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b013"
+      "anchor": "fbi-photo-b013",
+      "document_slug": "fbi-photo-b013",
+      "document_href": "document/fbi-photo-b013.html"
     },
     {
       "listing_label": "FBI Photo B014",
@@ -5362,7 +5620,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b14.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b014"
+      "anchor": "fbi-photo-b014",
+      "document_slug": "fbi-photo-b014",
+      "document_href": "document/fbi-photo-b014.html"
     },
     {
       "listing_label": "FBI Photo B015",
@@ -5385,7 +5645,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b15.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b015"
+      "anchor": "fbi-photo-b015",
+      "document_slug": "fbi-photo-b015",
+      "document_href": "document/fbi-photo-b015.html"
     },
     {
       "listing_label": "FBI Photo B016",
@@ -5408,7 +5670,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b16.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b016"
+      "anchor": "fbi-photo-b016",
+      "document_slug": "fbi-photo-b016",
+      "document_href": "document/fbi-photo-b016.html"
     },
     {
       "listing_label": "FBI Photo B017",
@@ -5431,7 +5695,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b17.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b017"
+      "anchor": "fbi-photo-b017",
+      "document_slug": "fbi-photo-b017",
+      "document_href": "document/fbi-photo-b017.html"
     },
     {
       "listing_label": "FBI Photo B018",
@@ -5454,7 +5720,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b18.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b018"
+      "anchor": "fbi-photo-b018",
+      "document_slug": "fbi-photo-b018",
+      "document_href": "document/fbi-photo-b018.html"
     },
     {
       "listing_label": "FBI Photo B019",
@@ -5477,7 +5745,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b19.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b019"
+      "anchor": "fbi-photo-b019",
+      "document_slug": "fbi-photo-b019",
+      "document_href": "document/fbi-photo-b019.html"
     },
     {
       "listing_label": "FBI Photo B020",
@@ -5500,7 +5770,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b20.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b020"
+      "anchor": "fbi-photo-b020",
+      "document_slug": "fbi-photo-b020",
+      "document_href": "document/fbi-photo-b020.html"
     },
     {
       "listing_label": "FBI Photo B021",
@@ -5523,7 +5795,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b21.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b021"
+      "anchor": "fbi-photo-b021",
+      "document_slug": "fbi-photo-b021",
+      "document_href": "document/fbi-photo-b021.html"
     },
     {
       "listing_label": "FBI Photo B022",
@@ -5546,7 +5820,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b22.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b022"
+      "anchor": "fbi-photo-b022",
+      "document_slug": "fbi-photo-b022",
+      "document_href": "document/fbi-photo-b022.html"
     },
     {
       "listing_label": "FBI Photo B023",
@@ -5569,7 +5845,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b23.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b023"
+      "anchor": "fbi-photo-b023",
+      "document_slug": "fbi-photo-b023",
+      "document_href": "document/fbi-photo-b023.html"
     },
     {
       "listing_label": "FBI Photo B024",
@@ -5592,7 +5870,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/fbi-photo-b24.pdf",
       "release_id": "01",
-      "anchor": "fbi-photo-b024"
+      "anchor": "fbi-photo-b024",
+      "document_slug": "fbi-photo-b024",
+      "document_href": "document/fbi-photo-b024.html"
     },
     {
       "listing_label": "FBI September 2023 Sighting - Composite Sketch",
@@ -5615,7 +5895,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/2024-04-30-composite-sketch.pdf",
       "release_id": "01",
-      "anchor": "fbi-september-2023-sighting-composite-sketch"
+      "anchor": "fbi-september-2023-sighting-composite-sketch",
+      "document_slug": "fbi-september-2023-sighting-composite-sketch",
+      "document_href": "document/fbi-september-2023-sighting-composite-sketch.html"
     },
     {
       "listing_label": "FBI September 2023 Sighting - Serial 003",
@@ -5638,7 +5920,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/serial 5 redacted_redacted.pdf",
       "release_id": "01",
-      "anchor": "fbi-september-2023-sighting-serial-003"
+      "anchor": "fbi-september-2023-sighting-serial-003",
+      "document_slug": "fbi-september-2023-sighting-serial-003",
+      "document_href": "document/fbi-september-2023-sighting-serial-003.html"
     },
     {
       "listing_label": "FBI September 2023 Sighting - Serial 004",
@@ -5661,7 +5945,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/serial-3_redacted.pdf",
       "release_id": "01",
-      "anchor": "fbi-september-2023-sighting-serial-004"
+      "anchor": "fbi-september-2023-sighting-serial-004",
+      "document_slug": "fbi-september-2023-sighting-serial-004",
+      "document_href": "document/fbi-september-2023-sighting-serial-004.html"
     },
     {
       "listing_label": "FBI September 2023 Sighting - Serial 005",
@@ -5684,7 +5970,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/serial-4-redacted_redacted.pdf",
       "release_id": "01",
-      "anchor": "fbi-september-2023-sighting-serial-005"
+      "anchor": "fbi-september-2023-sighting-serial-005",
+      "document_slug": "fbi-september-2023-sighting-serial-005",
+      "document_href": "document/fbi-september-2023-sighting-serial-005.html"
     },
     {
       "listing_label": "NASA-UAP-D003A, Gemini 7 Audio Excerpt, 1965",
@@ -5707,7 +5995,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/257",
       "release_id": "01",
-      "anchor": "nasa-uap-d003a-gemini-7-audio-excerpt-1965"
+      "anchor": "nasa-uap-d003a-gemini-7-audio-excerpt-1965",
+      "document_slug": "nasa-uap-d003a-gemini-7-audio-excerpt-1965",
+      "document_href": "document/nasa-uap-d003a-gemini-7-audio-excerpt-1965.html"
     },
     {
       "listing_label": "NASA-UAP-VM001",
@@ -5730,7 +6020,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm1-apollo-12-1969.jpg",
       "release_id": "01",
-      "anchor": "nasa-uap-vm001"
+      "anchor": "nasa-uap-vm001",
+      "document_slug": "nasa-uap-vm001",
+      "document_href": "document/nasa-uap-vm001.html"
     },
     {
       "listing_label": "NASA-UAP-VM002",
@@ -5753,7 +6045,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm2-apollo-12-1969.jpg",
       "release_id": "01",
-      "anchor": "nasa-uap-vm002"
+      "anchor": "nasa-uap-vm002",
+      "document_slug": "nasa-uap-vm002",
+      "document_href": "document/nasa-uap-vm002.html"
     },
     {
       "listing_label": "NASA-UAP-VM003",
@@ -5776,7 +6070,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm3-apollo-12-1969.jpg",
       "release_id": "01",
-      "anchor": "nasa-uap-vm003"
+      "anchor": "nasa-uap-vm003",
+      "document_slug": "nasa-uap-vm003",
+      "document_href": "document/nasa-uap-vm003.html"
     },
     {
       "listing_label": "NASA-UAP-VM004",
@@ -5799,7 +6095,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm4-apollo-12-1969.jpg",
       "release_id": "01",
-      "anchor": "nasa-uap-vm004"
+      "anchor": "nasa-uap-vm004",
+      "document_slug": "nasa-uap-vm004",
+      "document_href": "document/nasa-uap-vm004.html"
     },
     {
       "listing_label": "NASA-UAP-VM005",
@@ -5822,7 +6120,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm5-apollo-12-1969.jpg",
       "release_id": "01",
-      "anchor": "nasa-uap-vm005"
+      "anchor": "nasa-uap-vm005",
+      "document_slug": "nasa-uap-vm005",
+      "document_href": "document/nasa-uap-vm005.html"
     },
     {
       "listing_label": "NASA-UAP-VM006",
@@ -5845,7 +6145,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm6-apollo-17-1972.jpg",
       "release_id": "01",
-      "anchor": "nasa-uap-vm006"
+      "anchor": "nasa-uap-vm006",
+      "document_slug": "nasa-uap-vm006",
+      "document_href": "document/nasa-uap-vm006.html"
     },
     {
       "listing_label": "State Department UAP Cable 001, Papua New Guinea, January 28, 1985",
@@ -5868,7 +6170,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dos-uap-d1-cable-1-papua-new-guinea-january-1985.pdf",
       "release_id": "01",
-      "anchor": "state-department-uap-cable-001-papua-new-guinea-january-28-1985"
+      "anchor": "state-department-uap-cable-001-papua-new-guinea-january-28-1985",
+      "document_slug": "state-department-uap-cable-001-papua-new-guinea-january-28-1985",
+      "document_href": "document/state-department-uap-cable-001-papua-new-guinea-january-28-1985.html"
     },
     {
       "listing_label": "State Department UAP Cable 002, Kazakhstan, January 31, 1994",
@@ -5891,7 +6195,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/dos-uap-d2-cable-2-kazakhstan-january-1994.pdf",
       "release_id": "01",
-      "anchor": "state-department-uap-cable-002-kazakhstan-january-31-1994"
+      "anchor": "state-department-uap-cable-002-kazakhstan-january-31-1994",
+      "document_slug": "state-department-uap-cable-002-kazakhstan-january-31-1994",
+      "document_href": "document/state-department-uap-cable-002-kazakhstan-january-31-1994.html"
     },
     {
       "listing_label": "State Department UAP Cable 003, Tbilisi, Georgia, October 30, 2001",
@@ -5914,7 +6220,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/059uap00011.pdf",
       "release_id": "01",
-      "anchor": "state-department-uap-cable-003-tbilisi-georgia-october-30-2001"
+      "anchor": "state-department-uap-cable-003-tbilisi-georgia-october-30-2001",
+      "document_slug": "state-department-uap-cable-003-tbilisi-georgia-october-30-2001",
+      "document_href": "document/state-department-uap-cable-003-tbilisi-georgia-october-30-2001.html"
     },
     {
       "listing_label": "State Department UAP Cable 004, Ashgabat, Turkmenistan, November 5, 2004",
@@ -5937,7 +6245,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/059uap00012.pdf",
       "release_id": "01",
-      "anchor": "state-department-uap-cable-004-ashgabat-turkmenistan-november-5-2004"
+      "anchor": "state-department-uap-cable-004-ashgabat-turkmenistan-november-5-2004",
+      "document_slug": "state-department-uap-cable-004-ashgabat-turkmenistan-november-5-2004",
+      "document_href": "document/state-department-uap-cable-004-ashgabat-turkmenistan-november-5-2004.html"
     },
     {
       "listing_label": "State Department UAP Cable 005, Mexico, September 16, 2003",
@@ -5960,7 +6270,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/059uap00013.pdf",
       "release_id": "01",
-      "anchor": "state-department-uap-cable-005-mexico-september-16-2003"
+      "anchor": "state-department-uap-cable-005-mexico-september-16-2003",
+      "document_slug": "state-department-uap-cable-005-mexico-september-16-2003",
+      "document_href": "document/state-department-uap-cable-005-mexico-september-16-2003.html"
     },
     {
       "listing_label": "USPER Statement about UAP Sighting",
@@ -5983,7 +6295,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/usper-statement-redacted.pdf",
       "release_id": "01",
-      "anchor": "usper-statement-about-uap-sighting"
+      "anchor": "usper-statement-about-uap-sighting",
+      "document_slug": "usper-statement-about-uap-sighting",
+      "document_href": "document/usper-statement-about-uap-sighting.html"
     },
     {
       "listing_label": "Western US Event",
@@ -6006,7 +6320,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/release_1/western_us_event_slides_5.08.2026.pdf",
       "release_id": "01",
-      "anchor": "western-us-event"
+      "anchor": "western-us-event",
+      "document_slug": "western-us-event",
+      "document_href": "document/western-us-event.html"
     }
   ],
   "quality_checks": [

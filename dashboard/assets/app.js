@@ -794,8 +794,52 @@
     }
   }
 
+  async function initSearch() {
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("search-q");
+    const results = document.getElementById("search-results");
+    if (!form || !input || !results) return;
+    const index = await fetch("data/search.json").then((r) => r.json());
+    function run(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        results.innerHTML = "";
+        return;
+      }
+      const hits = index.filter((row) => {
+        const hay = [row.id, row.title, row.place, row.date, row.summary, ...(row.claims || [])]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      }).slice(0, 40);
+      results.innerHTML = hits
+        .map((row) => `<li><a href="${escapeHtml(row.href)}">${escapeHtml(row.id)}</a> — ${escapeHtml(row.title)}</li>`)
+        .join("") || "<li>No matches.</li>";
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      run(input.value);
+    });
+    const initial = new URLSearchParams(location.search).get("q") || "";
+    if (initial) {
+      input.value = initial;
+      run(initial);
+    }
+  }
+
   function boot() {
     const page = document.body.dataset.page;
+    if (page === "search") {
+      initSearch().catch((err) => console.error(err));
+      return;
+    }
+    if (document.body.dataset.prerendered === "true") {
+      if (location.hash) {
+        const el = document.querySelector(location.hash);
+        if (el) el.scrollIntoView();
+      }
+      return;
+    }
     if (page === "reconstructions") {
       initReconstructions().catch((err) => console.error(err));
       return;
@@ -808,5 +852,9 @@
     if (page === "release") initRelease().catch((err) => console.error(err));
   }
 
-  boot();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();

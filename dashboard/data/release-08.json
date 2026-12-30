@@ -98,7 +98,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/CIA-UAP-D024-Approval_in_Principle_Research_Concerned_with_UFOs-1952.pdf",
       "release_id": "08",
-      "anchor": "cia-uap-d024"
+      "anchor": "cia-uap-d024",
+      "document_slug": "cia-uap-d024",
+      "document_href": "document/cia-uap-d024.html"
     },
     {
       "listing_label": "CIA-UAP-D025",
@@ -190,7 +192,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/CIA-UAP-D025-Proposal_to_Consider_Psychological_Warfare_Implications_of_UFO_Related_Issues-1952.pdf",
       "release_id": "08",
-      "anchor": "cia-uap-d025"
+      "anchor": "cia-uap-d025",
+      "document_slug": "cia-uap-d025",
+      "document_href": "document/cia-uap-d025.html"
     },
     {
       "listing_label": "CIA-UAP-D026",
@@ -265,7 +269,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/CIA-UAP-D026-Summary_Assessment_of_Flying_Saucers-1952.pdf",
       "release_id": "08",
-      "anchor": "cia-uap-d026"
+      "anchor": "cia-uap-d026",
+      "document_slug": "cia-uap-d026",
+      "document_href": "document/cia-uap-d026.html"
     },
     {
       "listing_label": "CIA-UAP-D027",
@@ -353,7 +359,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/CIA-UAP-D027-Office_of_Scientific_Intelligence_Briefing_on_Flying_Saucers-1952.pdf",
       "release_id": "08",
-      "anchor": "cia-uap-d027"
+      "anchor": "cia-uap-d027",
+      "document_slug": "cia-uap-d027",
+      "document_href": "document/cia-uap-d027.html"
     },
     {
       "listing_label": "CIA-UAP-D028",
@@ -429,7 +437,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/CIA-UAP-D028-Assessment_of_National_Security_Issues_Relating_to_Flying_Saucers-1952.pdf",
       "release_id": "08",
-      "anchor": "cia-uap-d028"
+      "anchor": "cia-uap-d028",
+      "document_slug": "cia-uap-d028",
+      "document_href": "document/cia-uap-d028.html"
     },
     {
       "listing_label": "CIA-UAP-D029",
@@ -482,7 +492,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/CIA-UAP-D029-Official_Diary_Entry_on_Flying_Saucers-1952.pdf",
       "release_id": "08",
-      "anchor": "cia-uap-d029"
+      "anchor": "cia-uap-d029",
+      "document_slug": "cia-uap-d029",
+      "document_href": "document/cia-uap-d029.html"
     },
     {
       "listing_label": "DOW-UAP-D165",
@@ -548,7 +560,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D165-Unresolved_Radar_Detection_North_America-2023.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d165"
+      "anchor": "dow-uap-d165",
+      "document_slug": "dow-uap-d165",
+      "document_href": "document/dow-uap-d165.html"
     },
     {
       "listing_label": "DOW-UAP-D172",
@@ -731,7 +745,9 @@
       "flags": "claim dropped: cites page(s) [109] that were not supplied",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d172"
+      "anchor": "dow-uap-d172",
+      "document_slug": "dow-uap-d172",
+      "document_href": "document/dow-uap-d172.html"
     },
     {
       "listing_label": "DOW-UAP-D182",
@@ -811,7 +827,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D182-AAWSAP_Statement_of_Work_August-2008.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d182"
+      "anchor": "dow-uap-d182",
+      "document_slug": "dow-uap-d182",
+      "document_href": "document/dow-uap-d182.html"
     },
     {
       "listing_label": "DOW-UAP-D183",
@@ -888,7 +906,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D183-Correspondence_from_Senator_Harry_Reid_June_24-2009.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d183"
+      "anchor": "dow-uap-d183",
+      "document_slug": "dow-uap-d183",
+      "document_href": "document/dow-uap-d183.html"
     },
     {
       "listing_label": "DOW-UAP-D184",
@@ -962,7 +982,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D184-AAWSAP_Talking_Paper_for_Senator_Reid_Engagement_May-2009.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d184"
+      "anchor": "dow-uap-d184",
+      "document_slug": "dow-uap-d184",
+      "document_href": "document/dow-uap-d184.html"
     },
     {
       "listing_label": "DOW-UAP-D185",
@@ -1037,7 +1059,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D185-Review_of_AAWSAP_Special_Access_Program_Request_November-2009.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d185"
+      "anchor": "dow-uap-d185",
+      "document_slug": "dow-uap-d185",
+      "document_href": "document/dow-uap-d185.html"
     },
     {
       "listing_label": "DOW-UAP-D186",
@@ -1104,7 +1128,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D186-DIA_Information_Memorandum_on_AATIP_AAWSAP_December-2010.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d186"
+      "anchor": "dow-uap-d186",
+      "document_slug": "dow-uap-d186",
+      "document_href": "document/dow-uap-d186.html"
     },
     {
       "listing_label": "DOW-UAP-D187",
@@ -1177,7 +1203,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D187-DIA_Talking_Paper_for_Senator_Reid_Engagement_January-2009.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d187"
+      "anchor": "dow-uap-d187",
+      "document_slug": "dow-uap-d187",
+      "document_href": "document/dow-uap-d187.html"
     },
     {
       "listing_label": "DOW-UAP-D188",
@@ -1258,7 +1286,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D188-Review_of_AAWSAP_Contract_Deliverables_October-2009.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d188"
+      "anchor": "dow-uap-d188",
+      "document_slug": "dow-uap-d188",
+      "document_href": "document/dow-uap-d188.html"
     },
     {
       "listing_label": "DOW-UAP-D189",
@@ -1336,7 +1366,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D189-Air_Intelligence_Information_Report_Virginia-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d189"
+      "anchor": "dow-uap-d189",
+      "document_slug": "dow-uap-d189",
+      "document_href": "document/dow-uap-d189.html"
     },
     {
       "listing_label": "DOW-UAP-D190",
@@ -1418,7 +1450,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D190-Air_Intelligence_Information_Report_Massachusetts-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d190"
+      "anchor": "dow-uap-d190",
+      "document_slug": "dow-uap-d190",
+      "document_href": "document/dow-uap-d190.html"
     },
     {
       "listing_label": "DOW-UAP-D191",
@@ -1515,7 +1549,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D191-Air_Intelligence_Information_Report_Texas-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d191"
+      "anchor": "dow-uap-d191",
+      "document_slug": "dow-uap-d191",
+      "document_href": "document/dow-uap-d191.html"
     },
     {
       "listing_label": "DOW-UAP-D192",
@@ -1601,7 +1637,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D192-Air_Intelligence_Information_Report_Nebraska-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d192"
+      "anchor": "dow-uap-d192",
+      "document_slug": "dow-uap-d192",
+      "document_href": "document/dow-uap-d192.html"
     },
     {
       "listing_label": "DOW-UAP-D193",
@@ -1668,7 +1706,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D193-Air_Intelligence_Information_Report_New_Mexico-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d193"
+      "anchor": "dow-uap-d193",
+      "document_slug": "dow-uap-d193",
+      "document_href": "document/dow-uap-d193.html"
     },
     {
       "listing_label": "DOW-UAP-D194",
@@ -1753,7 +1793,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D194-Air_Intelligence_Information_Report_New_Mexico-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d194"
+      "anchor": "dow-uap-d194",
+      "document_slug": "dow-uap-d194",
+      "document_href": "document/dow-uap-d194.html"
     },
     {
       "listing_label": "DOW-UAP-D195",
@@ -1834,7 +1876,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D195-Air_Intelligence_Information_Report_New_Mexico-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d195"
+      "anchor": "dow-uap-d195",
+      "document_slug": "dow-uap-d195",
+      "document_href": "document/dow-uap-d195.html"
     },
     {
       "listing_label": "DOW-UAP-D196",
@@ -1912,7 +1956,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D196-Air_Intelligence_Information_Report_Washington-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d196"
+      "anchor": "dow-uap-d196",
+      "document_slug": "dow-uap-d196",
+      "document_href": "document/dow-uap-d196.html"
     },
     {
       "listing_label": "DOW-UAP-D197",
@@ -1984,7 +2030,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D197-Air_Intelligence_Information_Report_Michigan-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d197"
+      "anchor": "dow-uap-d197",
+      "document_slug": "dow-uap-d197",
+      "document_href": "document/dow-uap-d197.html"
     },
     {
       "listing_label": "DOW-UAP-D198",
@@ -2061,7 +2109,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D198-Air_Intelligence_Information_Report_Japan-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d198"
+      "anchor": "dow-uap-d198",
+      "document_slug": "dow-uap-d198",
+      "document_href": "document/dow-uap-d198.html"
     },
     {
       "listing_label": "DOW-UAP-D199",
@@ -2136,7 +2186,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D199-Air_Intelligence_Information_Report_Iran-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d199"
+      "anchor": "dow-uap-d199",
+      "document_slug": "dow-uap-d199",
+      "document_href": "document/dow-uap-d199.html"
     },
     {
       "listing_label": "DOW-UAP-D200",
@@ -2197,7 +2249,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D200-Air_Intelligence_Information_Report_Peru-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d200"
+      "anchor": "dow-uap-d200",
+      "document_slug": "dow-uap-d200",
+      "document_href": "document/dow-uap-d200.html"
     },
     {
       "listing_label": "DOW-UAP-D201",
@@ -2272,7 +2326,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D201-Air_Intelligence_Information_Report_Iran-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d201"
+      "anchor": "dow-uap-d201",
+      "document_slug": "dow-uap-d201",
+      "document_href": "document/dow-uap-d201.html"
     },
     {
       "listing_label": "DOW-UAP-D202",
@@ -2352,7 +2408,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D202-Air_Intelligence_Information_Report_Peru-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d202"
+      "anchor": "dow-uap-d202",
+      "document_slug": "dow-uap-d202",
+      "document_href": "document/dow-uap-d202.html"
     },
     {
       "listing_label": "DOW-UAP-D203",
@@ -2434,7 +2492,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D203-Air_Intelligence_Information_Report_California-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d203"
+      "anchor": "dow-uap-d203",
+      "document_slug": "dow-uap-d203",
+      "document_href": "document/dow-uap-d203.html"
     },
     {
       "listing_label": "DOW-UAP-D204",
@@ -2522,7 +2582,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D204-Air_Intelligence_Information_Report_Virginia-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d204"
+      "anchor": "dow-uap-d204",
+      "document_slug": "dow-uap-d204",
+      "document_href": "document/dow-uap-d204.html"
     },
     {
       "listing_label": "DOW-UAP-D205",
@@ -2602,7 +2664,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D205_Air_Intelligence_Information_Report_Japan-1956.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d205"
+      "anchor": "dow-uap-d205",
+      "document_slug": "dow-uap-d205",
+      "document_href": "document/dow-uap-d205.html"
     },
     {
       "listing_label": "DOW-UAP-D206",
@@ -2687,7 +2751,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D206_Unresolved_UAP_Report_California-1953.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d206"
+      "anchor": "dow-uap-d206",
+      "document_slug": "dow-uap-d206",
+      "document_href": "document/dow-uap-d206.html"
     },
     {
       "listing_label": "DOW-UAP-D207",
@@ -2765,7 +2831,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D207-Unresolved_UAP_Report_California-1956.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d207"
+      "anchor": "dow-uap-d207",
+      "document_slug": "dow-uap-d207",
+      "document_href": "document/dow-uap-d207.html"
     },
     {
       "listing_label": "DOW-UAP-D208",
@@ -2853,7 +2921,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D208-Unresolved_UAP_Report_California-1965.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d208"
+      "anchor": "dow-uap-d208",
+      "document_slug": "dow-uap-d208",
+      "document_href": "document/dow-uap-d208.html"
     },
     {
       "listing_label": "DOW-UAP-D209",
@@ -2926,7 +2996,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D209_Unresolved_UAP_Report_California-1955.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d209"
+      "anchor": "dow-uap-d209",
+      "document_slug": "dow-uap-d209",
+      "document_href": "document/dow-uap-d209.html"
     },
     {
       "listing_label": "DOW-UAP-D210",
@@ -3031,7 +3103,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D210_Unresolved_UAP_Report_California-1957.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d210"
+      "anchor": "dow-uap-d210",
+      "document_slug": "dow-uap-d210",
+      "document_href": "document/dow-uap-d210.html"
     },
     {
       "listing_label": "DOW-UAP-D211",
@@ -3100,7 +3174,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D211_Unresolved_UAP_Report_California-1956.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d211"
+      "anchor": "dow-uap-d211",
+      "document_slug": "dow-uap-d211",
+      "document_href": "document/dow-uap-d211.html"
     },
     {
       "listing_label": "DOW-UAP-D212",
@@ -3210,7 +3286,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D212-Unresolved_UAP_Report_California-1966.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d212"
+      "anchor": "dow-uap-d212",
+      "document_slug": "dow-uap-d212",
+      "document_href": "document/dow-uap-d212.html"
     },
     {
       "listing_label": "DOW-UAP-D213",
@@ -3306,7 +3384,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D213-Unresolved_UAP_Report_California-1949.pdf",
       "release_id": "08",
-      "anchor": "dow-uap-d213"
+      "anchor": "dow-uap-d213",
+      "document_slug": "dow-uap-d213",
+      "document_href": "document/dow-uap-d213.html"
     },
     {
       "listing_label": "DOW-UAP-PR166",
@@ -3329,7 +3409,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/519",
       "release_id": "08",
-      "anchor": "dow-uap-pr166"
+      "anchor": "dow-uap-pr166",
+      "document_slug": "dow-uap-pr166",
+      "document_href": "document/dow-uap-pr166.html"
     },
     {
       "listing_label": "DOW-UAP-PR168",
@@ -3352,7 +3434,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/520",
       "release_id": "08",
-      "anchor": "dow-uap-pr168"
+      "anchor": "dow-uap-pr168",
+      "document_slug": "dow-uap-pr168",
+      "document_href": "document/dow-uap-pr168.html"
     },
     {
       "listing_label": "DOW-UAP-PR169",
@@ -3375,7 +3459,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/521",
       "release_id": "08",
-      "anchor": "dow-uap-pr169"
+      "anchor": "dow-uap-pr169",
+      "document_slug": "dow-uap-pr169",
+      "document_href": "document/dow-uap-pr169.html"
     }
   ],
   "quality_checks": {

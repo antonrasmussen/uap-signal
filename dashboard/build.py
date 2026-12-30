@@ -16,12 +16,24 @@ for _p in (ROOT, ROOT / "src"):
         sys.path.insert(0, str(_p))
 
 from dashboard.cases import publish_cases  # noqa: E402
+from dashboard.check import check_site  # noqa: E402
 from dashboard.parser import (  # noqa: E402
     build_aggregates,
     dedupe_for_home,
     make_anchor,
     parse_report,
     validate_newness,
+)
+from dashboard.render import (  # noqa: E402
+    assign_document_pages,
+    render_data,
+    render_document,
+    render_gallery,
+    render_home,
+    render_how_this_works,
+    render_release,
+    render_search,
+    write_search_index,
 )
 
 REPORTS = ROOT / "reports"
@@ -238,7 +250,9 @@ def main() -> None:
             )}
             all_docs_flat.append(row)
 
-    kept_home, by_label = dedupe_for_home([d for r in parsed for d in r["documents"]])
+    all_documents = [d for r in parsed for d in r["documents"]]
+    chosen_docs = assign_document_pages(all_documents)
+    kept_home, by_label = dedupe_for_home(all_documents)
     validate_newness(by_release, by_label)
     home_aggr = build_aggregates(kept_home)
 
@@ -283,21 +297,40 @@ def main() -> None:
         rid = report["release_id"]
         out = {k: report[k] for k in report if k != "publisher_expected"}
         (DATA / f"release-{rid}.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
-        (DASH / f"release-{rid}.html").write_text(
-            RELEASE_SHELL.format(release_id=rid),
+
+    doc_dir = DASH / "document"
+    if doc_dir.exists():
+        for old in doc_dir.glob("*.html"):
+            old.unlink()
+    doc_dir.mkdir(parents=True, exist_ok=True)
+    for doc in chosen_docs.values():
+        (doc_dir / f"{doc['document_slug']}.html").write_text(render_document(doc), encoding="utf-8")
+
+    plate_count = publish_reconstructions(all_docs_flat)
+    published_cases = publish_cases(CASES, DASH, all_documents)
+    (DASH / "index.html").write_text(render_home(json.loads((DATA / "cases.json").read_text(encoding="utf-8")), latest), encoding="utf-8")
+    for report in parsed:
+        (DASH / f"release-{report['release_id']}.html").write_text(
+            render_release(report, published_cases),
             encoding="utf-8",
         )
+    recon_payload = json.loads((DATA / "reconstructions.json").read_text(encoding="utf-8"))
+    (DASH / "reconstructions.html").write_text(render_gallery(recon_payload), encoding="utf-8")
+    (DASH / "how-this-works.html").write_text(render_how_this_works(), encoding="utf-8")
+    (DASH / "data.html").write_text(render_data(index), encoding="utf-8")
+    (DASH / "search.html").write_text(render_search(), encoding="utf-8")
+    write_search_index(DATA / "search.json", all_documents)
 
-    ids = [r["release_id"] for r in parsed]
-    release_range = ids[0] if len(ids) == 1 else f"{ids[0]}–{ids[-1]}"
-    (DASH / "index.html").write_text(INDEX_SHELL.format(release_range=release_range), encoding="utf-8")
-    plate_count = publish_reconstructions(all_docs_flat)
-    published_cases = publish_cases(CASES, DASH, [d for r in parsed for d in r["documents"]])
+    errors = check_site(DASH)
+    if errors:
+        raise SystemExit("\n".join(errors[:40]))
+
     print(f"Wrote dashboard for {len(all_docs_flat)} listings ({len(by_label)} distinct labels)")
     if plate_count:
         print(f"Wrote {plate_count} hypothetical reconstruction plates")
     if published_cases:
         print(f"Wrote {len(published_cases)} reviewed case pages")
+    print(f"Wrote {len(chosen_docs)} document pages")
 
 
 if __name__ == "__main__":

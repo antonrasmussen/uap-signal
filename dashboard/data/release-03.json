@@ -116,7 +116,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DOW-UAP-D077_Unresolved-Case-Analysis-Update_Western-United-States-Event.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d077"
+      "anchor": "dow-uap-d077",
+      "document_slug": "dow-uap-d077",
+      "document_href": "document/dow-uap-d077.html"
     },
     {
       "listing_label": "DOW-UAP-D078",
@@ -189,7 +191,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DOW-UAP-D078_Notional-Map_Western-United-States-Event.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d078"
+      "anchor": "dow-uap-d078",
+      "document_slug": "dow-uap-d078",
+      "document_href": "document/dow-uap-d078.html"
     },
     {
       "listing_label": "DOW-UAP-D079",
@@ -271,7 +275,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DoW-UAP-D079_Narrative-1_Western-US-Event.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d079"
+      "anchor": "dow-uap-d079",
+      "document_slug": "dow-uap-d079",
+      "document_href": "document/dow-uap-d079.html"
     },
     {
       "listing_label": "DOW-UAP-D080",
@@ -364,7 +370,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DoW-UAP-D080_Narrative-2_Western-US-Event.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d080"
+      "anchor": "dow-uap-d080",
+      "document_slug": "dow-uap-d080",
+      "document_href": "document/dow-uap-d080.html"
     },
     {
       "listing_label": "DOW-UAP-D081",
@@ -445,7 +453,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DoW-UAP-D081_Narrative-3_Western-US-Event.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d081"
+      "anchor": "dow-uap-d081",
+      "document_slug": "dow-uap-d081",
+      "document_href": "document/dow-uap-d081.html"
     },
     {
       "listing_label": "DOW-UAP-D082",
@@ -527,7 +537,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DoW-UAP-D082_Narrative-4_Western-US-Event.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d082"
+      "anchor": "dow-uap-d082",
+      "document_slug": "dow-uap-d082",
+      "document_href": "document/dow-uap-d082.html"
     },
     {
       "listing_label": "DOW-UAP-D083",
@@ -613,7 +625,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DoW-UAP-D083_Narrative-5_Western-US-Event.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d083"
+      "anchor": "dow-uap-d083",
+      "document_slug": "dow-uap-d083",
+      "document_href": "document/dow-uap-d083.html"
     },
     {
       "listing_label": "DOW-UAP-D084",
@@ -710,7 +724,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DOW-UAP-D084_USArmy-Flying-Saucer-Study_1949.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d084"
+      "anchor": "dow-uap-d084",
+      "document_slug": "dow-uap-d084",
+      "document_href": "document/dow-uap-d084.html"
     },
     {
       "listing_label": "DOW-UAP-D086",
@@ -778,7 +794,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DOW-UAP-D086_USNavy-Report-of-Flying-Discs_1948.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d086"
+      "anchor": "dow-uap-d086",
+      "document_slug": "dow-uap-d086",
+      "document_href": "document/dow-uap-d086.html"
     },
     {
       "listing_label": "DOW-UAP-D087",
@@ -894,7 +912,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DOW-UAP-D087_US-AirForce_Analysis-of-Flying-Objects-in-the-US_1-100.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d087"
+      "anchor": "dow-uap-d087",
+      "document_slug": "dow-uap-d087",
+      "document_href": "document/dow-uap-d087.html"
     },
     {
       "listing_label": "DOW-UAP-D088",
@@ -1039,7 +1059,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DOW-UAP-D088_US-AirForce_Analysis-of-Flying-Objects-in-the-US_101-172.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d088"
+      "anchor": "dow-uap-d088",
+      "document_slug": "dow-uap-d088",
+      "document_href": "document/dow-uap-d088.html"
     },
     {
       "listing_label": "FBI-UAP-D001",
@@ -1113,7 +1135,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D001_FD-302_Unresolved-UAP-Report_ColoradoSprings_2022.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d001"
+      "anchor": "fbi-uap-d001",
+      "document_slug": "fbi-uap-d001",
+      "document_href": "document/fbi-uap-d001.html"
     },
     {
       "listing_label": "FBI-UAP-D002",
@@ -1187,7 +1211,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D002_FD-1057_Unresolved-UAP-Report_ColoradoSprings_2022.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d002"
+      "anchor": "fbi-uap-d002",
+      "document_slug": "fbi-uap-d002",
+      "document_href": "document/fbi-uap-d002.html"
     },
     {
       "listing_label": "FBI-UAP-D004",
@@ -1275,7 +1301,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D004_FD-1057-02_Northeastern-US_2024.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d004"
+      "anchor": "fbi-uap-d004",
+      "document_slug": "fbi-uap-d004",
+      "document_href": "document/fbi-uap-d004.html"
     },
     {
       "listing_label": "FBI-UAP-D005",
@@ -1351,7 +1379,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D005_FD-1057-04_Northeastern-US_2024.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d005"
+      "anchor": "fbi-uap-d005",
+      "document_slug": "fbi-uap-d005",
+      "document_href": "document/fbi-uap-d005.html"
     },
     {
       "listing_label": "FBI-UAP-D006",
@@ -1426,7 +1456,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D006_FD-1057-05_Northeastern-US_2024.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d006"
+      "anchor": "fbi-uap-d006",
+      "document_slug": "fbi-uap-d006",
+      "document_href": "document/fbi-uap-d006.html"
     },
     {
       "listing_label": "FBI-UAP-D007",
@@ -1510,7 +1542,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D007_FD-1057-06_Northeastern-US_2024.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d007"
+      "anchor": "fbi-uap-d007",
+      "document_slug": "fbi-uap-d007",
+      "document_href": "document/fbi-uap-d007.html"
     },
     {
       "listing_label": "FBI-UAP-D008",
@@ -1577,7 +1611,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D008_FD-1057-07_Northeastern-US_2024.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d008"
+      "anchor": "fbi-uap-d008",
+      "document_slug": "fbi-uap-d008",
+      "document_href": "document/fbi-uap-d008.html"
     },
     {
       "listing_label": "FBI-UAP-D009",
@@ -1637,7 +1673,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D009_FD-302-67_Northeastern-Orb-Sighting_2026.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d009"
+      "anchor": "fbi-uap-d009",
+      "document_slug": "fbi-uap-d009",
+      "document_href": "document/fbi-uap-d009.html"
     },
     {
       "listing_label": "FBI-UAP-D010",
@@ -1712,7 +1750,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D010_FD-302-71_Northeastern-Orb-Sighting_2026.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d010"
+      "anchor": "fbi-uap-d010",
+      "document_slug": "fbi-uap-d010",
+      "document_href": "document/fbi-uap-d010.html"
     },
     {
       "listing_label": "FBI-UAP-D011",
@@ -1781,7 +1821,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D011_DFBI-Correspondence-Referral_1949.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d011"
+      "anchor": "fbi-uap-d011",
+      "document_slug": "fbi-uap-d011",
+      "document_href": "document/fbi-uap-d011.html"
     },
     {
       "listing_label": "FBI-UAP-D012",
@@ -1915,7 +1957,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D012_Newark-Field-Office_1952-1967.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d012"
+      "anchor": "fbi-uap-d012",
+      "document_slug": "fbi-uap-d012",
+      "document_href": "document/fbi-uap-d012.html"
     },
     {
       "listing_label": "FBI-UAP-D013",
@@ -2021,7 +2065,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D013_WA-UFO-Investigation_1952-1960.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d013"
+      "anchor": "fbi-uap-d013",
+      "document_slug": "fbi-uap-d013",
+      "document_href": "document/fbi-uap-d013.html"
     },
     {
       "listing_label": "ICA-UAP-D001",
@@ -2096,7 +2142,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/ICA-UAP-D001_Analysis_Colorado-Springs-UAP-Incident.pdf",
       "release_id": "03",
-      "anchor": "ica-uap-d001"
+      "anchor": "ica-uap-d001",
+      "document_slug": "ica-uap-d001",
+      "document_href": "document/ica-uap-d001.html"
     },
     {
       "listing_label": "NASA-UAP-D015",
@@ -2215,7 +2263,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/NASA-UAP-D015_Astronaut-Scientific-Debriefings_1962-1963.pdf",
       "release_id": "03",
-      "anchor": "nasa-uap-d015"
+      "anchor": "nasa-uap-d015",
+      "document_slug": "nasa-uap-d015",
+      "document_href": "document/nasa-uap-d015.html"
     },
     {
       "listing_label": "NASA-UAP-D016",
@@ -2341,7 +2391,9 @@
       "flags": "claim dropped: cites page(s) [111, 114] that were not supplied",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/NASA-UAP-D016_Preliminary-Gemini-4-Crew-Debriefing_Part1_1965.pdf",
       "release_id": "03",
-      "anchor": "nasa-uap-d016"
+      "anchor": "nasa-uap-d016",
+      "document_slug": "nasa-uap-d016",
+      "document_href": "document/nasa-uap-d016.html"
     },
     {
       "listing_label": "NASA-UAP-D017",
@@ -2474,7 +2526,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/NASA-UAP-D017_Preliminary-Gemini-4-Crew-Debriefing_Part2_1965.pdf",
       "release_id": "03",
-      "anchor": "nasa-uap-d017"
+      "anchor": "nasa-uap-d017",
+      "document_slug": "nasa-uap-d017",
+      "document_href": "document/nasa-uap-d017.html"
     },
     {
       "listing_label": "NASA-UAP-D018",
@@ -2629,7 +2683,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/NASA-UAP-D018_Gemini-4_Experiment-Debriefing_1967.pdf",
       "release_id": "03",
-      "anchor": "nasa-uap-d018"
+      "anchor": "nasa-uap-d018",
+      "document_slug": "nasa-uap-d018",
+      "document_href": "document/nasa-uap-d018.html"
     },
     {
       "listing_label": "NASA-UAP-D019",
@@ -2772,7 +2828,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/NASA-UAP-D019_Gemini-5-Technical-Debriefing_Part1_1965.pdf",
       "release_id": "03",
-      "anchor": "nasa-uap-d019"
+      "anchor": "nasa-uap-d019",
+      "document_slug": "nasa-uap-d019",
+      "document_href": "document/nasa-uap-d019.html"
     },
     {
       "listing_label": "NASA-UAP-D020",
@@ -2910,7 +2968,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/NASA-UAP-D020_Gemini-5-Technical-Debriefing_Part2_1965.pdf",
       "release_id": "03",
-      "anchor": "nasa-uap-d020"
+      "anchor": "nasa-uap-d020",
+      "document_slug": "nasa-uap-d020",
+      "document_href": "document/nasa-uap-d020.html"
     },
     {
       "listing_label": "NASA-UAP-D021",
@@ -3056,7 +3116,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/NASA-UAP-D021_Gemini-7-Technical-Debriefing_1965.pdf",
       "release_id": "03",
-      "anchor": "nasa-uap-d021"
+      "anchor": "nasa-uap-d021",
+      "document_slug": "nasa-uap-d021",
+      "document_href": "document/nasa-uap-d021.html"
     },
     {
       "listing_label": "NASA-UAP-D022",
@@ -3173,7 +3235,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/NASA-UAP-D022_Gemini-9-Debriefing_1966.pdf",
       "release_id": "03",
-      "anchor": "nasa-uap-d022"
+      "anchor": "nasa-uap-d022",
+      "document_slug": "nasa-uap-d022",
+      "document_href": "document/nasa-uap-d022.html"
     },
     {
       "listing_label": "USG-UAP-D001",
@@ -3361,7 +3425,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998.pdf",
       "release_id": "03",
-      "anchor": "usg-uap-d001"
+      "anchor": "usg-uap-d001",
+      "document_slug": "usg-uap-d001",
+      "document_href": "document/usg-uap-d001.html"
     },
     {
       "listing_label": "CIA-UAP-002, Scientific Advisory Panel on Unidentified Flying Objects, Report, 1952-1953",
@@ -3384,7 +3450,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-002_Scientific-Advisory-Panel-on-Unidentified-Flying-Objects_Report_1952-1953.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-002-scientific-advisory-panel-on-unidentified-flying-objects-report-1952-1953"
+      "anchor": "cia-uap-002-scientific-advisory-panel-on-unidentified-flying-objects-report-1952-1953",
+      "document_slug": "cia-uap-002-scientific-advisory-panel-on-unidentified-flying-objects-report-1952-1953",
+      "document_href": "document/cia-uap-002-scientific-advisory-panel-on-unidentified-flying-objects-report-1952-1953.html"
     },
     {
       "listing_label": "CIA-UAP-003, The Central Intelligence Agency and Overhead Reconnaissance; The U-2 and OXCART Programs, 1954-1974",
@@ -3407,7 +3475,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-003-the-central-intelligence-agency-and-overhead-reconnaissance-the-u-2-and-oxcart-programs-1954-1974"
+      "anchor": "cia-uap-003-the-central-intelligence-agency-and-overhead-reconnaissance-the-u-2-and-oxcart-programs-1954-1974",
+      "document_slug": "cia-uap-003-the-central-intelligence-agency-and-overhead-reconnaissance-the-u-2-and-oxcart-programs-1954-1974",
+      "document_href": "document/cia-uap-003-the-central-intelligence-agency-and-overhead-reconnaissance-the-u-2-and-oxcart-programs-1954-1974.html"
     },
     {
       "listing_label": "CIA-UAP-004,\u00a0CASE 17708 (CLOSED)\u00a0and\u00a0DR.\u00a0Leon Davidson",
@@ -3430,7 +3500,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-004-CASE_17708_CLOSED_AND_DR_LEON_DAVIDSON.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-004-case-17708-closed-and-dr-leon-davidson"
+      "anchor": "cia-uap-004-case-17708-closed-and-dr-leon-davidson",
+      "document_slug": "cia-uap-004-case-17708-closed-and-dr-leon-davidson",
+      "document_href": "document/cia-uap-004-case-17708-closed-and-dr-leon-davidson.html"
     },
     {
       "listing_label": "CIA-UAP-005, German Scientist's Article on 'Flying Discs'",
@@ -3453,7 +3525,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-005-GERMAN_SCIENTISTS_ ARTICLE_ON_FLYING_DISCS.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-005-german-scientist-s-article-on-flying-discs"
+      "anchor": "cia-uap-005-german-scientist-s-article-on-flying-discs",
+      "document_slug": "cia-uap-005-german-scientist-s-article-on-flying-discs",
+      "document_href": "document/cia-uap-005-german-scientist-s-article-on-flying-discs.html"
     },
     {
       "listing_label": "CIA-UAP-006, Sighting Of Unconventional Aircraft",
@@ -3476,7 +3550,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-006_Sighting_of_Unconventional_Aircraft.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-006-sighting-of-unconventional-aircraft"
+      "anchor": "cia-uap-006-sighting-of-unconventional-aircraft",
+      "document_slug": "cia-uap-006-sighting-of-unconventional-aircraft",
+      "document_href": "document/cia-uap-006-sighting-of-unconventional-aircraft.html"
     },
     {
       "listing_label": "CIA-UAP-007,\u00a0Current Status\u00a0Of\u00a0Unidentified Flying Objects (UFO) Project.",
@@ -3499,7 +3575,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-007_Current_Status_of_Unidentified_Flying_Objects_UFO_Project.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-007-current-status-of-unidentified-flying-objects-ufo-project"
+      "anchor": "cia-uap-007-current-status-of-unidentified-flying-objects-ufo-project",
+      "document_slug": "cia-uap-007-current-status-of-unidentified-flying-objects-ufo-project",
+      "document_href": "document/cia-uap-007-current-status-of-unidentified-flying-objects-ufo-project.html"
     },
     {
       "listing_label": "CIA-UAP-008,\u00a0Speculative Paper\u00a0By\u00a0N Kardashev\u00a0and A Sakharov\u00a0on Charged Mass\u00a0in Space\u00a0at Conference\u00a0on Origins\u00a0Of\u00a0Life, Armenia, 6-8 September 1971/Low Scientific Level\u00a0Of\u00a0Other Soviet Papers",
@@ -3522,7 +3600,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-008_SPECULATIVE_PAPER_BY_N_KARDASHEV_AND_A_SAKHAROV.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-008-speculative-paper-by-n-kardashev-and-a-sakharov-on-charged-mass-in-space-at-conference-on-origins-of-life-armenia-6-8-september-1971-low-scientific-level-of-other-soviet-papers"
+      "anchor": "cia-uap-008-speculative-paper-by-n-kardashev-and-a-sakharov-on-charged-mass-in-space-at-conference-on-origins-of-life-armenia-6-8-september-1971-low-scientific-level-of-other-soviet-papers",
+      "document_slug": "cia-uap-008-speculative-paper-by-n-kardashev-and-a-sakharov-on-charged-mass-in-space-at-conference-on-origins-of-life-armenia-6-8-september-1971-low-scientific-level-of-other-soviet-papers",
+      "document_href": "document/cia-uap-008-speculative-paper-by-n-kardashev-and-a-sakharov-on-charged-mass-in-space-at-conference-on-origins-of-life-armenia-6-8-september-1971-low-scientific-level-of-other-soviet-papers.html"
     },
     {
       "listing_label": "CIA-UAP-009,\u00a0Unknown Flying Objects Observed Over Budapest",
@@ -3545,7 +3625,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-009-UNKNOWN-FLYING_OBJECTS_OBERVED_OVER_BUDAPEST.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-009-unknown-flying-objects-observed-over-budapest"
+      "anchor": "cia-uap-009-unknown-flying-objects-observed-over-budapest",
+      "document_slug": "cia-uap-009-unknown-flying-objects-observed-over-budapest",
+      "document_href": "document/cia-uap-009-unknown-flying-objects-observed-over-budapest.html"
     },
     {
       "listing_label": "CIA-UAP-010, Report on Conversations with Soviet Scientists on Subject of Unidentified Flying Objects in the USSR",
@@ -3568,7 +3650,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-010_REPORT_ON_CONVERSATIONS_WITH_SOVIET_SCIENTISTS_ON_SUBJECT_OF_UNIDENTIFIED_FLYING_OBJECTS_IS_THE_USSR.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-010-report-on-conversations-with-soviet-scientists-on-subject-of-unidentified-flying-objects-in-the-ussr"
+      "anchor": "cia-uap-010-report-on-conversations-with-soviet-scientists-on-subject-of-unidentified-flying-objects-in-the-ussr",
+      "document_slug": "cia-uap-010-report-on-conversations-with-soviet-scientists-on-subject-of-unidentified-flying-objects-in-the-ussr",
+      "document_href": "document/cia-uap-010-report-on-conversations-with-soviet-scientists-on-subject-of-unidentified-flying-objects-in-the-ussr.html"
     },
     {
       "listing_label": "CIA-UAP-011,\u00a0The Sary Shagan Weapons Testing Range",
@@ -3591,7 +3675,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-011-The_Sary_Shagan_Weapons_Testing_Range.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-011-the-sary-shagan-weapons-testing-range"
+      "anchor": "cia-uap-011-the-sary-shagan-weapons-testing-range",
+      "document_slug": "cia-uap-011-the-sary-shagan-weapons-testing-range",
+      "document_href": "document/cia-uap-011-the-sary-shagan-weapons-testing-range.html"
     },
     {
       "listing_label": "CIA-UAP-012,\u00a0Combating Fatigue\u00a0In\u00a0Crewmembers",
@@ -3614,7 +3700,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-012-Combatting_Fatigue_in_Crewmembers.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-012-combating-fatigue-in-crewmembers"
+      "anchor": "cia-uap-012-combating-fatigue-in-crewmembers",
+      "document_slug": "cia-uap-012-combating-fatigue-in-crewmembers",
+      "document_href": "document/cia-uap-012-combating-fatigue-in-crewmembers.html"
     },
     {
       "listing_label": "CIA-UAP-013,\u00a0Report\u00a0of Unusual Flying Object Sightings\u00a0and Attendant Scientific Activity",
@@ -3637,7 +3725,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-013-Report_of_Unusual_Flying_Object_Sightings_and_Attendant_Scientific_Activity.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-013-report-of-unusual-flying-object-sightings-and-attendant-scientific-activity"
+      "anchor": "cia-uap-013-report-of-unusual-flying-object-sightings-and-attendant-scientific-activity",
+      "document_slug": "cia-uap-013-report-of-unusual-flying-object-sightings-and-attendant-scientific-activity",
+      "document_href": "document/cia-uap-013-report-of-unusual-flying-object-sightings-and-attendant-scientific-activity.html"
     },
     {
       "listing_label": "CIA-UAP-014,\u00a0British\u00a0activity\u00a0in\u00a0the Field\u00a0of \"Unidentified Flying Objects\"",
@@ -3660,7 +3750,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-014_British_Activity_in_the_Field_of_Unidentified_Flying_Objects.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-014-british-activity-in-the-field-of-unidentified-flying-objects"
+      "anchor": "cia-uap-014-british-activity-in-the-field-of-unidentified-flying-objects",
+      "document_slug": "cia-uap-014-british-activity-in-the-field-of-unidentified-flying-objects",
+      "document_href": "document/cia-uap-014-british-activity-in-the-field-of-unidentified-flying-objects.html"
     },
     {
       "listing_label": "CIA-UAP-015,\u00a0Project Blue Book Special Report No. 14 (Analysis\u00a0of Reports\u00a0of Unidentified Aerial Objects)",
@@ -3683,7 +3775,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-015-Project_Blue_Book_Special_Report_No_14.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-015-project-blue-book-special-report-no-14-analysis-of-reports-of-unidentified-aerial-objects"
+      "anchor": "cia-uap-015-project-blue-book-special-report-no-14-analysis-of-reports-of-unidentified-aerial-objects",
+      "document_slug": "cia-uap-015-project-blue-book-special-report-no-14-analysis-of-reports-of-unidentified-aerial-objects",
+      "document_href": "document/cia-uap-015-project-blue-book-special-report-no-14-analysis-of-reports-of-unidentified-aerial-objects.html"
     },
     {
       "listing_label": "CIA-UAP-016,\u00a0Sightings\u00a0of Unidentified Flying Objects\u00a0in Ladakh, Nepal,\u00a0Sikkim\u00a0and Bhutan",
@@ -3706,7 +3800,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-016-Sightings_of_Unidentified_Flying_Ojbects_in_Ladakh_Nepal_Sikkim_and_Bhutan.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-016-sightings-of-unidentified-flying-objects-in-ladakh-nepal-sikkim-and-bhutan"
+      "anchor": "cia-uap-016-sightings-of-unidentified-flying-objects-in-ladakh-nepal-sikkim-and-bhutan",
+      "document_slug": "cia-uap-016-sightings-of-unidentified-flying-objects-in-ladakh-nepal-sikkim-and-bhutan",
+      "document_href": "document/cia-uap-016-sightings-of-unidentified-flying-objects-in-ladakh-nepal-sikkim-and-bhutan.html"
     },
     {
       "listing_label": "CIA-UAP-017,\u00a0Placement\u00a0on High Alert Due\u00a0to Perceived Aggressive Foreign Posturing",
@@ -3729,7 +3825,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-017_Placement_on_High_Alert_Due_to_Perceived_Aggressive_Foreign_Posturing.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-017-placement-on-high-alert-due-to-perceived-aggressive-foreign-posturing"
+      "anchor": "cia-uap-017-placement-on-high-alert-due-to-perceived-aggressive-foreign-posturing",
+      "document_slug": "cia-uap-017-placement-on-high-alert-due-to-perceived-aggressive-foreign-posturing",
+      "document_href": "document/cia-uap-017-placement-on-high-alert-due-to-perceived-aggressive-foreign-posturing.html"
     },
     {
       "listing_label": "CIA-UAP-018,\u00a0Report\u00a0of Unusual Flying Object Sightings\u00a0and Attendant Scientific Activity",
@@ -3752,7 +3850,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-018_Report_of_Unusual_Flying_Object_Sightings_and_Attendant_Scientific_Activity.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-018-report-of-unusual-flying-object-sightings-and-attendant-scientific-activity"
+      "anchor": "cia-uap-018-report-of-unusual-flying-object-sightings-and-attendant-scientific-activity",
+      "document_slug": "cia-uap-018-report-of-unusual-flying-object-sightings-and-attendant-scientific-activity",
+      "document_href": "document/cia-uap-018-report-of-unusual-flying-object-sightings-and-attendant-scientific-activity.html"
     },
     {
       "listing_label": "CIA-UAP-019,\u00a0Australian Dept\u00a0of Defense Scientific\u00a0and Intel Aspects\u00a0of\u00a0the UFO\u00a0Problem",
@@ -3775,7 +3875,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-019-Australian_Dept_of_Defense_Scientific_and_Intel_Aspects_of_the_UFO_Problem.pdf",
       "release_id": "03",
-      "anchor": "cia-uap-019-australian-dept-of-defense-scientific-and-intel-aspects-of-the-ufo-problem"
+      "anchor": "cia-uap-019-australian-dept-of-defense-scientific-and-intel-aspects-of-the-ufo-problem",
+      "document_slug": "cia-uap-019-australian-dept-of-defense-scientific-and-intel-aspects-of-the-ufo-problem",
+      "document_href": "document/cia-uap-019-australian-dept-of-defense-scientific-and-intel-aspects-of-the-ufo-problem.html"
     },
     {
       "listing_label": "DOW-UAP-D085_Transmission-of-CIA-Scientific-Advisory-Panel-Rept_1953",
@@ -3798,7 +3900,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/DOW-UAP-D085_Transmission-of-CIA-Scientific-Advisory-Panel-Rept_1953.pdf",
       "release_id": "03",
-      "anchor": "dow-uap-d085-transmission-of-cia-scientific-advisory-panel-rept-1953"
+      "anchor": "dow-uap-d085-transmission-of-cia-scientific-advisory-panel-rept-1953",
+      "document_slug": "dow-uap-d085-transmission-of-cia-scientific-advisory-panel-rept-1953",
+      "document_href": "document/dow-uap-d085-transmission-of-cia-scientific-advisory-panel-rept-1953.html"
     },
     {
       "listing_label": "FBI-UAP-D003",
@@ -3821,7 +3925,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D003_Digital-Rendering_Unresolved-UAP-Report_ColoradoSprings_2022.pdf",
       "release_id": "03",
-      "anchor": "fbi-uap-d003"
+      "anchor": "fbi-uap-d003",
+      "document_slug": "fbi-uap-d003",
+      "document_href": "document/fbi-uap-d003.html"
     },
     {
       "listing_label": "FBI-UAP-D014",
@@ -3844,7 +3950,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D014_Digital-Rendering_Incident-1-1_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d014"
+      "anchor": "fbi-uap-d014",
+      "document_slug": "fbi-uap-d014",
+      "document_href": "document/fbi-uap-d014.html"
     },
     {
       "listing_label": "FBI-UAP-D015",
@@ -3867,7 +3975,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D015_Digital-Rendering_Incident-1-2_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d015"
+      "anchor": "fbi-uap-d015",
+      "document_slug": "fbi-uap-d015",
+      "document_href": "document/fbi-uap-d015.html"
     },
     {
       "listing_label": "FBI-UAP-D016",
@@ -3890,7 +4000,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D016_Digital-Rendering_Incident-2-1_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d016"
+      "anchor": "fbi-uap-d016",
+      "document_slug": "fbi-uap-d016",
+      "document_href": "document/fbi-uap-d016.html"
     },
     {
       "listing_label": "FBI-UAP-D017",
@@ -3913,7 +4025,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D017_Digital-Rendering_Incident-2-2_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d017"
+      "anchor": "fbi-uap-d017",
+      "document_slug": "fbi-uap-d017",
+      "document_href": "document/fbi-uap-d017.html"
     },
     {
       "listing_label": "FBI-UAP-D018",
@@ -3936,7 +4050,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D018_Digital-Rendering_Incident-2-3_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d018"
+      "anchor": "fbi-uap-d018",
+      "document_slug": "fbi-uap-d018",
+      "document_href": "document/fbi-uap-d018.html"
     },
     {
       "listing_label": "FBI-UAP-D019",
@@ -3959,7 +4075,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D019_Digital-Rendering_Incident-2-4_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d019"
+      "anchor": "fbi-uap-d019",
+      "document_slug": "fbi-uap-d019",
+      "document_href": "document/fbi-uap-d019.html"
     },
     {
       "listing_label": "FBI-UAP-D020",
@@ -3982,7 +4100,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D020_Digital-Rendering_Incident-2-5_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d020"
+      "anchor": "fbi-uap-d020",
+      "document_slug": "fbi-uap-d020",
+      "document_href": "document/fbi-uap-d020.html"
     },
     {
       "listing_label": "FBI-UAP-D021",
@@ -4005,7 +4125,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D021_Digital-Rendering_Incident-1-3_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d021"
+      "anchor": "fbi-uap-d021",
+      "document_slug": "fbi-uap-d021",
+      "document_href": "document/fbi-uap-d021.html"
     },
     {
       "listing_label": "FBI-UAP-D022",
@@ -4028,7 +4150,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D022_Digital-Rendering_Incident-2-6_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d022"
+      "anchor": "fbi-uap-d022",
+      "document_slug": "fbi-uap-d022",
+      "document_href": "document/fbi-uap-d022.html"
     },
     {
       "listing_label": "FBI-UAP-D023",
@@ -4051,7 +4175,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D023_Digital-Rendering_Incident-2-7_Western-US-Event_2023.jpg",
       "release_id": "03",
-      "anchor": "fbi-uap-d023"
+      "anchor": "fbi-uap-d023",
+      "document_slug": "fbi-uap-d023",
+      "document_href": "document/fbi-uap-d023.html"
     },
     {
       "listing_label": "FBI-UAP-PR001",
@@ -4074,7 +4200,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/250",
       "release_id": "03",
-      "anchor": "fbi-uap-pr001"
+      "anchor": "fbi-uap-pr001",
+      "document_slug": "fbi-uap-pr001",
+      "document_href": "document/fbi-uap-pr001.html"
     },
     {
       "listing_label": "FBI-UAP-PR002",
@@ -4097,7 +4225,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/251",
       "release_id": "03",
-      "anchor": "fbi-uap-pr002"
+      "anchor": "fbi-uap-pr002",
+      "document_slug": "fbi-uap-pr002",
+      "document_href": "document/fbi-uap-pr002.html"
     },
     {
       "listing_label": "FBI-UAP-PR003",
@@ -4120,7 +4250,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/8",
       "release_id": "03",
-      "anchor": "fbi-uap-pr003"
+      "anchor": "fbi-uap-pr003",
+      "document_slug": "fbi-uap-pr003",
+      "document_href": "document/fbi-uap-pr003.html"
     },
     {
       "listing_label": "FBI-UAP-PR004",
@@ -4143,7 +4275,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/9",
       "release_id": "03",
-      "anchor": "fbi-uap-pr004"
+      "anchor": "fbi-uap-pr004",
+      "document_slug": "fbi-uap-pr004",
+      "document_href": "document/fbi-uap-pr004.html"
     },
     {
       "listing_label": "FBI-UAP-PR005",
@@ -4166,7 +4300,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/252",
       "release_id": "03",
-      "anchor": "fbi-uap-pr005"
+      "anchor": "fbi-uap-pr005",
+      "document_slug": "fbi-uap-pr005",
+      "document_href": "document/fbi-uap-pr005.html"
     },
     {
       "listing_label": "FBI-UAP-PR006",
@@ -4189,7 +4325,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/253",
       "release_id": "03",
-      "anchor": "fbi-uap-pr006"
+      "anchor": "fbi-uap-pr006",
+      "document_slug": "fbi-uap-pr006",
+      "document_href": "document/fbi-uap-pr006.html"
     },
     {
       "listing_label": "NASA-UAP-D023",
@@ -4212,7 +4350,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/277",
       "release_id": "03",
-      "anchor": "nasa-uap-d023"
+      "anchor": "nasa-uap-d023",
+      "document_slug": "nasa-uap-d023",
+      "document_href": "document/nasa-uap-d023.html"
     },
     {
       "listing_label": "NASA-UAP-D024",
@@ -4235,7 +4375,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/278",
       "release_id": "03",
-      "anchor": "nasa-uap-d024"
+      "anchor": "nasa-uap-d024",
+      "document_slug": "nasa-uap-d024",
+      "document_href": "document/nasa-uap-d024.html"
     },
     {
       "listing_label": "NASA-UAP-D025",
@@ -4258,7 +4400,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/279",
       "release_id": "03",
-      "anchor": "nasa-uap-d025"
+      "anchor": "nasa-uap-d025",
+      "document_slug": "nasa-uap-d025",
+      "document_href": "document/nasa-uap-d025.html"
     }
   ],
   "quality_checks": [

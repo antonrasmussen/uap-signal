@@ -94,7 +94,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/052226/release_02/documents/CIA-UAP-D001_Intelligence_Information_Report_USSR_1973.pdf",
       "release_id": "02",
-      "anchor": "cia-uap-d001"
+      "anchor": "cia-uap-d001",
+      "document_slug": "cia-uap-d001",
+      "document_href": "document/cia-uap-d001.html"
     },
     {
       "listing_label": "DOE-UAP-D001",
@@ -153,7 +155,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/052226/release_02/documents/DOE-UAP-D001_PANTEX_Image.pdf",
       "release_id": "02",
-      "anchor": "doe-uap-d001"
+      "anchor": "doe-uap-d001",
+      "document_slug": "doe-uap-d001",
+      "document_href": "document/doe-uap-d001.html"
     },
     {
       "listing_label": "DOE-UAP-D002",
@@ -209,7 +213,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/052226/release_02/documents/DOE-UAP-D002_JamesTuck_Correspondence.pdf",
       "release_id": "02",
-      "anchor": "doe-uap-d002"
+      "anchor": "doe-uap-d002",
+      "document_slug": "doe-uap-d002",
+      "document_href": "document/doe-uap-d002.html"
     },
     {
       "listing_label": "DOE-UAP-D003",
@@ -247,7 +253,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/052226/release_02/documents/DOE-UAP-D003_Pajarito_Astronomers.pdf",
       "release_id": "02",
-      "anchor": "doe-uap-d003"
+      "anchor": "doe-uap-d003",
+      "document_slug": "doe-uap-d003",
+      "document_href": "document/doe-uap-d003.html"
     },
     {
       "listing_label": "DOW-UAP-D017",
@@ -393,7 +401,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/052226/release_02/documents/DOW-UAP-D017_General_Correspondence_Of_Sandia.pdf",
       "release_id": "02",
-      "anchor": "dow-uap-d017"
+      "anchor": "dow-uap-d017",
+      "document_slug": "dow-uap-d017",
+      "document_href": "document/dow-uap-d017.html"
     },
     {
       "listing_label": "ODNI-UAP-D001",
@@ -468,7 +478,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/052226/release_02/documents/ODNI-UAP-D001_USPER_Narrative_Senior_USIC.pdf",
       "release_id": "02",
-      "anchor": "odni-uap-d001"
+      "anchor": "odni-uap-d001",
+      "document_slug": "odni-uap-d001",
+      "document_href": "document/odni-uap-d001.html"
     },
     {
       "listing_label": "DOW-UAP-PR050",
@@ -491,7 +503,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/145",
       "release_id": "02",
-      "anchor": "dow-uap-pr050"
+      "anchor": "dow-uap-pr050",
+      "document_slug": "dow-uap-pr050",
+      "document_href": "document/dow-uap-pr050.html"
     },
     {
       "listing_label": "DOW-UAP-PR051",
@@ -514,7 +528,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/146",
       "release_id": "02",
-      "anchor": "dow-uap-pr051"
+      "anchor": "dow-uap-pr051",
+      "document_slug": "dow-uap-pr051",
+      "document_href": "document/dow-uap-pr051.html"
     },
     {
       "listing_label": "DOW-UAP-PR052",
@@ -537,7 +553,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/147",
       "release_id": "02",
-      "anchor": "dow-uap-pr052"
+      "anchor": "dow-uap-pr052",
+      "document_slug": "dow-uap-pr052",
+      "document_href": "document/dow-uap-pr052.html"
     },
     {
       "listing_label": "DOW-UAP-PR053",
@@ -560,7 +578,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/148",
       "release_id": "02",
-      "anchor": "dow-uap-pr053"
+      "anchor": "dow-uap-pr053",
+      "document_slug": "dow-uap-pr053",
+      "document_href": "document/dow-uap-pr053.html"
     },
     {
       "listing_label": "DOW-UAP-PR054",
@@ -583,7 +603,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/149",
       "release_id": "02",
-      "anchor": "dow-uap-pr054"
+      "anchor": "dow-uap-pr054",
+      "document_slug": "dow-uap-pr054",
+      "document_href": "document/dow-uap-pr054.html"
     },
     {
       "listing_label": "DOW-UAP-PR055",
@@ -606,7 +628,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/150",
       "release_id": "02",
-      "anchor": "dow-uap-pr055"
+      "anchor": "dow-uap-pr055",
+      "document_slug": "dow-uap-pr055",
+      "document_href": "document/dow-uap-pr055.html"
     },
     {
       "listing_label": "DOW-UAP-PR056",
@@ -629,7 +653,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/151",
       "release_id": "02",
-      "anchor": "dow-uap-pr056"
+      "anchor": "dow-uap-pr056",
+      "document_slug": "dow-uap-pr056",
+      "document_href": "document/dow-uap-pr056.html"
     },
     {
       "listing_label": "DOW-UAP-PR057a, \"Spherical UAP in clouds\"",
@@ -652,7 +678,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/152",
       "release_id": "02",
-      "anchor": "dow-uap-pr057a-spherical-uap-in-clouds"
+      "anchor": "dow-uap-pr057a-spherical-uap-in-clouds",
+      "document_slug": "dow-uap-pr057a-spherical-uap-in-clouds",
+      "document_href": "document/dow-uap-pr057a-spherical-uap-in-clouds.html"
     },
     {
       "listing_label": "DOW-UAP-PR057b, \"[Platform] Observes UAP in East China Sea 05 JAN 2023 INDOPACOM\"",
@@ -675,7 +703,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/153",
       "release_id": "02",
-      "anchor": "dow-uap-pr057b-platform-observes-uap-in-east-china-sea-05-jan-2023-indopacom"
+      "anchor": "dow-uap-pr057b-platform-observes-uap-in-east-china-sea-05-jan-2023-indopacom",
+      "document_slug": "dow-uap-pr057b-platform-observes-uap-in-east-china-sea-05-jan-2023-indopacom",
+      "document_href": "document/dow-uap-pr057b-platform-observes-uap-in-east-china-sea-05-jan-2023-indopacom.html"
     },
     {
       "listing_label": "DOW-UAP-PR058",
@@ -698,7 +728,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/154",
       "release_id": "02",
-      "anchor": "dow-uap-pr058"
+      "anchor": "dow-uap-pr058",
+      "document_slug": "dow-uap-pr058",
+      "document_href": "document/dow-uap-pr058.html"
     },
     {
       "listing_label": "DOW-UAP-PR059",
@@ -721,7 +753,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/155",
       "release_id": "02",
-      "anchor": "dow-uap-pr059"
+      "anchor": "dow-uap-pr059",
+      "document_slug": "dow-uap-pr059",
+      "document_href": "document/dow-uap-pr059.html"
     },
     {
       "listing_label": "DOW-UAP-PR060",
@@ -744,7 +778,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/156",
       "release_id": "02",
-      "anchor": "dow-uap-pr060"
+      "anchor": "dow-uap-pr060",
+      "document_slug": "dow-uap-pr060",
+      "document_href": "document/dow-uap-pr060.html"
     },
     {
       "listing_label": "DOW-UAP-PR061",
@@ -767,7 +803,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/157",
       "release_id": "02",
-      "anchor": "dow-uap-pr061"
+      "anchor": "dow-uap-pr061",
+      "document_slug": "dow-uap-pr061",
+      "document_href": "document/dow-uap-pr061.html"
     },
     {
       "listing_label": "DOW-UAP-PR062",
@@ -790,7 +828,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/158",
       "release_id": "02",
-      "anchor": "dow-uap-pr062"
+      "anchor": "dow-uap-pr062",
+      "document_slug": "dow-uap-pr062",
+      "document_href": "document/dow-uap-pr062.html"
     },
     {
       "listing_label": "DOW-UAP-PR063",
@@ -813,7 +853,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/159",
       "release_id": "02",
-      "anchor": "dow-uap-pr063"
+      "anchor": "dow-uap-pr063",
+      "document_slug": "dow-uap-pr063",
+      "document_href": "document/dow-uap-pr063.html"
     },
     {
       "listing_label": "DOW-UAP-PR064",
@@ -836,7 +878,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/160",
       "release_id": "02",
-      "anchor": "dow-uap-pr064"
+      "anchor": "dow-uap-pr064",
+      "document_slug": "dow-uap-pr064",
+      "document_href": "document/dow-uap-pr064.html"
     },
     {
       "listing_label": "DOW-UAP-PR065",
@@ -859,7 +903,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/161",
       "release_id": "02",
-      "anchor": "dow-uap-pr065"
+      "anchor": "dow-uap-pr065",
+      "document_slug": "dow-uap-pr065",
+      "document_href": "document/dow-uap-pr065.html"
     },
     {
       "listing_label": "DOW-UAP-PR066",
@@ -882,7 +928,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/162",
       "release_id": "02",
-      "anchor": "dow-uap-pr066"
+      "anchor": "dow-uap-pr066",
+      "document_slug": "dow-uap-pr066",
+      "document_href": "document/dow-uap-pr066.html"
     },
     {
       "listing_label": "DOW-UAP-PR067",
@@ -905,7 +953,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/163",
       "release_id": "02",
-      "anchor": "dow-uap-pr067"
+      "anchor": "dow-uap-pr067",
+      "document_slug": "dow-uap-pr067",
+      "document_href": "document/dow-uap-pr067.html"
     },
     {
       "listing_label": "DOW-UAP-PR068",
@@ -928,7 +978,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/164",
       "release_id": "02",
-      "anchor": "dow-uap-pr068"
+      "anchor": "dow-uap-pr068",
+      "document_slug": "dow-uap-pr068",
+      "document_href": "document/dow-uap-pr068.html"
     },
     {
       "listing_label": "DOW-UAP-PR069",
@@ -951,7 +1003,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/165",
       "release_id": "02",
-      "anchor": "dow-uap-pr069"
+      "anchor": "dow-uap-pr069",
+      "document_slug": "dow-uap-pr069",
+      "document_href": "document/dow-uap-pr069.html"
     },
     {
       "listing_label": "DOW-UAP-PR070",
@@ -974,7 +1028,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/166",
       "release_id": "02",
-      "anchor": "dow-uap-pr070"
+      "anchor": "dow-uap-pr070",
+      "document_slug": "dow-uap-pr070",
+      "document_href": "document/dow-uap-pr070.html"
     },
     {
       "listing_label": "DOW-UAP-PR071",
@@ -997,7 +1053,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/167",
       "release_id": "02",
-      "anchor": "dow-uap-pr071"
+      "anchor": "dow-uap-pr071",
+      "document_slug": "dow-uap-pr071",
+      "document_href": "document/dow-uap-pr071.html"
     },
     {
       "listing_label": "DOW-UAP-PR072",
@@ -1020,7 +1078,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/168",
       "release_id": "02",
-      "anchor": "dow-uap-pr072"
+      "anchor": "dow-uap-pr072",
+      "document_slug": "dow-uap-pr072",
+      "document_href": "document/dow-uap-pr072.html"
     },
     {
       "listing_label": "DOW-UAP-PR073",
@@ -1043,7 +1103,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/169",
       "release_id": "02",
-      "anchor": "dow-uap-pr073"
+      "anchor": "dow-uap-pr073",
+      "document_slug": "dow-uap-pr073",
+      "document_href": "document/dow-uap-pr073.html"
     },
     {
       "listing_label": "DOW-UAP-PR074",
@@ -1066,7 +1128,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/170",
       "release_id": "02",
-      "anchor": "dow-uap-pr074"
+      "anchor": "dow-uap-pr074",
+      "document_slug": "dow-uap-pr074",
+      "document_href": "document/dow-uap-pr074.html"
     },
     {
       "listing_label": "DOW-UAP-PR075",
@@ -1089,7 +1153,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/171",
       "release_id": "02",
-      "anchor": "dow-uap-pr075"
+      "anchor": "dow-uap-pr075",
+      "document_slug": "dow-uap-pr075",
+      "document_href": "document/dow-uap-pr075.html"
     },
     {
       "listing_label": "DOW-UAP-PR076",
@@ -1112,7 +1178,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/172",
       "release_id": "02",
-      "anchor": "dow-uap-pr076"
+      "anchor": "dow-uap-pr076",
+      "document_slug": "dow-uap-pr076",
+      "document_href": "document/dow-uap-pr076.html"
     },
     {
       "listing_label": "DOW-UAP-PR077",
@@ -1135,7 +1203,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/173",
       "release_id": "02",
-      "anchor": "dow-uap-pr077"
+      "anchor": "dow-uap-pr077",
+      "document_slug": "dow-uap-pr077",
+      "document_href": "document/dow-uap-pr077.html"
     },
     {
       "listing_label": "DOW-UAP-PR078",
@@ -1158,7 +1228,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/174",
       "release_id": "02",
-      "anchor": "dow-uap-pr078"
+      "anchor": "dow-uap-pr078",
+      "document_slug": "dow-uap-pr078",
+      "document_href": "document/dow-uap-pr078.html"
     },
     {
       "listing_label": "DOW-UAP-PR079",
@@ -1181,7 +1253,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/175",
       "release_id": "02",
-      "anchor": "dow-uap-pr079"
+      "anchor": "dow-uap-pr079",
+      "document_slug": "dow-uap-pr079",
+      "document_href": "document/dow-uap-pr079.html"
     },
     {
       "listing_label": "DOW-UAP-PR080",
@@ -1204,7 +1278,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/176",
       "release_id": "02",
-      "anchor": "dow-uap-pr080"
+      "anchor": "dow-uap-pr080",
+      "document_slug": "dow-uap-pr080",
+      "document_href": "document/dow-uap-pr080.html"
     },
     {
       "listing_label": "DOW-UAP-PR081",
@@ -1227,7 +1303,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/177",
       "release_id": "02",
-      "anchor": "dow-uap-pr081"
+      "anchor": "dow-uap-pr081",
+      "document_slug": "dow-uap-pr081",
+      "document_href": "document/dow-uap-pr081.html"
     },
     {
       "listing_label": "DOW-UAP-PR082",
@@ -1250,7 +1328,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/178",
       "release_id": "02",
-      "anchor": "dow-uap-pr082"
+      "anchor": "dow-uap-pr082",
+      "document_slug": "dow-uap-pr082",
+      "document_href": "document/dow-uap-pr082.html"
     },
     {
       "listing_label": "DOW-UAP-PR083",
@@ -1273,7 +1353,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/179",
       "release_id": "02",
-      "anchor": "dow-uap-pr083"
+      "anchor": "dow-uap-pr083",
+      "document_slug": "dow-uap-pr083",
+      "document_href": "document/dow-uap-pr083.html"
     },
     {
       "listing_label": "DOW-UAP-PR084",
@@ -1296,7 +1378,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/180",
       "release_id": "02",
-      "anchor": "dow-uap-pr084"
+      "anchor": "dow-uap-pr084",
+      "document_slug": "dow-uap-pr084",
+      "document_href": "document/dow-uap-pr084.html"
     },
     {
       "listing_label": "DOW-UAP-PR085",
@@ -1319,7 +1403,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/181",
       "release_id": "02",
-      "anchor": "dow-uap-pr085"
+      "anchor": "dow-uap-pr085",
+      "document_slug": "dow-uap-pr085",
+      "document_href": "document/dow-uap-pr085.html"
     },
     {
       "listing_label": "DOW-UAP-PR086",
@@ -1342,7 +1428,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/182",
       "release_id": "02",
-      "anchor": "dow-uap-pr086"
+      "anchor": "dow-uap-pr086",
+      "document_slug": "dow-uap-pr086",
+      "document_href": "document/dow-uap-pr086.html"
     },
     {
       "listing_label": "DOW-UAP-PR087",
@@ -1365,7 +1453,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/183",
       "release_id": "02",
-      "anchor": "dow-uap-pr087"
+      "anchor": "dow-uap-pr087",
+      "document_slug": "dow-uap-pr087",
+      "document_href": "document/dow-uap-pr087.html"
     },
     {
       "listing_label": "DOW-UAP-PR088",
@@ -1388,7 +1478,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/184",
       "release_id": "02",
-      "anchor": "dow-uap-pr088"
+      "anchor": "dow-uap-pr088",
+      "document_slug": "dow-uap-pr088",
+      "document_href": "document/dow-uap-pr088.html"
     },
     {
       "listing_label": "DOW-UAP-PR089",
@@ -1411,7 +1503,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/185",
       "release_id": "02",
-      "anchor": "dow-uap-pr089"
+      "anchor": "dow-uap-pr089",
+      "document_slug": "dow-uap-pr089",
+      "document_href": "document/dow-uap-pr089.html"
     },
     {
       "listing_label": "DOW-UAP-PR090",
@@ -1434,7 +1528,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/186",
       "release_id": "02",
-      "anchor": "dow-uap-pr090"
+      "anchor": "dow-uap-pr090",
+      "document_slug": "dow-uap-pr090",
+      "document_href": "document/dow-uap-pr090.html"
     },
     {
       "listing_label": "DOW-UAP-PR091",
@@ -1457,7 +1553,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/187",
       "release_id": "02",
-      "anchor": "dow-uap-pr091"
+      "anchor": "dow-uap-pr091",
+      "document_slug": "dow-uap-pr091",
+      "document_href": "document/dow-uap-pr091.html"
     },
     {
       "listing_label": "DOW-UAP-PR092",
@@ -1480,7 +1578,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/188",
       "release_id": "02",
-      "anchor": "dow-uap-pr092"
+      "anchor": "dow-uap-pr092",
+      "document_slug": "dow-uap-pr092",
+      "document_href": "document/dow-uap-pr092.html"
     },
     {
       "listing_label": "DOW-UAP-PR093",
@@ -1503,7 +1603,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/189",
       "release_id": "02",
-      "anchor": "dow-uap-pr093"
+      "anchor": "dow-uap-pr093",
+      "document_slug": "dow-uap-pr093",
+      "document_href": "document/dow-uap-pr093.html"
     },
     {
       "listing_label": "DOW-UAP-PR094",
@@ -1526,7 +1628,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/190",
       "release_id": "02",
-      "anchor": "dow-uap-pr094"
+      "anchor": "dow-uap-pr094",
+      "document_slug": "dow-uap-pr094",
+      "document_href": "document/dow-uap-pr094.html"
     },
     {
       "listing_label": "DOW-UAP-PR095",
@@ -1549,7 +1653,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/191",
       "release_id": "02",
-      "anchor": "dow-uap-pr095"
+      "anchor": "dow-uap-pr095",
+      "document_slug": "dow-uap-pr095",
+      "document_href": "document/dow-uap-pr095.html"
     },
     {
       "listing_label": "DOW-UAP-PR096",
@@ -1572,7 +1678,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/192",
       "release_id": "02",
-      "anchor": "dow-uap-pr096"
+      "anchor": "dow-uap-pr096",
+      "document_slug": "dow-uap-pr096",
+      "document_href": "document/dow-uap-pr096.html"
     },
     {
       "listing_label": "DOW-UAP-PR097",
@@ -1595,7 +1703,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/193",
       "release_id": "02",
-      "anchor": "dow-uap-pr097"
+      "anchor": "dow-uap-pr097",
+      "document_slug": "dow-uap-pr097",
+      "document_href": "document/dow-uap-pr097.html"
     },
     {
       "listing_label": "DOW-UAP-PR098",
@@ -1618,7 +1728,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/194",
       "release_id": "02",
-      "anchor": "dow-uap-pr098"
+      "anchor": "dow-uap-pr098",
+      "document_slug": "dow-uap-pr098",
+      "document_href": "document/dow-uap-pr098.html"
     },
     {
       "listing_label": "DOW-UAP-PR099",
@@ -1641,7 +1753,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/195",
       "release_id": "02",
-      "anchor": "dow-uap-pr099"
+      "anchor": "dow-uap-pr099",
+      "document_slug": "dow-uap-pr099",
+      "document_href": "document/dow-uap-pr099.html"
     },
     {
       "listing_label": "NASA-UAP-D008",
@@ -1664,7 +1778,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/262",
       "release_id": "02",
-      "anchor": "nasa-uap-d008"
+      "anchor": "nasa-uap-d008",
+      "document_slug": "nasa-uap-d008",
+      "document_href": "document/nasa-uap-d008.html"
     },
     {
       "listing_label": "NASA-UAP-D009",
@@ -1687,7 +1803,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/263",
       "release_id": "02",
-      "anchor": "nasa-uap-d009"
+      "anchor": "nasa-uap-d009",
+      "document_slug": "nasa-uap-d009",
+      "document_href": "document/nasa-uap-d009.html"
     },
     {
       "listing_label": "NASA-UAP-D010",
@@ -1710,7 +1828,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/264",
       "release_id": "02",
-      "anchor": "nasa-uap-d010"
+      "anchor": "nasa-uap-d010",
+      "document_slug": "nasa-uap-d010",
+      "document_href": "document/nasa-uap-d010.html"
     },
     {
       "listing_label": "NASA-UAP-D011",
@@ -1733,7 +1853,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/265",
       "release_id": "02",
-      "anchor": "nasa-uap-d011"
+      "anchor": "nasa-uap-d011",
+      "document_slug": "nasa-uap-d011",
+      "document_href": "document/nasa-uap-d011.html"
     },
     {
       "listing_label": "NASA-UAP-D012",
@@ -1756,7 +1878,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/266",
       "release_id": "02",
-      "anchor": "nasa-uap-d012"
+      "anchor": "nasa-uap-d012",
+      "document_slug": "nasa-uap-d012",
+      "document_href": "document/nasa-uap-d012.html"
     },
     {
       "listing_label": "NASA-UAP-D013",
@@ -1779,7 +1903,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/267",
       "release_id": "02",
-      "anchor": "nasa-uap-d013"
+      "anchor": "nasa-uap-d013",
+      "document_slug": "nasa-uap-d013",
+      "document_href": "document/nasa-uap-d013.html"
     },
     {
       "listing_label": "NASA-UAP-D014",
@@ -1802,7 +1928,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/268",
       "release_id": "02",
-      "anchor": "nasa-uap-d014"
+      "anchor": "nasa-uap-d014",
+      "document_slug": "nasa-uap-d014",
+      "document_href": "document/nasa-uap-d014.html"
     }
   ],
   "quality_checks": {
