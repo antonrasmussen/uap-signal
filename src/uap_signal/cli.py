@@ -326,6 +326,8 @@ def digest(
     typer.echo(f"status={result['status']}")
     typer.echo(f"item_count={result['item_count']}")
     typer.echo(f"emailed={result['emailed']}")
+    if not dry_run and not result["emailed"]:
+        raise typer.Exit(code=1)
 
 
 @app.command("send-test")

@@ -4,6 +4,9 @@ fingerprint scope, synthesis eligibility, digest retry, `check` behavior, and de
 from __future__ import annotations
 
 import hashlib
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+from pathlib import Path
 
 from typer.testing import CliRunner
 
@@ -29,8 +32,10 @@ ARTICLE = "A long enough news article body about a documented sighting report. "
 
 
 def _news(url: str, title: str = "Pentagon posts files", text: str = ARTICLE) -> Release:
+    published = format_datetime(datetime.now(timezone.utc) - timedelta(days=1))
     return Release(url=url, title=title, source_name="news_rss", source_trust=SourceTrust.MAJOR_NEWS,
-                   content_type=ContentType.RSS_ENTRY, raw_text=text, metadata={})
+                   content_type=ContentType.RSS_ENTRY, published_date=published, raw_text=f"{title}. {text}",
+                   metadata={"text_source": "article_extract", "publisher": "Example News"})
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -585,6 +590,8 @@ def test_digest_prefers_unattempted_items_over_stuck_failures(settings, monkeypa
     assert run_digest(settings)["item_count"] == 1
     state = load_news_state(settings.state_dir)
     assert state.is_failed(bad.url) and not state.has(bad.url)
+    # A second send in the same ISO week is suppressed; clear the receipt to model the next weekly run.
+    Path(settings.state_dir, "digest_runs.json").unlink(missing_ok=True)
     # Second digest: the never-tried item is preferred over the stuck failure.
     out = run_digest(settings)
     assert out["item_count"] == 1
@@ -593,8 +600,6 @@ def test_digest_prefers_unattempted_items_over_stuck_failures(settings, monkeypa
 
 
 def test_edited_report_with_intact_run_id_is_refused(tmp_path):
-    from pathlib import Path
-
     from uap_signal.report import extract_run_id
 
     markdown = (
