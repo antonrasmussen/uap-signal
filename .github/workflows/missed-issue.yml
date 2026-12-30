@@ -1,0 +1,51 @@
+name: Missed Reader Issue
+
+on:
+  schedule:
+    - cron: "0 12 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e .
+      - name: Alert if Monday's issue was not drafted
+        env:
+          EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'smtp' }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM || 'reports@example.com' }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          OPERATOR_EMAIL_TO: ${{ secrets.OPERATOR_EMAIL_TO || secrets.EMAIL_TO }}
+          READER_AUDIENCE: ${{ secrets.READER_AUDIENCE }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: |
+          python - <<'PY'
+          from datetime import date, timedelta
+          from pathlib import Path
+          from uap_signal.config import get_settings
+          from uap_signal.mailer import send_failure_alert
+
+          monday = date.today() - timedelta(days=1)
+          path = Path("issues") / f"{monday.isoformat()}.json"
+          if path.is_file():
+              print(f"found {path}")
+          else:
+              send_failure_alert(
+                  get_settings(),
+                  f"Weekly reader issue for {monday.isoformat()} was not drafted.",
+              )
+              raise SystemExit(1)
+          PY

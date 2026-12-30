@@ -18,3 +18,7 @@ jobs:
         run: ruff check .
       - name: Test
         run: pytest
+      - name: Digest dry run on fixtures
+        run: pytest tests/test_digest_safety.py tests/test_mail_audiences.py
+      - name: Build and check the reader site
+        run: python dashboard/build.py && python dashboard/check.py
