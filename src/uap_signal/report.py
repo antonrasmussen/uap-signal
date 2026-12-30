@@ -317,11 +317,15 @@ def render_heartbeat(*, report_date: date, seen_releases: list[str], latest_rele
 
 
 def render_digest(*, report_date: date, items: list[ReportItem]) -> str:
+    from uap_signal.digest_rank import RANKING_RULE
+
     template = _env().get_template("digest.md.j2")
     return template.render(
         report_date=report_date.isoformat(),
-        items=sorted(items, key=lambda i: (i.release.title.lower(), i.release.url)),
+        items=items,
         count=len(items),
+        ranking_rule=RANKING_RULE,
+        site_url="https://antonrasmussen.com/uap-signal/",
     )
 
 

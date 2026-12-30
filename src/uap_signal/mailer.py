@@ -110,9 +110,12 @@ def send_email(
     text_body: str,
     to: str | None = None,
 ) -> bool:
-    recipient = to or settings.email_to
+    recipient = to or settings.operator_recipient
     if not recipient:
-        logger.error("EMAIL_TO is not configured")
+        logger.error("OPERATOR_EMAIL_TO/EMAIL_TO is not configured")
+        return False
+    if to is None and settings.reader_audience and recipient == settings.reader_audience:
+        logger.error("refusing to send operator mail to the reader audience")
         return False
 
     provider = (settings.email_provider or "smtp").lower()
@@ -193,8 +196,24 @@ def _send_resend(
         return False
 
 
+def send_reader_email(settings: Settings, subject: str, markdown_body: str) -> bool:
+    """Reader delivery fails closed when the reader audience is unset."""
+    if not settings.reader_audience:
+        logger.error("READER_AUDIENCE is not configured")
+        return False
+    if settings.reader_audience in {settings.operator_recipient, settings.alert_email_to, settings.email_to}:
+        logger.error("READER_AUDIENCE must not reuse an operator address")
+        return False
+    html_body = markdown_to_email_html(markdown_body, title=subject)
+    return send_email(settings, subject, html_body, markdown_body, to=settings.reader_audience)
+
+
 def send_failure_alert(settings: Settings, error_message: str) -> None:
-    alert_to = settings.alert_email_to or settings.email_to
+    alert_to = settings.alert_email_to or settings.operator_recipient
+    if settings.reader_audience and alert_to == settings.reader_audience:
+        logger.error("alert recipient must not be the reader audience")
+        return
     subject = "[ALERT] UAP Signal Pipeline FAILED"
-    body = f"The uap-signal daily pipeline failed.\n\nError:\n{error_message}"
-    send_email(settings, subject, f"<pre>{body}</pre>", body, to=alert_to)
+    body = f"The uap-signal pipeline failed.\n\nError:\n{error_message}"
+    html_body = markdown_to_email_html(body, title=subject)
+    send_email(settings, subject, html_body, body, to=alert_to)

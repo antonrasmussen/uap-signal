@@ -17,6 +17,7 @@ from uap_signal.analyzer import (
 )
 from uap_signal.classifier import classify_release
 from uap_signal.config import Settings
+from uap_signal.digest_rank import cluster_news, rank_clusters
 from uap_signal.documents import Acquirer, apply_acquisition
 from uap_signal.mailer import send_failure_alert, send_markdown_email
 from uap_signal.models import Release
@@ -183,7 +184,16 @@ def generate_release_report(
         for err in errors:
             logger.warning("news source warning: %s", err)
         fetched_news = len(news_releases)
-        news_releases = news_releases[: settings.max_items]
+        clustered = rank_clusters(cluster_news(news_releases))[: settings.max_items]
+        news_releases = []
+        for cluster in clustered:
+            representative = cluster.representative
+            representative.metadata = {
+                **(representative.metadata or {}),
+                "extra_outlets": cluster.extra_outlets,
+                "cluster_urls": cluster.urls,
+            }
+            news_releases.append(representative)
         news_items = _analyze_items(news_releases, settings, provider=provider, model=model)
         from uap_signal.sources.news_rss import QUERY as NEWS_QUERY
 
@@ -375,8 +385,18 @@ def run_digest(
     never_tried = [r for r in unseen if not news_state.is_failed(r.url)]
     previously_failed = [r for r in unseen if news_state.is_failed(r.url)]
     candidates = (never_tried + previously_failed)[: settings.max_items]
-    usable = [r for r in candidates if _digest_release_usable(r)]
-    blocked = send_gate_blocks(candidates, usable)
+    usable_candidates = [r for r in candidates if _digest_release_usable(r)]
+    blocked = send_gate_blocks(candidates, usable_candidates)
+    clusters = rank_clusters(cluster_news(usable_candidates))
+    usable = []
+    for cluster in clusters:
+        representative = cluster.representative
+        representative.metadata = {
+            **(representative.metadata or {}),
+            "extra_outlets": cluster.extra_outlets,
+            "cluster_urls": cluster.urls,
+        }
+        usable.append(representative)
     items = _analyze_items(usable, settings, provider=provider, model=model) if usable and not blocked else []
     markdown = render_digest(report_date=report_day, items=items)
     emailed = False
@@ -416,7 +436,12 @@ def run_digest(
         }
 
     # Only completed analyses count as seen; provider and parse failures stay eligible for the next digest.
-    seen_urls = [item.release.url for item in items if not item.analysis.failed]
+    seen_urls = []
+    for item in items:
+        if item.analysis.failed:
+            continue
+        extra = (item.release.metadata or {}).get("cluster_urls") or [item.release.url]
+        seen_urls.extend(extra)
     news_state.mark_many(seen_urls)
     news_state.mark_failed([item.release.url for item in items if item.analysis.failed])
     save_news_state(settings.state_dir, news_state)

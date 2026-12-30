@@ -14,6 +14,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: uap-signal-main-push
+  cancel-in-progress: false
+
 jobs:
   digest:
     runs-on: ubuntu-latest
@@ -40,6 +44,8 @@ jobs:
           EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'smtp' }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM || 'reports@example.com' }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          OPERATOR_EMAIL_TO: ${{ secrets.OPERATOR_EMAIL_TO || secrets.EMAIL_TO }}
+          READER_AUDIENCE: ${{ secrets.READER_AUDIENCE }}
           SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.gmail.com' }}
           SMTP_PORT: ${{ vars.SMTP_PORT || '587' }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -61,6 +67,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add state
             git commit -m "chore: weekly news digest state update"
+            git pull --rebase origin main
             git push
           else
             echo "No news-state changes to commit"
@@ -72,6 +79,8 @@ jobs:
           EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'smtp' }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM || 'reports@example.com' }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          OPERATOR_EMAIL_TO: ${{ secrets.OPERATOR_EMAIL_TO || secrets.EMAIL_TO }}
+          READER_AUDIENCE: ${{ secrets.READER_AUDIENCE }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
           SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.gmail.com' }}
           SMTP_PORT: ${{ vars.SMTP_PORT || '587' }}

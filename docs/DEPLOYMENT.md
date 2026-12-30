@@ -9,7 +9,9 @@ gh secret set OPENAI_API_KEY -R antonrasmussen/uap-signal
 gh secret set SMTP_USER -R antonrasmussen/uap-signal
 gh secret set SMTP_PASSWORD -R antonrasmussen/uap-signal
 gh secret set EMAIL_TO -R antonrasmussen/uap-signal
+gh secret set OPERATOR_EMAIL_TO -R antonrasmussen/uap-signal
 gh secret set ALERT_EMAIL_TO -R antonrasmussen/uap-signal
+# READER_AUDIENCE stays unset until reader delivery is approved.
 ```
 
 Optional:

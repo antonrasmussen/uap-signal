@@ -1,12 +1,20 @@
 # UAP Signal Weekly News Digest — {{ report_date }}
 
-{{ count }} new news items since the last digest. Items are secondary reporting; coverage shows how much of each article was read.
+{{ count }} news {{ "story" if count == 1 else "stories" }} from the last 10 days. Items are secondary reporting; coverage shows how much of each article was read.
+
+{{ ranking_rule }}
+
+Site: {{ site_url }}
 
 {% if items %}
 {% for item in items %}
 ## {{ item.release.title|plain }}
 
+- **Published:** {{ item.release.published_date or "date not stated" }}
 - **Coverage:** {{ item.coverage_label }}
+{% if item.release.metadata and item.release.metadata.get("extra_outlets") %}
+- **Also covered by {{ item.release.metadata.extra_outlets }} other outlet{{ "" if item.release.metadata.extra_outlets == 1 else "s" }}.**
+{% endif %}
 - **Summary:** {{ item.analysis.summary|plain }}
 {% if item.analysis.why_it_matters %}
 - **Relevance:** {{ item.analysis.why_it_matters|plain }}
