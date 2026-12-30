@@ -2,7 +2,7 @@
   "release_id": "01",
   "report_date": "2026-05-08",
   "release_date": "2026-05-08",
-  "run_id": "394b1e22d080",
+  "run_id": "9e1ca550a303",
   "report_path": "reports/2026-05-08-pursue-release-01-report.md",
   "coverage": {
     "total": 158,
@@ -11,69 +11,17 @@
     "catalog_only": 109,
     "unavailable": 0
   },
-  "executive_summary": "This PURSUE release report covers a subset of 80 documents out of 158 total items, focusing primarily on detailed U.S. military mission reports from the Department of War (DoW) and astronaut observations from NASA. The military reports, mostly full-text, document numerous Unidentified Aerial Phenomena (UAP) sightings during ISR and reconnaissance missions in the Arabian Gulf, Eastern Mediterranean, Syria, Iraq, and surrounding regions from 2016 through 2024. These reports include detailed sensor data, flight timelines, and operator assessments, often describing UAPs exhibiting unusual flight characteristics such as rapid maneuvers, high speeds, and erratic movements. Several reports also note environmental factors like cloud cover and electromagnetic interference affecting observations.\n\nNASA documents provide historical astronaut accounts of visual phenomena during lunar and orbital missions from the 1960s and 1970s, including descriptions of particles, flashes of light, and unidentified objects near spacecraft. These observations contribute to the broader context of aerial and space anomalies but are distinct from the military operational reports. The findings below are based on the full and partial text materials. Catalog-only items are listed separately and were not read.",
+  "executive_summary": "Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.\n\nThis overview uses the computed coverage for this release: 158 catalog records, 41 read in full, 8 read in part, 109 not read. Findings below rest only on the 49 documents whose text was examined.\n\nThis release presents a collection of U.S. military and NASA documents spanning from the 1960s through 2026, detailing observations of unidentified aerial phenomena (UAP) across various theaters including the Arabian Gulf, Iraq, Syria, the Mediterranean Sea, and lunar missions. Many reports emphasize the benign nature of the observed phenomena, with no reported effects on personnel or equipment and no evidence of intelligent control or advanced capabilities. NASA transcripts from Apollo and Gemini missions document astronaut observations of unusual visual phenomena such as particles, flashes of light, and bright objects near spacecraft, with crew members offering speculative explanations but no definitive conclusions. The documents collectively highlight the challenges in identifying and analyzing UAPs due to limited sensor data, subjective interpretations, and the absence of corroborating evidence. Recommendations for release and classification decisions are also included, reflecting ongoing efforts to manage and disseminate information on these phenomena. This PURSUE release compiles a broad array of documents primarily consisting of catalog descriptions of unidentified anomalous phenomena (UAP) reports submitted by various U.S. military commands and agencies. The records span multiple geographic locations including the Middle East, Arabian Gulf, Indo-Pacific region, and the United States, with video and photographic evidence captured mostly by infrared and full-motion video sensors aboard U.S. military platforms. Many of these submissions lack detailed narrative descriptions or corroborative analysis, limiting the ability to draw definitive conclusions about the nature of the observed phenomena. Additionally, the release includes archival materials such as NASA lunar photographs from Apollo missions and FBI case files containing eyewitness testimonies and photographic evidence from historical UAP incidents. However, these archival items are presented as catalog entries without full text examination, and some recent FBI interviews and reports remain inaccessible due to redactions or restricted access. Overall, the release provides a substantial inventory of UAP-related materials but offers limited new analytical insights or confirmed identifications.",
   "key_findings": [
     {
-      "text": "Multiple U.S. military ISR missions under USCENTCOM and related commands have documented UAP sightings with detailed sensor and operational data, indicating consistent occurrences of aerial phenomena with unusual flight characteristics (DOW-UAP-D003, DOW-UAP-D010, DOW-UAP-D012, DOW-UAP-D014, DOW-UAP-D016, DOW-UAP-D018, DOW-UAP-D019, DOW-UAP-D020, DOW-UAP-D023, DOW-UAP-D025, DOW-UAP-D027, DOW-UAP-D028, DOW-UAP-D032, DOW-UAP-D033, DOW-UAP-D035, DOW-UAP-D038, DOW-UAP-D042, DOW-UAP-D044, DOW-UAP-D050, DOW-UAP-D051, DOW-UAP-D052, DOW-UAP-D055, DOW-UAP-D056, DOW-UAP-D057, DOW-UAP-D058, DOW-UAP-D060, DOW-UAP-D061, DOW-UAP-D062, DOW-UAP-D063, DOW-UAP-D064, DOW-UAP-D065, DOW-UAP-D074, DOW-UAP-D075)",
-      "document_ids": [
-        "DOW-UAP-D003",
-        "DOW-UAP-D010",
-        "DOW-UAP-D012",
-        "DOW-UAP-D014",
-        "DOW-UAP-D016",
-        "DOW-UAP-D018",
-        "DOW-UAP-D019",
-        "DOW-UAP-D020",
-        "DOW-UAP-D023",
-        "DOW-UAP-D025",
-        "DOW-UAP-D027",
-        "DOW-UAP-D028",
-        "DOW-UAP-D032",
-        "DOW-UAP-D033",
-        "DOW-UAP-D035",
-        "DOW-UAP-D038",
-        "DOW-UAP-D042",
-        "DOW-UAP-D044",
-        "DOW-UAP-D050",
-        "DOW-UAP-D051",
-        "DOW-UAP-D052",
-        "DOW-UAP-D055",
-        "DOW-UAP-D056",
-        "DOW-UAP-D057",
-        "DOW-UAP-D058",
-        "DOW-UAP-D060",
-        "DOW-UAP-D061",
-        "DOW-UAP-D062",
-        "DOW-UAP-D063",
-        "DOW-UAP-D064",
-        "DOW-UAP-D065",
-        "DOW-UAP-D074",
-        "DOW-UAP-D075"
-      ]
-    },
-    {
-      "text": "Astronaut observations from NASA missions Apollo 11, 12, 17, Gemini 7, and Skylab report various unexplained visual phenomena such as particles, flashes, and bright objects near spacecraft, contributing historical context to aerial anomaly research (NASA-UAP-D001, NASA-UAP-D002, NASA-UAP-D003, NASA-UAP-D004, NASA-UAP-D005, NASA-UAP-D006, NASA-UAP-D007)",
+      "text": "NASA astronaut transcripts from Apollo and Gemini missions document observations of unusual visual phenomena including bright particles, flashes of light, and unidentified objects near spacecraft. These phenomena were described as drifting fragments, flashes inside the cabin, and bright lights with no definitive identification. Crew members speculated on possible explanations such as ice fragments, paint peeling, or reflections but no conclusive analysis was provided. These observations highlight the presence of unexplained visual events during space missions. (NASA-UAP-D001, NASA-UAP-D002, NASA-UAP-D003, NASA-UAP-D004, NASA-UAP-D006, NASA-UAP-D007)",
       "document_ids": [
         "NASA-UAP-D001",
         "NASA-UAP-D002",
         "NASA-UAP-D003",
         "NASA-UAP-D004",
-        "NASA-UAP-D005",
         "NASA-UAP-D006",
         "NASA-UAP-D007"
-      ]
-    },
-    {
-      "text": "Partial text mission reports corroborate full-text findings by describing UAP sightings with estimated speeds, altitudes, and flight behaviors, emphasizing the subjective nature of operator interpretations during these events (DOW-UAP-D004, DOW-UAP-D005, DOW-UAP-D006, DOW-UAP-D007, DOW-UAP-D008, DOW-UAP-D048, DOW-UAP-D049, DOW-UAP-D054)",
-      "document_ids": [
-        "DOW-UAP-D004",
-        "DOW-UAP-D005",
-        "DOW-UAP-D006",
-        "DOW-UAP-D007",
-        "DOW-UAP-D008",
-        "DOW-UAP-D048",
-        "DOW-UAP-D049",
-        "DOW-UAP-D054"
       ]
     }
   ],
@@ -5643,42 +5591,17 @@
     {
       "severity": "warning",
       "code": "identical_source_text_across_documents",
-      "message": "3 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: https://www.war.gov/medialink/ufo/release_1/38_143685_box7_incident_summaries_1-100.pdf, https://www.war.gov/medialink/ufo/release_1/38_143685_box7_incident_summaries_101-172.pdf, https://www.war.gov/medialink/ufo/release_1/38_143685_box7_incident_summaries_173-233.pdf"
+      "message": "3 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: 38_143685_BOX7_INCIDENT_SUMMARIES_1-100, 38_143685_BOX_INCIDENT_SUMMARIES_101-172, 38_143685_BOX_INCIDENT_SUMMARIES_173-233"
     },
     {
       "severity": "warning",
       "code": "identical_source_text_across_documents",
-      "message": "18 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_1.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_10.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_2.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_3.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_4.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_5.pdf\u2026"
+      "message": "18 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: 65_HS1-834228961_62-HQ-83894_SECTION_001, 65_HS1-834228961_62-HQ-83894_SECTION_002, 65_HS1-834228961_62-HQ-83894_SECTION_003, 65_HS1-834228961_62-HQ-83894_SECTION_004, 65_HS1-834228961_62-HQ-83894_SECTION_005, 65_HS1-834228961_62-HQ-83894_SECTION_006\u2026"
     },
     {
       "severity": "warning",
       "code": "identical_source_text_across_documents",
-      "message": "2 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: https://www.war.gov/medialink/ufo/release_1/fbi-photo-b20.pdf, https://www.war.gov/medialink/ufo/release_1/fbi-photo-b21.pdf"
-    },
-    {
-      "severity": "warning",
-      "code": "analysis_flag",
-      "message": "DOW-UAP-D048: claim dropped: cites page(s) [7, 8] that were not supplied"
-    },
-    {
-      "severity": "warning",
-      "code": "analysis_flag",
-      "message": "DOW-UAP-D048: claim dropped: cites page(s) [79, 80] that were not supplied"
-    },
-    {
-      "severity": "warning",
-      "code": "analysis_flag",
-      "message": "DOW-UAP-D048: claim dropped: cites page(s) [7, 8] that were not supplied"
-    },
-    {
-      "severity": "warning",
-      "code": "analysis_flag",
-      "message": "DOW-UAP-D048: claim dropped: cites page(s) [74, 75] that were not supplied"
-    },
-    {
-      "severity": "warning",
-      "code": "analysis_flag",
-      "message": "DOW-UAP-D048: claim dropped: cites page(s) [80, 81] that were not supplied"
+      "message": "2 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: FBI PHOTO B020, FBI PHOTO B021"
     }
   ],
   "news": [],
@@ -5689,7 +5612,7 @@
       "files": 158
     }
   ],
-  "report_sha256": "c8f0c19350c8fab492552faf1dfab4d22ccadf58f0cf3b6c3b3b29c0fb8a6e13",
+  "report_sha256": "538f98b691b4307f734269974f321fbb9e95c6fea3d14c33a36e51fd5575c144",
   "publisher_coverage": {
     "Department of War": {
       "full_text": 34,

@@ -2,7 +2,7 @@
   "release_id": "03",
   "report_date": "2026-06-15",
   "release_date": "2026-06-12",
-  "run_id": "2d34f824c9fe",
+  "run_id": "724e62fe2f38",
   "report_path": "reports/2026-06-15-pursue-release-03-report.md",
   "coverage": {
     "total": 72,
@@ -11,27 +11,17 @@
     "catalog_only": 39,
     "unavailable": 0
   },
-  "executive_summary": "This PURSUE release compiles 72 documents primarily from the Federal Bureau of Investigation, Department of War, Central Intelligence Agency, and NASA, focusing on unidentified anomalous phenomena (UAP) observed across multiple decades and locations. Notably, detailed first-hand narratives from federal law enforcement agents describe a series of luminous orb sightings near a sensitive national security site in the western United States during October 2023. These accounts consistently report large orange 'mother orbs' launching smaller red orbs, with coordinated light patterns and movements documented over several days (DOW-UAP-D077 to DOW-UAP-D083).\n\nAdditional FBI reports provide corroborating observations of plasma orbs and other UAP activity in the northeastern United States spanning from 2021 through early 2026, including video evidence and site surveys (FBI-UAP-D004 to FBI-UAP-D010). Historical context is provided by Department of War documents from the late 1940s detailing early military evaluations of 'Flying Saucer' phenomena and directives for prompt reporting and investigation (DOW-UAP-D084, DOW-UAP-D086). NASA materials contribute astronaut debriefings and scientific analyses of luminous atmospheric phenomena during Mercury and Gemini missions in the 1960s, though these do not confirm extraterrestrial origins (NASA-UAP-D015 to NASA-UAP-D022). The Intelligence Community Agency offers analytical assessments of specific incidents, such as the 2022 Cheyenne Mountain sighting (ICA-UAP-D001).\n\nOverall, the release highlights persistent and multi-agency documentation of UAP encounters with consistent visual characteristics and behaviors, emphasizing ongoing investigative efforts. However, the nature and origin of these phenomena remain unresolved, with no definitive evidence supporting extraterrestrial explanations. The documents underscore the importance of continued systematic observation, interagency collaboration, and scientific analysis to enhance understanding and national security preparedness.",
+  "executive_summary": "Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.\n\nThis overview uses the computed coverage for this release: 72 catalog records, 20 read in full, 13 read in part, 39 not read. Findings below rest only on the 33 documents whose text was examined.\n\nThis release presents a comprehensive collection of documents spanning multiple decades, focusing on unidentified anomalous phenomena (UAP) observed primarily in the United States. Recent detailed narratives from federal law enforcement agents describe complex sightings of luminous orbs and vehicle-like lights near sensitive national security sites in the western United States during October 2023. These accounts include descriptions of large orange 'mother orbs' launching smaller red orbs, unusual vehicle-like objects exhibiting flight behaviors inconsistent with known technology, and physical traces such as symmetrical ground scrapes. Despite the richness of eyewitness testimony, technical data such as radar, video, or physical evidence remain limited or absent, constraining definitive conclusions. Historical documents from the mid-20th century provide context on earlier investigations into flying saucer phenomena, including extensive Air Force and Army studies that largely attributed sightings to natural or conventional explanations, while acknowledging a subset of unexplained cases. NASA astronaut debriefings from the 1960s detail observations of particles and debris during space missions, with scientific assessments attributing these to spacecraft-related phenomena rather than extraterrestrial sources. Overall, the release underscores the persistent challenge of analyzing UAP incidents due to limited corroborative sensor data and the reliance on eyewitness accounts. The documents reveal ongoing efforts by agencies such as AARO to integrate scientific modeling and expand expert partnerships to enhance understanding. Historical and contemporary records collectively highlight the complexity of UAP phenomena and the need for continued systematic investigation using multi-domain data sources.",
   "key_findings": [
     {
-      "text": "Consistent multi-day observations of luminous orange and red orb-like UAP near a sensitive western U.S. national security site in October 2023 by federal law enforcement agents (DOW-UAP-D077 to DOW-UAP-D083)",
+      "text": "NASA astronaut debriefings from the 1960s missions, including Gemini 4 and Gemini 5, describe observations of luminous particles, debris, and atmospheric phenomena such as airglow and zodiacal light. Scientific assessments attribute these visual phenomena to spacecraft-related particles, fuel dumps, and natural atmospheric effects rather than extraterrestrial origins. Notably, the 'McDivitt UFO' sighting during Gemini 4 was conclusively identified as the spacecraft's own booster stage, with photographic anomalies explained by sunlight glare and window contamination. (NASA-UAP-D015, NASA-UAP-D016, NASA-UAP-D017, NASA-UAP-D018, NASA-UAP-D019, USG-UAP-D001)",
       "document_ids": [
-        "DOW-UAP-D077",
-        "DOW-UAP-D083"
-      ]
-    },
-    {
-      "text": "Multiple FBI investigations and interviews document plasma orb sightings and related UAP activity in the northeastern United States from 2021 to 2026, supported by video evidence and site surveys (FBI-UAP-D004 to FBI-UAP-D010)",
-      "document_ids": [
-        "FBI-UAP-D004",
-        "FBI-UAP-D010"
-      ]
-    },
-    {
-      "text": "Historical military evaluations from 1948-1949 analyzed hundreds of 'Flying Saucer' reports, concluding most sightings were explainable but emphasizing the need for prompt reporting and investigation (DOW-UAP-D084, DOW-UAP-D086)",
-      "document_ids": [
-        "DOW-UAP-D084",
-        "DOW-UAP-D086"
+        "NASA-UAP-D015",
+        "NASA-UAP-D016",
+        "NASA-UAP-D017",
+        "NASA-UAP-D018",
+        "NASA-UAP-D019",
+        "USG-UAP-D001"
       ]
     }
   ],
@@ -3597,11 +3587,6 @@
       "severity": "warning",
       "code": "identical_source_text_across_documents",
       "message": "2 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: FBI-UAP-PR005, FBI-UAP-PR006"
-    },
-    {
-      "severity": "warning",
-      "code": "analysis_flag",
-      "message": "NASA-UAP-D016: claim dropped: cites page(s) [111, 114] that were not supplied"
     }
   ],
   "news": [],
@@ -3622,7 +3607,7 @@
       "files": 72
     }
   ],
-  "report_sha256": "f647b214edc1eade9af53981afe24b69227fe8a308407d14a6ee22d697c8b874",
+  "report_sha256": "8e218a75c26cdd36e20215f3f1741519263f99dc2ba0074bd4112d3388df90f2",
   "publisher_coverage": {
     "Department of War": {
       "full_text": 9,

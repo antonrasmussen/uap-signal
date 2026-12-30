@@ -60,7 +60,7 @@
 {{ synthesis.executive_summary }}
 
 {% if synthesis.key_findings %}
-**Key findings (model-written overview; each names the documents it rests on):**
+**Key findings (overview; each names the documents it rests on):**
 
 {% for finding in synthesis.key_findings %}
 {{ loop.index }}. {{ finding }}
@@ -128,7 +128,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 - **{{ issue.severity|upper }}** `{{ issue.code }}` — {{ issue.message }}
 {% endfor %}
 {% else %}
-No duplicate-summary, mismatched-identity, or analysis-flag issues were detected in this run's records.
+No duplicate-summary, mismatched-identity, analysis-flag, or overview issues were detected in this run's records. The overview was checked against the cited records.
 {% endif %}
 
 ---

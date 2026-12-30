@@ -3,7 +3,7 @@
 **Report date:** 2026-05-22  
 **Release date (publisher):** 2026-05-22  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `53a91a1a3412`  
+**Run ID:** `46a355e903db`  
 **Subject:** Pentagon PURSUE Release 02 and surrounding news cycle
 
 ---
@@ -14,15 +14,18 @@
 
 > **Coverage limit:** 58 of 64 items were not read; their entries below repeat the catalog description only.
 
-This PURSUE release includes 64 items primarily from the Department of War, with contributions from NASA, the Department of Energy, the CIA, and the Office of the Director of National Intelligence. The documents span a wide historical range, with notable full-text records detailing UAP sightings and investigations from the late 1940s through 2025. Key narratives include a 1973 CIA report on a Soviet-era UAP sighting near a weapons testing range, detailed radar imagery analysis by the Department of Energy, and a recent 2025 intelligence officer's firsthand account of multiple glowing orb UAPs near a sensitive military test site.
+Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
-The release also contains historical correspondence and meeting announcements reflecting scientific interest in UAP phenomena, such as discussions by physicist James Tuck and a 1986 astronomers' club meeting featuring a presentation on UFOs. Partial text from Department of War records provides additional context on early post-WWII sightings of green fireballs and luminous objects, primarily in New Mexico. However, the majority of the Department of War items are catalog-only, limiting detailed analysis of those records. Overall, the release offers a mix of firsthand observations, technical analyses, and institutional responses to UAP phenomena over several decades.
+This overview uses the computed coverage for this release: 64 catalog records, 5 read in full, 1 read in part, 58 not read. Findings below rest only on the 6 documents whose text was examined.
 
-**Key findings (model-written overview; each names the documents it rests on):**
+This release presents a diverse collection of documents spanning several decades and geographic locations, detailing various observations and investigations of unidentified aerial phenomena (UAP). The records include firsthand witness accounts, scientific analyses, and administrative communications from multiple agencies, including the CIA, Department of Energy, Department of War, and the Office of the Director of National Intelligence. Notably, the documents cover phenomena ranging from green circular objects observed near Soviet weapons testing sites in the 1970s to detailed reports of green fireballs and luminous objects in New Mexico during the late 1940s and early 1950s. Recent narratives from 2025 describe close encounters with glowing orange orbs near a sensitive military test range in the western United States, highlighting ongoing interest and investigation into UAP activities. The release also includes correspondence reflecting scientific curiosity about atmospheric phenomena related to UAP and scheduled discussions aimed at fostering scientific engagement with the subject. While many catalog-only entries indicate the existence of additional records, the full-text documents provide valuable insights into historical and contemporary UAP observations and investigative efforts.
 
-1. CIA-UAP-D001 documents a 1973 Soviet weapons testing area UAP sighting involving a bright green circular object with concentric circles.
-2. DOE-UAP-D001 and DOE-UAP-D002 provide radar imagery and physicist correspondence analyzing unidentified objects and atmospheric phenomena related to UAPs.
-3. ODNI-UAP-D001 offers a detailed 2025 intelligence officer narrative describing multiple glowing orange orb UAPs exhibiting complex maneuvers near a military test range.
+**Key findings (overview; each names the documents it rests on):**
+
+1. Between 1948 and 1950 in New Mexico, multiple sightings of green fireballs and other luminous aerial phenomena were recorded by military personnel, pilots, and scientists. Dr. Lincoln LaPaz analyzed these green fireballs, noting their unusual color, extended duration compared to meteors, and non-meteoric characteristics such as horizontal trajectories and high velocities. These observations were systematically collected by the 17th District Office of Special Investigations at Kirtland Air Force Base, reflecting a coordinated effort to understand these anomalous events. (DOW-UAP-D017)
+2. A senior U.S. intelligence officer's 2025 helicopter mission in the western United States documented multiple close encounters with glowing orange orbs near a sensitive military test range. The orbs exhibited complex behaviors including splitting, rapid acceleration, and coordinated formations near fighter jets. Ground teams found debris from conventional weapons testing, but the UAP displayed characteristics inconsistent with known ordnance. This narrative underscores ongoing operational challenges in identifying and understanding UAP in restricted airspace. (ODNI-UAP-D001)
+
+
 
 Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
@@ -214,7 +217,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 ## Quality Checks
 
-No duplicate-summary, mismatched-identity, or analysis-flag issues were detected in this run's records.
+No duplicate-summary, mismatched-identity, analysis-flag, or overview issues were detected in this run's records. The overview was checked against the cited records.
 
 ---
 

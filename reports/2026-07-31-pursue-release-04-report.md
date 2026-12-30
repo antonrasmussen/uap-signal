@@ -3,7 +3,7 @@
 **Report date:** 2026-07-31  
 **Release date (publisher):** 2026-07-10  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `318563a5c936`  
+**Run ID:** `1c8fe5ff8f85`  
 **Subject:** Pentagon PURSUE Release 04 and surrounding news cycle
 
 ---
@@ -14,15 +14,18 @@
 
 > **Coverage limit:** 26 of 40 items were not read; their entries below repeat the catalog description only.
 
-This PURSUE release compiles 40 items from multiple agencies, primarily the Department of War and NASA, covering a broad historical range of unidentified aerial phenomena (UAP) reports and analyses. Key documents include detailed CIA memoranda from 1955 describing unusual luminous objects observed near the Soviet Union, and multiple U.S. Navy Range Fouler Debrief Forms from 2019-2020 documenting small, fast-moving objects with flight characteristics unfamiliar to experienced military personnel. Historical Air Force studies from 1948-1949 analyze hundreds of sightings, considering both domestic and foreign technological origins but leaving many identifications unresolved.
+Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
-Recent incident reports from the Department of Energy detail radar and visual detections of unidentified objects near sensitive facilities, with evidence forwarded to national laboratories and law enforcement. The release also includes partial transcripts of scientific conferences discussing anomalous 'green fireballs' and Air Force advisory board records reviewing Project Blue Book investigations. While NASA contributions are catalog-only, they reference astronaut observations and imagery of unexplained objects in low-Earth orbit. Overall, the documents reflect ongoing challenges in identifying UAPs, with a mix of eyewitness accounts, technical assessments, and historical context spanning over seven decades.
+This overview uses the computed coverage for this release: 40 catalog records, 9 read in full, 5 read in part, 26 not read. Findings below rest only on the 14 documents whose text was examined.
 
-**Key findings (model-written overview; each names the documents it rests on):**
+This release compiles a diverse set of historical and contemporary documents related to unidentified aerial phenomena (UAP) and unidentified flying objects (UFOs), spanning from the late 1940s through recent years. Early reports and studies, such as those from the late 1940s and 1950s, focus on categorizing sightings, analyzing potential domestic and foreign aircraft developments, and assessing possible Soviet technological capabilities. These documents include detailed witness accounts, technical assessments, and intelligence evaluations, highlighting the complexity and ambiguity surrounding many sightings. More recent records include radar detections, visual observations by military personnel, and video evidence of anomalous objects exhibiting unconventional flight characteristics. While some documents propose explanations ranging from experimental aircraft to atmospheric phenomena, definitive identifications remain elusive. Overall, the materials illustrate a sustained governmental interest in UAPs, encompassing scientific, military, and intelligence perspectives. Despite extensive documentation and investigation, many phenomena remain unexplained, underscoring the need for continued systematic study and improved data acquisition methods.
 
-1. CIA-UAP-D020 and CIA-UAP-D021 provide early Cold War-era eyewitness accounts of luminous aerial phenomena near the Soviet Union, highlighting uncertainties in identification.
-2. DOW-UAP-D089, DOW-UAP-D090, and DOW-UAP-D091 contain detailed Navy Range Fouler reports describing small, fast-moving or balloon-like objects with unusual flight characteristics in controlled airspace during 2019-2020.
-3. DOW-UAP-D093 and DOW-UAP-D094 summarize extensive 1948-1949 Air Force studies of over 200 UAP incidents, concluding that while some sightings may be experimental or foreign aircraft, many remain unexplained.
+**Key findings (overview; each names the documents it rests on):**
+
+1. A 2015 Department of Energy report described an unidentified diamond-shaped object detected by Pantex Ground Surveillance Radar near Amarillo, Texas. Protective Force personnel tracked the silent object visually for several minutes at low altitude, noting its unusual shape and varying color descriptions. Video footage was obtained and forwarded to Sandia National Labs, but no detailed analysis or conclusions about the object's nature were provided. (DOE-UAP-D005)
+2. Historical Air Force studies from 1948 and 1949 analyzed over 200 flying object incidents in the United States, categorizing sightings into disk-shaped, cigar-shaped, and fireball types. These reports proposed possible domestic origins such as weather balloons and experimental aircraft, as well as foreign origins, particularly Soviet developments potentially based on German flying wing designs. Despite extensive investigation, no definitive identification was reached, and some sightings were attributed to known phenomena. (DOW-UAP-D093, DOW-UAP-D094)
+
+
 
 Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
@@ -352,6 +355,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR116: summary names DOW-UAP-D091 but not this document.
 - **WARNING** `summary_names_other_document` — NASA-UAP-D026: summary names NASA-UAP-D027 but not this document.
 - **WARNING** `summary_names_other_document` — NASA-UAP-D028: summary names NASA-UAP-D029 but not this document.
+
 
 ---
 

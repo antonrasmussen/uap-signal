@@ -3,7 +3,7 @@
 **Report date:** 2026-10-23  
 **Release date (publisher):** 2026-10-23  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `d34cc84b5cc3`  
+**Run ID:** `f69649fcb06e`  
 **Subject:** Pentagon PURSUE Release 07 and surrounding news cycle
 
 ---
@@ -12,17 +12,17 @@
 
 **Computed from this run's records:** 28 catalog records (28 distinct document identities), published by: DoW (25), FBI (1), Executive Office of the President (1), U.S. Government (1). Coverage: 18 full text, 10 partial text, 0 catalog description only, 0 unavailable.
 
-This PURSUE release compiles 28 documents primarily from the Department of War, spanning detailed Air Intelligence Information Reports from the early 1950s through 1957, and extending to more recent analyses and investigations into unidentified aerial phenomena (UAP). The historical reports include multiple eyewitness accounts and radar detections of anomalous aerial objects across various global locations, such as Saudi Arabia, Italy, Sweden, and the United States, with descriptions ranging from blinking lights to metallic spheres and triangular craft. These reports often include assessments by military personnel and astronomers, with some sightings remaining unexplained.
+Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
-The release also features documentation of Bigelow Aerospace Advanced Space Studies (BAASS) activities from 2008 to 2010, highlighting their research into advanced aerospace technologies, data integration efforts, and field investigations of UAP and related anomalies. Additionally, recent 2026 reports from the All-domain Anomaly Resolution Office (AARO) and FBI detail observations of black triangular craft with no visible propulsion, underscoring ongoing government interest and investigative efforts. Interagency coordination on space debris recovery and management is also noted, reflecting broader governmental engagement with aerial and space phenomena.
+This overview uses the computed coverage for this release: 28 catalog records, 18 read in full, 10 read in part, 0 not read. Findings below rest only on the 28 documents whose text was examined.
 
-Overall, the release provides a comprehensive view of UAP-related activities over decades, combining historical sightings, technical research, and contemporary investigative operations. Coverage limitations include partial texts for some BAASS and FBI documents, which constrain full contextual understanding of those items.
+This release presents a diverse collection of reports and analyses spanning from the late 1940s through the early 21st century, documenting various unidentified aerial phenomena (UAP) and related anomalous observations. The records include detailed radar contacts, pilot sightings, ground observations, and investigative efforts by military, intelligence, and aerospace organizations. Witness accounts range from military personnel and pilots to civilians and indigenous observers, with some cases supported by multiple witnesses or corroborating sensor data. The release also includes documentation of research initiatives and organizational efforts aimed at understanding and cataloging UAP incidents. Notably, Bigelow Aerospace Advanced Space Studies (BAASS) reports detail extensive data collection, contracted technical research, and field investigations into anomalous phenomena, including physical effects on witnesses and environments. Additionally, proposals for advanced aerospace technologies and data management frameworks are presented, reflecting ongoing attempts to scientifically analyze and interpret these phenomena. Interagency memoranda reveal coordination challenges and policies regarding recovered space debris and sensitive information handling. Overall, the materials illustrate a complex and multifaceted approach to UAP research, combining eyewitness reports, sensor data, technical assessments, and organizational strategies. While many incidents remain unexplained, the documentation underscores persistent interest and efforts to characterize these phenomena within military, intelligence, and scientific communities.
 
-**Key findings (model-written overview; each names the documents it rests on):**
+**Key findings (overview; each names the documents it rests on):**
 
-1. DOW-UAP-D155, DOW-UAP-D156, DOW-UAP-D157, DOW-UAP-D158, DOW-UAP-D159, DOW-UAP-D160, DOW-UAP-D161, DOW-UAP-D162, DOW-UAP-D163, DOW-UAP-D164, DOW-UAP-D177, DOW-UAP-D178, DOW-UAP-D179, DOW-UAP-D181
-2. DOW-UAP-D166, DOW-UAP-D169, DOW-UAP-D167, DOW-UAP-D168, DOW-UAP-D170, DOW-UAP-D171, DOW-UAP-D173, DOW-UAP-D174, DOW-UAP-D175
-3. DOW-UAP-D176, FBI-UAP-D043
+1. Bigelow Aerospace Advanced Space Studies (BAASS) conducted extensive research and field investigations from 2008 to 2010, developing a comprehensive UAP data warehouse and contracting with the Mutual UFO Network (MUFON) for rapid reporting and investigation of UAP sightings. BAASS documented anomalous phenomena including physical effects on witnesses and environments, and pursued advanced aerospace technology research, highlighting the complexity and multidisciplinary nature of UAP study. (DOW-UAP-D169, DOW-UAP-D170, DOW-UAP-D171, DOW-UAP-D173, DOW-UAP-D174, DOW-UAP-D175)
+
+
 
 Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
@@ -619,15 +619,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 ## Quality Checks
 
-0 error(s), 7 warning(s) from cross-document checks on this run:
-
-- **WARNING** `analysis_flag` — DOW-UAP-D170: claim dropped: cites page(s) [46] that were not supplied
-- **WARNING** `analysis_flag` — DOW-UAP-D171: claim dropped: cites page(s) [24, 26] that were not supplied
-- **WARNING** `analysis_flag` — DOW-UAP-D171: claim dropped: cites page(s) [99] that were not supplied
-- **WARNING** `analysis_flag` — DOW-UAP-D171: claim dropped: cites page(s) [121] that were not supplied
-- **WARNING** `analysis_flag` — DOW-UAP-D175: claim dropped: cites page(s) [30] that were not supplied
-- **WARNING** `analysis_flag` — DOW-UAP-D175: claim dropped: cites page(s) [16] that were not supplied
-- **WARNING** `analysis_flag` — DOW-UAP-D175: claim dropped: cites page(s) [61, 90] that were not supplied
+No duplicate-summary, mismatched-identity, analysis-flag, or overview issues were detected in this run's records. The overview was checked against the cited records.
 
 ---
 

@@ -3,7 +3,7 @@
 **Report date:** 2026-12-11  
 **Release date (publisher):** 2026-12-11  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `7f43ca2fa717`  
+**Run ID:** `62314f398b99`  
 **Subject:** Pentagon PURSUE Release 09 and surrounding news cycle
 
 ---
@@ -14,15 +14,19 @@
 
 > **Coverage limit:** 3 of 81 items were not read; their entries below repeat the catalog description only.
 
-This PURSUE release compiles 81 documents primarily from the Department of War (DoW), supplemented by Federal Aviation Administration (FAA) and National Archives and Records Administration (NARA) records. The majority of the material dates from 1952 and details extensive visual and radar observations of unidentified aerial phenomena (UAP) over the Washington, D.C. area and surrounding regions, including Virginia and Maryland. These reports include multiple eyewitness accounts from military personnel, civilians, and aircrews, describing objects with varying shapes, colors, and flight behaviors, often corroborated by radar data. The release also contains several U.S. Navy aviation hazard reports from 2013 to 2019 documenting encounters with unidentified aerial devices over the Atlantic Ocean's Warning Area 72.
+Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
-The documents reveal a pattern of sightings involving luminous, fast-moving, and sometimes stationary objects exhibiting unconventional flight characteristics. Several reports include detailed witness questionnaires and official Air Force assessments, with some cases remaining unexplained due to limitations in data or environmental factors such as temperature inversions. Additionally, the release includes informal NARA emails recounting historical anecdotal accounts related to alleged alien bodies and early UFO sightings. Overall, the collection provides a comprehensive snapshot of mid-20th-century UAP investigations and more recent aviation hazard encounters, highlighting ongoing challenges in identification and risk assessment.
+This overview uses the computed coverage for this release: 81 catalog records, 73 read in full, 5 read in part, 3 not read. Findings below rest only on the 78 documents whose text was examined.
 
-**Key findings (model-written overview; each names the documents it rests on):**
+This corrected overview keeps only statements that the cited document records support. Each finding below is a page-cited claim from an examined document.
 
-1. Multiple coordinated radar and visual sightings over Washington, D.C. and nearby areas in July 1952, involving objects with unusual flight patterns and colors (DOW-UAP-D215, DOW-UAP-D216, DOW-UAP-D225, DOW-UAP-D232)
-2. Numerous detailed eyewitness accounts from military and civilian observers describing luminous, fast-moving, and sometimes stationary objects with varying shapes and colors, often corroborated by radar data (DOW-UAP-D217, DOW-UAP-D218, DOW-UAP-D227, DOW-UAP-D250, DOW-UAP-D261)
-3. U.S. Navy aviation hazard reports from 2013 to 2019 document encounters with unidentified aerial devices in controlled airspace over the Atlantic Ocean, highlighting ongoing operational risks (DOW-UAP-D268, DOW-UAP-D270, DOW-UAP-D271, DOW-UAP-D275)
+**Key findings (overview; each names the documents it rests on):**
+
+1. Unidentified objects were sighted between 0005E and 0530E on 20 July 1952, with visual sightings inconsistent and some observers believing the objects may have been stars; the only positive report was radar targets on the Washington ARTC radar scopes, some near Andrews AFB. (DOW-UAP-D215)
+2. At 0005 EST, a series of five unidentified targets appeared on the radar scope at Washington National Airport, which were different from aircraft returns; no visual confirmation was initially made, but Andrews Air Force Base personnel later reported visual sightings of three objects in the indicated position. (DOW-UAP-D216)
+3. Four elliptical-shaped; about 1/3 the size of a transport aircraft; white; four abreast in close formation; noiseless; terrific speed; an abrupt stop with a second's pause then a right angle turn at the same altitude continuing speed for three seconds and disappearing in mid-air. (DOW-UAP-D217)
+
+
 
 Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
@@ -1475,7 +1479,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 ## Quality Checks
 
-No duplicate-summary, mismatched-identity, or analysis-flag issues were detected in this run's records.
+No duplicate-summary, mismatched-identity, analysis-flag, or overview issues were detected in this run's records. The overview was checked against the cited records.
 
 ---
 

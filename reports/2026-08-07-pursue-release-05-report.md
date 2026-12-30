@@ -3,7 +3,7 @@
 **Report date:** 2026-08-07  
 **Release date (publisher):** 2026-08-07  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `c850e2dcb250`  
+**Run ID:** `03f97fcea6f7`  
 **Subject:** Pentagon PURSUE Release 05 and surrounding news cycle
 
 ---
@@ -14,15 +14,18 @@
 
 > **Coverage limit:** 24 of 41 items were not read; their entries below repeat the catalog description only.
 
-This PURSUE release compiles 41 documents primarily from the Department of War and the FBI, supplemented by materials from the CIA, Department of State, and the Executive Office of the President. The documents span a broad temporal range, including historical reports from the late 1940s and 1950s, Cold War-era diplomatic cables and intelligence assessments, as well as recent eyewitness interviews and sensor observations from 2021 through 2026. The collection highlights a variety of unidentified aerial phenomena (UAP) incidents, including high-speed objects tracked by radar and pilots in the 1960s near Puerto Rico, alleged crash events in Brazil in 1963, and multiple recent sightings of triangular and orb-shaped objects in the western United States.
+Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
-Key historical documents provide detailed analyses of early UAP reports, such as the 1947 'Ghost Rockets' over Scandinavia and photographic film analyses from the early 1950s. More recent FBI interviews document multiple credible eyewitness accounts of unusual aerial objects exhibiting advanced flight characteristics and thermal signatures. These include silent, fast-moving triangular craft and thermally elevated orbs observed with infrared and night optical devices. The release also includes diplomatic cables that question the veracity of some reported incidents, illustrating the complexity of verifying UAP reports. Overall, the release underscores ongoing government interest and investigation into UAP phenomena across decades, with a notable increase in detailed sensor and eyewitness data in recent years.
+This overview uses the computed coverage for this release: 41 catalog records, 16 read in full, 1 read in part, 24 not read. Findings below rest only on the 17 documents whose text was examined.
 
-**Key findings (model-written overview; each names the documents it rests on):**
+The records include detailed pilot and radar observations, diplomatic communications, intelligence assessments, and witness interviews, reflecting ongoing governmental interest and scrutiny of anomalous aerial events. Notably, several reports describe high-speed, maneuvering objects detected by radar and visually confirmed by military personnel, while others document sightings of unusual shapes and lights with no clear explanation. The documents reveal a pattern of official efforts to analyze and understand these phenomena, employing scientific methods such as photogrammetry and infrared imaging, alongside intelligence gathering and diplomatic inquiries. Despite extensive observations and some technical analyses, many incidents remain unresolved, with no definitive identification or origin established. The records also highlight challenges such as limited corroborative evidence, sensor failures, and the absence of follow-up investigations in some cases. Overall, the release underscores the complexity and persistence of UAP encounters over decades, involving multiple agencies and geographic regions. It reflects both the advancements in detection technologies and the enduring uncertainties surrounding these phenomena, emphasizing the need for continued systematic investigation and interagency collaboration.
 
-1. CIA-UAP-D022, CIA-UAP-D023: Detailed radar and pilot observations of a high-speed, delta-shaped object near Puerto Rico in 1964, demonstrating advanced maneuvering and speeds exceeding Mach 3.
-2. FBI-UAP-D024, FBI-UAP-D026, FBI-UAP-D028, FBI-UAP-D030, FBI-UAP-D032, FBI-UAP-D033, FBI-UAP-D037, FBI-UAP-D040: Multiple recent eyewitness interviews and thermal imaging reports from 2023 to 2026 describing silent, triangular-shaped objects and thermally elevated orbs exhibiting unusual flight behaviors in the western United States.
-3. DOW-UAP-D099, DOW-UAP-D098, DOW-UAP-D100: Historical analyses of early UAP phenomena including the 1947 'Ghost Rockets' over Scandinavia and 1950s photographic film analyses, alongside a 1947-48 Project SIGN report categorizing hundreds of U.S. sightings with some unexplained cases.
+**Key findings (overview; each names the documents it rests on):**
+
+1. In November 1964, a U.S. Navy pilot and the USS Gyatt's radar detected a delta-shaped object near Puerto Rico traveling at speeds exceeding Mach 3, with radar tracks confirmed by motion pictures. The object demonstrated rapid acceleration and maneuvering capabilities beyond known fighter aircraft of the time, though no definitive identification was made. Scientific intelligence assessments suggested the object could have been a high-performance delta-wing fighter, but no evidence confirmed foreign reconnaissance activity in the area. (CIA-UAP-D022, CIA-UAP-D023)
+2. A 1953 U.S. Naval Photographic Interpretation Center report analyzed films from Utah and Montana depicting oblate, disk-shaped blue-white objects exhibiting high velocities and accelerations inconsistent with known natural or man-made phenomena. Expert consultations failed to provide explanations, and the objects' movements included group formations and elliptical tracks, suggesting complex behavior not attributable to conventional aircraft or atmospheric effects. (DOW-UAP-D098)
+
+
 
 Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
@@ -394,6 +397,13 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 0 error(s), 17 warning(s) from cross-document checks on this run:
 
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR118: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR119: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR120: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR121: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR124: summary names DOW-UAP-PR123, DOW-UAP-PR127 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR125: summary names DOW-UAP-PR123, DOW-UAP-PR127 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR126: summary names DOW-UAP-PR123, DOW-UAP-PR127 but not this document.
 - **WARNING** `summary_names_other_document` — FBI-UAP-D025: summary names FBI-UAP-D024 but not this document.
 - **WARNING** `summary_names_other_document` — FBI-UAP-D027: summary names FBI-UAP-D026 but not this document.
 - **WARNING** `summary_names_other_document` — FBI-UAP-D029: summary names FBI-UAP-D028 but not this document.
@@ -402,15 +412,9 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 - **WARNING** `summary_names_other_document` — FBI-UAP-D039: summary names FBI-UAP-D037 but not this document.
 - **WARNING** `summary_names_other_document` — FBI-UAP-D041: summary names FBI-UAP-D040 but not this document.
 - **WARNING** `summary_names_other_document` — FBI-UAP-D042: summary names FBI-UAP-D040 but not this document.
-- **WARNING** `summary_names_other_document` — DOW-UAP-PR118: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
-- **WARNING** `summary_names_other_document` — DOW-UAP-PR119: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
-- **WARNING** `summary_names_other_document` — DOW-UAP-PR120: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
-- **WARNING** `summary_names_other_document` — DOW-UAP-PR121: summary names DOW-UAP-D101, DOW-UAP-PR117, DOW-UAP-PR122 but not this document.
-- **WARNING** `summary_names_other_document` — DOW-UAP-PR124: summary names DOW-UAP-PR123, DOW-UAP-PR127 but not this document.
-- **WARNING** `summary_names_other_document` — DOW-UAP-PR125: summary names DOW-UAP-PR123, DOW-UAP-PR127 but not this document.
-- **WARNING** `summary_names_other_document` — DOW-UAP-PR126: summary names DOW-UAP-PR123, DOW-UAP-PR127 but not this document.
 - **WARNING** `summary_names_other_document` — FBI-UAP-PR007: summary names FBI-UAP-D032 but not this document.
 - **WARNING** `identical_catalog_summary_across_documents` — 3 catalog-only or unavailable items share one summary from similar catalog text: FBI-UAP-D038, FBI-UAP-D039, FBI-UAP-D042
+
 
 ---
 

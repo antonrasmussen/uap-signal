@@ -26,7 +26,8 @@ from uap_signal.news_quality import (
     published_in_window,
     send_gate_blocks,
 )
-from uap_signal.quality import check_items
+from uap_signal.overview_check import check_overview, records_from_items
+from uap_signal.quality import check_items, coverage_counts
 from uap_signal.release_watch import ReleaseBatch, detect_new_releases, format_release_label, iso_now
 from uap_signal.report import (
     ReportItem,
@@ -210,7 +211,17 @@ def generate_release_report(
         )
 
     run_id = compute_run_id(rid, report_day, primary_items)
-    issues = check_items([(i.release, i.analysis) for i in primary_items])
+    primary_pairs = [(i.release, i.analysis) for i in primary_items]
+    issues = check_items(primary_pairs)
+    issues.extend(
+        check_overview(
+            executive_summary=synthesis.executive_summary,
+            key_findings=list(synthesis.key_findings),
+            records=records_from_items(primary_pairs),
+            counts=coverage_counts(primary_pairs),
+            total=len(primary_pairs),
+        )
+    )
     markdown = render_release_report(
         release_id=rid,
         report_date=report_day,
@@ -236,6 +247,7 @@ def generate_release_report(
             first_seen_at=None if existing and existing.first_seen_at else iso_now(),
             run_id=run_id,
             report_sha256=hashlib.sha256(markdown.encode("utf-8")).hexdigest(),
+            character=synthesis.character,
         )
         save_release_state(settings.state_dir, state)
     return markdown, path

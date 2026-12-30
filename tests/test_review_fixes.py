@@ -293,12 +293,11 @@ def test_malformed_synthesis_lists_are_warned(settings, monkeypatch):
     assert "next_steps: expected a string or list" in joined
 
 
-def test_findings_cannot_cite_items_beyond_the_prompt_limit(settings, monkeypatch):
+def test_findings_can_cite_examined_items_from_later_synthesis_groups(settings, monkeypatch):
     monkeypatch.setattr(analyzer, "SYNTHESIS_ITEM_LIMIT", 1)
     items = [_pair("DOW-UAP-D183", SourceCoverage.FULL_TEXT), _pair("DOW-UAP-D185", SourceCoverage.FULL_TEXT)]
-    result = _synth(settings, monkeypatch, items, ["DOW-UAP-D183 is shown.", "DOW-UAP-D185 was never shown to the model."])
-    assert result.key_findings == ["DOW-UAP-D183 is shown."]
-    assert any("not shown to the model" in w for w in result.warnings)
+    result = _synth(settings, monkeypatch, items, ["DOW-UAP-D183 is shown.", "DOW-UAP-D185 is shown in a later group."])
+    assert result.key_findings == ["DOW-UAP-D183 is shown.", "DOW-UAP-D185 is shown in a later group."]
 
 
 # --------------------------------------------------------------------------------------------------------------
