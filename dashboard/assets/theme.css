@@ -504,6 +504,30 @@ a {
   margin: 0.6rem 0 0;
 }
 
+.page-case .status {
+  font-family: var(--font-display);
+  margin: 0.75rem 0 0.35rem;
+}
+
+.case-story h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 1.1rem 0 0.4rem;
+}
+
+.evidence-list {
+  padding-left: 1.2rem;
+}
+
+.evidence-list li {
+  margin: 0 0 0.9rem;
+}
+
+.cite {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .site-footer {
   text-align: center;
   color: var(--muted);

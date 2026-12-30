@@ -1,0 +1,26 @@
+{
+  "slug": "white-sands-1957",
+  "title": "Lights at White Sands",
+  "hook": "In November 1957 military police at White Sands reported bright lights near Stallion Site and Trinity Site. The preparing officer concluded the first sighting was likely a moonset and the second was Venus.",
+  "date_of_event": "1957-11-03",
+  "place": "White Sands, New Mexico",
+  "release_ids": ["08"],
+  "status": "explained_by_investigators",
+  "status_citation": {"document_id": "DOW-UAP-D193", "pages": [8]},
+  "what_was_reported": "One patrol reported a bright egg-shaped object that descended, remained motionless, and then went dark around 0300 to 0330. A second patrol, around 2000 hours, reported a pulsating red-and-white light near Trinity Site that climbed and disappeared after about 25 minutes. The witnesses were government employees on duty.",
+  "what_investigators_concluded": "The preparing officer, Lt. Colonel William P. Brunson, assessed that the first patrol likely mistook the moonset for an unidentified object and that the second patrol saw Venus. The file records moonset at 0229 Mountain Standard Time and Venus visible at 2000 hours Mountain Standard Time.",
+  "what_is_still_open": "The file itself gives moonset at 0229 Mountain Standard Time and the first sighting at about 0300 to 0330. Those times deserve a closer look. That comparison is ours, drawn from the times printed in the report, not a new investigation. The scan was not re-read for this case.",
+  "where_accounts_disagree": "The patrols described structured lights close to the ground or climbing in the sky. The officer's conclusion names moonset and Venus.",
+  "evidence": [
+    {"statement": "A patrol reported a bright egg-shaped object descending and going dark around 0300-0330 on 3 November 1957.", "document_id": "DOW-UAP-D193", "pages": [4], "claim_type": "recorded_account"},
+    {"statement": "A second patrol reported a pulsating red-and-white light near Trinity Site around 2000 hours.", "document_id": "DOW-UAP-D193", "pages": [5, 6], "claim_type": "recorded_account"},
+    {"statement": "The file records moonset at 0229 Mountain Standard Time and Venus visible at 2000 hours Mountain Standard Time.", "document_id": "DOW-UAP-D193", "pages": [7], "claim_type": "assessment"},
+    {"statement": "The preparing officer concluded the first sighting was likely moonset and the second was Venus.", "document_id": "DOW-UAP-D193", "pages": [8], "claim_type": "assessment"}
+  ],
+  "plate_ids": [],
+  "media": [],
+  "related_cases": [],
+  "reviewed_by": "repair-from-committed-reports",
+  "reviewed_on": "2026-12-29",
+  "privacy_notes": "Patrol members are described as government employees and are not named. The preparing officer is named because he acted in his official role."
+}

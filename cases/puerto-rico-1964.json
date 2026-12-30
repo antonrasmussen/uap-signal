@@ -1,0 +1,25 @@
+{
+  "slug": "puerto-rico-1964",
+  "title": "Radar and a fast object near Puerto Rico",
+  "hook": "In November 1964 a Navy radar ship and a pilot reported a high-speed object near Puerto Rico. The two Central Intelligence Agency files name different aircraft for the pilot. This case does not choose between them.",
+  "date_of_event": "1964-11-19",
+  "place": "Near Puerto Rico",
+  "release_ids": ["05"],
+  "status": "explanation_proposed",
+  "status_citation": {"document_id": "CIA-UAP-D022", "pages": [4]},
+  "what_was_reported": "CIA-UAP-D022 says a Navy E-2C pilot described a delta-shaped object about the size of a jet fighter, with estimated speed above Mach 3, more than three times the speed of sound. CIA-UAP-D023 says the USS Gyatt radar tracked a contact above 3,800 knots while working with an F-8 Crusader, and that the Crusader pilot saw a delta-shaped object. Both files place the episode on 19 November 1964.",
+  "what_investigators_concluded": "The Assistant Director for Scientific Intelligence concluded that the object was probably a delta-wing fighter with higher climb performance than the F-104 at 50,000 feet. The same file notes scheduled missile tests and possible reconnaissance activity, without confirming either.",
+  "what_is_still_open": "The files name different aircraft for the pilot: an E-2C in CIA-UAP-D022 and an F-8 Crusader in CIA-UAP-D023. The scans were not re-checked here. Until they are, the case says the files disagree.",
+  "where_accounts_disagree": "One file names an E-2C pilot. The other names an F-8 Crusader pilot. Both describe a delta-shaped object and high speed.",
+  "evidence": [
+    {"statement": "CIA-UAP-D022 records an E-2C pilot describing a delta-shaped object faster than Mach 3.", "document_id": "CIA-UAP-D022", "pages": [3], "claim_type": "recorded_account"},
+    {"statement": "The scientific directorate concluded the object was probably a delta-wing fighter.", "document_id": "CIA-UAP-D022", "pages": [4], "claim_type": "assessment"},
+    {"statement": "CIA-UAP-D023 records the Gyatt radar and an F-8 Crusader pilot on 19 November.", "document_id": "CIA-UAP-D023", "pages": [1], "claim_type": "recorded_account"}
+  ],
+  "plate_ids": [],
+  "media": [],
+  "related_cases": [],
+  "reviewed_by": "repair-from-committed-reports",
+  "reviewed_on": "2026-12-29",
+  "privacy_notes": "Walter Elder is named in the catalog title as the briefing recipient. Pilots are described by aircraft type, not by personal name."
+}

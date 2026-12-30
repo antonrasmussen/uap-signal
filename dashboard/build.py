@@ -15,6 +15,7 @@ for _p in (ROOT, ROOT / "src"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+from dashboard.cases import publish_cases  # noqa: E402
 from dashboard.parser import (  # noqa: E402
     build_aggregates,
     dedupe_for_home,
@@ -25,6 +26,7 @@ from dashboard.parser import (  # noqa: E402
 
 REPORTS = ROOT / "reports"
 STATE = ROOT / "state" / "releases.json"
+CASES = ROOT / "cases"
 DASH = Path(__file__).resolve().parent
 DATA = DASH / "data"
 ASSETS = DASH / "assets"
@@ -290,9 +292,12 @@ def main() -> None:
     release_range = ids[0] if len(ids) == 1 else f"{ids[0]}–{ids[-1]}"
     (DASH / "index.html").write_text(INDEX_SHELL.format(release_range=release_range), encoding="utf-8")
     plate_count = publish_reconstructions(all_docs_flat)
+    published_cases = publish_cases(CASES, DASH, [d for r in parsed for d in r["documents"]])
     print(f"Wrote dashboard for {len(all_docs_flat)} listings ({len(by_label)} distinct labels)")
     if plate_count:
         print(f"Wrote {plate_count} hypothetical reconstruction plates")
+    if published_cases:
+        print(f"Wrote {len(published_cases)} reviewed case pages")
 
 
 if __name__ == "__main__":
