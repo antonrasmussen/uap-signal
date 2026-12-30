@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 from datetime import date
 from pathlib import Path
@@ -451,6 +452,7 @@ def run_digest(
         "urls": seen_urls,
     }
     save_digest_runs(settings.state_dir, runs)
+    _save_last_digest(settings, items)
     return {
         "status": "digest",
         "item_count": len(items),
@@ -458,6 +460,25 @@ def run_digest(
         "markdown": markdown,
         "blocked": False,
     }
+
+
+def _save_last_digest(settings: Settings, items: list) -> None:
+    clusters = []
+    for item in items:
+        if item.analysis.failed:
+            continue
+        clusters.append(
+            {
+                "title": item.release.title,
+                "summary": item.analysis.summary,
+                "url": item.release.url,
+                "published": item.release.published_date,
+            }
+        )
+    state_dir = Path(settings.state_dir)
+    state_dir.mkdir(parents=True, exist_ok=True)
+    path = state_dir / "last_digest.json"
+    path.write_text(json.dumps({"clusters": clusters}, indent=2), encoding="utf-8")
 
 
 class ReportDeliveryError(ValueError):

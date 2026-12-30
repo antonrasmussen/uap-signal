@@ -37,6 +37,9 @@ class Settings:
     state_dir: str
     operator_email_to: str = ""
     reader_audience: str = ""
+    buttondown_api_key: str = ""
+    corrections_contact: str = ""
+    postal_address: str = ""
 
     @property
     def operator_recipient(self) -> str:
@@ -70,6 +73,9 @@ def get_settings() -> Settings:
         alert_email_to=os.getenv("ALERT_EMAIL_TO", ""),
         operator_email_to=os.getenv("OPERATOR_EMAIL_TO", ""),
         reader_audience=os.getenv("READER_AUDIENCE", ""),
+        buttondown_api_key=os.getenv("BUTTONDOWN_API_KEY", ""),
+        corrections_contact=os.getenv("CORRECTIONS_CONTACT", ""),
+        postal_address=os.getenv("POSTAL_ADDRESS", ""),
         smtp_host=os.getenv("SMTP_HOST", "smtp.gmail.com"),
         smtp_port=_env_int("SMTP_PORT", 587),
         smtp_user=os.getenv("SMTP_USER", ""),

@@ -308,7 +308,12 @@ def main() -> None:
 
     plate_count = publish_reconstructions(all_docs_flat)
     published_cases = publish_cases(CASES, DASH, all_documents)
-    (DASH / "index.html").write_text(render_home(json.loads((DATA / "cases.json").read_text(encoding="utf-8")), latest), encoding="utf-8")
+    issue_pages = sorted((DASH / "issue").glob("*.html")) if (DASH / "issue").is_dir() else []
+    latest_issue = issue_pages[-1].stem if issue_pages else None
+    (DASH / "index.html").write_text(
+        render_home(json.loads((DATA / "cases.json").read_text(encoding="utf-8")), latest, latest_issue),
+        encoding="utf-8",
+    )
     for report in parsed:
         (DASH / f"release-{report['release_id']}.html").write_text(
             render_release(report, published_cases),

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from pathlib import Path
 
@@ -364,6 +365,45 @@ def digest(
     typer.echo(f"emailed={result['emailed']}")
     if not dry_run and not result["emailed"]:
         raise typer.Exit(code=1)
+
+
+@app.command("issue")
+def issue_cmd(
+    action: str = typer.Argument(..., help="draft, approve, or send"),
+    issue_date: str | None = typer.Option(None, "--date", help="Issue date in YYYY-MM-DD format."),
+    approved_by: str = typer.Option("", "--approved-by", help="Name recorded on approval."),
+    require_live: bool = typer.Option(True, "--require-live/--no-require-live", help="Require the issue URL to return 200 before send."),
+) -> None:
+    """Draft, approve, or send the reader issue. Unattended runs only draft."""
+    from uap_signal.reader_issue import IssueError, approve_issue, draft_issue, send_reader_issue
+
+    settings = get_settings()
+    day = _parse_date(issue_date)
+    root = Path.cwd()
+    news_path = Path(settings.state_dir) / "last_digest.json"
+    news_clusters = []
+    if news_path.is_file():
+        news_clusters = json.loads(news_path.read_text(encoding="utf-8")).get("clusters") or []
+    try:
+        if action == "draft":
+            issue = draft_issue(
+                root=root,
+                issue_day=day,
+                news_clusters=news_clusters,
+                corrections_contact=settings.corrections_contact,
+                postal_address=settings.postal_address,
+            )
+        elif action == "approve":
+            issue = approve_issue(root, day, approved_by)
+        elif action == "send":
+            issue = send_reader_issue(settings, root, day, require_live=require_live)
+        else:
+            raise typer.BadParameter("action must be draft, approve, or send")
+    except IssueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(f"status={issue['status']}")
+    typer.echo(f"subject={issue['subject']}")
+    typer.echo(f"site_url={issue['site_url']}")
 
 
 @app.command("send-test")
