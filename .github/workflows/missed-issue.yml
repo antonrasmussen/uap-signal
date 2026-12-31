@@ -38,7 +38,8 @@ jobs:
           from uap_signal.config import get_settings
           from uap_signal.mailer import send_failure_alert
 
-          monday = date.today() - timedelta(days=1)
+          today = date.today()
+          monday = today - timedelta(days=today.weekday())
           path = Path("issues") / f"{monday.isoformat()}.json"
           if path.is_file():
               print(f"found {path}")
