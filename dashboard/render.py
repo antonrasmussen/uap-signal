@@ -396,13 +396,17 @@ def render_gallery(payload: dict[str, Any]) -> str:
 
 
 def write_search_index(path: Path, documents: list[dict[str, Any]]) -> None:
-    rows = []
-    seen = set()
+    rank = {"full_text": 4, "partial_text": 3, "catalog_only": 2, "unavailable": 1}
+    chosen: dict[str, dict[str, Any]] = {}
     for doc in documents:
         label = doc["listing_label"]
-        if label in seen:
+        current = chosen.get(label)
+        if current and rank.get(current.get("coverage"), 0) >= rank.get(doc.get("coverage"), 0):
             continue
-        seen.add(label)
+        chosen[label] = doc
+    rows = []
+    for doc in chosen.values():
+        label = doc["listing_label"]
         rows.append(
             {
                 "id": label,
