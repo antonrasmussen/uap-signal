@@ -41,6 +41,12 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 4,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "summary": "This late 1952 CIA memorandum from Assistant Director Scientific Intelligence H. Marshall Chadwell to the Deputy Director (Intelligence) proposes establishing an external research project to analyze and evaluate evidence on Unidentified Flying Objects (UFOs) via an Ad Hoc Panel of top-level scientists. The project aims to support an ongoing Office of Scientific Intelligence (O/SI) Task Force working with the U.S. Air Force since August 1952 and would be conducted through CENIS with an estimated cost of $5,000. The memorandum requests approval in principle to begin preliminary negotiations and states the project would be classified SECRET and not duplicate any known CIA activity.",
       "relevance": "The document contains a proposal for a CIA-sponsored scientific panel to systematically analyze UFO evidence and recommend further government action, reflecting early institutional efforts to address UFO phenomena.",
       "claims": [
@@ -111,6 +117,24 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 16,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
       "summary": "This 1952 CIA memorandum from Director Walter B. Smith to the Director of the Psychological Strategy Board transmits a proposal to the National Security Council regarding unidentified flying objects (UFOs), emphasizing their implications for psychological warfare, intelligence, and military operations. The document outlines the limited but ongoing Air Force inquiry into UFO reports, noting that about 20% of cases remain unexplained, and recommends establishing a centrally administered research program to address operational, intelligence, and psychological warfare concerns. It also highlights the need for improved identification capabilities and coordinated research efforts involving multiple agencies.",
       "relevance": "The document contains a government proposal and assessment addressing UFO reports as a matter of national security, focusing on their potential use and impact in psychological warfare and intelligence operations.",
       "claims": [
@@ -185,6 +209,11 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 3,
+      "pages_examined_pages": [
+        1,
+        2,
+        3
+      ],
       "summary": "The 1 August 1952 memorandum from Edward Tauss, Acting Chief of the Weapons and Equipment Division in the CIA's Office of Scientific Intelligence, assesses reports of 'flying saucers' received by the Air Technical Intelligence Center (ATIC). It states that out of 1,000 to 2,000 reports, many are identified as false or attributable to known U.S. equipment or natural phenomena, with fewer than 100 reports remaining reasonably credible but unexplained. The memo recommends continued intelligence monitoring without public disclosure and notes a planned comprehensive briefing at Wright-Patterson Air Force Base on 8 August 1952. Additionally, a 29 July 1952 memorandum from Ralph L. Clark mentions the formation of a special study group to review recent radar and visual sightings, with a report expected around 15 August 1952.",
       "relevance": "This document contains an early CIA assessment of numerous UAP reports, categorizing many as explainable while identifying a subset as unexplained, and outlines ongoing intelligence efforts to study these phenomena.",
       "claims": [
@@ -255,6 +284,19 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 11,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "summary": "This 14 August 1952 CIA Office of Scientific Intelligence briefing evaluates the U.S. Air Force's investigation into 'flying saucer' reports, summarizing the history of sightings, the Air Technical Intelligence Center's (ATIC) analysis, and various theories explaining the phenomena. The briefing notes approximately 1,500 official reports since 1947, with about 20% categorized as unexplained by ATIC, and discusses specific incidents, characteristics of sightings, and four major explanatory theories. The OSI reviewed intelligence holdings, official reports, press coverage, Soviet press indexes, and consulted scientific experts, ultimately recommending no further action at that time.",
       "relevance": "The document contains a detailed historical and analytical overview of U.S. government investigations into flying saucer reports, including categorization of sightings and consideration of multiple explanatory theories.",
       "claims": [
@@ -330,6 +372,12 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 4,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "summary": "The 13 October 1952 memorandum from S. Q. Reber, Assistant Director for Intelligence Coordination, to the Deputy Director (Intelligence) assesses flying saucers as a potential national security concern. It notes that the U.S. Air Force, through ATIC, investigated approximately 1,500 reported sightings and explained about 80 percent, leaving 20 percent unexplained. The Office of Scientific Intelligence (OSI) does not conclude that the Soviet Union created or controls these objects but emphasizes the need for fundamental scientific research to clarify their nature and improve identification. The memorandum identifies key intelligence questions about Soviet knowledge and capabilities related to the phenomena and recommends that the Department of Defense take primary responsibility for initiating scientific research.",
       "relevance": "This document contains an early official U.S. intelligence assessment of flying saucers, focusing on their potential national security implications and the need for scientific research and intelligence collection regarding these phenomena.",
       "claims": [
@@ -400,6 +448,10 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 2,
+      "pages_examined_pages": [
+        1,
+        2
+      ],
       "summary": "The CIA official diary entry dated 28 October 1952 records a discussion led by Mr. Clark regarding new information on 'flying saucers,' including reports from relatively reliable ground observers. The entry notes a theoretical difficulty due to the absence of noise or flaring in some sightings, but mentions that several scientists had presented papers proposing a possible propulsion method without noise or flare. Mr. Clark proposed a briefing on this subject and recommended informing the U.S. Air Force and the Research and Development Board, a proposal with which the diary's author concurred.",
       "relevance": "This document contains an early official CIA record of discussions about UAP sightings and theoretical propulsion concepts relevant to anomalous aerial phenomena research.",
       "claims": [
@@ -449,6 +501,9 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 1,
+      "pages_examined_pages": [
+        1
+      ],
       "summary": "The document, a 2023 report from a civil air-surveillance radar system in the United States, describes eight radar detections over 84 seconds at an altitude of 55,000 to 70,000 feet. The detections, if from a single object, imply a minimum mean horizontal ground speed of approximately 1,650 mph (Mach 2.5) and show an apparent 39-degree counter-clockwise bearing change after about 48 seconds. However, the 12-second radar sweep interval does not allow confirmation that all detections are from the same object or represent a continuous track.",
       "relevance": "This document contains radar data and preliminary analysis relevant to the study of anomalous aerial phenomena involving high-altitude, high-speed detections with unresolved origin.",
       "claims": [
@@ -512,6 +567,44 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 36,
+      "pages_examined_pages": [
+        3,
+        5,
+        7,
+        22,
+        55,
+        56,
+        61,
+        62,
+        86,
+        94,
+        115,
+        127,
+        129,
+        156,
+        157,
+        160,
+        164,
+        178,
+        230,
+        314,
+        315,
+        316,
+        317,
+        391,
+        478,
+        480,
+        481,
+        484,
+        485,
+        486,
+        496,
+        503,
+        509,
+        533,
+        534,
+        535
+      ],
       "summary": "The BAASS Ten-Month Report dated July 30, 2009, details the organizational setup, research projects, and strategic plans of Bigelow Aerospace Advanced Space Studies under the AAWSAP contract. It includes descriptions of investigative efforts, collaborations with MUFON, archival research on historical UAP incidents, and studies on human biological effects and advanced aerospace technologies. The report also outlines ongoing and planned projects such as Project Northern Tier, consciousness research at a Utah ranch, and the development of a comprehensive UAP data warehouse.",
       "relevance": "This document contains detailed administrative, investigative, and research activities related to UAP phenomena, including case investigations, data management, and strategic planning for future UAP research.",
       "claims": [
@@ -657,6 +750,15 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 7,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
       "summary": "This document is a Statement of Work (SOW) for the Advanced Aerospace Weapon System Applications Program (AAWSAP) issued by the Defense Intelligence Agency (DIA) Acquisition Support Division in August 2008. It outlines the program's objective to study potential breakthrough aerospace weapon system technologies and applications relevant to foreign threats through the year 2050. The SOW specifies 12 technical research areas, contractor requirements including personnel qualifications and security clearances, deliverables such as technical reports and integrated threat assessments, and contract administration details including performance period and contract type.",
       "relevance": "The document contains the formal scope, objectives, and research areas for a DIA program focused on advanced aerospace weapon systems, which includes studying technologies potentially related to unidentified aerial phenomena or anomalous aerospace threats.",
       "claims": [
@@ -728,6 +830,12 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 4,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "summary": "This June 24, 2009 letter from Senator Harry Reid to Deputy Secretary of Defense William Lynn III requests the establishment of a Restricted Special Access Program (SAP) with a Bigoted Access List for specific portions of the Advanced Aerospace Threat Identification Program (AATIP). Reid states that the Senate mandated the Defense Intelligence Agency to assess far-term foreign advanced aerospace threats, and that the program has identified several highly sensitive, unconventional aerospace-related findings. The letter emphasizes the need for extraordinary protection beyond conventional classified information handling due to the sensitivity and potential impact of the technologies involved. An attachment lists government and contractor personnel preliminarily authorized for access under the Restricted SAP.",
       "relevance": "The document contains administrative and programmatic details regarding the handling, protection, and personnel access related to advanced aerospace threat research under AATIP, relevant to UAP and anomalous aerospace phenomena investigations.",
       "claims": [
@@ -799,6 +907,10 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 2,
+      "pages_examined_pages": [
+        1,
+        2
+      ],
       "summary": "This May 2009 talking paper prepared for the Director of the Defense Intelligence Agency (DIA) summarizes the status of the Advanced Aerospace Weapon System Applications Program (AAWSAP) contract with Bigelow Aerospace Advanced Space Studies (BAASS). It notes that Senators Inouye and Reid sponsored the 2008 appropriations language directing DIA to investigate foreign advanced aerospace weapon threats over a 40-year horizon, and that BAASS was the sole contractor responding to the request for proposals covering 12 advanced technical research areas. The paper reports that BAASS submitted program management plans and is on schedule to deliver detailed research reports by July 2009, with plans for expansion and university collaboration in FY10.",
       "relevance": "The document contains administrative and programmatic details on a DIA contract investigating advanced aerospace technologies potentially related to unconventional aerospace threats.",
       "claims": [
@@ -869,6 +981,11 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 3,
+      "pages_examined_pages": [
+        1,
+        2,
+        3
+      ],
       "summary": "This November 13, 2009 Defense Intelligence Agency (DIA) information memorandum, authored by Deputy Director Letitia A. Long and addressed to the Director of Special Programs at the Office of the Under Secretary of Defense for Intelligence, reviews Senator Harry Reid's request to establish a restricted Special Access Program (SAP) for the Advanced Aerospace Weapon System Application Program (AAWSAP), also referred to as the Advanced Aerospace Threat and Identification Program (AAITP). The memo concludes that there is insufficient justification to create a restricted SAP, noting that all first-year program documents were unclassified, no secure facility had been established by the contractor, and no delivered reports contained information sensitive enough to warrant additional compartmentation. It further explains that while some future reports may include classified foreign research data, the overall program classification by derivative or original means is impractical or inadvisable under Department of Defense regulations.",
       "relevance": "The document contains an official DIA assessment of classification and security considerations related to AAWSAP/AAITP program deliverables, which are connected to aerospace-related research potentially relevant to UAP phenomena.",
       "claims": [
@@ -939,6 +1056,10 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 2,
+      "pages_examined_pages": [
+        1,
+        2
+      ],
       "summary": "This December 2010 Defense Intelligence Agency (DIA) information memorandum, authored by Lieutenant General Ronald L. Burgess Jr., Director of DIA, provides a summary of the Advanced Aerospace Threat Identification Program (AATIP). It states that the program was initiated with a $10 million congressional appropriation in Fiscal Year 2008, sponsored by Senators Reid and Inouye, to investigate foreign advanced aerospace weapon threats over a 40-year horizon. The DIA awarded a contract to Bigelow Aerospace Advanced Space Studies LLC (BAASS), which produced 26 technical reports by September 2009 and an additional 12 reports after a $12 million FY 2010 appropriation. The memo also notes a November 2009 DIA review concluded the program's deliverables did not warrant classification or special access controls, and that the reports were considered of limited value to DIA but potentially useful to other agencies.",
       "relevance": "The document contains administrative and programmatic details about AATIP, including its congressional origins, contract execution, technical research areas, and assessment of its outputs relevant to advanced aerospace threat research.",
       "claims": [
@@ -1002,6 +1123,9 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 1,
+      "pages_examined_pages": [
+        1
+      ],
       "summary": "This DIA talking paper dated 2 January 2009 was prepared to brief LTG Maples on the status of the Advanced Aerospace Weapon System Applications Program (AAWSAP) contract in anticipation of a meeting with Senator Harry Reid. It notes that Senators Reid and Inouye sponsored the 2008 supplemental appropriations directing DIA to investigate foreign advanced aerospace weapon threats over a 40-year horizon. The paper reports that Bigelow Aerospace Advanced Space Studies (BAASS) was the sole respondent to the August 2008 RFP and that contract activities, including submission and review of program management plans and facility clearance, were progressing on schedule as of late 2008.",
       "relevance": "The document contains administrative and programmatic details on a DIA contract investigating advanced aerospace weapon threats, relevant to UAP and anomalous aerospace phenomena research.",
       "claims": [
@@ -1072,6 +1196,16 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 8,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "summary": "This 2009 Defense Intelligence Agency (DIA) info memo reviews the first-year technical reports delivered under the Advanced Aerospace Weapon System Applications Program (AAWSAP) contract with Bigelow Aerospace Advanced Space Studies (BAASS). The memo, prepared by a Defense Warning Office analyst, summarizes positive assessments of 26 technical reports covering diverse aerospace-related technologies and physics concepts, intended to guide future research into revolutionary aerospace vehicle development and potential adversary exploitation. Reviews were conducted by internal and external experts, including Sandia National Laboratories staff, and the reports were planned for publication as Defense Intelligence Studies.",
       "relevance": "The document contains a programmatic review of technical research reports on advanced aerospace technologies relevant to UAP and anomalous aerospace phenomena research.",
       "claims": [
@@ -1143,6 +1277,13 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 5,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
       "summary": "This Air Intelligence Information Report, prepared by Major James E. Gburtz of the USAF on October 15, 1957, documents a sighting by two civilians near Great Falls, Virginia, on October 13, 1957. The observers reported seeing a single black, round object described as a 'dot' about the size of a pinhead moving overhead on a true course of 007 degrees for approximately 5-6 seconds before being obscured by trees. The report includes details on the weather conditions, observer identities, and the method of observation, and it was submitted in accordance with AFR 200-2 regarding unidentified flying objects.",
       "relevance": "The document contains a detailed eyewitness report of an aerial phenomenon observed in 1957, contributing to historical UAP research records.",
       "claims": [
@@ -1214,6 +1355,16 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 8,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "summary": "This 1957 Air Intelligence Information Report from the 1608th Air Transport Wing at Charleston AFB documents a sighting of an unidentified flying object off Martha's Vineyard, Massachusetts, on October 12, 1957. The report, prepared by T/Sgt. Henry B. Alton and approved by Major J. B. Holley, describes a cylindrical, metallic-colored object with trihedral protrusions observed by five individuals on a fishing trip. The object was seen descending rapidly, changing direction multiple times, and disappearing at high speed after about 20 seconds. The report notes no further investigation was conducted due to the distance and presumed prior action.",
       "relevance": "The document contains a detailed eyewitness report of an aerial object exhibiting unusual flight maneuvers, contributing to historical UAP research records.",
       "claims": [
@@ -1286,6 +1437,29 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 21,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
       "summary": "This 1957 Air Intelligence Information Report by the 1006th AISS, prepared by Lt. Colonel William P. Brunson, documents multiple eyewitness accounts of unidentified aerial phenomena in the Levelland, Texas area on November 2-3, 1957. The report includes detailed witness statements describing oval-shaped and torpedo-like lights or objects, some causing temporary vehicle electrical disruptions. The report also contains investigative efforts including weather data, checks for known aircraft or balloon activity, and an assessment by the preparing officer who found the primary sighting credible but unresolved.",
       "relevance": "The document contains multiple firsthand witness accounts and investigative analysis related to anomalous aerial phenomena and their effects on vehicles, contributing to historical UAP research.",
       "claims": [
@@ -1360,6 +1534,18 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 10,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "summary": "This 1957 Air Intelligence Information Report from the 1006th AISS at Ent AFB, Colorado, documents a UFO sighting reported by Reinhold Oscar Schmidt near Kearney, Nebraska. Schmidt described encountering a landed craft with six occupants, entering it, and observing its interior before it departed. Investigators found no corroborating witnesses or physical evidence beyond an oil spot of uncertain origin and concluded Schmidt was mentally ill and likely hallucinating, leading to his commitment to a state mental hospital. The preparing officer assessed the incident as having no factual basis.",
       "relevance": "The document contains a detailed eyewitness account of a reported UFO encounter, subsequent investigative efforts, and an official Air Force evaluation concluding the sighting was not factual, illustrating Cold War-era UAP investigative procedures and assessments.",
       "claims": [
@@ -1434,6 +1620,16 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 8,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "summary": "This 1957 Air Intelligence Information Report documents two separate sightings of bright lights near Stallion Site Camp and the Trinity Site at White Sands Proving Grounds, New Mexico, reported by U.S. Army military police patrols. The first sighting involved a bright, egg-shaped object descending and landing near a bunker, while the second described a pulsating red-and-white light climbing in the sky. Investigative efforts included consultation with Dr. Lincoln La Paz, who reported no unusual meteorological or astronomical phenomena during the incidents. The preparing officer concluded that the first sighting was likely a moonset and the second was the planet Venus, noting the sources were young and impressionable and the sightings occurred in isolated areas.",
       "relevance": "The document contains firsthand military witness accounts and official investigative commentary on anomalous aerial phenomena observed in 1957, relevant to historical UAP research.",
       "claims": [
@@ -1491,6 +1687,18 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 10,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "summary": "This Air Intelligence Information Report, prepared by Lt. Colonel William P. Brunson of the USAF and dated November 12, 1957, documents a sighting of an unidentified flying object by James W. Stokes near Orogrande, New Mexico on November 4, 1957. Stokes, an electronics technician and private pilot, described an egg-shaped, mother-of-pearl colored object making two passes near the Sacramento and San Andres Mountains. Follow-up investigations found no unidentified aircraft in the area, no weather conditions conducive to ball lightning, and the preparing officer suggested the sighting was possibly an optical phenomenon such as a mirage due to the flat, light-colored terrain.",
       "relevance": "The document contains a detailed eyewitness report, investigative follow-up, and an official assessment related to a UAP sighting, illustrating Cold War-era Air Force procedures for collecting and evaluating anomalous aerial phenomena.",
       "claims": [
@@ -1564,6 +1772,15 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 7,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
       "summary": "This Air Intelligence Information Report, prepared by Lt. Colonel William P. Brunson of the USAF and dated November 13, 1957, documents a sighting of an unidentified flying object near Kirtland Air Force Base, New Mexico, on November 4, 1957. Two Airways Operations Specialists, Eugene G. Brink and Richard M. Kaser, observed a white light and an object with binoculars for approximately five to six minutes, describing its unusual flight characteristics and shape. A radar operator also reported an unidentified radar return consistent with a conventional aircraft. Supplementary investigations included weather checks and consultation with an astronomer, which found no unusual astronomical phenomena that night. The preparing officer concluded the object might have been an unidentified aircraft possibly confused by the runways at Kirtland AFB.",
       "relevance": "The document contains a detailed eyewitness and radar report of an anomalous aerial object, along with investigative efforts and an official assessment, contributing to historical UAP research records.",
       "claims": [
@@ -1636,6 +1853,14 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 6,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "summary": "This 1957 Air Intelligence Information Report from the 62d Troop Carrier Wing documents a sighting of a bright, silvery, circular object observed from Larson Air Force Base near Moses Lake, Washington. The object was reported moving westward over a period from 0110Z to 0250Z on October 20, 1957, exhibiting changing colors and an apparent smaller adjacent object later in the observation. The report includes detailed descriptions of the object's appearance, movement, and environmental conditions, as well as the response from 'Igloo Control,' which visually confirmed the object but did not detect it on radar and assessed it as 'PLUTO,' deciding no interception was necessary.",
       "relevance": "The document contains a detailed military field report of a visually observed aerial phenomenon with no radar confirmation, relevant to historical UAP research and intelligence collection practices.",
       "claims": [
@@ -1706,6 +1931,14 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 6,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "summary": "This document is a U.S. Air Force Air Intelligence Information Report dated October 13, 1957, describing a sighting near Indian Trails on Lake Erie, Michigan. Two 15-year-old observers, Harry Poe Jr. and Dale Smith, reported seeing a silver-gray, bell-shaped object about the size of a basketball, with possible lights or portholes and emitting a high-pitched humming sound. The object was observed at approximately 10:05 p.m., initially appearing like a meteorite, then leveling off at about 1,500 feet altitude and traveling from south-southwest to north-northeast at an estimated speed of 225 mph for 8 to 10 seconds before being obscured by trees. The report includes a hand-drawn diagram of the object's course and details of the observation conditions.",
       "relevance": "The document contains a detailed Air Force intelligence report of a 1957 aerial sighting involving an unidentified flying object with specific physical and flight characteristics.",
       "claims": [
@@ -1770,6 +2003,12 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 4,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "summary": "This document is an Air Intelligence Information Report prepared by Capt. Anthony M. Pereira of the 6004th Air Intelligence Service Squadron on October 17, 1957. It translates and summarizes an article from the October 2, 1957, edition of the Japanese newspaper Tokyo Shimbun, which reported that the Soviet scientific magazine \"Knowledge is Power\" published a statement by Professor M. S. Zzonja claiming the USSR was manufacturing a circular, vertically operating \"Flying Disk\" aircraft. The report describes the disk's purported vertical takeoff and landing capabilities, its engine mechanism involving air intake and vacuum creation, a gyroscopic pilot room, and a cooling system to manage heat. The report notes this is the first information received by the Air Technical Intelligence Section regarding this alleged Soviet aircraft and does not independently confirm its existence.",
       "relevance": "The document contains a translated open-source report on a claimed Soviet flying disk aircraft, contributing to Cold War-era UAP-related intelligence collection and analysis.",
       "claims": [
@@ -1841,6 +2080,11 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 3,
+      "pages_examined_pages": [
+        1,
+        2,
+        3
+      ],
       "summary": "This Air Intelligence Information Report dated October 23, 1957, from the USAirA in Iran, documents an observation by M/Sgt Lionel Hawkesworth of a high-altitude vapor trail over Tehran. The vapor trail was seen moving east to west at an estimated altitude above 60,000 feet for about three and a half minutes, with no visible object or sound associated. The trail appeared to form by an over-end rolling motion, passed above cirrus clouds, and then disappeared. The report was prepared by Lt Col Leo M Braun and distributed to various Air Attach\u00e9 offices and commands.",
       "relevance": "The document contains a firsthand military observation of an unidentified aerial vapor trail, contributing raw data to UAP-related research from the Cold War era.",
       "claims": [
@@ -1911,6 +2155,11 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 3,
+      "pages_examined_pages": [
+        1,
+        2,
+        3
+      ],
       "summary": "This Air Intelligence Information Report from November 1957, prepared by Capt. Harry W. Deffebach of the USAF in Lima, documents two separate sightings of unidentified flying objects in Peru. The first sighting, reported by the Inspector of Indian Affairs at Andahuaylas, describes a luminous aqua-colored spherical object emitting sparks and falling near Talavera District on October 28, 1957. The second sighting, reported in November 1957 near Succhabamba, involves a bright, balloon-like object tracked for two weeks by a weather observer and seen by multiple witnesses. The report notes the sources as educated and intelligent and comments on a rash of flying object sightings in Peru following the launch of Sputnik I.",
       "relevance": "The document contains contemporaneous field reports of aerial phenomena in Peru, including detailed witness descriptions and tracking efforts, relevant to historical UAP research.",
       "claims": [
@@ -1967,6 +2216,11 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 3,
+      "pages_examined_pages": [
+        1,
+        2,
+        3
+      ],
       "summary": "This Air Intelligence Information Report, prepared by Lt Col Leo M. Braun of the USAF and submitted by the American Consulate in Tabriz to the American Embassy in Tehran on November 21, 1957, documents several sightings of unidentified flying objects over Iranian Azerbaijan between May and October 1957. The report cites local media and American eyewitnesses describing a comet over Rezaieh in May, multiple sightings of a large red light moving east to west over Tabriz in July, and a bright white object observed on October 14, which was speculated by the local newspaper to possibly be Sputnik I. The report notes that these observations were made without accompanying sound and that binoculars revealed no further details.",
       "relevance": "The document contains contemporaneous field intelligence reports of aerial phenomena in Iran during 1957, contributing to historical records of UAP-related observations.",
       "claims": [
@@ -2037,6 +2291,14 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 6,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
       "summary": "This document is an Air Intelligence Information Report (IR-364-57) prepared by the U.S. Air Attach\u00e9 in Lima, Peru, dated November 29, 1957. It contains detailed observations of an unidentified flying object reported by qualified weather observers at the Compa\u00f1\u00eda Peruana de Servicios Meteorol\u00f3gicos observatory near Cajamarca, Peru, during October and November 1957. The observers recorded multiple sightings using an automatic Zeiss-Recording-Theodolite, noting azimuth and elevation angles, and described the object as 'white-steel-gleaming.' The report includes precise measurement data and descriptions but does not provide a conclusive identification or analysis of the object's nature or origin.",
       "relevance": "The document contains detailed observational data and measurements of a reported unidentified flying object, contributing raw field intelligence relevant to UAP research.",
       "claims": [
@@ -2109,6 +2371,18 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 10,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "summary": "This 1957 Air Intelligence Information Report from Headquarters Fifteenth Air Force documents two sightings of unidentified flying objects near Upland, California, reported by a civilian named James S. Hilbe. The objects were described as green flashes with red tails at an estimated altitude of approximately 2,000 feet, observed during pre-dawn hours on or about September 5 and 6, 1957. The report was prepared by Lt Colonel Harry B. Bailey, who noted that the information was insufficient for further analysis and that no physical evidence was available.",
       "relevance": "The document contains raw observational data and an official assessment related to unidentified aerial phenomena reported to the U.S. Air Force in 1957.",
       "claims": [
@@ -2179,6 +2453,18 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 10,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "summary": "This 1957 Air Intelligence Information Report from the 345th Bomb Wing, Langley AFB, Virginia, documents a sighting of an unidentified flying object near Abingdon and Lebanon, Virginia, on November 6, 1957. Three civilian witnesses\u2014Charles N. Booth, Harry L. Cooms, and Margaret M. Mast\u2014provided descriptions of a bright red-orange object observed for approximately five minutes traveling generally northwest or north. The object was variously described as carrot-shaped, elongated egg-shaped, and elongated diamond-shaped, with no sound heard and no air traffic observed in the area. The report was prepared by Major Clarke E. Johnston and includes witness interviews and illustrations of the object as described by each observer.",
       "relevance": "The document contains detailed eyewitness accounts and official military reporting of a 1957 aerial sighting classified as an unidentified flying object, contributing to historical UAP research records.",
       "claims": [
@@ -2255,6 +2541,13 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 5,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
       "summary": "The Air Intelligence Information Report IR-12-57, dated February 20, 1957, documents an incident on December 17, 1956, near Ube, Japan, where two USAF F-86D pilots conducting practice intercepts detected a second radar target distinct from their aircraft. The intercepting pilot, Lt. R. N. Brumet, tracked the unidentified radar return for seven to eight minutes and obtained intermittent visual contact for three to four minutes, describing the object as resembling the upper half of a sphere with a golden tan color. The object exhibited possible electronic countermeasures interference on the radar and departed at an estimated speed of 1500 to 1800 knots. The report was prepared by the Air Technical Intelligence Liaison Office and includes comments on the credibility of the observing pilot and the limitations of ground radar tracking.",
       "relevance": "This document contains a detailed USAF field intelligence report on a radar and visual sighting of an unidentified aerial object exhibiting unusual speed and electronic interference, relevant to historical UAP research.",
       "claims": [
@@ -2328,6 +2621,22 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 14,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
       "summary": "This document is a collection of reports from December 16, 1953, by Lockheed Aircraft Corporation personnel, including Chief Engineer Clarence L. Johnson and flight test crew, describing observations of a dark elliptical object near Agoura and Point Mugu, California. Johnson initially observed the object as a stationary black cloud before it moved rapidly westward and disappeared. Separate accounts from flight test personnel describe seeing a similar object at altitude, stationary for several minutes before accelerating and vanishing. The reports were submitted to the Air Technical Intelligence Center at Wright-Patterson Air Force Base for scientific evaluation, with a request for comments.",
       "relevance": "The document contains detailed eyewitness accounts and technical observations of an unidentified aerial object from experienced aerospace engineers and test pilots, relevant to UAP research.",
       "claims": [
@@ -2397,6 +2706,13 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 5,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
       "summary": "The document is a 1956 U.S. Air Force record card and related message describing three visual sightings of aerial lights near Fontana and La Jolla, California, on August 22, 1956. The first two sightings involved a single brilliant red light with a fiery tail, described as moving slowly westward toward Catalina Island at an estimated speed of about 115 knots. The third sighting involved two yellow-white lights flying in formation with turns, fading into fog or haze. The Air Force evaluated all three sightings as attributable to aircraft.",
       "relevance": "This document contains detailed eyewitness descriptions and official Air Force evaluations of multiple aerial light sightings, contributing to historical UAP research records.",
       "claims": [
@@ -2468,6 +2784,21 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 13,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
       "summary": "This document is a 1965 Air Force report and associated materials concerning a UFO sighting near Palos Verdes, California, on August 8, 1965. Two boys aged 14 and 15 observed a round object with flashing red, white, and blue lights moving rapidly between Palos Verdes Peninsula and Catalina Island for approximately 20 minutes. The Air Force, through Project Blue Book, concluded that the information was insufficient for evaluation and requested additional data from the observers. The file includes a detailed questionnaire filled out by the observers describing the sighting conditions and characteristics of the object.",
       "relevance": "The document contains a detailed civilian sighting report and official Air Force correspondence related to an unidentified aerial phenomenon, illustrating historical procedures for UAP reporting and evaluation.",
       "claims": [
@@ -2541,6 +2872,12 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 4,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "summary": "The document is a U.S. Air Force Project 10073 Record Card and associated message traffic concerning a reported observation of a single, very bright, round object near Avalon, Catalina Island, California, on 15 March 1955. The civilian witness described the object as changing color from orange to red and moving straight downward over approximately two seconds. An Air Force intelligence officer assessed the object's flight path and brief observation duration as consistent with a meteor, and the official evaluation recorded the sighting as \"probably astronomical.\"",
       "relevance": "This document contains a detailed military record and assessment of a brief visual sighting of a luminous object, contributing to historical UAP research by documenting observation details and official evaluations.",
       "claims": [
@@ -2608,6 +2945,25 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 17,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
       "summary": "The document is a U.S. Air Force Project 10073 Record Card and associated reports documenting six visual sightings of unidentified flying objects over Southern California on November 30, 1957, between 0306Z and 0310Z. Observers, both military and civilian, described bright, fast-moving objects with characteristics such as bluish-white or reddish colors, flames, and trailing tails. The Air Force and other agencies, including the Mount Wilson Observatory and Air Defense Command personnel, assessed these sightings as meteors or astronomical phenomena. The reports include detailed witness descriptions, observation times, locations, and evaluations concluding the objects were likely meteors.",
       "relevance": "This document contains multiple contemporaneous visual reports and official assessments of aerial phenomena in Southern California, contributing to historical UAP research by providing detailed observational data and official meteor identifications.",
       "claims": [
@@ -2694,6 +3050,11 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 3,
+      "pages_examined_pages": [
+        1,
+        2,
+        3
+      ],
       "summary": "The document is a Project 10073 Record Card and associated communications regarding a UAP sighting near Fontana, California, on August 21, 1956. A civilian Ground Observer Corps supervisor reported seeing one round, red object with a tail, approximately the size of a basketball at arm's length, moving eastward and fading into fog after about two minutes. The initial assessment by Lt. John L. Obourn, Duty Director, was that the cause was undetermined, though the observer's description suggested the object was probably a jet aircraft with a contrail tail.",
       "relevance": "This document contains a detailed official record and initial assessment of a UAP sighting from 1956, including eyewitness description and preliminary evaluation by Air Force personnel.",
       "claims": [
@@ -2758,6 +3119,42 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 34,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
       "summary": "This document contains detailed records and correspondence related to a reported unidentified aerial phenomenon observed from San Pedro, California, on November 30, 1966. It includes a Project 100/3 Record Card summarizing the sighting as a bright white light with a red center, brighter than the brightest star and comparable to the moon, moving northwest and disappearing slowly after about five minutes. The file also contains a March 15, 1967, Air Force letter requesting the completion of a technical questionnaire due to insufficient initial information, and the completed questionnaire from the observer describing the sighting and noting an airplane approaching before the object disappeared. The Air Force assessment concluded the object was possibly a hot-air balloon. Additional related UFO sighting reports and questionnaires from other dates and locations are included but are not fully detailed here.",
       "relevance": "The document contains firsthand witness accounts, official Air Force investigative forms, and an assessment related to a 1966 UAP sighting, providing data relevant to historical UAP research and evaluation processes.",
       "claims": [
@@ -2832,6 +3229,24 @@
         "origin_outcome": "blocked http 403 (HTTP 403)"
       },
       "pages_examined": 16,
+      "pages_examined_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
       "summary": "The document contains investigative records from the U.S. Air Force regarding two separate sightings of unidentified aerial objects in Southern California on June 17, 1949. One report details an observation by Mrs. Selby in La Jolla of a large, bright, round object described as resembling a \"chromium plated pie tin\" moving rapidly at about 4,000 feet altitude. The other report involves Charles E. Whitton's sighting of two bright metallic oval objects near Glendale, California, which reflected sunlight and moved slowly before departing rapidly. The document includes interviews, sketches, and official correspondence requesting further investigation.",
       "relevance": "This document contains firsthand witness accounts and official investigative responses related to aerial phenomena observed in 1949, contributing to historical UAP research records.",
       "claims": [
@@ -2905,6 +3320,7 @@
       "other_releases": [],
       "source_access": {},
       "pages_examined": null,
+      "pages_examined_pages": [],
       "summary": "Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon (UAP) to the All-domain Anomaly Resolution Office (AARO) consisting of 20 seconds of video footage from an infrared sensor aboard a U.S. Military platform in 2020. Video description: 00:00-00:09: An area of contrast enters the sensor field-of-view from the right edge of the frame, proceeding from right to left. 00:10-00:20: The sensor pans and cycles the level of magnification to track the area of contrast, keeping it generally within the center of the frame. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event\u2019s validity, nature, or significance. _[catalog full description; status catalog only]_",
       "relevance": "",
       "claims": [],
@@ -2927,6 +3343,7 @@
       "other_releases": [],
       "source_access": {},
       "pages_examined": null,
+      "pages_examined_pages": [],
       "summary": "Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon (UAP) to the All-domain Anomaly Resolution Office (AARO) consisting of 54 seconds of video footage from an electro-optical and infrared system aboard a U.S. Military platform in 2026. Video description: 00:00-00:15: The sensor pans to track multiple areas of contrast, moving generally from right to left across the frame. 00:16-00:28: The sensor pans and adjusts its level of magnification several times. 00:29-00:54: The sensor zooms in to track two areas of contrast, panning up and to the left of the frame. The sensor intermittently loses contact with the areas of contrast. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event\u2019s validity, nature, or significance. _[catalog full description; status catalog only]_",
       "relevance": "",
       "claims": [],
@@ -2949,6 +3366,7 @@
       "other_releases": [],
       "source_access": {},
       "pages_examined": null,
+      "pages_examined_pages": [],
       "summary": "Catalog description only (document text not examined): The United States Central Command submitted a report of an unidentified anomalous phenomenon (UAP) to the All-domain Anomaly Resolution Office (AARO) consisting of 13 seconds of video footage from an electro-optical and infrared system aboard a U.S. Military platform in 2023. Video description: 00:00-00:13: The sensor pans to track an area of contrast, keeping it generally within the center of the frame. This video description is provided for informational purposes only. Readers should not interpret any part of this description as reflecting an analytical judgment, investigative conclusion, or factual determination regarding the described event\u2019s validity, nature, or significance. _[catalog full description; status catalog only]_",
       "relevance": "",
       "claims": [],

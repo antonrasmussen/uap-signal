@@ -1,0 +1,24 @@
+{
+  "slug": "gemini-4",
+  "title": "Gemini 4 and the booster",
+  "hook": "In 1965 an astronaut aboard Gemini 4 reported an unidentified object near the spacecraft. A 1976 article in the released correspondence identifies it as the spacecraft's own booster stage.",
+  "date_of_event": "1965-06",
+  "place": "Low Earth orbit",
+  "release_ids": ["03"],
+  "status": "explained_by_investigators",
+  "status_citation": {"document_id": "USG-UAP-D001", "pages": [8, 11]},
+  "what_was_reported": "The released correspondence includes a 1976 article by James E. Oberg on astronaut sightings. It treats the Gemini 4 report, often called the McDivitt sighting, as one of the best-known astronaut cases. The article says the object was later identified as the spacecraft's own booster stage. Photographic anomalies were explained by sunlight glare and window contamination.",
+  "what_investigators_concluded": "The article states that the case is closed by officials at NASA, the National Aeronautics and Space Administration, and NORAD, the North American Aerospace Defense Command. NASA letters in the same file say the agency has no program for investigating unidentified flying objects and that most astronaut sightings were identified as spacecraft debris or natural phenomena.",
+  "what_is_still_open": "USG-UAP-D001 is only partly read. Pages that were not supplied are not used here. Separate Gemini 4 crew records in Release 03 describe particles and spacecraft operations; they are not the source of the 1976 identification used on this page.",
+  "where_accounts_disagree": "Popular retellings treat the sighting as unexplained. The released 1976 article identifies the booster and says the case is closed.",
+  "evidence": [
+    {"statement": "The Gemini 4 sighting was identified as the spacecraft's own booster stage, with photographic anomalies explained by glare and window contamination.", "document_id": "USG-UAP-D001", "pages": [8, 11], "claim_type": "finding"},
+    {"statement": "NASA said it had no program for investigating unidentified flying objects and that most astronaut sightings were identified as debris or natural phenomena.", "document_id": "USG-UAP-D001", "pages": [4], "claim_type": "assessment"}
+  ],
+  "plate_ids": [],
+  "media": [],
+  "related_cases": [],
+  "reviewed_by": "repair-from-committed-reports",
+  "reviewed_on": "2026-12-29",
+  "privacy_notes": "James McDivitt is a public figure. Constituent letter writers in the same file are not named."
+}

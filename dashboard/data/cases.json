@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "gemini-4",
+    "title": "Gemini 4 and the booster",
+    "hook": "In 1965 an astronaut aboard Gemini 4 reported an unidentified object near the spacecraft. A 1976 article in the released correspondence identifies it as the spacecraft's own booster stage.",
+    "status": "explained_by_investigators",
+    "status_label": "Explained by investigators",
+    "href": "case/gemini-4.html"
+  },
+  {
+    "slug": "kearney-1957",
+    "title": "The ship on stilts",
+    "hook": "Kearney, Nebraska, 1957. A witness described 30 minutes aboard a landed craft. Investigators concluded there was no factual basis.",
+    "status": "explained_by_investigators",
+    "status_label": "Explained by investigators",
+    "href": "case/kearney-1957.html"
+  },
+  {
+    "slug": "puerto-rico-1964",
+    "title": "Radar and a fast object near Puerto Rico",
+    "hook": "In November 1964 a Navy radar ship and a pilot reported a high-speed object near Puerto Rico. The two Central Intelligence Agency files name different aircraft for the pilot. This case does not choose between them.",
+    "status": "explanation_proposed",
+    "status_label": "Explanation proposed",
+    "href": "case/puerto-rico-1964.html"
+  },
+  {
+    "slug": "washington-1952",
+    "title": "Washington, July 1952",
+    "hook": "Over two weekends in July 1952, radar operators and observers reported unidentified targets and lights around Washington, District of Columbia. The released reports record the sightings. They do not close the case.",
+    "status": "still_open",
+    "status_label": "Still open",
+    "href": "case/washington-1952.html"
+  },
+  {
+    "slug": "white-sands-1957",
+    "title": "Lights at White Sands",
+    "hook": "In November 1957 military police at White Sands reported bright lights near Stallion Site and Trinity Site. The preparing officer concluded the first sighting was likely a moonset and the second was Venus.",
+    "status": "explained_by_investigators",
+    "status_label": "Explained by investigators",
+    "href": "case/white-sands-1957.html"
+  }
+]

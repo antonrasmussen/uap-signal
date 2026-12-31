@@ -1,0 +1,26 @@
+{
+  "slug": "kearney-1957",
+  "title": "The ship on stilts",
+  "hook": "Kearney, Nebraska, 1957. A witness described 30 minutes aboard a landed craft. Investigators concluded there was no factual basis.",
+  "date_of_event": "1957-11-05",
+  "place": "Kearney, Nebraska",
+  "release_ids": ["08"],
+  "status": "explained_by_investigators",
+  "status_citation": {"document_id": "DOW-UAP-D192", "pages": [10]},
+  "what_was_reported": "A witness said he saw a landed craft about three miles southeast of Kearney, spoke with six occupants, and spent 30 minutes inside. He described the object's appearance, interior, and departure. The account is recorded in the Air Force report as the witness's own statement. The file is Air Force document D192, read in full across 10 PDF pages.",
+  "what_investigators_concluded": "Investigators found no corroborating witness beyond the source. They recorded a greenish oil spot about 24 inches across at the alleged landing site and sent it for analysis. The preparing officer concluded the incident had no factual basis.",
+  "what_is_still_open": "The report does not include the laboratory result for the oil spot. No second witness statement is in the examined pages.",
+  "where_accounts_disagree": "The witness described occupants and a departure. The investigation recorded no other witness.",
+  "evidence": [
+    {"statement": "The witness reported a landed object, six occupants, and 30 minutes inside.", "document_id": "DOW-UAP-D192", "pages": [3, 4, 5], "claim_type": "recorded_account"},
+    {"statement": "The witness described the object's appearance, interior, occupants, and departure.", "document_id": "DOW-UAP-D192", "pages": [4, 5], "claim_type": "recorded_account"},
+    {"statement": "Investigators found no physical evidence except a greenish oil spot sent for analysis.", "document_id": "DOW-UAP-D192", "pages": [9], "claim_type": "finding"},
+    {"statement": "The preparing officer concluded the incident had no factual basis.", "document_id": "DOW-UAP-D192", "pages": [10], "claim_type": "assessment"}
+  ],
+  "plate_ids": [],
+  "media": [],
+  "related_cases": [],
+  "reviewed_by": "repair-from-committed-reports",
+  "reviewed_on": "2026-12-29",
+  "privacy_notes": "The witness is not named. Health and criminal-history details in the file are omitted because the officer's conclusion can be stated without them."
+}

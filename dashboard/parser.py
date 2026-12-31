@@ -167,6 +167,28 @@ def parse_pages_examined(line: str | None) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def parse_examined_pages(line: str | None) -> list[int]:
+    """Return the PDF page numbers the report says were examined."""
+    if not line:
+        return []
+    match = re.search(r"supplied to the analysis \(([^)]+)\)", line)
+    if not match:
+        return []
+    pages: list[int] = []
+    for part in match.group(1).split(","):
+        token = part.strip()
+        if not token:
+            continue
+        if "-" in token:
+            start, _, end = token.partition("-")
+            if start.isdigit() and end.isdigit():
+                pages.extend(range(int(start), int(end) + 1))
+            continue
+        if token.isdigit():
+            pages.append(int(token))
+    return pages
+
+
 def parse_publisher_counts(agency_summary: str) -> dict[str, int]:
     counts: dict[str, int] = {}
     for name, num in AGENCY_COUNT.findall(agency_summary):
@@ -227,7 +249,9 @@ def _parse_item_block(block: str, release_id: str) -> dict[str, Any]:
             other = [x.strip() for x in m.group(1).split(",")]
     access = parse_source_access(SOURCE_ACCESS_LINE.search(block).group(1) if SOURCE_ACCESS_LINE.search(block) else None)
     pages_line = PAGES_LINE.search(block)
-    pages_examined = parse_pages_examined(pages_line.group(1) if pages_line else None)
+    pages_raw = pages_line.group(1) if pages_line else None
+    pages_examined = parse_pages_examined(pages_raw)
+    pages_examined_pages = parse_examined_pages(pages_raw)
     summary_m = SUMMARY_LINE.search(block)
     rel_m = RELEVANCE_LINE.search(block)
     link_m = SOURCE_LINK.search(block)
@@ -266,6 +290,7 @@ def _parse_item_block(block: str, release_id: str) -> dict[str, Any]:
         "other_releases": other,
         "source_access": access,
         "pages_examined": pages_examined,
+        "pages_examined_pages": pages_examined_pages,
         "summary": summary_m.group(1).strip() if summary_m else "",
         "relevance": rel_m.group(1).strip() if rel_m else "",
         "claims": claims,
@@ -326,6 +351,7 @@ def parse_report(path: Path, release_id: str | None = None) -> dict[str, Any]:
                     "other_releases": other,
                     "source_access": {},
                     "pages_examined": None,
+                    "pages_examined_pages": [],
                     "summary": summary.strip(),
                     "relevance": "",
                     "claims": [],
@@ -357,6 +383,7 @@ def parse_report(path: Path, release_id: str | None = None) -> dict[str, Any]:
                     "other_releases": [],
                     "source_access": {},
                     "pages_examined": None,
+                    "pages_examined_pages": [],
                     "summary": summary.strip(),
                     "relevance": "",
                     "claims": [],
