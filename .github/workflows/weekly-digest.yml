@@ -54,7 +54,8 @@ jobs:
           fi
 
       - name: Commit news state updates
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        # Persist failed-URL bookkeeping even when digest exits non-zero, so the next run can prefer later stories.
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: |
           if [ -n "$(git status --porcelain state)" ]; then
             git config user.name "uap-signal-bot"
