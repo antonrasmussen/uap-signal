@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from uap_signal.config import Settings
-from uap_signal.reader_issue import IssueError, approve_issue, draft_issue, send_reader_issue
+from uap_signal.reader_issue import IssueError, approve_issue, claim_reader_send, draft_issue, send_reader_issue
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,6 +60,8 @@ def test_quiet_week_draft_is_case_led(tmp_path):
     assert issue["subject"] in page
     archive = (root / "dashboard" / "issues.html").read_text(encoding="utf-8")
     assert "2027-01-04" not in archive
+    assert "{{ unsubscribe_url }}" not in page
+    assert "unsubscribe link in the email" in page
     email = (root / "issues" / "2027-01-04.html").read_text(encoding="utf-8")
     assert "prefers-color-scheme: dark" in email
     assert len(email.encode("utf-8")) < 100_000
@@ -99,6 +101,9 @@ def test_send_requires_approval_and_live_page(tmp_path, monkeypatch):
     with pytest.raises(IssueError, match="not approved"):
         send_reader_issue(settings, root, date(2027, 1, 18), require_live=False)
     approve_issue(root, date(2027, 1, 18), "owner")
+    claim_reader_send(root, date(2027, 1, 18))
+    with pytest.raises(IssueError, match="already claimed"):
+        claim_reader_send(root, date(2027, 1, 18))
     with pytest.raises(IssueError, match="did not return 200"):
         send_reader_issue(settings, root, date(2027, 1, 18), require_live=True, live_checker=lambda url: "")
     with pytest.raises(IssueError, match="POSTAL_ADDRESS"):
@@ -130,13 +135,18 @@ def test_send_requires_approval_and_live_page(tmp_path, monkeypatch):
 
     monkeypatch.setattr("uap_signal.reader_issue.httpx.post", fake_post)
     monkeypatch.setattr("uap_signal.reader_issue.httpx.patch", fake_patch)
+    (root / "issues" / "2027-01-18.html").write_text("<html>stale unchecked body</html>", encoding="utf-8")
     page = (root / "dashboard" / "issue" / "2027-01-18.html").read_text(encoding="utf-8")
     sent = send_reader_issue(settings, root, date(2027, 1, 18), require_live=True, live_checker=lambda url: page)
     assert sent["status"] == "sent"
     assert posted["json"]["status"] == "draft"
     assert "<html" in posted["json"]["body"]
+    assert "stale unchecked body" not in posted["json"]["body"]
+    assert "1 Example Street" in posted["json"]["body"]
     assert "subscribers" not in posted["json"]
+    archive = (root / "dashboard" / "issues.html").read_text(encoding="utf-8")
+    assert "2027-01-18" in archive
     with pytest.raises(IssueError, match="already sent"):
         approve_issue(root, date(2027, 1, 18), "owner")
-    with pytest.raises(IssueError, match="already sent"):
-        draft_issue(root=root, issue_day=date(2027, 1, 18), news_clusters=[])
+    again = draft_issue(root=root, issue_day=date(2027, 1, 18), news_clusters=[])
+    assert again["status"] == "sent"

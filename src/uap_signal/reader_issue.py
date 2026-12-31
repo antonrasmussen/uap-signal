@@ -166,7 +166,11 @@ def render_issue_html(markdown_body: str, subject: str) -> str:
 def render_issue_page(issue: dict[str, Any], markdown_body: str) -> str:
     import markdown as md
 
-    body = _sanitize_email_html(md.markdown(markdown_body, extensions=["sane_lists"]))
+    public_body = markdown_body.replace(
+        "{{ unsubscribe_url }}",
+        "Use the unsubscribe link in the email you received.",
+    )
+    body = _sanitize_email_html(md.markdown(public_body, extensions=["sane_lists"]))
     marker = content_sha256(markdown_body)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -205,8 +209,8 @@ def draft_issue(
     existing_path = root / "issues" / f"{issue_day.isoformat()}.json"
     if existing_path.is_file():
         existing = json.loads(existing_path.read_text(encoding="utf-8"))
-        if existing.get("status") in {"approved", "sent"}:
-            raise IssueError(f"issue {issue_day.isoformat()} is already {existing.get('status')}")
+        if existing.get("status") in {"approved", "sending", "sent"}:
+            return existing
     cases = load_reviewed_cases(root / "cases")
     lead, explained = pick_lead_and_explained(cases, issue_day)
     clusters = list(news_clusters or [])[:3]
@@ -243,6 +247,10 @@ def draft_issue(
     (issues_dir / f"{issue_day.isoformat()}.html").write_text(html_email, encoding="utf-8")
     _write_archive(root)
     return issue
+
+
+def write_issue_archive(root: Path) -> None:
+    _write_archive(root)
 
 
 def _write_archive(root: Path) -> None:
@@ -285,7 +293,7 @@ def load_issue(root: Path, issue_day: date) -> dict[str, Any]:
 
 def approve_issue(root: Path, issue_day: date, approved_by: str) -> dict[str, Any]:
     issue = load_issue(root, issue_day)
-    if issue.get("status") == "sent":
+    if issue.get("status") in {"sending", "sent"}:
         raise IssueError("reader issue was already sent")
     if not approved_by.strip():
         raise IssueError("approval needs a name")
@@ -309,6 +317,17 @@ def issue_page_is_live(url: str, timeout: int = 20) -> str:
         return ""
 
 
+def claim_reader_send(root: Path, issue_day: date) -> dict[str, Any]:
+    issue = load_issue(root, issue_day)
+    if issue.get("status") in {"sending", "sent"}:
+        raise IssueError("reader issue send was already claimed")
+    if issue.get("status") != "approved":
+        raise IssueError("reader issue is not approved")
+    issue["status"] = "sending"
+    (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
+    return issue
+
+
 def send_reader_issue(
     settings: Settings,
     root: Path,
@@ -318,7 +337,9 @@ def send_reader_issue(
     live_checker=issue_page_is_live,
 ) -> dict[str, Any]:
     issue = load_issue(root, issue_day)
-    if issue.get("status") != "approved":
+    if issue.get("status") == "sent":
+        raise IssueError("reader issue was already sent")
+    if issue.get("status") not in {"approved", "sending"}:
         raise IssueError("reader issue is not approved")
     page = root / "dashboard" / "issue" / f"{issue_day.isoformat()}.html"
     if not page.is_file():
@@ -349,7 +370,8 @@ def send_reader_issue(
         raise IssueError("drafted issue does not include the current postal address")
     if not settings.buttondown_api_key:
         raise IssueError("BUTTONDOWN_API_KEY is required for reader delivery")
-    html_body = (root / "issues" / f"{issue_day.isoformat()}.html").read_text(encoding="utf-8")
+    html_body = render_issue_html(body, issue["subject"])
+    (root / "issues" / f"{issue_day.isoformat()}.html").write_text(html_body, encoding="utf-8")
     response = httpx.post(
         "https://api.buttondown.com/v1/emails",
         headers={"Authorization": f"Token {settings.buttondown_api_key}"},
@@ -370,4 +392,5 @@ def send_reader_issue(
     issue["status"] = "sent"
     issue["sent_at"] = date.today().isoformat()
     (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
+    _write_archive(root)
     return issue
