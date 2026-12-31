@@ -22,6 +22,8 @@ OVERVIEW_RE = re.compile(
 )
 QUALITY_RE = re.compile(r"(## Quality Checks\n\n)(.*?)(\n---\n\n## News Cycle)", re.S)
 RUN_ID_RE = re.compile(r"(\*\*Run ID:\*\* `)([0-9a-f]{12})(`)")
+FOOTER_RUN_RE = re.compile(r"(_Run `)([0-9a-f]{12})(`)")
+CORRECTION_NOTE_RE = re.compile(r"\n\nCorrected on [^\n]+")
 
 
 def _coverage_enum(value: str) -> SourceCoverage:
@@ -56,6 +58,7 @@ def items_from_records(records) -> list[tuple[Release, AnalysisResult]]:
             claims=list(record.claims),
             limitations=[record.limitations] if record.limitations else [],
             examined_pages=list(record.pages_examined),
+            flags=list(record.flags),
         )
         items.append((release, analysis))
     return items
@@ -73,6 +76,11 @@ def deterministic_overview(records, counts: dict[str, int], total: int) -> tuple
         statement = str(claim.get("statement") or "").strip()
         if not statement:
             continue
+        kind = str(claim.get("type") or "").strip()
+        if kind == "recorded_account" and not statement.lower().startswith("recorded account"):
+            statement = f"Recorded account: {statement}"
+        elif kind == "assessment" and not statement.lower().startswith("assessment"):
+            statement = f"Assessment: {statement}"
         finding = f"{statement} ({record.document_id})"
         issues = check_overview(
             executive_summary="",
@@ -129,8 +137,10 @@ def replace_overview(markdown: str, *, summary: str, findings: list[str], correc
         computed_end = head.find("\n\nThe ")
     if computed_end != -1:
         head = head[:computed_end]
+    head = CORRECTION_NOTE_RE.sub("", head)
     updated = markdown[: match.start()] + head + replacement_body + match.group(3) + markdown[match.end() :]
-    updated = RUN_ID_RE.sub(rf"\g<1>{run_id}\g<3>", updated, count=1)
+    updated = RUN_ID_RE.sub(rf"\g<1>{run_id}\g<3>", updated)
+    updated = FOOTER_RUN_RE.sub(rf"\g<1>{run_id}\g<3>", updated)
     return updated
 
 

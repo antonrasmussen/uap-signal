@@ -3,7 +3,7 @@
 **Report date:** 2026-05-08  
 **Release date (publisher):** 2026-05-08  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `9e1ca550a303`  
+**Run ID:** `ddb797872f95`  
 **Subject:** Pentagon PURSUE Release 01 and surrounding news cycle
 
 ---
@@ -14,15 +14,17 @@
 
 > **Coverage limit:** 109 of 158 items were not read; their entries below repeat the catalog description only.
 
-Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
 This overview uses the computed coverage for this release: 158 catalog records, 41 read in full, 8 read in part, 109 not read. Findings below rest only on the 49 documents whose text was examined.
 
-This release presents a collection of U.S. military and NASA documents spanning from the 1960s through 2026, detailing observations of unidentified aerial phenomena (UAP) across various theaters including the Arabian Gulf, Iraq, Syria, the Mediterranean Sea, and lunar missions. Many reports emphasize the benign nature of the observed phenomena, with no reported effects on personnel or equipment and no evidence of intelligent control or advanced capabilities. NASA transcripts from Apollo and Gemini missions document astronaut observations of unusual visual phenomena such as particles, flashes of light, and bright objects near spacecraft, with crew members offering speculative explanations but no definitive conclusions. The documents collectively highlight the challenges in identifying and analyzing UAPs due to limited sensor data, subjective interpretations, and the absence of corroborating evidence. Recommendations for release and classification decisions are also included, reflecting ongoing efforts to manage and disseminate information on these phenomena. This PURSUE release compiles a broad array of documents primarily consisting of catalog descriptions of unidentified anomalous phenomena (UAP) reports submitted by various U.S. military commands and agencies. The records span multiple geographic locations including the Middle East, Arabian Gulf, Indo-Pacific region, and the United States, with video and photographic evidence captured mostly by infrared and full-motion video sensors aboard U.S. military platforms. Many of these submissions lack detailed narrative descriptions or corroborative analysis, limiting the ability to draw definitive conclusions about the nature of the observed phenomena. Additionally, the release includes archival materials such as NASA lunar photographs from Apollo missions and FBI case files containing eyewitness testimonies and photographic evidence from historical UAP incidents. However, these archival items are presented as catalog entries without full text examination, and some recent FBI interviews and reports remain inaccessible due to redactions or restricted access. Overall, the release provides a substantial inventory of UAP-related materials but offers limited new analytical insights or confirmed identifications.
+This corrected overview keeps only statements that the cited document records support. Each finding below is a page-cited claim from an examined document.
 
 **Key findings (overview; each names the documents it rests on):**
 
-1. NASA astronaut transcripts from Apollo and Gemini missions document observations of unusual visual phenomena including bright particles, flashes of light, and unidentified objects near spacecraft. These phenomena were described as drifting fragments, flashes inside the cabin, and bright lights with no definitive identification. Crew members speculated on possible explanations such as ice fragments, paint peeling, or reflections but no conclusive analysis was provided. These observations highlight the presence of unexplained visual events during space missions. (NASA-UAP-D001, NASA-UAP-D002, NASA-UAP-D003, NASA-UAP-D004, NASA-UAP-D006, NASA-UAP-D007)
+1. Recorded account: At approximately 1736Z, 4 UAP were observed beneath cloud coverage, with 1 UAP observed at 17:36:22, 2 UAP observed side by side at 17:36:30, and 1 UAP observed at 17:36:49. (DOW-UAP-D003)
+2. Recorded account: At 1514Z, 1.4a observed 1X UAP (see Observation 1). (DOW-UAP-D010)
+3. Recorded account: 1.4a observed a UAP at 2043Z flying north to northeast and followed it as long as possible but could not get a positive ID on the UAP. (DOW-UAP-D012)
 
 
 
@@ -1036,7 +1038,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 ## Quality Checks
 
-0 error(s), 17 warning(s) from cross-document checks on this run:
+0 error(s), 22 warning(s) from cross-document checks on this run:
 
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR019: summary names DOW-UAP-D10 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR021: summary names DOW-UAP-D14 but not this document.
@@ -1055,6 +1057,11 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 - **WARNING** `identical_source_text_across_documents` — 3 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: 38_143685_BOX7_INCIDENT_SUMMARIES_1-100, 38_143685_BOX_INCIDENT_SUMMARIES_101-172, 38_143685_BOX_INCIDENT_SUMMARIES_173-233
 - **WARNING** `identical_source_text_across_documents` — 18 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: 65_HS1-834228961_62-HQ-83894_SECTION_001, 65_HS1-834228961_62-HQ-83894_SECTION_002, 65_HS1-834228961_62-HQ-83894_SECTION_003, 65_HS1-834228961_62-HQ-83894_SECTION_004, 65_HS1-834228961_62-HQ-83894_SECTION_005, 65_HS1-834228961_62-HQ-83894_SECTION_006…
 - **WARNING** `identical_source_text_across_documents` — 2 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: FBI PHOTO B020, FBI PHOTO B021
+- **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [7, 8] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [79, 80] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [7, 8] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [74, 75] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [80, 81] that were not supplied
 
 
 ---
@@ -1084,4 +1091,4 @@ Cumulative archive size after this release: **158** files.
 
 ---
 
-_Run `394b1e22d080` · report date 2026-05-08 · release 01 (2026-05-08)._
+_Run `ddb797872f95` · report date 2026-05-08 · release 01 (2026-05-08)._

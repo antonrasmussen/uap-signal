@@ -157,7 +157,10 @@ def test_correct_overview_rewrites_only_the_overview(tmp_path, settings):
     assert "Corrected on 2026-12-29:" in updated
     assert document_marker in updated
     assert original.split(document_marker, 1)[1].split(quality_marker, 1)[0] == updated.split(document_marker, 1)[1].split(quality_marker, 1)[0]
-    assert original.split(news_marker, 1)[1] == updated.split(news_marker, 1)[1]
+    original_news = original.split(news_marker, 1)[1]
+    updated_news = updated.split(news_marker, 1)[1]
+    assert original_news.rsplit("_Run `", 1)[0] == updated_news.rsplit("_Run `", 1)[0]
+    assert f"_Run `{result['run_id']}`" in updated
     assert result["run_id"] != "d34cc84b5cc3"
     loaded = load_release_state(settings.state_dir)
     assert loaded.releases["07"].run_id == result["run_id"]
@@ -211,3 +214,104 @@ def test_replace_overview_keeps_computed_coverage_line():
     assert "Corrected on 2026-12-29" in updated
     assert "`aaaaaaaaaaaa`" in updated
     assert "often corroborated by radar data" not in updated
+    assert updated.count("Corrected on ") == 1
+    assert "`aaaaaaaaaaaa`" in updated
+    assert "_Run `aaaaaaaaaaaa`" in updated
+
+
+def test_uncited_radar_claim_is_rejected():
+    from uap_signal.overview_check import DocRecord
+
+    records = [
+        DocRecord(
+            document_id="DOW-UAP-D001",
+            coverage="full_text",
+            summary="No radar data were collected.",
+            limitations="No radar data were collected.",
+        )
+    ]
+    counts = {"full_text": 1, "partial_text": 0, "catalog_only": 0, "unavailable": 0}
+    issues = check_overview(
+        executive_summary="Radar confirmed the sighting.",
+        key_findings=[],
+        records=records,
+        counts=counts,
+        total=1,
+    )
+    assert any(i.code == "overview_unsupported_term" for i in issues)
+
+
+def test_negative_radar_limitation_is_kept_when_the_record_says_so():
+    records, counts = _records("01")
+    record = next(r for r in records if r.was_read and "no radar" in r.full_text().lower())
+    finding = f"No radar data were collected ({record.document_id})."
+    issues = [
+        i
+        for i in check_overview(
+            executive_summary="",
+            key_findings=[finding],
+            records=records,
+            counts=counts,
+            total=counts["total"],
+        )
+        if i.severity == "error"
+    ]
+    assert issues == []
+
+
+def test_year_mismatch_is_rejected():
+    records, counts = _records("09")
+    record = next(r for r in records if r.document_id == "DOW-UAP-D232")
+    year = record.catalog_year or 1952
+    finding = f"The cited record describes sightings in September {year + 1} ({record.document_id})."
+    issues = check_overview(
+        executive_summary="",
+        key_findings=[finding],
+        records=records,
+        counts=counts,
+        total=counts["total"],
+    )
+    assert any(i.code == "overview_date_mismatch" for i in issues)
+
+
+def test_modal_may_is_not_the_month_may():
+    from uap_signal.overview_check import _months_in_text
+
+    assert 5 not in _months_in_text("observers believed the objects may have been stars")
+    assert 5 in _months_in_text("sightings in May 1952")
+
+
+def test_abbreviation_does_not_split_a_cited_sentence():
+    from uap_signal.overview_check import split_sentences
+
+    parts = split_sentences("Sightings over Washington, D.C. were recorded (DOW-UAP-D232). A second sentence follows.")
+    assert parts[0].startswith("Sightings over Washington, D.C.")
+    assert "DOW-UAP-D232" in parts[0]
+
+
+def test_invented_record_count_is_rejected():
+    records, counts = _records("01")
+    issues = check_overview(
+        executive_summary="This release contains 999 catalog records.",
+        key_findings=[],
+        records=records,
+        counts=counts,
+        total=counts["total"],
+    )
+    assert any(i.code == "overview_invented_count" for i in issues)
+
+
+def test_correction_keeps_analysis_flag_warnings(tmp_path, settings):
+    src = REPORTS["07"]
+    work = tmp_path / "reports"
+    work.mkdir()
+    report = work / src.name
+    report.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    settings.reports_dir = str(work)
+    settings.state_dir = str(tmp_path / "state")
+    Path(settings.state_dir).mkdir()
+    save_release_state(settings.state_dir, load_release_state(ROOT / "state"))
+    correct_overview_file(report, settings, correction_date=date(2026, 12, 30), use_model=False)
+    updated = report.read_text(encoding="utf-8")
+    assert "analysis_flag" in updated
+    assert updated.count("Corrected on ") == 1
