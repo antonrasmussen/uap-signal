@@ -94,7 +94,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/CIA-UAP-D020_Memorandum-on-Unconventional-Aircraft-Sightings_1955.pdf",
       "release_id": "04",
-      "anchor": "cia-uap-d020"
+      "anchor": "cia-uap-d020",
+      "document_slug": "cia-uap-d020",
+      "document_href": "document/cia-uap-d020.html"
     },
     {
       "listing_label": "CIA-UAP-D021",
@@ -169,7 +171,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/CIA-UAP-D021_Analysis-of-Unconventional-Aircraft-Sightings_1955.pdf",
       "release_id": "04",
-      "anchor": "cia-uap-d021"
+      "anchor": "cia-uap-d021",
+      "document_slug": "cia-uap-d021",
+      "document_href": "document/cia-uap-d021.html"
     },
     {
       "listing_label": "DOE-UAP-D004",
@@ -251,7 +255,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOE-UAP-D004_Los-Alamos-Conference-on-Aerial-Phenomena_1949.pdf",
       "release_id": "04",
-      "anchor": "doe-uap-d004"
+      "anchor": "doe-uap-d004",
+      "document_slug": "doe-uap-d004",
+      "document_href": "document/doe-uap-d004.html"
     },
     {
       "listing_label": "DOE-UAP-D005",
@@ -362,7 +368,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOE-UAP-D005_Pantex-Unidentified-Object-Incident-Report_2015.pdf",
       "release_id": "04",
-      "anchor": "doe-uap-d005"
+      "anchor": "doe-uap-d005",
+      "document_slug": "doe-uap-d005",
+      "document_href": "document/doe-uap-d005.html"
     },
     {
       "listing_label": "DOW-UAP-D089",
@@ -429,7 +437,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOW-UAP-D089_Range-Fouler-Debrief_Eastern-US_2020.pdf",
       "release_id": "04",
-      "anchor": "dow-uap-d089"
+      "anchor": "dow-uap-d089",
+      "document_slug": "dow-uap-d089",
+      "document_href": "document/dow-uap-d089.html"
     },
     {
       "listing_label": "DOW-UAP-D090",
@@ -496,7 +506,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOW-UAP-D090_Range-Fouler-Debrief_Eastern-US_2019.pdf",
       "release_id": "04",
-      "anchor": "dow-uap-d090"
+      "anchor": "dow-uap-d090",
+      "document_slug": "dow-uap-d090",
+      "document_href": "document/dow-uap-d090.html"
     },
     {
       "listing_label": "DOW-UAP-D091",
@@ -563,7 +575,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOW-UAP-D091_Range-Fouler-Debrief_Atlantic-Ocean_2020.pdf",
       "release_id": "04",
-      "anchor": "dow-uap-d091"
+      "anchor": "dow-uap-d091",
+      "document_slug": "dow-uap-d091",
+      "document_href": "document/dow-uap-d091.html"
     },
     {
       "listing_label": "DOW-UAP-D092",
@@ -691,7 +705,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967.pdf",
       "release_id": "04",
-      "anchor": "dow-uap-d092"
+      "anchor": "dow-uap-d092",
+      "document_slug": "dow-uap-d092",
+      "document_href": "document/dow-uap-d092.html"
     },
     {
       "listing_label": "DOW-UAP-D093",
@@ -823,7 +839,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOW-UAP-D093_Analysis-of-Flying-Object-Incidents-in-the-US_1948.pdf",
       "release_id": "04",
-      "anchor": "dow-uap-d093"
+      "anchor": "dow-uap-d093",
+      "document_slug": "dow-uap-d093",
+      "document_href": "document/dow-uap-d093.html"
     },
     {
       "listing_label": "DOW-UAP-D094",
@@ -939,7 +957,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOW-UAP-D094_Analysis-of-Flying-Object-Incidents-in-the-US_1949.pdf",
       "release_id": "04",
-      "anchor": "dow-uap-d094"
+      "anchor": "dow-uap-d094",
+      "document_slug": "dow-uap-d094",
+      "document_href": "document/dow-uap-d094.html"
     },
     {
       "listing_label": "DOW-UAP-D095",
@@ -1040,7 +1060,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOW-UAP-D095_Joint-US-Canadian-Aviation-Projects-and-UFO-Sighting-Reports_1954-1955.pdf",
       "release_id": "04",
-      "anchor": "dow-uap-d095"
+      "anchor": "dow-uap-d095",
+      "document_slug": "dow-uap-d095",
+      "document_href": "document/dow-uap-d095.html"
     },
     {
       "listing_label": "DOW-UAP-D096",
@@ -1159,7 +1181,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOW-UAP-D096_Correspondence-Relating-to-Project-Blue-Book_1955.pdf",
       "release_id": "04",
-      "anchor": "dow-uap-d096"
+      "anchor": "dow-uap-d096",
+      "document_slug": "dow-uap-d096",
+      "document_href": "document/dow-uap-d096.html"
     },
     {
       "listing_label": "DOW-UAP-D097",
@@ -1261,7 +1285,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/DOW-UAP-D097_Project-Sign-Progress-Report_1948.pdf",
       "release_id": "04",
-      "anchor": "dow-uap-d097"
+      "anchor": "dow-uap-d097",
+      "document_slug": "dow-uap-d097",
+      "document_href": "document/dow-uap-d097.html"
     },
     {
       "listing_label": "FBI-UAP-D014",
@@ -1326,7 +1352,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/FBI-UAP-D014_Correspondence-Relating-to-UFO-Sightings_1967_1974.pdf",
       "release_id": "04",
-      "anchor": "fbi-uap-d014"
+      "anchor": "fbi-uap-d014",
+      "document_slug": "fbi-uap-d014",
+      "document_href": "document/fbi-uap-d014.html"
     },
     {
       "listing_label": "DOW-UAP-PR024",
@@ -1349,7 +1377,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/315",
       "release_id": "04",
-      "anchor": "dow-uap-pr024"
+      "anchor": "dow-uap-pr024",
+      "document_slug": "dow-uap-pr024",
+      "document_href": "document/dow-uap-pr024.html"
     },
     {
       "listing_label": "DOW-UAP-PR030",
@@ -1372,7 +1402,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/316",
       "release_id": "04",
-      "anchor": "dow-uap-pr030"
+      "anchor": "dow-uap-pr030",
+      "document_slug": "dow-uap-pr030",
+      "document_href": "document/dow-uap-pr030.html"
     },
     {
       "listing_label": "DOW-UAP-PR100",
@@ -1395,7 +1427,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/317",
       "release_id": "04",
-      "anchor": "dow-uap-pr100"
+      "anchor": "dow-uap-pr100",
+      "document_slug": "dow-uap-pr100",
+      "document_href": "document/dow-uap-pr100.html"
     },
     {
       "listing_label": "DOW-UAP-PR101",
@@ -1418,7 +1452,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/318",
       "release_id": "04",
-      "anchor": "dow-uap-pr101"
+      "anchor": "dow-uap-pr101",
+      "document_slug": "dow-uap-pr101",
+      "document_href": "document/dow-uap-pr101.html"
     },
     {
       "listing_label": "DOW-UAP-PR102",
@@ -1441,7 +1477,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/319",
       "release_id": "04",
-      "anchor": "dow-uap-pr102"
+      "anchor": "dow-uap-pr102",
+      "document_slug": "dow-uap-pr102",
+      "document_href": "document/dow-uap-pr102.html"
     },
     {
       "listing_label": "DOW-UAP-PR103",
@@ -1464,7 +1502,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/320",
       "release_id": "04",
-      "anchor": "dow-uap-pr103"
+      "anchor": "dow-uap-pr103",
+      "document_slug": "dow-uap-pr103",
+      "document_href": "document/dow-uap-pr103.html"
     },
     {
       "listing_label": "DOW-UAP-PR104",
@@ -1487,7 +1527,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/298",
       "release_id": "04",
-      "anchor": "dow-uap-pr104"
+      "anchor": "dow-uap-pr104",
+      "document_slug": "dow-uap-pr104",
+      "document_href": "document/dow-uap-pr104.html"
     },
     {
       "listing_label": "DOW-UAP-PR105",
@@ -1510,7 +1552,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/299",
       "release_id": "04",
-      "anchor": "dow-uap-pr105"
+      "anchor": "dow-uap-pr105",
+      "document_slug": "dow-uap-pr105",
+      "document_href": "document/dow-uap-pr105.html"
     },
     {
       "listing_label": "DOW-UAP-PR106",
@@ -1533,7 +1577,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/321",
       "release_id": "04",
-      "anchor": "dow-uap-pr106"
+      "anchor": "dow-uap-pr106",
+      "document_slug": "dow-uap-pr106",
+      "document_href": "document/dow-uap-pr106.html"
     },
     {
       "listing_label": "DOW-UAP-PR107",
@@ -1556,7 +1602,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/322",
       "release_id": "04",
-      "anchor": "dow-uap-pr107"
+      "anchor": "dow-uap-pr107",
+      "document_slug": "dow-uap-pr107",
+      "document_href": "document/dow-uap-pr107.html"
     },
     {
       "listing_label": "DOW-UAP-PR108",
@@ -1579,7 +1627,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/323",
       "release_id": "04",
-      "anchor": "dow-uap-pr108"
+      "anchor": "dow-uap-pr108",
+      "document_slug": "dow-uap-pr108",
+      "document_href": "document/dow-uap-pr108.html"
     },
     {
       "listing_label": "DOW-UAP-PR109",
@@ -1602,7 +1652,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/324",
       "release_id": "04",
-      "anchor": "dow-uap-pr109"
+      "anchor": "dow-uap-pr109",
+      "document_slug": "dow-uap-pr109",
+      "document_href": "document/dow-uap-pr109.html"
     },
     {
       "listing_label": "DOW-UAP-PR110",
@@ -1625,7 +1677,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/325",
       "release_id": "04",
-      "anchor": "dow-uap-pr110"
+      "anchor": "dow-uap-pr110",
+      "document_slug": "dow-uap-pr110",
+      "document_href": "document/dow-uap-pr110.html"
     },
     {
       "listing_label": "DOW-UAP-PR111",
@@ -1648,7 +1702,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/326",
       "release_id": "04",
-      "anchor": "dow-uap-pr111"
+      "anchor": "dow-uap-pr111",
+      "document_slug": "dow-uap-pr111",
+      "document_href": "document/dow-uap-pr111.html"
     },
     {
       "listing_label": "DOW-UAP-PR112",
@@ -1671,7 +1727,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/327",
       "release_id": "04",
-      "anchor": "dow-uap-pr112"
+      "anchor": "dow-uap-pr112",
+      "document_slug": "dow-uap-pr112",
+      "document_href": "document/dow-uap-pr112.html"
     },
     {
       "listing_label": "DOW-UAP-PR113",
@@ -1694,7 +1752,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/300",
       "release_id": "04",
-      "anchor": "dow-uap-pr113"
+      "anchor": "dow-uap-pr113",
+      "document_slug": "dow-uap-pr113",
+      "document_href": "document/dow-uap-pr113.html"
     },
     {
       "listing_label": "DOW-UAP-PR114",
@@ -1717,7 +1777,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/328",
       "release_id": "04",
-      "anchor": "dow-uap-pr114"
+      "anchor": "dow-uap-pr114",
+      "document_slug": "dow-uap-pr114",
+      "document_href": "document/dow-uap-pr114.html"
     },
     {
       "listing_label": "DOW-UAP-PR115",
@@ -1740,7 +1802,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/301",
       "release_id": "04",
-      "anchor": "dow-uap-pr115"
+      "anchor": "dow-uap-pr115",
+      "document_slug": "dow-uap-pr115",
+      "document_href": "document/dow-uap-pr115.html"
     },
     {
       "listing_label": "DOW-UAP-PR116",
@@ -1763,7 +1827,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/329",
       "release_id": "04",
-      "anchor": "dow-uap-pr116"
+      "anchor": "dow-uap-pr116",
+      "document_slug": "dow-uap-pr116",
+      "document_href": "document/dow-uap-pr116.html"
     },
     {
       "listing_label": "NASA-UAP-D026",
@@ -1786,7 +1852,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/331",
       "release_id": "04",
-      "anchor": "nasa-uap-d026"
+      "anchor": "nasa-uap-d026",
+      "document_slug": "nasa-uap-d026",
+      "document_href": "document/nasa-uap-d026.html"
     },
     {
       "listing_label": "NASA-UAP-D027",
@@ -1809,7 +1877,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/332",
       "release_id": "04",
-      "anchor": "nasa-uap-d027"
+      "anchor": "nasa-uap-d027",
+      "document_slug": "nasa-uap-d027",
+      "document_href": "document/nasa-uap-d027.html"
     },
     {
       "listing_label": "NASA-UAP-D028",
@@ -1832,7 +1902,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/333",
       "release_id": "04",
-      "anchor": "nasa-uap-d028"
+      "anchor": "nasa-uap-d028",
+      "document_slug": "nasa-uap-d028",
+      "document_href": "document/nasa-uap-d028.html"
     },
     {
       "listing_label": "NASA-UAP-D029",
@@ -1855,7 +1927,9 @@
       "flags": "",
       "source_url": "https://warufo.com/document/334",
       "release_id": "04",
-      "anchor": "nasa-uap-d029"
+      "anchor": "nasa-uap-d029",
+      "document_slug": "nasa-uap-d029",
+      "document_href": "document/nasa-uap-d029.html"
     },
     {
       "listing_label": "NASA-UAP-D030",
@@ -1878,7 +1952,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/NASA-UAP-D030_STS-80-Unidentified-Object-Image1_1996.jpg",
       "release_id": "04",
-      "anchor": "nasa-uap-d030"
+      "anchor": "nasa-uap-d030",
+      "document_slug": "nasa-uap-d030",
+      "document_href": "document/nasa-uap-d030.html"
     },
     {
       "listing_label": "NASA-UAP-D031",
@@ -1901,7 +1977,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/NASA-UAP-D031_STS-80-Unidentified-Object-Image2_1996.jpg",
       "release_id": "04",
-      "anchor": "nasa-uap-d031"
+      "anchor": "nasa-uap-d031",
+      "document_slug": "nasa-uap-d031",
+      "document_href": "document/nasa-uap-d031.html"
     },
     {
       "listing_label": "NASA-UAP-D032",
@@ -1924,7 +2002,9 @@
       "flags": "",
       "source_url": "https://www.war.gov/medialink/ufo/071026/release_04/documents/NASA-UAP-D032_STS-80-Unidentified-Object-Image3_1996.jpg",
       "release_id": "04",
-      "anchor": "nasa-uap-d032"
+      "anchor": "nasa-uap-d032",
+      "document_slug": "nasa-uap-d032",
+      "document_href": "document/nasa-uap-d032.html"
     }
   ],
   "quality_checks": [

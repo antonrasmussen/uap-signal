@@ -3,45 +3,49 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UAP Signal — PURSUE Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Syne:wght@500;700&display=swap" rel="stylesheet" />
+  <title>UAP Signal</title>
+  <meta name="description" content="What the released PURSUE files actually contain, starting with reviewed cases." />
+  <link rel="canonical" href="https://antonrasmussen.com/uap-signal/index.html" />
+  <meta property="og:title" content="UAP Signal" />
+  <meta property="og:description" content="What the released PURSUE files actually contain, starting with reviewed cases." />
+  <meta property="og:url" content="https://antonrasmussen.com/uap-signal/index.html" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/theme.css" />
+  
 </head>
-<body class="page-home" data-page="home">
-  <header class="site-header">
-    <div class="hero">
-      <p class="eyebrow">PURSUE releases 01–09</p>
-      <h1>UAP Signal</h1>
-      <p class="lede">Browse regenerated intelligence reports with coverage, catalog context, and page-cited claims linked to sources.</p>
-      <a class="gallery-callout" href="reconstructions.html">
-        <span class="gallery-callout-kicker">Also on this site</span>
-        <strong class="gallery-callout-title">Look through the reconstruction gallery</strong>
-        <span class="gallery-callout-copy">34 hypothetical plates drawn from the reports. Not recovered photographs.</span>
-        <span class="gallery-callout-cta">Open the gallery</span>
-      </a>
-      <div id="stat-line" class="stat-line" aria-live="polite"></div>
-    </div>
+<body class="page-home" data-page="home" data-prerendered="true">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header compact">
+    <p class="eyebrow">UAP Signal</p>
+    <nav class="site-nav" aria-label="Site"><a href="index.html">Home</a><a href="how-this-works.html">How this works</a><a href="reconstructions.html">Gallery</a><a href="data.html">Data</a><a href="search.html">Search</a></nav>
   </header>
-  <main class="layout">
-    <section class="chart-grid" id="home-charts" aria-label="Corpus charts"></section>
-    <section class="list-section" id="case-files"><h2>Case files</h2><p class="caption">Reviewed accounts drawn from the released files. Unidentified is not a finding of extraterrestrial origin.</p><ul><li><a href="case/gemini-4.html">Gemini 4 and the booster</a><span> — Explained by investigators</span></li><li><a href="case/kearney-1957.html">The ship on stilts</a><span> — Explained by investigators</span></li><li><a href="case/puerto-rico-1964.html">Radar and a fast object near Puerto Rico</a><span> — Explanation proposed</span></li><li><a href="case/washington-1952.html">Washington, July 1952</a><span> — Still open</span></li><li><a href="case/white-sands-1957.html">Lights at White Sands</a><span> — Explained by investigators</span></li></ul></section>
-    <section class="release-cards" id="release-cards" aria-label="Releases"></section>
-    <section class="list-section" id="corpus-section">
-      <h2>Corpus list</h2>
-      <p class="caption" id="corpus-caption">Every listing across all releases. Home charts count distinct labels once; this list shows every row.</p>
-      <div class="filters" id="corpus-filters"></div>
-      <div class="table-wrap">
-        <table class="doc-table" id="corpus-table">
-          <thead><tr><th>Label</th><th>Release</th><th>Publisher</th><th>Year</th><th>Place</th><th>Coverage</th></tr></thead>
-          <tbody id="corpus-body"></tbody>
-        </table>
-      </div>
+  <main id="content" class="layout">
+    
+    <h1>UAP Signal</h1>
+    <p class="lede">The Pentagon is releasing UAP files under a program called PURSUE. These pages say what each file actually contains.</p>
+    
+        <section class="panel">
+          <p class="eyebrow">Featured</p>
+          <h2><a href="case/kearney-1957.html">The ship on stilts</a></h2>
+          <p>Kearney, Nebraska, 1957. A witness described 30 minutes aboard a landed craft. Investigators concluded there was no factual basis.</p>
+        </section>
+        
+    <section class="panel">
+      <h2>Start here</h2>
+      <ul class="case-start"><li><a href="case/gemini-4.html">Gemini 4 and the booster</a> — Explained by investigators</li><li><a href="case/kearney-1957.html">The ship on stilts</a> — Explained by investigators</li><li><a href="case/puerto-rico-1964.html">Radar and a fast object near Puerto Rico</a> — Explanation proposed</li><li><a href="case/washington-1952.html">Washington, July 1952</a> — Still open</li><li><a href="case/white-sands-1957.html">Lights at White Sands</a> — Explained by investigators</li></ul>
     </section>
+    <section class="panel">
+      <h2>Latest release</h2>
+      <p>Release 09 listed 81 records. 73 were read in full, 5 in part, and 3 were listed but not read.</p>
+      <p><a href="release-09.html">Read the Release 09 summary</a></p>
+    </section>
+    <section class="panel">
+      <h2>Latest issue</h2>
+      <p>No reader issue has been published yet. The weekly issue will link here after it is approved.</p>
+    </section>
+    
   </main>
-  <footer class="site-footer"><p>Built from <code>reports/</code> via <code>python dashboard/build.py</code></p></footer>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="assets/app.js"></script>
+  <footer class="site-footer"><p>These pages say what the released files contain. Unidentified is not a finding of extraterrestrial origin.</p></footer>
 </body>
 </html>

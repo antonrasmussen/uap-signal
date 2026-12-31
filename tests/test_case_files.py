@@ -93,7 +93,9 @@ def test_case_pages_render_without_javascript():
         assert "Evidence" in page
         assert "What was reported" in page
         assert "<script" not in page
+        assert "document/" in page
         assert "https://www.war.gov/" in page or "warufo.com" in page
+    assert "PDF p." in page
 
 
 def test_street_check_covers_published_fields_and_dotted_suffix():
@@ -155,7 +157,7 @@ def test_duplicate_listing_uses_examined_copy():
     from dashboard.cases import render_case_html
 
     page = render_case_html(case, docs)
-    assert "release-04.html#later" in page
+    assert "document/fbi-uap-d014.html" in page
     assert "later.pdf#page=1" in page
 
 

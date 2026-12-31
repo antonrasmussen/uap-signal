@@ -794,8 +794,117 @@
     }
   }
 
+  async function initSearch() {
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("search-q");
+    const results = document.getElementById("search-results");
+    if (!form || !input || !results) return;
+    const index = await fetch("data/search.json").then((r) => r.json());
+    function run(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        results.innerHTML = "";
+        return;
+      }
+      const hits = index.filter((row) => {
+        const hay = [row.id, row.title, row.place, row.date, row.summary, ...(row.claims || [])]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      }).slice(0, 40);
+      results.innerHTML = hits
+        .map((row) => `<li><a href="${escapeHtml(row.href)}">${escapeHtml(row.id)}</a> — ${escapeHtml(row.title)}</li>`)
+        .join("") || "<li>No matches.</li>";
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      run(input.value);
+    });
+    const initial = new URLSearchParams(location.search).get("q") || "";
+    if (initial) {
+      input.value = initial;
+      run(initial);
+    }
+  }
+
+  async function initDataCharts() {
+    const charts = document.getElementById("home-charts");
+    if (!charts || typeof Chart === "undefined") return;
+    chartDefaults();
+    const data = await fetch("data/index.json").then((r) => r.json());
+    const aggr = data.home_aggregates;
+    destroyCharts();
+    charts.innerHTML = "";
+    const p1 = makeChartPanel(
+      "Publisher x coverage",
+      "Publishing bucket from the catalog (distinct labels).",
+    );
+    charts.appendChild(p1);
+    stackedPublisherChart(p1.querySelector("canvas"), aggr.publisher_coverage, () => {});
+    attachChartTable(
+      p1,
+      ["Publisher", "Coverage", "Listings"],
+      Object.entries(aggr.publisher_coverage).flatMap(([pub, counts]) =>
+        COV_ORDER.filter((k) => counts[k]).map((k) => [pub, fmtCov(k), counts[k]]),
+      ),
+    );
+    const p2 = makeChartPanel("Catalog year", "Encounter or document date from the catalog. Unknown includes N/A and undated.");
+    charts.appendChild(p2);
+    yearHistogram(p2.querySelector("canvas"), aggr.catalog_year_counts, () => {});
+    attachChartTable(
+      p2,
+      ["Year", "Listings"],
+      Object.entries(aggr.catalog_year_counts).sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true })),
+    );
+    const p3 = makeChartPanel("Catalog place", "Top places; Western and Westen United States are separate catalog strings.");
+    charts.appendChild(p3);
+    placeBar(p3.querySelector("canvas"), aggr.place_counts, () => {});
+    attachChartTable(
+      p3,
+      ["Place", "Listings"],
+      Object.entries(aggr.place_counts).sort((a, b) => b[1] - a[1]),
+    );
+    const p4 = makeChartPanel("Coverage by release", "Per-release listing counts.");
+    charts.appendChild(p4);
+    coverageByRelease(p4.querySelector("canvas"), data.coverage_by_release);
+    attachChartTable(
+      p4,
+      ["Release", "Coverage", "Listings"],
+      Object.keys(data.coverage_by_release)
+        .sort((a, b) => parseInt(a, 10) - parseInt(b, 10))
+        .flatMap((id) => COV_ORDER.filter((k) => data.coverage_by_release[id][k]).map((k) => [id, fmtCov(k), data.coverage_by_release[id][k]])),
+    );
+    const p5 = makeChartPanel(
+      "PURSUE publication",
+      "When each batch was published (2026), not catalog year.",
+      true,
+    );
+    charts.appendChild(p5);
+    publicationLine(p5.querySelector("canvas"), data.publication_series);
+    attachChartTable(
+      p5,
+      ["Release", "Date", "Files added", "Cumulative"],
+      data.publication_series.map((r) => [r.release_id, r.date, r.files_added, r.cumulative]),
+    );
+  }
+
   function boot() {
     const page = document.body.dataset.page;
+    if (page === "search") {
+      initSearch().catch((err) => console.error(err));
+      return;
+    }
+    if (page === "data") {
+      initDataCharts().catch((err) => console.error(err));
+      return;
+    }
+    if (document.body.dataset.prerendered === "true") {
+      if (location.hash) {
+        const el = document.querySelector(location.hash);
+        if (el) el.scrollIntoView();
+      }
+      return;
+    }
     if (page === "reconstructions") {
       initReconstructions().catch((err) => console.error(err));
       return;
@@ -808,5 +917,9 @@
     if (page === "release") initRelease().catch((err) => console.error(err));
   }
 
-  boot();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
