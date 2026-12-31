@@ -67,7 +67,9 @@ jobs:
         env:
           CORRECTIONS_CONTACT: ${{ vars.CORRECTIONS_CONTACT }}
           POSTAL_ADDRESS: ${{ secrets.POSTAL_ADDRESS }}
-        run: uap-signal issue draft
+        run: |
+          monday=$(python -c "from datetime import date, timedelta; today = date.today(); print((today - timedelta(days=today.weekday())).isoformat())")
+          uap-signal issue draft --date "$monday"
 
       - name: Commit news state updates
         # Persist failed-URL bookkeeping even when digest exits non-zero, so the next run can prefer later stories.
