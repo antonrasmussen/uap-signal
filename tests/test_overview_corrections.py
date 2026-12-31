@@ -259,6 +259,96 @@ def test_negative_radar_limitation_is_kept_when_the_record_says_so():
     assert issues == []
 
 
+def test_extra_month_is_rejected_even_when_the_record_month_is_also_named():
+    records, counts = _records("09")
+    record = next(r for r in records if r.document_id == "DOW-UAP-D232")
+    finding = (
+        f"The cited record describes July sightings and an August follow-up "
+        f"({record.document_id})."
+    )
+    issues = check_overview(
+        executive_summary="",
+        key_findings=[finding],
+        records=records,
+        counts=counts,
+        total=counts["total"],
+    )
+    assert any(i.code == "overview_date_mismatch" for i in issues)
+
+
+def test_correction_items_keep_publisher_and_source_identity():
+    from uap_signal.analyzer import synthesis_input
+    from uap_signal.correct_overview import items_from_records
+    from uap_signal.quality import check_items
+
+    loaded = load_report_records(REPORTS["01"])
+    records = loaded["records"][:2]
+    assert records[0].publisher
+    assert records[0].source_url
+    items = items_from_records(records)
+    prompt = synthesis_input("01", "2026-05-08", items)
+    assert f"publisher {records[0].publisher}" in prompt
+    assert "publisher warufo" not in prompt
+    assert items[0][0].content_hash != items[1][0].content_hash
+
+    same_summary = records[0].summary
+    records[1].summary = same_summary
+    items = items_from_records(records)
+    issues = check_items(items)
+    assert any(i.code == "identical_summary_different_sources" and i.severity == "error" for i in issues)
+
+
+def test_kept_model_findings_are_not_called_page_cited_claims(tmp_path, settings, monkeypatch):
+    from uap_signal.report import Synthesis
+
+    src = REPORTS["07"]
+    work = tmp_path / "reports"
+    work.mkdir()
+    report = work / src.name
+    report.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    settings.reports_dir = str(work)
+    settings.state_dir = str(tmp_path / "state")
+    Path(settings.state_dir).mkdir()
+    save_release_state(settings.state_dir, load_release_state(ROOT / "state"))
+
+    loaded = load_report_records(report)
+    finding = loaded["parsed"]["key_findings"][0]["text"]
+
+    def fake_synthesis(**_kwargs):
+        return Synthesis(
+            executive_summary="This overview claims 999 documents were confirmed by radar.",
+            key_findings=[finding],
+            character="model",
+        )
+
+    monkeypatch.setattr("uap_signal.correct_overview.synthesize_report", fake_synthesis)
+    correct_overview_file(report, settings, correction_date=date(2026, 12, 30), use_model=True)
+    updated = report.read_text(encoding="utf-8")
+    assert finding in updated
+    assert "page-cited claim" not in updated.split("## Release", 1)[0]
+
+
+def test_correction_clears_a_stale_quality_banner(tmp_path, settings):
+    src = REPORTS["07"]
+    text = src.read_text(encoding="utf-8")
+    banner = (
+        "> **Quality errors detected in this run:** 2 (see Quality Checks). "
+        "Treat affected summaries as unreliable.\n\n"
+    )
+    text = text.replace("Corrected on ", banner + "Corrected on ", 1)
+    work = tmp_path / "reports"
+    work.mkdir()
+    report = work / src.name
+    report.write_text(text, encoding="utf-8")
+    settings.reports_dir = str(work)
+    settings.state_dir = str(tmp_path / "state")
+    Path(settings.state_dir).mkdir()
+    save_release_state(settings.state_dir, load_release_state(ROOT / "state"))
+    correct_overview_file(report, settings, correction_date=date(2026, 12, 30), use_model=False)
+    updated = report.read_text(encoding="utf-8")
+    assert "Quality errors detected in this run" not in updated
+
+
 def test_year_mismatch_is_rejected():
     records, counts = _records("09")
     record = next(r for r in records if r.document_id == "DOW-UAP-D232")

@@ -87,6 +87,8 @@ class DocRecord:
     catalog_date: str = ""
     catalog_year: int | None = None
     location: str = ""
+    publisher: str = ""
+    source_url: str = ""
     summary: str = ""
     claims: list[dict[str, Any]] = field(default_factory=list)
     limitations: str = ""
@@ -117,6 +119,8 @@ def records_from_items(items: Iterable[tuple[Release, AnalysisResult]]) -> list[
                 catalog_date=str(meta.get("incident_date") or release.published_date or ""),
                 catalog_year=_year_from_text(str(meta.get("incident_date") or release.published_date or "")),
                 location=str(meta.get("location") or ""),
+                publisher=str(meta.get("agency") or meta.get("publisher") or ""),
+                source_url=release.url or "",
                 summary=analysis.summary or "",
                 claims=list(analysis.claims or []),
                 limitations="; ".join(limits) if isinstance(limits, list) else str(limits or ""),
@@ -140,6 +144,8 @@ def records_from_report_documents(documents: list[dict[str, Any]]) -> list[DocRe
                 catalog_date=str(doc.get("catalog_date") or ""),
                 catalog_year=doc.get("catalog_year"),
                 location=str(doc.get("location") or ""),
+                publisher=str(doc.get("publisher") or ""),
+                source_url=str(doc.get("source_url") or ""),
                 summary=str(doc.get("summary") or ""),
                 claims=list(doc.get("claims") or []),
                 limitations=str(doc.get("limitations") or ""),
@@ -425,19 +431,25 @@ def check_overview_text(
                         )
                     )
         if require_ids and months and target_ids:
+            supported_months: set[int] = set()
             for doc_id in target_ids:
                 record = by_id[doc_id]
+                supported_months |= _months_in_text(record.full_text())
                 doc_month = _month_from_catalog_date(record.catalog_date) or _month_from_catalog_date(record.summary)
-                mentioned = _months_in_text(record.full_text())
-                if doc_month and doc_month not in months and not (mentioned & months):
-                    issues.append(
-                        QualityIssue(
-                            "error",
-                            "overview_date_mismatch",
-                            [doc_id],
-                            f"{label}: date in the overview does not match {doc_id} ({record.catalog_date or 'no catalog date'}).",
-                        )
+                if doc_month:
+                    supported_months.add(doc_month)
+            extra_months = months - supported_months
+            if extra_months:
+                doc_id = target_ids[0]
+                record = by_id[doc_id]
+                issues.append(
+                    QualityIssue(
+                        "error",
+                        "overview_date_mismatch",
+                        [doc_id],
+                        f"{label}: date in the overview does not match {doc_id} ({record.catalog_date or 'no catalog date'}).",
                     )
+                )
         if require_ids and years and target_ids:
             for doc_id in target_ids:
                 record = by_id[doc_id]
