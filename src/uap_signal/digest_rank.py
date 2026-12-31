@@ -15,7 +15,31 @@ RANKING_RULE = (
     "Stories are ranked by readable article before headline-only, then newer published time, then cluster size."
 )
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
-_STOP = frozenset({"the", "and", "for", "with", "from", "that", "this", "news", "ufo", "uap"})
+_STOP = frozenset(
+    {
+        "the",
+        "and",
+        "for",
+        "with",
+        "from",
+        "that",
+        "this",
+        "news",
+        "ufo",
+        "uap",
+        "of",
+        "in",
+        "on",
+        "to",
+        "at",
+        "by",
+        "or",
+        "as",
+        "is",
+        "it",
+        "an",
+    }
+)
 _NEGATION = frozenset({"not", "no", "never", "without"})
 
 
@@ -37,7 +61,11 @@ class NewsCluster:
 
 def headline_key(title: str) -> str:
     headline = re.sub(r"\s+[-–—]\s+[^-–—]+$", "", title or "")
-    tokens = [t for t in _TOKEN_RE.findall(headline.lower()) if t not in _STOP and (t.isdigit() or len(t) > 2 or t in _NEGATION)]
+    tokens = [
+        t
+        for t in _TOKEN_RE.findall(headline.lower())
+        if t not in _STOP and (t.isdigit() or len(t) >= 2 or t in _NEGATION)
+    ]
     return " ".join(tokens)
 
 
@@ -56,17 +84,12 @@ def _claim_tokens(key: str) -> tuple[frozenset[str], frozenset[str]]:
 
 
 def _similar(a: str, b: str) -> bool:
+    """Syndicated copies share a headline. A changed content word is a different story."""
     if not a or not b:
         return False
     if _claim_tokens(a) != _claim_tokens(b):
         return False
-    if a == b:
-        return True
-    sa, sb = set(a.split()), set(b.split())
-    if not sa or not sb:
-        return False
-    overlap = len(sa & sb) / len(sa | sb)
-    return overlap >= 0.7
+    return a == b
 
 
 def cluster_news(items: list[Release]) -> list[NewsCluster]:

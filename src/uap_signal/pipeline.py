@@ -122,6 +122,19 @@ def _analyze_items(
 analyze_items = _analyze_items  # public entry point for the CLI
 
 
+def _existing_report_file(settings: Settings, release_id: str, report_path: str | None = None) -> Path | None:
+    """Find the canonical report already written for a release, including an unsent retry."""
+    candidates: list[Path] = []
+    if report_path:
+        stored = Path(report_path)
+        candidates.extend([stored, Path(settings.reports_dir) / stored.name])
+    candidates.extend(sorted(Path(settings.reports_dir).glob(f"*-pursue-release-{release_id}-report.md")))
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return None
+
+
 def _report_date_from_path(report_path: str | None) -> date | None:
     """Parse ``YYYY-MM-DD`` from a stored ``reports/<date>-pursue-release-NN-report.md`` path."""
     if not report_path:
@@ -157,9 +170,12 @@ def generate_release_report(
         except ValueError:
             release_day = None
     release_day = release_day or date.today()
-    # Regenerating an already-seen release overwrites the canonical file instead of adding a second dated copy.
+    # Regenerating an already-seen release, or retrying an unsent one, overwrites the canonical file.
     if report_date is None and existing is not None:
         report_date = _report_date_from_path(existing.report_path)
+    if report_date is None:
+        prior_file = _existing_report_file(settings, rid, existing.report_path if existing else None)
+        report_date = _report_date_from_path(str(prior_file) if prior_file else None)
     report_day = report_date or date.today()
 
     primary_releases = warufo.fetch(report_day, extract_content=not dry_run, release_filter=rid)
@@ -301,6 +317,11 @@ def run_watch(
     emailed_any = False
     send_failed = False
     prior_releases = dict(load_release_state(settings.state_dir).releases)
+    prior_reports: dict[str, tuple[Path, bytes]] = {}
+    for rid, entry in prior_releases.items():
+        prior_file = _existing_report_file(settings, rid, entry.report_path)
+        if prior_file is not None:
+            prior_reports[rid] = (prior_file, prior_file.read_bytes())
     for batch in batches:
         # Omit report_date so an already-seen release overwrites its canonical file instead of writing
         # reports/<today>-pursue-release-NN-report.md beside the original (and backfill mailing both).
@@ -331,6 +352,12 @@ def run_watch(
             state = load_release_state(settings.state_dir)
             if rid in prior_releases:
                 state.releases[rid] = prior_releases[rid]
+                saved = prior_reports.get(rid)
+                if saved is not None:
+                    restore_path, previous = saved
+                    restore_path.write_bytes(previous)
+                    if path.exists() and path.resolve() != restore_path.resolve():
+                        path.unlink()
             else:
                 state.releases.pop(rid, None)
             save_release_state(settings.state_dir, state)
@@ -466,7 +493,16 @@ def run_digest(
     previously_failed = [r for r in unseen if _digest_release_failed(news_state, r)]
     ordered = never_tried + previously_failed
     usable_ordered = [r for r in ordered if _digest_release_usable(r)]
-    blocked = send_gate_blocks(ordered, usable_ordered)
+    # Judge only the prefix needed to fill the digest. Later unusable items must not block a sendable issue.
+    considered: list[Release] = []
+    usable_considered: list[Release] = []
+    for release in ordered:
+        considered.append(release)
+        if _digest_release_usable(release):
+            usable_considered.append(release)
+            if len(cluster_news(usable_considered)) >= settings.max_items:
+                break
+    blocked = send_gate_blocks(considered, usable_considered)
     # Cluster the full usable pool before the story limit so syndicated copies cannot survive the cutoff.
     usable_never = [r for r in never_tried if _digest_release_usable(r)]
     never_ids = {id(release) for release in usable_never}

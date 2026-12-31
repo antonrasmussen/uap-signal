@@ -93,6 +93,15 @@ def test_digest_clusters_syndicated_trio(settings, monkeypatch):
     assert "readable article before headline-only" in out["markdown"]
 
 
+def test_short_place_tokens_and_changed_words_do_not_cluster():
+    us = _item("https://news.example/us", "US Navy releases UAP files", "A")
+    uk = _item("https://news.example/uk", "UK Navy releases UAP files", "B")
+    begins = _item("https://news.example/begin", "Senate hearing on Pentagon UAP files begins Monday", "C")
+    ends = _item("https://news.example/end", "Senate hearing on Pentagon UAP files ends Monday", "D")
+    assert len(cluster_news([us, uk])) == 2
+    assert len(cluster_news([begins, ends])) == 2
+
+
 def test_release_numbers_and_negation_do_not_cluster():
     five = _item("https://news.example/05", "Pentagon will release 05 UAP files", "A")
     six = _item("https://news.example/06", "Pentagon will release 06 UAP files", "B")
@@ -145,6 +154,30 @@ def test_digest_marks_syndicated_copies_outside_the_story_limit(settings, monkey
     assert out["item_count"] == 2
     state = load_news_state(settings.state_dir)
     assert all(state.has(item.url) for item in copies)
+
+
+def test_unusable_items_after_a_full_digest_do_not_block_send(settings, monkeypatch):
+    good = [
+        _item("https://news.example/one", "Navy pilots report unusual lights", "A"),
+        _item("https://news.example/two", "Senate schedules a UAP hearing", "B"),
+    ]
+    bad = [
+        _item("https://www.google.com/search?q=uap&btnI", "Google interstitial one", "C"),
+        _item("https://www.google.com/search?q=uap2&btnI", "Google interstitial two", "D"),
+    ]
+    for item in bad:
+        item.raw_text = "Our systems have detected unusual traffic"
+        item.metadata = {"publisher": item.metadata["publisher"], "text_source": "feed_snippet"}
+    monkeypatch.setattr(analyzer, "_call_model", lambda *a, **k: {"summary": "Fine.", "claims": []})
+    monkeypatch.setattr(analyzer.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [*good, *bad])
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: True)
+    settings.max_items = 2
+
+    out = run_digest(settings)
+    assert out["emailed"] is True
+    assert out.get("blocked") is False
+    assert out["item_count"] == 2
 
 
 def test_monday_workflows_share_concurrency_and_rebase():
