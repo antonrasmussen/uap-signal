@@ -5,7 +5,14 @@ from pathlib import Path
 import pytest
 
 from uap_signal.config import Settings
-from uap_signal.reader_issue import IssueError, approve_issue, claim_reader_send, draft_issue, send_reader_issue
+from uap_signal.reader_issue import (
+    IssueError,
+    approve_issue,
+    claim_reader_send,
+    draft_issue,
+    release_reader_send,
+    send_reader_issue,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -114,6 +121,9 @@ def test_send_requires_approval_and_live_page(tmp_path, monkeypatch):
         send_reader_issue(_settings(reader_audience="operator@example.com"), root, date(2027, 1, 18), require_live=False)
     with pytest.raises(IssueError, match="BUTTONDOWN_API_KEY"):
         send_reader_issue(_settings(buttondown_api_key=""), root, date(2027, 1, 18), require_live=False)
+    released = release_reader_send(root, date(2027, 1, 18))
+    assert released["status"] == "approved"
+    claim_reader_send(root, date(2027, 1, 18))
 
     posted = {}
 
@@ -150,3 +160,19 @@ def test_send_requires_approval_and_live_page(tmp_path, monkeypatch):
         approve_issue(root, date(2027, 1, 18), "owner")
     again = draft_issue(root=root, issue_day=date(2027, 1, 18), news_clusters=[])
     assert again["status"] == "sent"
+
+
+def test_provider_attempt_keeps_send_claim(tmp_path, monkeypatch):
+    root = _root(tmp_path)
+    draft_issue(root=root, issue_day=date(2027, 1, 25), news_clusters=[], postal_address="1 Example Street")
+    approve_issue(root, date(2027, 1, 25), "owner")
+    claim_reader_send(root, date(2027, 1, 25))
+
+    def fail_post(url, headers, json, timeout):
+        raise RuntimeError("buttondown unavailable")
+
+    monkeypatch.setattr("uap_signal.reader_issue.httpx.post", fail_post)
+    with pytest.raises(RuntimeError, match="buttondown unavailable"):
+        send_reader_issue(_settings(), root, date(2027, 1, 25), require_live=False)
+    with pytest.raises(IssueError, match="already attempted"):
+        release_reader_send(root, date(2027, 1, 25))

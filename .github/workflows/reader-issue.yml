@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: uap-signal-reader-issue
+  group: uap-signal-main-push
   cancel-in-progress: false
 
 jobs:
@@ -48,6 +48,16 @@ jobs:
             echo "Issue page is not live: $url ($code)"
             exit 1
           fi
+      - name: Check send prerequisites
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          READER_AUDIENCE: ${{ secrets.READER_AUDIENCE }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          POSTAL_ADDRESS: ${{ secrets.POSTAL_ADDRESS }}
+          OPERATOR_EMAIL_TO: ${{ secrets.OPERATOR_EMAIL_TO || secrets.EMAIL_TO }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: uap-signal issue preflight --date "$ISSUE_DATE"
       - name: Claim the send before delivery
         env:
           ISSUE_DATE: ${{ inputs.issue_date }}
@@ -57,6 +67,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add issues
           git commit -m "chore: claim reader issue send"
+          git pull --rebase origin main
           git push origin HEAD:main
       - name: Send the approved issue
         env:
@@ -76,5 +87,20 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add issues dashboard/issues.html
             git commit -m "chore: record reader issue send"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Release an unused send claim
+        if: failure()
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+        run: |
+          uap-signal issue release-send --date "$ISSUE_DATE" || true
+          if [ -n "$(git status --porcelain issues dashboard/issues.html)" ]; then
+            git config user.name "uap-signal-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add issues dashboard/issues.html
+            git commit -m "chore: release unused reader issue send claim"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi

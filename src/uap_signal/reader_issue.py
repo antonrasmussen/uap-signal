@@ -328,14 +328,14 @@ def claim_reader_send(root: Path, issue_day: date) -> dict[str, Any]:
     return issue
 
 
-def send_reader_issue(
+def preflight_reader_send(
     settings: Settings,
     root: Path,
     issue_day: date,
     *,
     require_live: bool = True,
     live_checker=issue_page_is_live,
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], str]:
     issue = load_issue(root, issue_day)
     if issue.get("status") == "sent":
         raise IssueError("reader issue was already sent")
@@ -370,8 +370,41 @@ def send_reader_issue(
         raise IssueError("drafted issue does not include the current postal address")
     if not settings.buttondown_api_key:
         raise IssueError("BUTTONDOWN_API_KEY is required for reader delivery")
+    return issue, body
+
+
+def release_reader_send(root: Path, issue_day: date) -> dict[str, Any]:
+    issue = load_issue(root, issue_day)
+    if issue.get("status") == "sent":
+        return issue
+    if issue.get("status") != "sending":
+        return issue
+    if issue.get("provider_attempted"):
+        raise IssueError("reader issue delivery was already attempted")
+    issue["status"] = "approved"
+    (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
+    return issue
+
+
+def send_reader_issue(
+    settings: Settings,
+    root: Path,
+    issue_day: date,
+    *,
+    require_live: bool = True,
+    live_checker=issue_page_is_live,
+) -> dict[str, Any]:
+    issue, body = preflight_reader_send(
+        settings,
+        root,
+        issue_day,
+        require_live=require_live,
+        live_checker=live_checker,
+    )
     html_body = render_issue_html(body, issue["subject"])
     (root / "issues" / f"{issue_day.isoformat()}.html").write_text(html_body, encoding="utf-8")
+    issue["provider_attempted"] = True
+    (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
     response = httpx.post(
         "https://api.buttondown.com/v1/emails",
         headers={"Authorization": f"Token {settings.buttondown_api_key}"},

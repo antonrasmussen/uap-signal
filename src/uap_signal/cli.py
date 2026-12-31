@@ -369,12 +369,20 @@ def digest(
 
 @app.command("issue")
 def issue_cmd(
-    action: str = typer.Argument(..., help="draft, approve, claim-send, or send"),
+    action: str = typer.Argument(..., help="draft, approve, preflight, claim-send, release-send, or send"),
     issue_date: str | None = typer.Option(None, "--date", help="Issue date in YYYY-MM-DD format."),
     approved_by: str = typer.Option("", "--approved-by", help="Name recorded on approval."),
 ) -> None:
     """Draft, approve, claim, or send the reader issue. Unattended runs only draft."""
-    from uap_signal.reader_issue import IssueError, approve_issue, claim_reader_send, draft_issue, send_reader_issue
+    from uap_signal.reader_issue import (
+        IssueError,
+        approve_issue,
+        claim_reader_send,
+        draft_issue,
+        preflight_reader_send,
+        release_reader_send,
+        send_reader_issue,
+    )
 
     settings = get_settings()
     day = _parse_date(issue_date)
@@ -400,11 +408,14 @@ def issue_cmd(
             issue = approve_issue(root, day, approved_by)
         elif action == "send":
             issue = send_reader_issue(settings, root, day, require_live=True)
+        elif action == "preflight":
+            issue, _body = preflight_reader_send(settings, root, day, require_live=True)
+        elif action == "claim-send":
+            issue = claim_reader_send(root, day)
+        elif action == "release-send":
+            issue = release_reader_send(root, day)
         else:
-            if action == "claim-send":
-                issue = claim_reader_send(root, day)
-            else:
-                raise typer.BadParameter("action must be draft, approve, claim-send, or send")
+            raise typer.BadParameter("action must be draft, approve, preflight, claim-send, release-send, or send")
     except IssueError as exc:
         raise typer.BadParameter(str(exc)) from exc
     typer.echo(f"status={issue['status']}")
