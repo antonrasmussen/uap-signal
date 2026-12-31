@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -308,8 +309,34 @@ def main() -> None:
 
     plate_count = publish_reconstructions(all_docs_flat)
     published_cases = publish_cases(CASES, DASH, all_documents)
-    issue_pages = sorted((DASH / "issue").glob("*.html")) if (DASH / "issue").is_dir() else []
-    latest_issue = issue_pages[-1].stem if issue_pages else None
+    latest_issue = None
+    issues_dir = ROOT / "issues"
+    if issues_dir.is_dir():
+        sent = []
+        for path in issues_dir.glob("*.json"):
+            issue = json.loads(path.read_text(encoding="utf-8"))
+            if issue.get("status") == "sent":
+                sent.append(path.stem)
+        latest_issue = sorted(sent)[-1] if sent else None
+        archive_items = "".join(
+            f'<li><a href="issue/{html.escape(day)}.html">{html.escape(day)}</a></li>'
+            for day in sorted(sent, reverse=True)
+        )
+        (DASH / "issues.html").write_text(
+            "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
+            "  <meta charset=\"utf-8\" />\n"
+            "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+            "  <title>Issues — UAP Signal</title>\n"
+            "  <link rel=\"stylesheet\" href=\"assets/theme.css\" />\n"
+            "</head>\n<body class=\"page-issues\" data-page=\"issues\" data-prerendered=\"true\">\n"
+            "  <header class=\"site-header compact\">\n"
+            "    <p class=\"back\"><a href=\"index.html\">← UAP Signal</a></p>\n"
+            "    <h1>Issues</h1>\n  </header>\n"
+            "  <main class=\"layout panel\">\n"
+            f"    <ul>{archive_items or '<li>No issue has been published yet.</li>'}</ul>\n"
+            "  </main>\n</body>\n</html>\n",
+            encoding="utf-8",
+        )
     (DASH / "index.html").write_text(
         render_home(json.loads((DATA / "cases.json").read_text(encoding="utf-8")), latest, latest_issue),
         encoding="utf-8",

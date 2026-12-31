@@ -10,7 +10,7 @@ Site: {{ site_url }}
 {% for item in items %}
 ## {{ item.release.title|plain }}
 
-- **Published:** {{ item.release.published_date or "date not stated" }}
+- **Published:** {{ (item.release.published_date or "date not stated")|plain }}
 - **Coverage:** {{ item.coverage_label }}
 {% if item.release.metadata and item.release.metadata.get("extra_outlets") %}
 - **Also covered by {{ item.release.metadata.extra_outlets }} other outlet{{ "" if item.release.metadata.extra_outlets == 1 else "s" }}.**

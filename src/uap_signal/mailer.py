@@ -6,6 +6,7 @@ import logging
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.utils import parseaddr
 from html import escape
 from pathlib import Path
 
@@ -114,7 +115,11 @@ def send_email(
     if not recipient:
         logger.error("OPERATOR_EMAIL_TO/EMAIL_TO is not configured")
         return False
-    if to is None and settings.reader_audience and recipient == settings.reader_audience:
+    if (
+        to is None
+        and mailbox_identity(settings.reader_audience)
+        and mailbox_identity(recipient) == mailbox_identity(settings.reader_audience)
+    ):
         logger.error("refusing to send operator mail to the reader audience")
         return False
 
@@ -196,12 +201,32 @@ def _send_resend(
         return False
 
 
+def mailbox_identity(value: str | None) -> str:
+    """Return a normalized mailbox, or empty when the value is missing or ambiguous."""
+    raw = (value or "").strip()
+    if not raw or "," in raw or raw.count("@") != 1:
+        return ""
+    _name, addr = parseaddr(raw)
+    if not addr or addr.count("@") != 1 or " " in addr:
+        return ""
+    local, domain = addr.rsplit("@", 1)
+    if not local or not domain or "." not in domain:
+        return ""
+    return f"{local.lower()}@{domain.lower()}"
+
+
 def send_reader_email(settings: Settings, subject: str, markdown_body: str) -> bool:
     """Reader delivery fails closed when the reader audience is unset."""
-    if not settings.reader_audience:
+    reader = mailbox_identity(settings.reader_audience)
+    if not reader:
         logger.error("READER_AUDIENCE is not configured")
         return False
-    if settings.reader_audience in {settings.operator_recipient, settings.alert_email_to, settings.email_to}:
+    blocked = {
+        mailbox_identity(settings.operator_recipient),
+        mailbox_identity(settings.alert_email_to),
+        mailbox_identity(settings.email_to),
+    }
+    if reader in blocked:
         logger.error("READER_AUDIENCE must not reuse an operator address")
         return False
     html_body = markdown_to_email_html(markdown_body, title=subject)
@@ -210,10 +235,17 @@ def send_reader_email(settings: Settings, subject: str, markdown_body: str) -> b
 
 def send_failure_alert(settings: Settings, error_message: str) -> None:
     alert_to = settings.alert_email_to or settings.operator_recipient
-    if settings.reader_audience and alert_to == settings.reader_audience:
+    if mailbox_identity(settings.reader_audience) and mailbox_identity(alert_to) == mailbox_identity(settings.reader_audience):
         logger.error("alert recipient must not be the reader audience")
         return
     subject = "[ALERT] UAP Signal Pipeline FAILED"
     body = f"The uap-signal pipeline failed.\n\nError:\n{error_message}"
-    html_body = markdown_to_email_html(body, title=subject)
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATES_DIR)),
+        autoescape=select_autoescape(["html", "xml"]),
+    )
+    html_body = env.get_template("email_wrapper.html.j2").render(
+        title=subject,
+        body_html=f"<pre>{escape(body)}</pre>",
+    )
     send_email(settings, subject, html_body, body, to=alert_to)

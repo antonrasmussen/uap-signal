@@ -827,10 +827,75 @@
     }
   }
 
+  async function initDataCharts() {
+    const charts = document.getElementById("home-charts");
+    if (!charts || typeof Chart === "undefined") return;
+    chartDefaults();
+    const data = await fetch("data/index.json").then((r) => r.json());
+    const aggr = data.home_aggregates;
+    destroyCharts();
+    charts.innerHTML = "";
+    const p1 = makeChartPanel(
+      "Publisher x coverage",
+      "Publishing bucket from the catalog (distinct labels).",
+    );
+    charts.appendChild(p1);
+    stackedPublisherChart(p1.querySelector("canvas"), aggr.publisher_coverage, () => {});
+    attachChartTable(
+      p1,
+      ["Publisher", "Coverage", "Listings"],
+      Object.entries(aggr.publisher_coverage).flatMap(([pub, counts]) =>
+        COV_ORDER.filter((k) => counts[k]).map((k) => [pub, fmtCov(k), counts[k]]),
+      ),
+    );
+    const p2 = makeChartPanel("Catalog year", "Encounter or document date from the catalog. Unknown includes N/A and undated.");
+    charts.appendChild(p2);
+    yearHistogram(p2.querySelector("canvas"), aggr.catalog_year_counts, () => {});
+    attachChartTable(
+      p2,
+      ["Year", "Listings"],
+      Object.entries(aggr.catalog_year_counts).sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true })),
+    );
+    const p3 = makeChartPanel("Catalog place", "Top places; Western and Westen United States are separate catalog strings.");
+    charts.appendChild(p3);
+    placeBar(p3.querySelector("canvas"), aggr.place_counts, () => {});
+    attachChartTable(
+      p3,
+      ["Place", "Listings"],
+      Object.entries(aggr.place_counts).sort((a, b) => b[1] - a[1]),
+    );
+    const p4 = makeChartPanel("Coverage by release", "Per-release listing counts.");
+    charts.appendChild(p4);
+    coverageByRelease(p4.querySelector("canvas"), data.coverage_by_release);
+    attachChartTable(
+      p4,
+      ["Release", "Coverage", "Listings"],
+      Object.keys(data.coverage_by_release)
+        .sort((a, b) => parseInt(a, 10) - parseInt(b, 10))
+        .flatMap((id) => COV_ORDER.filter((k) => data.coverage_by_release[id][k]).map((k) => [id, fmtCov(k), data.coverage_by_release[id][k]])),
+    );
+    const p5 = makeChartPanel(
+      "PURSUE publication",
+      "When each batch was published (2026), not catalog year.",
+      true,
+    );
+    charts.appendChild(p5);
+    publicationLine(p5.querySelector("canvas"), data.publication_series);
+    attachChartTable(
+      p5,
+      ["Release", "Date", "Files added", "Cumulative"],
+      data.publication_series.map((r) => [r.release_id, r.date, r.files_added, r.cumulative]),
+    );
+  }
+
   function boot() {
     const page = document.body.dataset.page;
     if (page === "search") {
       initSearch().catch((err) => console.error(err));
+      return;
+    }
+    if (page === "data") {
+      initDataCharts().catch((err) => console.error(err));
       return;
     }
     if (document.body.dataset.prerendered === "true") {

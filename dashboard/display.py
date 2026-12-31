@@ -16,9 +16,29 @@ COVERAGE_LABELS = {
 
 STREET_RE = re.compile(
     r"\b\d{1,6}\s+[A-Za-z0-9.'-]+(?:\s+[A-Za-z0-9.'-]+){0,5}\s+"
-    r"(?:Street|St\.?|Avenue|Ave\.?|Road|Rd\.?|Drive|Dr\.?|Lane|Ln\.?|Boulevard|Blvd\.?|Penn\.?)\b",
+    r"(?:Street|St\.?|Avenue|Ave\.?|Road|Rd\.?|Drive|Dr\.?|Lane|Ln\.?|Boulevard|Blvd\.?|"
+    r"Court|Ct\.?|Place|Pl\.?|Penn\.?)\b",
     re.I,
 )
+NON_ADDRESS_TOKENS = {
+    "investigation",
+    "led",
+    "by",
+    "guest",
+    "speaker",
+    "will",
+    "be",
+    "of",
+    "nm",
+    "se",
+    "ne",
+    "nw",
+    "sw",
+    "p.m",
+    "pm",
+    "a.m",
+    "am",
+}
 
 # First display cases from the repair plan, plus private witnesses named in the published case files.
 PRIVATE_NAMES = {
@@ -80,10 +100,18 @@ def pages_line(doc: dict[str, Any]) -> str:
     return f"Read {count} pages."
 
 
+def _looks_like_street_address(match: re.Match[str]) -> bool:
+    tokens = [token.strip(".").lower() for token in match.group(0).split()]
+    return not any(token in NON_ADDRESS_TOKENS for token in tokens)
+
+
 def redact_display(text: str, document_id: str | None = None) -> str:
     if not text:
         return ""
-    out = STREET_RE.sub("a street address withheld", text)
+    out = STREET_RE.sub(
+        lambda match: "a street address withheld" if _looks_like_street_address(match) else match.group(0),
+        text,
+    )
     for needle, replacement in PRIVATE_NAMES.get(document_id or "", []):
         out = out.replace(needle, replacement)
     if out.startswith("the witness"):

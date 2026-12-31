@@ -3,7 +3,7 @@
 **Report date:** 2026-12-11  
 **Release date (publisher):** 2026-12-11  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `62314f398b99`  
+**Run ID:** `f20e3e7ff627`  
 **Subject:** Pentagon PURSUE Release 09 and surrounding news cycle
 
 ---
@@ -14,7 +14,7 @@
 
 > **Coverage limit:** 3 of 81 items were not read; their entries below repeat the catalog description only.
 
-Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
 This overview uses the computed coverage for this release: 81 catalog records, 73 read in full, 5 read in part, 3 not read. Findings below rest only on the 78 documents whose text was examined.
 
@@ -22,9 +22,9 @@ This corrected overview keeps only statements that the cited document records su
 
 **Key findings (overview; each names the documents it rests on):**
 
-1. Unidentified objects were sighted between 0005E and 0530E on 20 July 1952, with visual sightings inconsistent and some observers believing the objects may have been stars; the only positive report was radar targets on the Washington ARTC radar scopes, some near Andrews AFB. (DOW-UAP-D215)
-2. At 0005 EST, a series of five unidentified targets appeared on the radar scope at Washington National Airport, which were different from aircraft returns; no visual confirmation was initially made, but Andrews Air Force Base personnel later reported visual sightings of three objects in the indicated position. (DOW-UAP-D216)
-3. Four elliptical-shaped; about 1/3 the size of a transport aircraft; white; four abreast in close formation; noiseless; terrific speed; an abrupt stop with a second's pause then a right angle turn at the same altitude continuing speed for three seconds and disappearing in mid-air. (DOW-UAP-D217)
+1. Assessment: Unidentified objects were sighted between 0005E and 0530E on 20 July 1952, with visual sightings inconsistent and some observers believing the objects may have been stars; the only positive report was radar targets on the Washington ARTC radar scopes, some near Andrews AFB. (DOW-UAP-D215)
+2. Recorded account: At 0005 EST, a series of five unidentified targets appeared on the radar scope at Washington National Airport, which were different from aircraft returns; no visual confirmation was initially made, but Andrews Air Force Base personnel later reported visual sightings of three objects in the indicated position. (DOW-UAP-D216)
+3. Recorded account: Four elliptical-shaped; about 1/3 the size of a transport aircraft; white; four abreast in close formation; noiseless; terrific speed; an abrupt stop with a second's pause then a right angle turn at the same altitude continuing speed for three seconds and disappearing in mid-air. (DOW-UAP-D217)
 
 
 
@@ -1544,4 +1544,4 @@ Cumulative archive size after this release: **602** files.
 
 ---
 
-_Run `7f43ca2fa717` · report date 2026-12-11 · release 09 (2026-12-11)._
+_Run `f20e3e7ff627` · report date 2026-12-11 · release 09 (2026-12-11)._

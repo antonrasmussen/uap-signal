@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import logging
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -14,7 +16,7 @@ from urllib.request import Request, urlopen
 import httpx
 
 from uap_signal.config import Settings
-from uap_signal.mailer import _sanitize_email_html
+from uap_signal.mailer import _sanitize_email_html, mailbox_identity
 
 logger = logging.getLogger(__name__)
 
@@ -40,11 +42,12 @@ def load_reviewed_cases(cases_dir: Path) -> list[dict[str, Any]]:
 def pick_lead_and_explained(cases: list[dict[str, Any]], issue_day: date) -> tuple[dict[str, Any], dict[str, Any]]:
     if not cases:
         raise IssueError("no reviewed cases are available for a reader issue")
-    lead = next((case for case in cases if case["slug"] == "kearney-1957"), cases[issue_day.toordinal() % len(cases)])
-    explained = next(
-        (case for case in cases if case["slug"] != lead["slug"] and case["status"] in EXPLAINED),
-        next((case for case in cases if case["status"] in EXPLAINED), lead),
-    )
+    ordered = sorted(cases, key=lambda case: case["slug"])
+    lead = ordered[issue_day.toordinal() % len(ordered)]
+    explained_cases = [case for case in ordered if case["status"] in EXPLAINED and case["slug"] != lead["slug"]]
+    if not explained_cases:
+        explained_cases = [case for case in ordered if case["status"] in EXPLAINED] or [lead]
+    explained = explained_cases[issue_day.toordinal() % len(explained_cases)]
     return lead, explained
 
 
@@ -52,6 +55,25 @@ def issue_subject(lead: dict[str, Any]) -> str:
     if lead["slug"] == "kearney-1957":
         return "Kearney, 1957: the file says there was no factual basis"
     return f"{lead['title']}: {lead.get('status', '').replace('_', ' ')}"
+
+
+def _plain(text: str) -> str:
+    return html.escape(str(text or ""), quote=False)
+
+
+def _safe_http_url(url: str) -> str:
+    text = str(url or "").strip()
+    if text.startswith(("https://", "http://")) and not re.search(r"[\s<>]", text):
+        return text.replace(")", "%29").replace("(", "%28")
+    return SITE_URL
+
+
+def content_sha256(markdown_body: str) -> str:
+    return hashlib.sha256(markdown_body.encode("utf-8")).hexdigest()
+
+
+def approval_fingerprint(subject: str, markdown_body: str) -> str:
+    return content_sha256(f"{subject}\n{markdown_body}")
 
 
 def render_issue_markdown(
@@ -78,9 +100,9 @@ def render_issue_markdown(
         lines.append("## In the news")
         lines.append("")
         for cluster in news_clusters[:3]:
-            title = cluster.get("title") or "News report"
-            summary = cluster.get("summary") or "A news report from this week."
-            url = cluster.get("url") or SITE_URL
+            title = _plain(cluster.get("title") or "News report")
+            summary = _plain(cluster.get("summary") or "A news report from this week.")
+            url = _safe_http_url(cluster.get("url") or SITE_URL)
             lines.append(f"### {title}")
             lines.append("")
             lines.append(summary)
@@ -148,7 +170,13 @@ def render_issue_html(markdown_body: str, subject: str) -> str:
 def render_issue_page(issue: dict[str, Any], markdown_body: str) -> str:
     import markdown as md
 
-    body = md.markdown(markdown_body, extensions=["sane_lists"])
+    public_body = markdown_body.replace(
+        "{{ unsubscribe_url }}",
+        "Use the unsubscribe link in the email you received.",
+    )
+    body = _sanitize_email_html(md.markdown(public_body, extensions=["sane_lists"]))
+    marker = content_sha256(markdown_body)
+    approval = approval_fingerprint(issue["subject"], markdown_body)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -165,6 +193,8 @@ def render_issue_page(issue: dict[str, Any], markdown_body: str) -> str:
     <h1>{html.escape(issue["subject"])}</h1>
   </header>
   <main class="layout prose panel">
+    <!-- issue-sha256: {marker} -->
+    <!-- issue-approval: {approval} -->
     {body}
   </main>
   <footer class="site-footer"><p>Unidentified is not a finding of extraterrestrial origin.</p></footer>
@@ -182,6 +212,11 @@ def draft_issue(
     postal_address: str = "",
     unsubscribe_url: str = "{{ unsubscribe_url }}",
 ) -> dict[str, Any]:
+    existing_path = root / "issues" / f"{issue_day.isoformat()}.json"
+    if existing_path.is_file():
+        existing = json.loads(existing_path.read_text(encoding="utf-8"))
+        if existing.get("status") in {"approved", "sending", "sent"}:
+            return existing
     cases = load_reviewed_cases(root / "cases")
     lead, explained = pick_lead_and_explained(cases, issue_day)
     clusters = list(news_clusters or [])[:3]
@@ -206,6 +241,7 @@ def draft_issue(
         "status": "draft",
         "issue_date": issue_day.isoformat(),
         "quiet_week": not clusters,
+        "content_sha256": content_sha256(markdown_body),
     }
     issues_dir = root / "issues"
     issues_dir.mkdir(parents=True, exist_ok=True)
@@ -219,11 +255,19 @@ def draft_issue(
     return issue
 
 
+def write_issue_archive(root: Path) -> None:
+    _write_archive(root)
+
+
 def _write_archive(root: Path) -> None:
-    pages = sorted((root / "dashboard" / "issue").glob("*.html"), reverse=True)
     items = []
-    for page in pages:
-        items.append(f'<li><a href="issue/{html.escape(page.name)}">{html.escape(page.stem)}</a></li>')
+    for path in sorted((root / "issues").glob("*.json"), reverse=True):
+        issue = json.loads(path.read_text(encoding="utf-8"))
+        if issue.get("status") != "sent":
+            continue
+        items.append(
+            f'<li><a href="issue/{html.escape(path.stem)}.html">{html.escape(path.stem)}</a></li>'
+        )
     archive = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -255,22 +299,104 @@ def load_issue(root: Path, issue_day: date) -> dict[str, Any]:
 
 def approve_issue(root: Path, issue_day: date, approved_by: str) -> dict[str, Any]:
     issue = load_issue(root, issue_day)
+    if issue.get("status") in {"sending", "sent"}:
+        raise IssueError("reader issue was already sent")
     if not approved_by.strip():
         raise IssueError("approval needs a name")
+    markdown_body = (root / "issues" / f"{issue_day.isoformat()}.md").read_text(encoding="utf-8")
+    issue["content_sha256"] = approval_fingerprint(issue["subject"], markdown_body)
     issue["status"] = "approved"
     issue["approved_by"] = approved_by.strip()
     issue["approved_on"] = date.today().isoformat()
     (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
+    page_dir = root / "dashboard" / "issue"
+    page_dir.mkdir(parents=True, exist_ok=True)
+    (page_dir / f"{issue_day.isoformat()}.html").write_text(render_issue_page(issue, markdown_body), encoding="utf-8")
     return issue
 
 
-def issue_page_is_live(url: str, timeout: int = 20) -> bool:
+def issue_page_is_live(url: str, timeout: int = 20) -> str:
     request = Request(url, method="GET", headers={"User-Agent": "uap-signal-issue-check"})
     try:
         with urlopen(request, timeout=timeout) as response:
-            return 200 <= int(response.status) < 300
+            if not 200 <= int(response.status) < 300:
+                return ""
+            return response.read().decode("utf-8", errors="replace")
     except (URLError, TimeoutError, ValueError):
-        return False
+        return ""
+
+
+def claim_reader_send(root: Path, issue_day: date) -> dict[str, Any]:
+    issue = load_issue(root, issue_day)
+    if issue.get("status") in {"sending", "sent"}:
+        raise IssueError("reader issue send was already claimed")
+    if issue.get("status") != "approved":
+        raise IssueError("reader issue is not approved")
+    issue["status"] = "sending"
+    (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
+    return issue
+
+
+def preflight_reader_send(
+    settings: Settings,
+    root: Path,
+    issue_day: date,
+    *,
+    require_live: bool = True,
+    live_checker=issue_page_is_live,
+) -> tuple[dict[str, Any], str]:
+    issue = load_issue(root, issue_day)
+    if issue.get("status") == "sent":
+        raise IssueError("reader issue was already sent")
+    if issue.get("provider_attempted"):
+        raise IssueError("reader issue delivery was already attempted")
+    if issue.get("status") not in {"approved", "sending"}:
+        raise IssueError("reader issue is not approved")
+    page = root / "dashboard" / "issue" / f"{issue_day.isoformat()}.html"
+    if not page.is_file():
+        raise IssueError("issue page is missing; publish before send")
+    body = (root / "issues" / f"{issue_day.isoformat()}.md").read_text(encoding="utf-8")
+    digest = content_sha256(body)
+    if issue.get("content_sha256") != approval_fingerprint(issue["subject"], body):
+        raise IssueError("issue text changed after approval; not sending")
+    if require_live:
+        live_html = live_checker(issue["site_url"])
+        if not live_html:
+            raise IssueError("issue URL did not return 200; not sending")
+        if f"issue-sha256: {digest}" not in str(live_html):
+            raise IssueError("live issue page does not match the approved issue")
+        if f"issue-approval: {issue['content_sha256']}" not in str(live_html):
+            raise IssueError("live issue page does not match the approved subject")
+    reader = mailbox_identity(settings.reader_audience)
+    if not reader:
+        raise IssueError("READER_AUDIENCE is not configured")
+    blocked = {
+        mailbox_identity(settings.operator_recipient),
+        mailbox_identity(settings.alert_email_to),
+        mailbox_identity(settings.email_to),
+    }
+    if reader in blocked:
+        raise IssueError("READER_AUDIENCE must not reuse an operator address")
+    if not settings.postal_address:
+        raise IssueError("POSTAL_ADDRESS is required before a reader send")
+    if settings.postal_address not in body:
+        raise IssueError("drafted issue does not include the current postal address")
+    if not settings.buttondown_api_key:
+        raise IssueError("BUTTONDOWN_API_KEY is required for reader delivery")
+    return issue, body
+
+
+def release_reader_send(root: Path, issue_day: date) -> dict[str, Any]:
+    issue = load_issue(root, issue_day)
+    if issue.get("status") == "sent":
+        return issue
+    if issue.get("status") != "sending":
+        return issue
+    if issue.get("provider_attempted"):
+        raise IssueError("reader issue delivery was already attempted")
+    issue["status"] = "approved"
+    (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
+    return issue
 
 
 def send_reader_issue(
@@ -281,27 +407,21 @@ def send_reader_issue(
     require_live: bool = True,
     live_checker=issue_page_is_live,
 ) -> dict[str, Any]:
-    issue = load_issue(root, issue_day)
-    if issue.get("status") != "approved":
-        raise IssueError("reader issue is not approved")
-    page = root / "dashboard" / "issue" / f"{issue_day.isoformat()}.html"
-    if not page.is_file():
-        raise IssueError("issue page is missing; publish before send")
-    if require_live and not live_checker(issue["site_url"]):
-        raise IssueError("issue URL did not return 200; not sending")
-    if not settings.reader_audience:
-        raise IssueError("READER_AUDIENCE is not configured")
-    if settings.reader_audience in {settings.operator_recipient, settings.alert_email_to, settings.email_to}:
-        raise IssueError("READER_AUDIENCE must not reuse an operator address")
-    if not settings.postal_address:
-        raise IssueError("POSTAL_ADDRESS is required before a reader send")
-    if not settings.buttondown_api_key:
-        raise IssueError("BUTTONDOWN_API_KEY is required for reader delivery")
-    body = (root / "issues" / f"{issue_day.isoformat()}.md").read_text(encoding="utf-8")
+    issue, body = preflight_reader_send(
+        settings,
+        root,
+        issue_day,
+        require_live=require_live,
+        live_checker=live_checker,
+    )
+    html_body = render_issue_html(body, issue["subject"])
+    (root / "issues" / f"{issue_day.isoformat()}.html").write_text(html_body, encoding="utf-8")
+    issue["provider_attempted"] = True
+    (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
     response = httpx.post(
         "https://api.buttondown.com/v1/emails",
         headers={"Authorization": f"Token {settings.buttondown_api_key}"},
-        json={"subject": issue["subject"], "body": body, "status": "draft"},
+        json={"subject": issue["subject"], "body": html_body, "status": "draft"},
         timeout=30,
     )
     response.raise_for_status()
@@ -318,4 +438,5 @@ def send_reader_issue(
     issue["status"] = "sent"
     issue["sent_at"] = date.today().isoformat()
     (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
+    _write_archive(root)
     return issue

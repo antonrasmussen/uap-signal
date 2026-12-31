@@ -25,6 +25,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -67,12 +70,18 @@ jobs:
         run: uap-signal issue draft
 
       - name: Commit news state updates
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        # Persist failed-URL bookkeeping even when digest exits non-zero, so the next run can prefer later stories.
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: |
           if [ -n "$(git status --porcelain state issues dashboard/issue dashboard/issues.html)" ]; then
             git config user.name "uap-signal-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add state issues dashboard/issue dashboard/issues.html
+            git add state
+            for path in issues dashboard/issue dashboard/issues.html; do
+              if [ -e "$path" ]; then
+                git add "$path"
+              fi
+            done
             git commit -m "chore: weekly news digest state update"
             git pull --rebase origin main
             git push
