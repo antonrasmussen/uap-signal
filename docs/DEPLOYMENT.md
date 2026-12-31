@@ -12,6 +12,9 @@ gh secret set EMAIL_TO -R antonrasmussen/uap-signal
 gh secret set OPERATOR_EMAIL_TO -R antonrasmussen/uap-signal
 gh secret set ALERT_EMAIL_TO -R antonrasmussen/uap-signal
 # READER_AUDIENCE stays unset until reader delivery is approved.
+# gh secret set BUTTONDOWN_API_KEY -R antonrasmussen/uap-signal
+# gh secret set POSTAL_ADDRESS -R antonrasmussen/uap-signal
+# gh variable set CORRECTIONS_CONTACT -R antonrasmussen/uap-signal --body 'corrections@example.com'
 ```
 
 Optional:
@@ -68,7 +71,9 @@ This emails each file in `reports/` as a separate message, oldest first.
 |----------|------------|----------|
 | Daily watch | `0 12 * * *` | Detect new PURSUE release → report+email, else heartbeat |
 | Friday catch-up | `0 23 * * 5` | Same watch job (releases often drop Friday) |
-| Weekly digest | `0 12 * * 1` | News RSS digest email |
+| Weekly digest | `0 12 * * 1` | News RSS digest to the operator, then a reader-issue draft. No reader send. |
+| Missed issue | `0 12 * * 2` | Alert the operator if Monday's issue draft is missing |
+| Reader issue | manual | Approve and send only after the `reader-approval` environment |
 
 GitHub may delay scheduled workflows on inactive repos by up to about an hour.
 
@@ -76,6 +81,8 @@ GitHub may delay scheduled workflows on inactive repos by up to about an hour.
 
 - `state/releases.json` — seen PURSUE release IDs and report paths
 - `state/seen_news.json` — news URLs already included in digests
+- `state/last_digest.json` — clustered stories used by the reader-issue draft
 - `reports/*.md` — generated intelligence reports
+- `issues/*.json` — reader issue drafts and send status, with no subscriber addresses
 
 SQLite (`.uap_signal.db`) remains a local/CI ephemeral analysis cache and is gitignored.

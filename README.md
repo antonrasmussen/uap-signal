@@ -55,6 +55,10 @@ uap-signal watch --force-release 05
 uap-signal report 05
 uap-signal send-report reports/2026-08-07-pursue-release-05-report.md
 uap-signal digest
+uap-signal issue draft
+uap-signal issue approve --date 2027-01-04 --approved-by "Owner"
+uap-signal issue send --date 2027-01-04
+uap-signal correct-overview 09   # replace 09 with the affected release ID
 uap-signal send-test
 uap-signal backfill-email
 uap-signal sources
@@ -67,7 +71,7 @@ uap-signal config
 GitHub Actions workflows:
 
 - `.github/workflows/daily.yml` — `0 12 * * *` plus Friday evening catch-up; runs `uap-signal watch`, commits new reports/state, emails reports or heartbeat
-- `.github/workflows/weekly-digest.yml` — Mondays; runs `uap-signal digest`
+- `.github/workflows/weekly-digest.yml` — Mondays; runs `uap-signal digest`, then drafts a reader issue without sending it
 
 Manual backfill of existing reports (5 separate emails):
 
@@ -76,9 +80,9 @@ Manual backfill of existing reports (5 separate emails):
 
 ## Dashboard
 
-A static dark-themed site under `dashboard/` visualizes the committed PURSUE reports (`reports/*-pursue-release-*-report.md`): coverage, publishing bucket, catalog year and place, claim types, and page-cited claims linked to source URLs.
+A static dark-themed site under `dashboard/` publishes the committed PURSUE reports as pre-rendered pages. Case pages, release pages, and document pages stay readable with JavaScript off. Search loads its index only on the search page.
 
-Published site: [https://antonrasmussen.github.io/uap-signal/](https://antonrasmussen.github.io/uap-signal/)
+Published site: [https://antonrasmussen.com/uap-signal/](https://antonrasmussen.com/uap-signal/)
 
 The same build also publishes a separate gallery of hypothetical reconstructions at `reconstructions.html`. Those plates are drawn from reported descriptions. They are not recovered photographs, and they stay labeled as reconstructions on the site.
 
@@ -87,7 +91,9 @@ python dashboard/build.py
 cd dashboard && python -m http.server 8766
 ```
 
-Open `http://127.0.0.1:8766/` locally, or the GitHub Pages URL above. Do not open `index.html` as a file; the UI loads JSON via `fetch`. Chart.js is loaded from a CDN on first view. Re-run `python dashboard/build.py` from the repo root after regenerating reports. Pushes to `main` that change `dashboard/`, `reports/`, `reconstructions/`, or `state/releases.json` rebuild and publish the site.
+Open `http://127.0.0.1:8766/` locally, or the published URL above. Re-run `python dashboard/build.py` from the repo root after regenerating reports or cases. The build checks internal links, anchors, and reconstruction captions.
+
+Guides: [writing a case](docs/WRITING_A_CASE.md), [sending an issue](docs/SENDING_AN_ISSUE.md), [correcting an error](docs/CORRECTING_AN_ERROR.md), [launch check](docs/LAUNCH.md).
 
 ## Notes
 
