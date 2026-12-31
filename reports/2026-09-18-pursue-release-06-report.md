@@ -3,7 +3,7 @@
 **Report date:** 2026-09-18  
 **Release date (publisher):** 2026-09-18  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `3a094d26930e`  
+**Run ID:** `375d61549939`  
 **Subject:** Pentagon PURSUE Release 06 and surrounding news cycle
 
 ---
@@ -14,16 +14,16 @@
 
 > **Coverage limit:** 16 of 75 items were not read; their entries below repeat the catalog description only.
 
-Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
 This overview uses the computed coverage for this release: 75 catalog records, 23 read in full, 36 read in part, 16 not read. Findings below rest only on the 59 documents whose text was examined.
 
-This release encompasses a diverse collection of documents spanning from early Cold War-era sightings to advanced aerospace research programs and recent military observations. Historical records include detailed analyses of the 1952 Tremonton, Utah sighting by Chief Warrant Officer Delbert C. Newhouse, which remains inconclusive despite extensive photographic and expert evaluations. More recent military mission reports from the Middle East and Iraq document observations of unidentified aerial phenomena exhibiting unusual flight characteristics, such as high speeds and agile maneuvers, though these reports lack corroborating sensor data or conclusive identification. These include theoretical and experimental studies on breakthrough propulsion concepts such as spacetime metric engineering, warp drives, wormholes, and negative mass propulsion, as well as materials science, biomaterials, metamaterials, and directed-energy weapons. While these documents provide comprehensive technical overviews and proposals, they do not present experimental validation or direct links to observed unidentified phenomena. Additionally, law enforcement reports from Colorado in 2023 and 2024 describe subjective observations of aerial objects exhibiting unusual behaviors, including rapid disappearance and complex light patterns. These reports are limited by redactions and lack corroborating data. Overall, the release offers a multifaceted view of unidentified aerial phenomena and advanced aerospace research, highlighting ongoing challenges in identification, analysis, and technological development.
+This release encompasses a diverse collection of documents spanning from early Cold War-era sightings to recent military observations and advanced aerospace research programs. Historical records include detailed accounts and analyses of the 1952 Tremonton, Utah sighting by Chief Warrant Officer Delbert C. Newhouse, which remains inconclusive despite extensive photographic and expert evaluations. These include studies on programmable matter, metamaterials, superconductors, spacetime metric engineering, antimatter propulsion, fusion propulsion, high-energy lasers, and quantum communication. While these documents provide extensive theoretical and technical overviews, they do not present experimental validation or direct links to observed unidentified phenomena. Additionally, law enforcement reports from Colorado in 2023 and 2024 describe subjective observations of aerial phenomena with limited objective data. Catalog-only entries include various video and audio files related to UAP sightings and investigations. Overall, the release offers a comprehensive view of historical and contemporary UAP-related documentation alongside advanced aerospace research, highlighting ongoing challenges in identification, analysis, and technological development in this domain.
 
 **Key findings (overview; each names the documents it rests on):**
 
-1. The 1952 Tremonton, Utah sighting by Chief Warrant Officer Delbert C. Newhouse involved multiple bright objects filmed milling in rough formation. Despite expert photographic analysis and consideration of explanations such as pillow balloons or birds, no definitive identification was reached, and the objects exhibited brightness and maneuvering inconsistent with known aircraft or balloons. (DOW-UAP-D103, DOW-UAP-D102, DOW-UAP-D105, DOW-UAP-D104)
-2. The Advanced Aerospace Weapon System Applications Program (AAWSAP) documents provide extensive theoretical and technical surveys of advanced propulsion concepts, materials, and technologies including spacetime metric engineering, warp drives, wormholes, negative mass propulsion, and directed-energy weapons. While these documents outline potential future aerospace capabilities and research directions, they do not include experimental validation or direct evidence linking these technologies to observed unidentified aerial phenomena. (DOW-UAP-D110, DOW-UAP-D112, DOW-UAP-D113, DOW-UAP-D114, DOW-UAP-D115, DOW-UAP-D116, DOW-UAP-D118, DOW-UAP-D122, DOW-UAP-D131, DOW-UAP-D132, DOW-UAP-D134, DOW-UAP-D152, DOW-UAP-D123, DOW-UAP-D124, DOW-UAP-D125, DOW-UAP-D126, DOW-UAP-D127, DOW-UAP-D128, DOW-UAP-D129, DOW-UAP-D130, DOW-UAP-D133, DOW-UAP-D135, DOW-UAP-D136, DOW-UAP-D137, DOW-UAP-D138, DOW-UAP-D139, DOW-UAP-D140, DOW-UAP-D141, DOW-UAP-D142, DOW-UAP-D143, DOW-UAP-D144, DOW-UAP-D145, DOW-UAP-D146, DOW-UAP-D147, DOW-UAP-D148, DOW-UAP-D149, DOW-UAP-D150, DOW-UAP-D151, DOW-UAP-D153)
+1. The 1952 Tremonton, Utah sighting by Chief Warrant Officer Delbert C. Newhouse involved multiple bright objects filmed in rough formation. Despite expert photographic analysis and consideration of explanations such as pillow balloons or birds, no definitive identification was reached, and the objects exhibited brightness and maneuvering inconsistent with known aircraft or balloons. (DOW-UAP-D103, DOW-UAP-D102, DOW-UAP-D105, DOW-UAP-D104)
+2. The Advanced Aerospace Weapon System Applications Program (AAWSAP) documents provide extensive theoretical and technical surveys of advanced propulsion concepts, materials science, quantum technologies, and aerospace systems. Topics include programmable matter, metamaterials, spacetime metric engineering, antimatter and fusion propulsion, high-energy lasers, and quantum communication. However, these documents do not include experimental validation or direct evidence linking these technologies to observed unidentified phenomena. (DOW-UAP-D110, DOW-UAP-D112, DOW-UAP-D113, DOW-UAP-D114, DOW-UAP-D115, DOW-UAP-D116, DOW-UAP-D118, DOW-UAP-D122, DOW-UAP-D131, DOW-UAP-D132, DOW-UAP-D134, DOW-UAP-D152, DOW-UAP-D123, DOW-UAP-D124, DOW-UAP-D125, DOW-UAP-D126, DOW-UAP-D127, DOW-UAP-D128, DOW-UAP-D129, DOW-UAP-D130, DOW-UAP-D133, DOW-UAP-D135, DOW-UAP-D136, DOW-UAP-D137, DOW-UAP-D138, DOW-UAP-D139, DOW-UAP-D140, DOW-UAP-D141, DOW-UAP-D142, DOW-UAP-D143, DOW-UAP-D144, DOW-UAP-D145, DOW-UAP-D146, DOW-UAP-D147, DOW-UAP-D148, DOW-UAP-D149, DOW-UAP-D150, DOW-UAP-D151, DOW-UAP-D153)
 
 
 
@@ -1244,13 +1244,20 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 ## Quality Checks
 
-0 error(s), 5 warning(s) from cross-document checks on this run:
+0 error(s), 12 warning(s) from cross-document checks on this run:
 
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR133: summary names DOW-UAP-D107 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR135: summary names DOW-UAP-D108 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR140: summary names DOW-UAP-D109 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR141: summary names DOW-UAP-D109 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR159: summary names DOW-UAP-D102 but not this document.
+- **WARNING** `analysis_flag` — DOW-UAP-D111: claim dropped: cites page(s) [16] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D123: claim dropped: cites page(s) [8] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D143: claim dropped: cites page(s) [68] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D149: claim dropped: cites page(s) [25] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D150: claim dropped: cites page(s) [45] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D150: claim dropped: cites page(s) [45] that were not supplied
+- **WARNING** `analysis_flag` — DOW-UAP-D150: claim dropped: cites page(s) [45] that were not supplied
 
 
 ---
@@ -1285,4 +1292,4 @@ Cumulative archive size after this release: **450** files.
 
 ---
 
-_Run `fd5c4ed11e75` · report date 2026-09-18 · release 06 (2026-09-18)._
+_Run `375d61549939` · report date 2026-09-18 · release 06 (2026-09-18)._

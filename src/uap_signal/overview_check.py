@@ -22,6 +22,7 @@ COUNT_RE = re.compile(
 N_OF_M_RE = re.compile(r"\b(\d+)\s+of\s+(\d+)\b")
 SUBSET_RE = re.compile(r"\bsubset of\s+(\d+)\b", re.IGNORECASE)
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+_ABBREVIATIONS = ("U.S.", "D.C.", "U.K.", "e.g.", "i.e.", "U.S.A.")
 MONTHS = {
     "january": 1,
     "february": 2,
@@ -53,8 +54,14 @@ NEGATIVE_SUPPORT = {
         r"without radar|radar or instrumental|radar data missing",
         re.IGNORECASE,
     ),
-    "corroborated": re.compile(r"no .{0,40}corroborat|not corroborated|without corroborat", re.IGNORECASE),
-    "confirmed": re.compile(r"not confirmed|unconfirmed|no confirmation", re.IGNORECASE),
+    "corroborated": re.compile(
+        r"no .{0,40}corroborat|not corroborated|without corroborat|absence of corroborat|lack(?:s|ing)? corroborat",
+        re.IGNORECASE,
+    ),
+    "confirmed": re.compile(
+        r"not confirmed|unconfirmed|no confirmation|no .{0,24}confirmation",
+        re.IGNORECASE,
+    ),
     "multiple_witnesses": re.compile(r"no (other |corroborating )?witness|single witness", re.IGNORECASE),
     "video": re.compile(r"no (video|film|photograph)", re.IGNORECASE),
     "physical_evidence": re.compile(r"no physical evidence", re.IGNORECASE),
@@ -84,6 +91,7 @@ class DocRecord:
     claims: list[dict[str, Any]] = field(default_factory=list)
     limitations: str = ""
     pages_examined: list[int] = field(default_factory=list)
+    flags: list[str] = field(default_factory=list)
 
     @property
     def was_read(self) -> bool:
@@ -113,6 +121,7 @@ def records_from_items(items: Iterable[tuple[Release, AnalysisResult]]) -> list[
                 claims=list(analysis.claims or []),
                 limitations="; ".join(limits) if isinstance(limits, list) else str(limits or ""),
                 pages_examined=list(analysis.examined_pages or []),
+                flags=list(analysis.flags or []),
             )
         )
     return records
@@ -135,6 +144,7 @@ def records_from_report_documents(documents: list[dict[str, Any]]) -> list[DocRe
                 claims=list(doc.get("claims") or []),
                 limitations=str(doc.get("limitations") or ""),
                 pages_examined=list(pages),
+                flags=[part.strip() for part in str(doc.get("flags") or "").split(";") if part.strip()],
             )
         )
     return records
@@ -173,13 +183,10 @@ def _year_from_text(text: str) -> int | None:
 
 
 def _month_from_catalog_date(text: str) -> int | None:
-    if not text:
-        return None
-    lowered = text.lower()
-    for name, number in MONTHS.items():
-        if name in lowered:
-            return number
-    short = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{2,4})\b", text)
+    months = _months_in_text(text)
+    if months:
+        return min(months)
+    short = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{2,4})\b", text or "")
     if short:
         month = int(short.group(1))
         if 1 <= month <= 12:
@@ -189,16 +196,45 @@ def _month_from_catalog_date(text: str) -> int | None:
 
 def _months_in_text(text: str) -> set[int]:
     found: set[int] = set()
-    lowered = (text or "").lower()
+    source = text or ""
     for name, number in MONTHS.items():
-        if re.search(rf"\b{name}\b", lowered):
+        if name == "may":
+            # "may" is also a modal verb. Treat it as the month only in a date context.
+            if re.search(r"\bMay\b", source) or re.search(
+                r"\b(?:\d{1,2}\s+may|may\s+\d{1,2}|may\s*,?\s*(?:19|20)\d{2})\b",
+                source,
+                re.IGNORECASE,
+            ):
+                found.add(number)
+            continue
+        if re.search(rf"\b{name}\b", source, re.IGNORECASE):
             found.add(number)
     return found
 
 
-def _sentences(text: str) -> list[str]:
-    parts = [p.strip() for p in SENTENCE_SPLIT.split(text or "") if p.strip()]
+def split_sentences(text: str) -> list[str]:
+    protected = text or ""
+    for abbr in _ABBREVIATIONS:
+        protected = protected.replace(abbr, abbr.replace(".", "\u2024"))
+    parts = [p.replace("\u2024", ".").strip() for p in SENTENCE_SPLIT.split(protected) if p.strip()]
     return parts or ([text.strip()] if text and text.strip() else [])
+
+
+def _sentences(text: str) -> list[str]:
+    return split_sentences(text)
+
+
+def _years_in_text(text: str) -> set[int]:
+    return {int(year) for year in re.findall(r"\b((?:19|20)\d{2})\b", text or "")}
+
+
+def _term_negated(sentence: str, term: str) -> bool:
+    return bool(NEGATIVE_SUPPORT[term].search(sentence or ""))
+
+
+def _term_negatively_supported(record: DocRecord, term: str) -> bool:
+    blob = record.full_text()
+    return bool(NEGATIVE_SUPPORT[term].search(blob))
 
 
 def _term_supported(record: DocRecord, term: str) -> bool:
@@ -312,7 +348,11 @@ def check_overview_text(
                     )
                 )
         if allowed:
-            for raw in re.findall(r"\b(\d+)\s+documents?\b", sentence, flags=re.IGNORECASE):
+            for raw in re.findall(
+                r"\b(\d+)\s+(?:catalog\s+)?(?:documents?|records?|reports?|items)\b",
+                sentence,
+                flags=re.IGNORECASE,
+            ):
                 n = int(raw)
                 if 1900 <= n <= 2100:
                     continue
@@ -322,16 +362,57 @@ def check_overview_text(
                             "error",
                             "overview_invented_count",
                             [],
-                            f"{label}: {n} documents is not a computed coverage count.",
+                            f"{label}: {n} is not a computed coverage count.",
                         )
                     )
 
         sentence_ids = [doc_id for doc_id in cited_ids(sentence) if doc_id in by_id and by_id[doc_id].was_read]
         target_ids = sentence_ids or [doc_id for doc_id in ids if doc_id in by_id and by_id[doc_id].was_read]
+        read_ids = [record.document_id for record in records if record.was_read and record.document_id]
         months = _months_in_text(sentence)
+        years = _years_in_text(sentence)
         places = _mentioned_places(sentence, records)
         for term, pattern in TERM_PATTERNS.items():
             if not pattern.search(sentence):
+                continue
+            negated = _term_negated(sentence, term)
+            check_ids = target_ids or read_ids
+            if not check_ids:
+                issues.append(
+                    QualityIssue(
+                        "error",
+                        "overview_unsupported_term",
+                        [],
+                        f"{label}: '{term.replace('_', ' ')}' has no examined record that can support it.",
+                    )
+                )
+                continue
+            if negated:
+                if not any(_term_negatively_supported(by_id[doc_id], term) for doc_id in check_ids if doc_id in by_id):
+                    issues.append(
+                        QualityIssue(
+                            "error",
+                            "overview_unsupported_term",
+                            check_ids[:1],
+                            f"{label}: the negative '{term.replace('_', ' ')}' claim is not supported by the cited records.",
+                        )
+                    )
+                continue
+            if not target_ids:
+                terms = [name for name, term_pattern in TERM_PATTERNS.items() if term_pattern.search(sentence) and not _term_negated(sentence, name)]
+                if not any(
+                    all(_term_supported(by_id[doc_id], name) for name in terms)
+                    for doc_id in check_ids
+                    if doc_id in by_id
+                ):
+                    issues.append(
+                        QualityIssue(
+                            "error",
+                            "overview_unsupported_term",
+                            [],
+                            f"{label}: '{term.replace('_', ' ')}' is not supported by an examined record.",
+                        )
+                    )
                 continue
             for doc_id in target_ids:
                 if not _term_supported(by_id[doc_id], term):
@@ -355,6 +436,21 @@ def check_overview_text(
                             "overview_date_mismatch",
                             [doc_id],
                             f"{label}: date in the overview does not match {doc_id} ({record.catalog_date or 'no catalog date'}).",
+                        )
+                    )
+        if require_ids and years and target_ids:
+            for doc_id in target_ids:
+                record = by_id[doc_id]
+                doc_years = _years_in_text(record.full_text())
+                if record.catalog_year:
+                    doc_years.add(record.catalog_year)
+                if doc_years and years.isdisjoint(doc_years):
+                    issues.append(
+                        QualityIssue(
+                            "error",
+                            "overview_date_mismatch",
+                            [doc_id],
+                            f"{label}: year in the overview does not match {doc_id} ({record.catalog_date or 'no catalog date'}).",
                         )
                     )
         if require_ids and places and target_ids:

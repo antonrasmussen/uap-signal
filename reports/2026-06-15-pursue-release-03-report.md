@@ -3,7 +3,7 @@
 **Report date:** 2026-06-15  
 **Release date (publisher):** 2026-06-12  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `724e62fe2f38`  
+**Run ID:** `538e59594999`  
 **Subject:** Pentagon PURSUE Release 03 and surrounding news cycle
 
 ---
@@ -14,15 +14,15 @@
 
 > **Coverage limit:** 39 of 72 items were not read; their entries below repeat the catalog description only.
 
-Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
 This overview uses the computed coverage for this release: 72 catalog records, 20 read in full, 13 read in part, 39 not read. Findings below rest only on the 33 documents whose text was examined.
 
-This release presents a comprehensive collection of documents spanning multiple decades, focusing on unidentified anomalous phenomena (UAP) observed primarily in the United States. Recent detailed narratives from federal law enforcement agents describe complex sightings of luminous orbs and vehicle-like lights near sensitive national security sites in the western United States during October 2023. These accounts include descriptions of large orange 'mother orbs' launching smaller red orbs, unusual vehicle-like objects exhibiting flight behaviors inconsistent with known technology, and physical traces such as symmetrical ground scrapes. Despite the richness of eyewitness testimony, technical data such as radar, video, or physical evidence remain limited or absent, constraining definitive conclusions. Historical documents from the mid-20th century provide context on earlier investigations into flying saucer phenomena, including extensive Air Force and Army studies that largely attributed sightings to natural or conventional explanations, while acknowledging a subset of unexplained cases. NASA astronaut debriefings from the 1960s detail observations of particles and debris during space missions, with scientific assessments attributing these to spacecraft-related phenomena rather than extraterrestrial sources. Overall, the release underscores the persistent challenge of analyzing UAP incidents due to limited corroborative sensor data and the reliance on eyewitness accounts. The documents reveal ongoing efforts by agencies such as AARO to integrate scientific modeling and expand expert partnerships to enhance understanding. Historical and contemporary records collectively highlight the complexity of UAP phenomena and the need for continued systematic investigation using multi-domain data sources.
+This release presents a comprehensive collection of documents spanning multiple decades, focusing on unidentified anomalous phenomena (UAP) observed primarily in the United States. Recent detailed narratives from federal law enforcement agents describe complex sightings of luminous orbs and vehicle-like lights near sensitive national security sites in the western United States during October 2023. These accounts include observations of large orange 'mother orbs' launching smaller red orbs, unusual vehicle-like objects exhibiting non-conventional flight behaviors, and physical traces such as symmetrical ground scrapes. Historical documents from the mid-20th century provide context on earlier UFO investigations, including extensive analyses by military and intelligence agencies. NASA astronaut debriefings from the 1960s describe observations of luminous particles and debris during space missions, which were generally attributed to spacecraft-related phenomena rather than extraterrestrial origins. The release also includes FBI reports documenting civilian and military UAP encounters, highlighting ongoing public and governmental interest in these phenomena. Overall, the assembled records underscore the challenges in conclusively identifying UAPs due to limitations in data collection and analysis. They reflect a sustained effort by various agencies to document, assess, and understand these occurrences, while emphasizing the need for improved scientific methodologies and interagency collaboration to advance knowledge in this domain.
 
 **Key findings (overview; each names the documents it rests on):**
 
-1. NASA astronaut debriefings from the 1960s missions, including Gemini 4 and Gemini 5, describe observations of luminous particles, debris, and atmospheric phenomena such as airglow and zodiacal light. Scientific assessments attribute these visual phenomena to spacecraft-related particles, fuel dumps, and natural atmospheric effects rather than extraterrestrial origins. Notably, the 'McDivitt UFO' sighting during Gemini 4 was conclusively identified as the spacecraft's own booster stage, with photographic anomalies explained by sunlight glare and window contamination. (NASA-UAP-D015, NASA-UAP-D016, NASA-UAP-D017, NASA-UAP-D018, NASA-UAP-D019, USG-UAP-D001)
+1. NASA astronaut debriefings from the 1960s missions, including Gemini 4 and Gemini 5, describe observations of luminous particles, debris, and atmospheric phenomena such as airglow and zodiacal light. These observations were scientifically assessed as spacecraft-related effects, including thruster emissions, fuel vapor, and window contamination, with no evidence supporting extraterrestrial origins. The 'McDivitt UFO' sighting was conclusively identified as the spacecraft's own booster stage, and astronaut reports emphasize the importance of proper scientific observation protocols during spaceflight. (NASA-UAP-D015, NASA-UAP-D016, NASA-UAP-D017, NASA-UAP-D018, NASA-UAP-D019, NASA-UAP-D020, NASA-UAP-D021, NASA-UAP-D022)
 
 
 
@@ -766,7 +766,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 ## Quality Checks
 
-0 error(s), 15 warning(s) from cross-document checks on this run:
+0 error(s), 16 warning(s) from cross-document checks on this run:
 
 - **WARNING** `summary_names_other_document` — FBI-UAP-D003: summary names FBI-UAP-D002 but not this document.
 - **WARNING** `summary_names_other_document` — FBI-UAP-D015: summary names DOW-UAP-D079 but not this document.
@@ -783,6 +783,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 - **WARNING** `summary_names_other_document` — FBI-UAP-PR006: summary names DOW-UAP-D081 but not this document.
 - **WARNING** `identical_catalog_summary_across_documents` — 9 catalog-only or unavailable items share one summary from similar catalog text: FBI-UAP-D015, FBI-UAP-D016, FBI-UAP-D017, FBI-UAP-D018, FBI-UAP-D019, FBI-UAP-D020…
 - **WARNING** `identical_source_text_across_documents` — 2 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: FBI-UAP-PR005, FBI-UAP-PR006
+- **WARNING** `analysis_flag` — NASA-UAP-D016: claim dropped: cites page(s) [111, 114] that were not supplied
 
 
 ---
@@ -814,4 +815,4 @@ Cumulative archive size after this release: **294** files.
 
 ---
 
-_Run `2d34f824c9fe` · report date 2026-06-15 · release 03 (2026-06-12)._
+_Run `538e59594999` · report date 2026-06-15 · release 03 (2026-06-12)._

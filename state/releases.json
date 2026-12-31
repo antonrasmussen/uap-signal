@@ -1,74 +1,74 @@
 {
   "releases": {
     "01": {
-      "character": "Diverse military and NASA UAP observations with limited corroboration",
+      "character": "Corrected overview from examined records",
       "file_count": 158,
       "first_seen_at": "2026-05-08T00:00:00Z",
       "release_date": "2026-05-08",
       "release_id": "01",
       "report_path": "reports/2026-05-08-pursue-release-01-report.md",
-      "report_sha256": "538f98b691b4307f734269974f321fbb9e95c6fea3d14c33a36e51fd5575c144",
-      "run_id": "9e1ca550a303"
+      "report_sha256": "3008abab0c10154381dfbbff2f104e465ccb3101eab750f1c374fdde9a114e1a",
+      "run_id": "ddb797872f95"
     },
     "02": {
-      "character": "Historical and contemporary UAP investigations with eyewitness and scientific analyses",
+      "character": "Diverse historical and recent UAP sightings with limited technical corroboration",
       "file_count": 64,
       "first_seen_at": "2026-05-22T00:00:00Z",
       "release_date": "2026-05-22",
       "release_id": "02",
       "report_path": "reports/2026-05-22-pursue-release-02-report.md",
-      "report_sha256": "5708cb9d2409919c468fbf8fdba1a06aee7de26da72273beb365cd82b84bd6e3",
-      "run_id": "46a355e903db"
+      "report_sha256": "1d85e2299cf26bac8e41c84b3f0f9c5959374d4f4e67cb966f937956d2521efc",
+      "run_id": "3aca32ece711"
     },
     "03": {
-      "character": "Detailed eyewitness narratives with limited technical corroboration",
+      "character": "Detailed multi-witness UAP narratives with historical context",
       "file_count": 72,
       "first_seen_at": "2026-06-15T00:00:00Z",
       "release_date": "2026-06-12",
       "release_id": "03",
       "report_path": "reports/2026-06-15-pursue-release-03-report.md",
-      "report_sha256": "8e218a75c26cdd36e20215f3f1741519263f99dc2ba0074bd4112d3388df90f2",
-      "run_id": "724e62fe2f38"
+      "report_sha256": "981bacd8599763a46be0a7a2247601de133978e9d3bb18e661e59886357fbdfb",
+      "run_id": "538e59594999"
     },
     "04": {
-      "character": "Comprehensive historical and modern UAP documentation with mixed witness reports and technical assessments",
+      "character": "Historical and contemporary UAP investigations with varied witness reports and limited technical conclusions",
       "file_count": 40,
       "first_seen_at": "2026-07-31T00:00:00Z",
       "release_date": "2026-07-10",
       "release_id": "04",
       "report_path": "reports/2026-07-31-pursue-release-04-report.md",
-      "report_sha256": "187e4c8df82a0610c3f15c44ad6ecc1cc2758551bfc8afeb37bae78561fbb7d2",
-      "run_id": "1c8fe5ff8f85"
+      "report_sha256": "adb05e7acc155f74807646d7590fb1ff560c3ce9f35e9d862475e16023a5fa0c",
+      "run_id": "0d00e82e20ae"
     },
     "05": {
-      "character": "Diverse historical and recent UAP reports with technical analyses and eyewitness accounts",
+      "character": "Diverse historical and modern UAP encounters with radar and eyewitness data",
       "file_count": 41,
       "first_seen_at": "2026-08-07T00:00:00Z",
       "release_date": "2026-08-07",
       "release_id": "05",
       "report_path": "reports/2026-08-07-pursue-release-05-report.md",
-      "report_sha256": "590a848b0f532800b439331a6e7029db97171b0921bb1f55d51dac408bd9cb21",
-      "run_id": "03f97fcea6f7"
+      "report_sha256": "4a4b4dcfab69de25848e66b44fb0e007b7e6f93bff2c9b8d3b52b216be212d61",
+      "run_id": "20796622dfbe"
     },
     "06": {
-      "character": "Comprehensive historical and technical aerospace anomaly dossier",
+      "character": "Comprehensive historical and technical UAP and advanced aerospace research archive",
       "file_count": 75,
       "first_seen_at": "2026-09-18T23:11:35Z",
       "release_date": "2026-09-18",
       "release_id": "06",
       "report_path": "reports/2026-09-18-pursue-release-06-report.md",
-      "report_sha256": "57fb3c570e5eff2f547fa51c1f36949539ee717b2eed2175a84c569616829e88",
-      "run_id": "3a094d26930e"
+      "report_sha256": "edf6fa481e683078f1bc5ee97bf1ab1a2f1327602c1a0d59aba3e090f677f1ba",
+      "run_id": "375d61549939"
     },
     "07": {
-      "character": "Comprehensive historical and modern UAP documentation with advanced research integration",
+      "character": "Comprehensive historical and modern UAP documentation with advanced research insights",
       "file_count": 28,
       "first_seen_at": "2026-10-23T23:11:21Z",
       "release_date": "2026-10-23",
       "release_id": "07",
       "report_path": "reports/2026-10-23-pursue-release-07-report.md",
-      "report_sha256": "ddab473c5c6be935901a674be5c02c73fd035636e641c863dbaf37920633ab8a",
-      "run_id": "f69649fcb06e"
+      "report_sha256": "982aa175ad943f68237eed17605e8ce43188adc6c25b74a5a8ab200f7f08de4b",
+      "run_id": "62dcd9bca9fe"
     },
     "08": {
       "character": "Comprehensive historical and technical UAP dossier",
@@ -77,8 +77,8 @@
       "release_date": "2026-11-21",
       "release_id": "08",
       "report_path": "reports/2026-11-21-pursue-release-08-report.md",
-      "report_sha256": "8768c0d7f5c2a946ac5c82b678af18399c2622d031b910e99c4b7b44cb07da7a",
-      "run_id": "b773a5688c59"
+      "report_sha256": "a582555a67d86673d1c1fb6876f142b9379701161fb02cbd5a91a591256398d1",
+      "run_id": "24e24097c402"
     },
     "09": {
       "character": "Corrected overview from examined records",
@@ -87,8 +87,8 @@
       "release_date": "2026-12-11",
       "release_id": "09",
       "report_path": "reports/2026-12-11-pursue-release-09-report.md",
-      "report_sha256": "94e81364a02280ca0ec0a39f43f18312138b9f96fd9615c65605c5af0981d80a",
-      "run_id": "62314f398b99"
+      "report_sha256": "4980360ed98f337747cc443f26fd002b3ff9ff51233aec615c40bbb18a898314",
+      "run_id": "f20e3e7ff627"
     }
   }
 }

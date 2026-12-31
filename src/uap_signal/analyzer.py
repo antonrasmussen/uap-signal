@@ -763,10 +763,11 @@ def _combine_group_payloads(payloads: list[dict]) -> dict:
     summaries: list[str] = []
     next_steps: list[str] = []
     character = ""
-    parse_failed = False
+    failed = 0
     for payload in payloads:
         if payload.get("_parse_failed"):
-            parse_failed = True
+            failed += 1
+            continue
         summaries.append(str(payload.get("executive_summary") or "").strip())
         raw = payload.get("key_findings") or []
         if isinstance(raw, list):
@@ -775,22 +776,24 @@ def _combine_group_payloads(payloads: list[dict]) -> dict:
         if isinstance(steps, list):
             next_steps.extend(str(s) for s in steps)
         character = character or str(payload.get("character") or "")
+    # Each group wrote a release-level overview from only its slice. Keep one successful
+    # summary instead of concatenating contradictory release descriptions.
     combined = {
-        "executive_summary": " ".join(s for s in summaries if s),
+        "executive_summary": next((s for s in summaries if s), ""),
         "key_findings": findings,
         "character": character,
         "next_steps": next_steps[:4],
     }
-    if parse_failed:
+    if failed == len(payloads):
         combined["_parse_failed"] = True
     return combined
 
 
 def _validated_summary(summary: str, records, counts, total: int, warnings: list[str]) -> str:
-    from uap_signal.overview_check import SENTENCE_SPLIT, check_overview_text
+    from uap_signal.overview_check import check_overview_text, split_sentences
 
     kept: list[str] = []
-    for sentence in [s.strip() for s in SENTENCE_SPLIT.split(summary) if s.strip()] or [summary]:
+    for sentence in split_sentences(summary) or [summary]:
         issues = [i for i in check_overview_text(sentence, records, counts=counts, total=total, label="executive summary") if i.severity == "error"]
         if issues:
             warnings.append("executive summary sentence dropped: " + issues[0].message)
