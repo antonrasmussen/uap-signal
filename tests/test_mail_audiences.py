@@ -100,6 +100,10 @@ def test_short_place_tokens_and_changed_words_do_not_cluster():
     ends = _item("https://news.example/end", "Senate hearing on Pentagon UAP files ends Monday", "D")
     assert len(cluster_news([us, uk])) == 2
     assert len(cluster_news([begins, ends])) == 2
+    dotted_us = _item("https://news.example/us-dotted", "U.S. Navy releases UAP files", "A")
+    dotted_uk = _item("https://news.example/uk-dotted", "U.K. Navy releases UAP files", "B")
+    assert len(cluster_news([us, dotted_us])) == 1
+    assert len(cluster_news([dotted_us, dotted_uk])) == 2
 
 
 def test_release_numbers_and_negation_do_not_cluster():

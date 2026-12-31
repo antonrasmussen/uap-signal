@@ -15,6 +15,7 @@ RANKING_RULE = (
     "Stories are ranked by readable article before headline-only, then newer published time, then cluster size."
 )
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
+_DOTTED_ABBREV_RE = re.compile(r"(?<![A-Za-z])(?:[A-Za-z]\.)+[A-Za-z]\.?")
 _STOP = frozenset(
     {
         "the",
@@ -61,6 +62,8 @@ class NewsCluster:
 
 def headline_key(title: str) -> str:
     headline = re.sub(r"\s+[-–—]\s+[^-–—]+$", "", title or "")
+    # U.S. and US must become the same token; otherwise dotted forms collapse to dropped letters.
+    headline = _DOTTED_ABBREV_RE.sub(lambda match: match.group(0).replace(".", ""), headline)
     tokens = [
         t
         for t in _TOKEN_RE.findall(headline.lower())
