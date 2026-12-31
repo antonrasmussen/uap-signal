@@ -299,6 +299,44 @@ def test_quiet_week_sends_empty_digest_without_alert(settings, monkeypatch):
     assert alerts == []
 
 
+def test_source_failure_does_not_send_or_lock_the_week(settings, monkeypatch):
+    sent: list[str] = []
+    alerts: list[str] = []
+
+    def failed_fetch(*_a, **kwargs):
+        errors = kwargs.get("errors")
+        if errors is not None:
+            errors.append("news_rss: RuntimeError: feed down")
+        return []
+
+    monkeypatch.setattr(pipeline, "fetch_all", failed_fetch)
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: sent.append("digest") or True)
+    monkeypatch.setattr(pipeline, "send_failure_alert", lambda _settings, message: alerts.append(message))
+
+    out = run_digest(settings)
+    assert out["emailed"] is False
+    assert out.get("blocked") is True
+    assert sent == []
+    assert alerts
+    assert not (Path(settings.state_dir) / "digest_runs.json").exists()
+
+
+def test_empty_bozo_feed_raises_instead_of_looking_quiet(monkeypatch):
+    class Parsed:
+        entries = []
+        bozo = True
+        bozo_exception = RuntimeError("timed out")
+        status = 0
+
+    monkeypatch.setattr(news_rss.feedparser, "parse", lambda _url: Parsed())
+    try:
+        news_rss.fetch(date.today(), extract_content=False)
+    except RuntimeError as exc:
+        assert "Google News RSS fetch failed" in str(exc)
+    else:
+        raise AssertionError("empty failed feed should not look like a quiet week")
+
+
 def test_rejected_feed_entry_does_not_hide_later_story(settings, monkeypatch):
     bad = _news(GOOGLE_SEARCH, "Google interstitial item", INTERSTITIAL)
     good = _news(PUBLISHER, "Pentagon releases UAP files")

@@ -392,6 +392,27 @@ def run_digest(
     )
     for err in errors:
         logger.warning("news source warning: %s", err)
+    if errors:
+        # A swallowed source failure is not a quiet week. Do not send or record a receipt.
+        if dry_run:
+            return {
+                "status": "digest",
+                "item_count": 0,
+                "emailed": False,
+                "markdown": "",
+                "blocked": True,
+            }
+        send_failure_alert(
+            settings,
+            "Weekly digest was not sent: the news source failed. " + "; ".join(errors),
+        )
+        return {
+            "status": "digest",
+            "item_count": 0,
+            "emailed": False,
+            "markdown": "",
+            "blocked": True,
+        }
 
     dated = [r for r in releases if published_in_window(r.published_date, report_day)]
     dropped_undated = sum(1 for r in releases if not published_in_window(r.published_date, report_day))

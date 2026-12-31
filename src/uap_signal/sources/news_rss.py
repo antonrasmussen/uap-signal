@@ -96,6 +96,10 @@ def _source_fields(entry: dict) -> tuple[str | None, str | None]:
 
 def fetch(target_date: date, extract_content: bool = True) -> list[Release]:
     parsed = feedparser.parse(_rss_url())
+    status = getattr(parsed, "status", None)
+    if not parsed.entries and (getattr(parsed, "bozo", False) or (isinstance(status, int) and status >= 400)):
+        detail = getattr(parsed, "bozo_exception", None) or f"HTTP {status}"
+        raise RuntimeError(f"Google News RSS fetch failed: {detail}")
     releases: list[Release] = []
     seen_urls: set[str] = set()
 
