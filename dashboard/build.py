@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -15,7 +16,7 @@ for _p in (ROOT, ROOT / "src"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-from dashboard.cases import publish_cases  # noqa: E402
+from dashboard.cases import STATUSES, publish_cases  # noqa: E402
 from dashboard.parser import (  # noqa: E402
     build_aggregates,
     dedupe_for_home,
@@ -293,6 +294,23 @@ def main() -> None:
     (DASH / "index.html").write_text(INDEX_SHELL.format(release_range=release_range), encoding="utf-8")
     plate_count = publish_reconstructions(all_docs_flat)
     published_cases = publish_cases(CASES, DASH, [d for r in parsed for d in r["documents"]])
+    if published_cases:
+        items = "".join(
+            f'<li><a href="case/{html.escape(case["slug"], quote=True)}.html">{html.escape(case["title"])}</a>'
+            f'<span> — {html.escape(STATUSES[case["status"]])}</span></li>'
+            for case in published_cases
+        )
+        section = (
+            '<section class="list-section" id="case-files">'
+            "<h2>Case files</h2>"
+            "<p class=\"caption\">Reviewed accounts drawn from the released files. Unidentified is not a finding of extraterrestrial origin.</p>"
+            f"<ul>{items}</ul></section>"
+        )
+        index_html = (DASH / "index.html").read_text(encoding="utf-8")
+        (DASH / "index.html").write_text(
+            index_html.replace('<section class="release-cards"', section + '\n    <section class="release-cards"', 1),
+            encoding="utf-8",
+        )
     print(f"Wrote dashboard for {len(all_docs_flat)} listings ({len(by_label)} distinct labels)")
     if plate_count:
         print(f"Wrote {plate_count} hypothetical reconstruction plates")

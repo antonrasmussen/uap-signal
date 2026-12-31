@@ -49,9 +49,19 @@ ACRONYM_EXPANSIONS = {
 }
 DOCUMENT_ID_RE = re.compile(r"(?<![A-Z0-9])([A-Z]{2,5}-UAP-(?:[A-Z]{1,2})?\d{1,4})(?![A-Z0-9])")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+COVERAGE_RANK = {
+    "full_text": 4,
+    "partial_text": 3,
+    "catalog_only": 2,
+    "unavailable": 1,
+}
 STREET_RE = re.compile(
-    r"\b\d{1,6}\s+[A-Z][A-Za-z0-9.'-]+(?:\s+[A-Z][A-Za-z0-9.'-]+){0,4}\s+"
-    r"(?:Street|St\.|Avenue|Ave\.|Road|Rd\.|Drive|Dr\.|Lane|Ln\.|Boulevard|Blvd\.|Penn\.?)\b",
+    r"\b\d{1,6}\s+[A-Za-z][A-Za-z0-9.'-]*(?:\s+[A-Za-z][A-Za-z0-9.'-]*){0,4}\s+"
+    r"(?:[Ss]treet|[Ss]t\.|[Aa]venue|[Aa]ve\.|[Rr]oad|[Rr]d\.|[Dd]rive|[Dd]r\.|[Ll]ane|[Ll]n\.|[Bb]oulevard|[Bb]lvd\.|[Pp]enn\.?)"
+    r"(?![A-Za-z0-9])"
+)
+DISTANCE_OR_DURATION_RE = re.compile(
+    r"\b(?:miles?|minutes?|kilometers?|kilometres?|km)\b",
     re.I,
 )
 
@@ -62,6 +72,33 @@ class CaseError(ValueError):
 
 def story_text(case: dict[str, Any]) -> str:
     return " ".join(str(case.get(field) or "") for field in STORY_FIELDS)
+
+
+def published_text(case: dict[str, Any]) -> str:
+    parts = [
+        story_text(case),
+        str(case.get("title") or ""),
+        str(case.get("place") or ""),
+        str(case.get("privacy_notes") or ""),
+    ]
+    parts.extend(str(row.get("statement") or "") for row in case.get("evidence") or [])
+    return " ".join(parts)
+
+
+def contains_street_address(text: str) -> bool:
+    for match in STREET_RE.finditer(text):
+        if DISTANCE_OR_DURATION_RE.search(match.group(0)):
+            continue
+        return True
+    return False
+
+
+def safe_source_url(url: str) -> str:
+    text = str(url or "").strip()
+    lowered = text.lower()
+    if lowered.startswith("https://") or lowered.startswith("http://"):
+        return text
+    return ""
 
 
 def story_word_count(case: dict[str, Any]) -> int:
@@ -81,11 +118,33 @@ def load_case_files(cases_dir: Path) -> list[tuple[Path, dict[str, Any]]]:
     return loaded
 
 
-def _documents_by_id(documents: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    by_id: dict[str, dict[str, Any]] = {}
+def _release_key(value: Any) -> str:
+    text = str(value or "").strip()
+    return text.zfill(2) if text.isdigit() else text
+
+
+def _pick_document(group: list[dict[str, Any]], release_ids: list[Any] | None) -> dict[str, Any]:
+    preferred = {_release_key(item) for item in release_ids or []}
+
+    def rank(doc: dict[str, Any]) -> tuple[int, int, int]:
+        release = _release_key(doc.get("release_id"))
+        return (
+            COVERAGE_RANK.get(str(doc.get("coverage") or ""), 0),
+            1 if release in preferred else 0,
+            int(release) if release.isdigit() else 0,
+        )
+
+    return max(group, key=rank)
+
+
+def _documents_by_id(
+    documents: list[dict[str, Any]],
+    release_ids: list[Any] | None = None,
+) -> dict[str, dict[str, Any]]:
+    groups: dict[str, list[dict[str, Any]]] = {}
     for doc in documents:
-        by_id.setdefault(doc["listing_label"], doc)
-    return by_id
+        groups.setdefault(doc["listing_label"], []).append(doc)
+    return {label: _pick_document(group, release_ids) for label, group in groups.items()}
 
 
 def _check_pages(document: dict[str, Any], pages: list[Any], where: str) -> None:
@@ -93,7 +152,7 @@ def _check_pages(document: dict[str, Any], pages: list[Any], where: str) -> None
     if not pages:
         raise CaseError(f"{where}: missing PDF pages")
     for page in pages:
-        if not isinstance(page, int):
+        if isinstance(page, bool) or not isinstance(page, int):
             raise CaseError(f"{where}: page {page!r} is not an integer")
         if page not in examined:
             raise CaseError(
@@ -131,11 +190,11 @@ def validate_case(case: dict[str, Any], documents: list[dict[str, Any]], path: P
     words = story_word_count(case)
     if words < 150 or words > 300:
         raise CaseError(f"{label}: story is {words} words; expected 150 to 300")
-    if STREET_RE.search(story_text(case)):
+    if contains_street_address(published_text(case)):
         raise CaseError(f"{label}: street address is not allowed on a case page")
     _check_acronyms(case)
 
-    by_id = _documents_by_id(documents)
+    by_id = _documents_by_id(documents, list(case.get("release_ids") or []))
     citation = case["status_citation"]
     doc_id = citation.get("document_id")
     document = by_id.get(doc_id)
@@ -165,6 +224,11 @@ def reviewed_cases(cases_dir: Path, documents: list[dict[str, Any]]) -> list[dic
             continue
         validate_case(case, documents, path)
         published.append(case)
+    published_slugs = {case["slug"] for case in published}
+    for case in published:
+        for related in case.get("related_cases") or []:
+            if related not in published_slugs:
+                raise CaseError(f"{case['slug']}: related case {related!r} is not published")
     explained = sum(1 for case in published if case["status"] in EXPLAINED_STATUSES)
     if published and explained * 3 < len(published):
         raise CaseError("fewer than one third of published cases are explained or likely explained")
@@ -172,7 +236,7 @@ def reviewed_cases(cases_dir: Path, documents: list[dict[str, Any]]) -> list[dic
 
 
 def how_much_we_read(case: dict[str, Any], documents: list[dict[str, Any]]) -> list[str]:
-    by_id = _documents_by_id(documents)
+    by_id = _documents_by_id(documents, list(case.get("release_ids") or []))
     ids = []
     for row in case.get("evidence") or []:
         if row["document_id"] not in ids:
@@ -196,8 +260,11 @@ def how_much_we_read(case: dict[str, Any], documents: list[dict[str, Any]]) -> l
 
 def _page_links(document: dict[str, Any], pages: list[int], href_prefix: str) -> str:
     bits = []
-    source = document.get("source_url") or ""
+    source = safe_source_url(document.get("source_url") or "")
     for page in pages:
+        if not source:
+            bits.append(f"PDF p.{page}")
+            continue
         pdf = f"{source}#page={page}" if source.lower().endswith(".pdf") else source
         bits.append(
             f'<a href="{html.escape(pdf, quote=True)}">PDF p.{page}</a>'
@@ -215,7 +282,7 @@ def render_case_html(
     *,
     href_prefix: str = "../",
 ) -> str:
-    by_id = _documents_by_id(documents)
+    by_id = _documents_by_id(documents, list(case.get("release_ids") or []))
     status_doc = by_id[case["status_citation"]["document_id"]]
     status_pages = ", ".join(str(p) for p in case["status_citation"]["pages"])
     evidence_rows = []
