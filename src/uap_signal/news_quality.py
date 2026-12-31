@@ -12,6 +12,7 @@ DIGEST_WINDOW_DAYS = 10
 MIN_ARTICLE_CHARS = 400
 
 _GOOGLE_HOST_RE = re.compile(r"(^|\.)google\.[a-z.]+$", re.IGNORECASE)
+_TAG_RE = re.compile(r"<[^>]+>")
 _TOKEN_RE = re.compile(r"[A-Za-z0-9']+")
 _STOPWORDS = frozenset(
     {
@@ -49,6 +50,12 @@ def decode_feed_text(value: object) -> str:
     """Turn feed HTML entities into characters. Angle brackets are neutralized later by ``plain_text``."""
     text = "" if value is None else str(value)
     return html.unescape(text).replace("\xa0", " ")
+
+
+def plain_feed_text(value: object) -> str:
+    """Decode feed entities, then drop tags so a headline fallback is readable text."""
+    text = _TAG_RE.sub(" ", decode_feed_text(value))
+    return " ".join(text.split())
 
 
 def host_of(url: str | None) -> str:
@@ -143,7 +150,13 @@ def digest_item_is_usable(url: str | None, title: str | None, text: str | None, 
 
 
 def send_gate_blocks(candidates: list, usable: list) -> bool:
-    if not candidates or not usable:
+    """Block a digest that has stories to consider but too few usable ones.
+
+    An empty candidate list is a quiet week, not a failed digest.
+    """
+    if not candidates:
+        return False
+    if not usable:
         return True
     failed = len(candidates) - len(usable)
     return failed * 2 > len(candidates)

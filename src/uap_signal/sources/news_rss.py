@@ -18,8 +18,8 @@ from uap_signal.http import DEFAULT_HEADERS
 from uap_signal.models import ContentType, Release, SourceTrust
 from uap_signal.news_quality import (
     article_text_is_usable,
-    decode_feed_text,
     is_google_host,
+    plain_feed_text,
 )
 
 QUERY = (
@@ -100,8 +100,8 @@ def fetch(target_date: date, extract_content: bool = True) -> list[Release]:
     seen_urls: set[str] = set()
 
     for entry in parsed.entries:
-        title = decode_feed_text(entry.get("title", "Untitled news item")).strip() or "Untitled news item"
-        summary_clean = decode_feed_text(entry.get("summary", "")).strip()
+        title = plain_feed_text(entry.get("title", "Untitled news item")) or "Untitled news item"
+        summary_clean = plain_feed_text(entry.get("summary", "")) or title
         google_rss_url = entry.get("link") or ""
         publisher, _source_href = _source_fields(entry)
 

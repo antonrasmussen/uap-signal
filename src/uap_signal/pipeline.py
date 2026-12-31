@@ -319,6 +319,45 @@ def _digest_release_usable(release: Release) -> bool:
     )
 
 
+def _digest_identity_urls(release: Release) -> list[str]:
+    """Publisher URL and the Google News link both identify the same feed story."""
+    urls: list[str] = []
+    for url in (release.url, (release.metadata or {}).get("google_rss_url")):
+        if url and url not in urls:
+            urls.append(url)
+    return urls
+
+
+def _digest_urls_for(releases: list[Release]) -> list[str]:
+    urls: list[str] = []
+    for release in releases:
+        for url in _digest_identity_urls(release):
+            if url not in urls:
+                urls.append(url)
+    return urls
+
+
+def _digest_release_seen(news_state, release: Release) -> bool:
+    return any(news_state.has(url) for url in _digest_identity_urls(release))
+
+
+def _digest_release_failed(news_state, release: Release) -> bool:
+    return any(news_state.is_failed(url) for url in _digest_identity_urls(release))
+
+
+def _digest_considered(ordered: list[Release], selected: list[Release], max_items: int) -> list[Release]:
+    """Items examined while filling the send list, so rejected entries cannot hide later stories."""
+    if len(selected) < max_items or not selected:
+        return ordered
+    last = selected[-1]
+    considered: list[Release] = []
+    for release in ordered:
+        considered.append(release)
+        if release is last:
+            break
+    return considered
+
+
 def run_digest(
     settings: Settings,
     *,
@@ -334,6 +373,7 @@ def run_digest(
     if prior and prior.get("sent_at"):
         # A receipt means this week's digest already went out. Finish the seen-news write and do not send again.
         news_state.mark_many(list(prior.get("urls") or []))
+        news_state.mark_failed(list(prior.get("failed_urls") or []))
         save_news_state(settings.state_dir, news_state)
         return {
             "status": "digest",
@@ -358,29 +398,38 @@ def run_digest(
     if dropped_undated:
         logger.info("digest dropped %s items outside the %s-day window or without a parseable date", dropped_undated, 10)
 
-    unseen = [r for r in dated if not news_state.has(r.url)]
+    unseen = [r for r in dated if not _digest_release_seen(news_state, r)]
     # Prefer items never attempted over ones that previously failed, so a stuck failure cannot block the rest of the feed.
-    never_tried = [r for r in unseen if not news_state.is_failed(r.url)]
-    previously_failed = [r for r in unseen if news_state.is_failed(r.url)]
-    candidates = (never_tried + previously_failed)[: settings.max_items]
-    usable = [r for r in candidates if _digest_release_usable(r)]
-    blocked = send_gate_blocks(candidates, usable)
+    never_tried = [r for r in unseen if not _digest_release_failed(news_state, r)]
+    previously_failed = [r for r in unseen if _digest_release_failed(news_state, r)]
+    ordered = never_tried + previously_failed
+    usable_ordered = [r for r in ordered if _digest_release_usable(r)]
+    usable = usable_ordered[: settings.max_items]
+    considered = _digest_considered(ordered, usable, settings.max_items)
+    blocked = send_gate_blocks(considered, [r for r in considered if _digest_release_usable(r)])
     items = _analyze_items(usable, settings, provider=provider, model=model) if usable and not blocked else []
-    markdown = render_digest(report_date=report_day, items=items)
+    delivered = [item for item in items if not item.analysis.failed]
+    if items and not delivered:
+        # Readable stories whose analyses all failed are not a digest. Leave them eligible and do not record a receipt.
+        blocked = True
+    markdown = render_digest(report_date=report_day, items=delivered if items else items)
     emailed = False
     if dry_run:
         return {
             "status": "digest",
-            "item_count": len(items),
+            "item_count": len(delivered) if items else len(items),
             "emailed": False,
             "markdown": markdown,
             "blocked": blocked,
         }
     if blocked:
-        send_failure_alert(
-            settings,
-            "Weekly digest was not sent: too many items were empty, unreadable, or still on a Google host.",
-        )
+        if items:
+            news_state.mark_failed(_digest_urls_for([item.release for item in items]))
+            save_news_state(settings.state_dir, news_state)
+            alert = "Weekly digest was not sent: every readable story failed analysis."
+        else:
+            alert = "Weekly digest was not sent: too many items were empty, unreadable, or still on a Google host."
+        send_failure_alert(settings, alert)
         return {
             "status": "digest",
             "item_count": 0,
@@ -397,26 +446,28 @@ def run_digest(
     if not emailed:
         return {
             "status": "digest",
-            "item_count": len(items),
+            "item_count": len(delivered),
             "emailed": False,
             "markdown": markdown,
             "blocked": False,
         }
 
     # Only completed analyses count as seen; provider and parse failures stay eligible for the next digest.
-    seen_urls = [item.release.url for item in items if not item.analysis.failed]
-    news_state.mark_many(seen_urls)
-    news_state.mark_failed([item.release.url for item in items if item.analysis.failed])
-    save_news_state(settings.state_dir, news_state)
+    seen_urls = _digest_urls_for([item.release for item in delivered])
+    failed_urls = _digest_urls_for([item.release for item in items if item.analysis.failed])
     runs.setdefault("weeks", {})[week_id] = {
         "sent_at": report_day.isoformat(),
-        "item_count": len(items),
+        "item_count": len(delivered),
         "urls": seen_urls,
+        "failed_urls": failed_urls,
     }
     save_digest_runs(settings.state_dir, runs)
+    news_state.mark_many(seen_urls)
+    news_state.mark_failed(failed_urls)
+    save_news_state(settings.state_dir, news_state)
     return {
         "status": "digest",
-        "item_count": len(items),
+        "item_count": len(delivered),
         "emailed": True,
         "markdown": markdown,
         "blocked": False,

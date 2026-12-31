@@ -161,6 +161,7 @@ def test_fetch_falls_back_to_headline_only_when_article_cannot_be_read(monkeypat
     assert item.url == GOOGLE_NEWS
     assert item.metadata["text_source"] == "feed_snippet"
     assert "&nbsp;" not in (item.raw_text or "")
+    assert "<" not in (item.raw_text or "")
     assert derive_access(item).coverage == SourceCoverage.CATALOG_ONLY
 
 
@@ -281,6 +282,150 @@ def test_cli_digest_exits_nonzero_when_send_fails(settings, monkeypatch):
     result = CliRunner().invoke(cli.app, ["digest"])
     assert result.exit_code == 1
     assert "emailed=False" in result.stdout
+
+
+def test_quiet_week_sends_empty_digest_without_alert(settings, monkeypatch):
+    sent: list[str] = []
+    alerts: list[str] = []
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [])
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: sent.append("digest") or True)
+    monkeypatch.setattr(pipeline, "send_failure_alert", lambda _settings, message: alerts.append(message))
+
+    out = run_digest(settings)
+    assert out["emailed"] is True
+    assert out.get("blocked") is False
+    assert out["item_count"] == 0
+    assert sent == ["digest"]
+    assert alerts == []
+
+
+def test_rejected_feed_entry_does_not_hide_later_story(settings, monkeypatch):
+    bad = _news(GOOGLE_SEARCH, "Google interstitial item", INTERSTITIAL)
+    good = _news(PUBLISHER, "Pentagon releases UAP files")
+    monkeypatch.setattr(analyzer, "_call_model", lambda *a, **k: {"summary": "Fine.", "claims": []})
+    monkeypatch.setattr(analyzer.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [bad, good])
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: True)
+    settings.max_items = 1
+
+    out = run_digest(settings)
+    assert out["emailed"] is True
+    assert out["item_count"] == 1
+    assert PUBLISHER in out["markdown"]
+    assert "Google interstitial item" not in out["markdown"]
+
+
+def test_all_analyses_fail_does_not_send_or_record_receipt(settings, monkeypatch):
+    item = _news(PUBLISHER, "Pentagon releases UAP files")
+    sent: list[str] = []
+    alerts: list[str] = []
+    monkeypatch.setattr(analyzer, "_call_model", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("provider outage")))
+    monkeypatch.setattr(analyzer.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [item])
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: sent.append("digest") or True)
+    monkeypatch.setattr(pipeline, "send_failure_alert", lambda _settings, message: alerts.append(message))
+
+    out = run_digest(settings)
+    assert out["emailed"] is False
+    assert out.get("blocked") is True
+    assert sent == []
+    assert alerts
+    assert not load_news_state(settings.state_dir).has(item.url)
+    assert not (Path(settings.state_dir) / "digest_runs.json").exists()
+
+
+def test_google_news_alias_prevents_resend_when_extraction_later_succeeds(settings, monkeypatch):
+    first = _news(GOOGLE_NEWS, "Pentagon releases UAP files", text="Pentagon releases UAP files. Example News")
+    first.metadata = {"publisher": "Example News", "google_rss_url": GOOGLE_NEWS, "text_source": "feed_snippet"}
+    first.raw_text = "Pentagon releases UAP files Example News"
+    later = _news(PUBLISHER, "Pentagon releases UAP files")
+    later.metadata = {"publisher": "Example News", "google_rss_url": GOOGLE_NEWS, "text_source": "article_extract"}
+    sends = {"n": 0}
+
+    monkeypatch.setattr(analyzer, "_call_model", lambda *a, **k: {"summary": "Fine.", "claims": []})
+    monkeypatch.setattr(analyzer.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: sends.__setitem__("n", sends["n"] + 1) or True)
+
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [first])
+    assert run_digest(settings)["item_count"] == 1
+    Path(settings.state_dir, "digest_runs.json").unlink()
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [later])
+    second = run_digest(settings)
+    assert sends["n"] == 2  # quiet second week still sends; the story itself must not return
+    assert second["item_count"] == 0
+    assert PUBLISHER not in second["markdown"]
+    assert load_news_state(settings.state_dir).has(GOOGLE_NEWS)
+
+
+def test_html_feed_summary_is_stripped_on_headline_fallback(monkeypatch):
+    entry = {
+        "title": "Pentagon releases UAP files - Example News",
+        "summary": '<a href="https://news.google.com/articles/x">Pentagon releases UAP files</a>&nbsp;<font>Example News</font>',
+        "link": GOOGLE_NEWS,
+        "published": _recent_rfc2822(),
+        "source": {"title": "Example News", "href": "https://www.example.com"},
+    }
+
+    class Parsed:
+        entries = [entry]
+
+    monkeypatch.setattr(news_rss.feedparser, "parse", lambda _url: Parsed())
+    monkeypatch.setattr(news_rss, "_resolve_publisher_url", lambda _url: None)
+    monkeypatch.setattr(news_rss.time, "sleep", lambda _s: None)
+
+    item = news_rss.fetch(date.today(), extract_content=True)[0]
+    assert item.url == GOOGLE_NEWS
+    assert "<" not in (item.raw_text or "")
+    assert "href" not in (item.raw_text or "")
+    assert "Pentagon releases UAP files" in (item.raw_text or "")
+    assert "Example News" in (item.raw_text or "")
+
+
+def test_empty_feed_summary_falls_back_to_title(monkeypatch):
+    entry = {
+        "title": "Pentagon releases UAP files - Example News",
+        "summary": "",
+        "link": GOOGLE_NEWS,
+        "published": _recent_rfc2822(),
+        "source": {"title": "Example News", "href": "https://www.example.com"},
+    }
+
+    class Parsed:
+        entries = [entry]
+
+    monkeypatch.setattr(news_rss.feedparser, "parse", lambda _url: Parsed())
+    monkeypatch.setattr(news_rss, "_resolve_publisher_url", lambda _url: None)
+
+    item = news_rss.fetch(date.today(), extract_content=True)[0]
+    assert item.raw_text == "Pentagon releases UAP files - Example News"
+    assert item.metadata["text_source"] == "feed_snippet"
+
+
+def test_receipt_is_saved_before_seen_news(settings, monkeypatch):
+    item = _news(PUBLISHER, "Pentagon releases UAP files")
+    sends = {"n": 0}
+
+    def boom(*_a, **_k):
+        raise OSError("seen-news write failed")
+
+    monkeypatch.setattr(analyzer, "_call_model", lambda *a, **k: {"summary": "Fine.", "claims": []})
+    monkeypatch.setattr(analyzer.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [item])
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: sends.__setitem__("n", sends["n"] + 1) or True)
+    monkeypatch.setattr(pipeline, "save_news_state", boom)
+
+    try:
+        run_digest(settings)
+    except OSError:
+        pass
+    assert sends["n"] == 1
+    assert (Path(settings.state_dir) / "digest_runs.json").exists()
+
+    monkeypatch.setattr(pipeline, "save_news_state", save_news_state)
+    second = run_digest(settings)
+    assert sends["n"] == 1
+    assert second.get("duplicate_prevented") is True
+    assert load_news_state(settings.state_dir).has(item.url)
 
 
 def test_repair_seen_news_file_round_trip(tmp_path):
