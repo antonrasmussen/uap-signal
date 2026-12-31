@@ -21,4 +21,4 @@ The story before the evidence section must be 150 to 300 words. Expand acronyms 
 - No street addresses.
 - Hold a case if the scans have not been checked and the files disagree.
 
-See `cases/POLICY.md`. Rebuild with `python dashboard/build.py`. A bad page cite fails the build.
+See `cases/POLICY.md`. Rebuild with `python dashboard/build.py`. Citation checks run only after both `reviewed_by` and `reviewed_on` are set. After that, a bad page cite fails the build.

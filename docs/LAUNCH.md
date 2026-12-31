@@ -15,6 +15,6 @@ These items still need a live run or an owner action:
 
 - Merge the stacked pull requests, starting with digest safety, before the next Monday digest.
 - Supply `POSTAL_ADDRESS`, `CORRECTIONS_CONTACT`, `READER_AUDIENCE`, and `BUTTONDOWN_API_KEY`.
-- Create the GitHub environment `reader-approval`.
+- Create the GitHub environment `reader-approval`, add at least one required reviewer, and confirm that a Reader Issue run waits for approval. If a second reviewer is available, also enable Prevent self-review and disable administrator bypass. Do not enable self-review prevention when the owner is the only reviewer.
 - Preview a real email on a phone.
 - Confirm unsubscribe on that email.

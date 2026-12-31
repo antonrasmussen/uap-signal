@@ -58,7 +58,7 @@ uap-signal digest
 uap-signal issue draft
 uap-signal issue approve --date 2027-01-04 --approved-by "Owner"
 uap-signal issue send --date 2027-01-04
-uap-signal correct-overview 09
+uap-signal correct-overview 09   # replace 09 with the affected release ID
 uap-signal send-test
 uap-signal backfill-email
 uap-signal sources
