@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: uap-signal-reader-issue
@@ -39,16 +40,43 @@ jobs:
           ISSUE_DATE: ${{ inputs.issue_date }}
           APPROVED_BY: ${{ inputs.approved_by }}
         run: uap-signal issue approve --date "$ISSUE_DATE" --approved-by "$APPROVED_BY"
+      - name: Publish the approved page
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain issues dashboard/issue)" ]; then
+            git config user.name "uap-signal-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add issues dashboard/issue
+            git commit -m "chore: publish approved reader issue page"
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" = 5 ]; then
+                exit 1
+              fi
+              sleep 3
+            done
+            gh workflow run pages.yml --ref main
+          fi
       - name: Confirm the issue page is live
         env:
           ISSUE_DATE: ${{ inputs.issue_date }}
         run: |
           url="https://antonrasmussen.com/uap-signal/issue/${ISSUE_DATE}.html"
-          code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
-          if [ "$code" != "200" ]; then
-            echo "Issue page is not live: $url ($code)"
-            exit 1
-          fi
+          marker=$(python -c "import os; from pathlib import Path; text = Path('dashboard/issue', os.environ['ISSUE_DATE'] + '.html').read_text(encoding='utf-8'); print(next(line.strip() for line in text.splitlines() if 'issue-sha256:' in line))")
+          for attempt in $(seq 1 30); do
+            body=$(curl -sf "$url" || true)
+            if printf '%s' "$body" | grep -Fq "$marker"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Issue page is not live with the approved text: $url"
+          exit 1
       - name: Check send prerequisites
         env:
           ISSUE_DATE: ${{ inputs.issue_date }}
@@ -69,8 +97,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add issues
           git commit -m "chore: claim reader issue send"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" = 5 ]; then
+              exit 1
+            fi
+            sleep 3
+          done
       - name: Send the approved issue
         id: send
         env:
@@ -90,20 +126,42 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add issues dashboard/issues.html
             git commit -m "chore: record reader issue send"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" = 5 ]; then
+                exit 1
+              fi
+              sleep 3
+            done
           fi
       - name: Release an unused send claim
         if: failure() && steps.claim.outcome == 'success' && steps.send.outcome == 'failure'
         env:
           ISSUE_DATE: ${{ inputs.issue_date }}
         run: |
-          uap-signal issue release-send --date "$ISSUE_DATE"
+          released=0
+          if uap-signal issue release-send --date "$ISSUE_DATE"; then
+            released=1
+          fi
           if [ -n "$(git status --porcelain issues dashboard/issues.html)" ]; then
             git config user.name "uap-signal-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add issues dashboard/issues.html
-            git commit -m "chore: release unused reader issue send claim"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            git commit -m "chore: record reader issue send attempt"
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" = 5 ]; then
+                exit 1
+              fi
+              sleep 3
+            done
+          fi
+          if [ "$released" != 1 ]; then
+            exit 1
           fi

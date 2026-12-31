@@ -72,6 +72,10 @@ def content_sha256(markdown_body: str) -> str:
     return hashlib.sha256(markdown_body.encode("utf-8")).hexdigest()
 
 
+def approval_fingerprint(subject: str, markdown_body: str) -> str:
+    return content_sha256(f"{subject}\n{markdown_body}")
+
+
 def render_issue_markdown(
     *,
     issue_day: date,
@@ -298,11 +302,14 @@ def approve_issue(root: Path, issue_day: date, approved_by: str) -> dict[str, An
     if not approved_by.strip():
         raise IssueError("approval needs a name")
     markdown_body = (root / "issues" / f"{issue_day.isoformat()}.md").read_text(encoding="utf-8")
-    issue["content_sha256"] = content_sha256(markdown_body)
+    issue["content_sha256"] = approval_fingerprint(issue["subject"], markdown_body)
     issue["status"] = "approved"
     issue["approved_by"] = approved_by.strip()
     issue["approved_on"] = date.today().isoformat()
     (root / "issues" / f"{issue_day.isoformat()}.json").write_text(json.dumps(issue, indent=2), encoding="utf-8")
+    page_dir = root / "dashboard" / "issue"
+    page_dir.mkdir(parents=True, exist_ok=True)
+    (page_dir / f"{issue_day.isoformat()}.html").write_text(render_issue_page(issue, markdown_body), encoding="utf-8")
     return issue
 
 
@@ -339,6 +346,8 @@ def preflight_reader_send(
     issue = load_issue(root, issue_day)
     if issue.get("status") == "sent":
         raise IssueError("reader issue was already sent")
+    if issue.get("provider_attempted"):
+        raise IssueError("reader issue delivery was already attempted")
     if issue.get("status") not in {"approved", "sending"}:
         raise IssueError("reader issue is not approved")
     page = root / "dashboard" / "issue" / f"{issue_day.isoformat()}.html"
@@ -346,7 +355,7 @@ def preflight_reader_send(
         raise IssueError("issue page is missing; publish before send")
     body = (root / "issues" / f"{issue_day.isoformat()}.md").read_text(encoding="utf-8")
     digest = content_sha256(body)
-    if issue.get("content_sha256") != digest:
+    if issue.get("content_sha256") != approval_fingerprint(issue["subject"], body):
         raise IssueError("issue text changed after approval; not sending")
     if require_live:
         live_html = live_checker(issue["site_url"])

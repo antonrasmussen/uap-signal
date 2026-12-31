@@ -1,3 +1,4 @@
+import json
 import shutil
 from datetime import date
 from pathlib import Path
@@ -176,3 +177,21 @@ def test_provider_attempt_keeps_send_claim(tmp_path, monkeypatch):
         send_reader_issue(_settings(), root, date(2027, 1, 25), require_live=False)
     with pytest.raises(IssueError, match="already attempted"):
         release_reader_send(root, date(2027, 1, 25))
+    with pytest.raises(IssueError, match="already attempted"):
+        send_reader_issue(_settings(), root, date(2027, 1, 25), require_live=False)
+
+
+def test_approval_binds_subject_and_regenerates_page(tmp_path):
+    root = _root(tmp_path)
+    draft_issue(root=root, issue_day=date(2027, 2, 1), news_clusters=[], postal_address="1 Example Street")
+    markdown_path = root / "issues" / "2027-02-01.md"
+    markdown_path.write_text(markdown_path.read_text(encoding="utf-8") + "\nCorrected note.\n", encoding="utf-8")
+    approve_issue(root, date(2027, 2, 1), "owner")
+    page = (root / "dashboard" / "issue" / "2027-02-01.html").read_text(encoding="utf-8")
+    assert "Corrected note." in page
+    issue_path = root / "issues" / "2027-02-01.json"
+    issue = json.loads(issue_path.read_text(encoding="utf-8"))
+    issue["subject"] = "Changed after approval"
+    issue_path.write_text(json.dumps(issue), encoding="utf-8")
+    with pytest.raises(IssueError, match="changed after approval"):
+        send_reader_issue(_settings(), root, date(2027, 2, 1), require_live=False)
