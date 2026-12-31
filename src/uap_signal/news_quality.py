@@ -111,7 +111,7 @@ def parse_published_date(value: str | None) -> date | None:
         return None
     text = str(value).strip()
     try:
-        if len(text) >= 10 and text[4] == "-" and text[7] == "-":
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:[Tt ][^<>]*)?", text):
             return date.fromisoformat(text[:10])
     except ValueError:
         pass

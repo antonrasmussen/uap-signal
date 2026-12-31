@@ -586,7 +586,7 @@ def test_digest_prefers_unattempted_items_over_stuck_failures(settings, monkeypa
 
     monkeypatch.setattr(analyzer, "_call_model", model)
     monkeypatch.setattr(analyzer.time, "sleep", lambda _s: None)
-    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [bad, good])
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [bad])
     monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: True)
     settings.max_items = 1
     first = run_digest(settings)
@@ -596,6 +596,7 @@ def test_digest_prefers_unattempted_items_over_stuck_failures(settings, monkeypa
     assert state.is_failed(bad.url) and not state.has(bad.url)
     assert not Path(settings.state_dir, "digest_runs.json").exists()
     # Second digest: the never-tried item is preferred over the stuck failure.
+    monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [bad, good])
     out = run_digest(settings)
     assert out["item_count"] == 1
     state = load_news_state(settings.state_dir)
@@ -801,6 +802,124 @@ def test_watch_force_release_overwrites_canonical_path(tmp_path, settings, monke
     saved = load_release_state(settings.state_dir).releases["08"]
     assert saved.first_seen_at == "2026-11-21T12:00:00Z"
     assert saved.report_path.endswith("2026-11-21-pursue-release-08-report.md")
+
+
+def _watch_release():
+    return Release(
+        url="https://war.gov/x.pdf",
+        title="DOW-UAP-D183, Letter",
+        source_name="warufo",
+        source_trust=SourceTrust.OFFICIAL,
+        content_type=ContentType.PDF,
+        raw_text="catalog",
+        metadata={"document_id": "DOW-UAP-D183", "agency": "DoW", "data_release": "08"},
+    )
+
+
+def _stub_watch_generation(monkeypatch, release):
+    from uap_signal.release_watch import ReleaseBatch
+
+    batch = ReleaseBatch(release_id="08", items=[release], release_date=None)
+    monkeypatch.setattr(pipeline, "detect_new_releases", lambda *a, **k: [batch])
+    monkeypatch.setattr(pipeline.warufo, "fetch", lambda *a, **k: [release])
+    monkeypatch.setattr(
+        pipeline,
+        "_analyze_items",
+        lambda *a, **k: [
+            pipeline.ReportItem(
+                release=release,
+                analysis=AnalysisResult(
+                    release_url=release.url,
+                    classification=Classification.GENUINELY_NEW,
+                    summary="ok",
+                    coverage=SourceCoverage.CATALOG_ONLY,
+                    document_id="DOW-UAP-D183",
+                    input_fingerprint="fp",
+                ),
+            )
+        ],
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "synthesize_report",
+        lambda **k: pipeline.Synthesis(executive_summary="Overview.", key_findings=[], next_steps=[]),
+    )
+
+
+def test_failed_new_release_retry_reuses_the_unsent_report(tmp_path, settings, monkeypatch):
+    from datetime import date
+
+    from uap_signal.pipeline import run_watch
+    from uap_signal.state import load_release_state
+
+    settings.state_dir = str(tmp_path / "state")
+    settings.reports_dir = str(tmp_path / "reports")
+    release = _watch_release()
+    _stub_watch_generation(monkeypatch, release)
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: False)
+
+    class _FirstDay(date):
+        @classmethod
+        def today(cls):
+            return date(2026, 12, 12)
+
+    monkeypatch.setattr(pipeline, "date", _FirstDay)
+    first = run_watch(settings)
+    assert first["emailed"] is False
+    assert "08" not in load_release_state(settings.state_dir).releases
+    assert (tmp_path / "reports" / "2026-12-12-pursue-release-08-report.md").exists()
+
+    class _NextDay(date):
+        @classmethod
+        def today(cls):
+            return date(2026, 12, 13)
+
+    monkeypatch.setattr(pipeline, "date", _NextDay)
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: True)
+    second = run_watch(settings)
+    assert second["report_paths"] == [str(tmp_path / "reports" / "2026-12-12-pursue-release-08-report.md")]
+    assert not (tmp_path / "reports" / "2026-12-13-pursue-release-08-report.md").exists()
+
+
+def test_failed_force_resend_restores_the_previous_report(tmp_path, settings, monkeypatch):
+    import hashlib
+    from datetime import date
+
+    from uap_signal.pipeline import run_watch
+    from uap_signal.state import ReleaseState, load_release_state, save_release_state
+
+    settings.state_dir = str(tmp_path / "state")
+    settings.reports_dir = str(tmp_path / "reports")
+    report = tmp_path / "reports" / "2026-11-21-pursue-release-08-report.md"
+    report.parent.mkdir()
+    report.write_text("previous report\n", encoding="utf-8")
+    state = ReleaseState()
+    state.mark(
+        "08",
+        file_count=1,
+        release_date="2026-11-20",
+        report_path=str(report),
+        first_seen_at="2026-11-21T12:00:00Z",
+        run_id="oldrunid0001",
+        report_sha256=hashlib.sha256(report.read_bytes()).hexdigest(),
+    )
+    save_release_state(settings.state_dir, state)
+    release = _watch_release()
+    _stub_watch_generation(monkeypatch, release)
+    monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: False)
+
+    class _Date(date):
+        @classmethod
+        def today(cls):
+            return date(2026, 12, 12)
+
+    monkeypatch.setattr(pipeline, "date", _Date)
+    result = run_watch(settings, force_release="08")
+    assert result["emailed"] is False
+    assert report.read_text(encoding="utf-8") == "previous report\n"
+    saved = load_release_state(settings.state_dir).releases["08"]
+    assert saved.run_id == "oldrunid0001"
+    assert saved.report_sha256 == hashlib.sha256(report.read_bytes()).hexdigest()
 
 
 def test_openai_json_mode_appends_json_word_when_missing(settings, monkeypatch):

@@ -35,6 +35,12 @@ class Settings:
     resend_api_key: str
     reports_dir: str
     state_dir: str
+    operator_email_to: str = ""
+    reader_audience: str = ""
+
+    @property
+    def operator_recipient(self) -> str:
+        return self.operator_email_to or self.email_to
 
 
 def _env_int(name: str, default: int) -> int:
@@ -62,6 +68,8 @@ def get_settings() -> Settings:
         email_from=os.getenv("EMAIL_FROM", "reports@example.com"),
         email_to=os.getenv("EMAIL_TO", ""),
         alert_email_to=os.getenv("ALERT_EMAIL_TO", ""),
+        operator_email_to=os.getenv("OPERATOR_EMAIL_TO", ""),
+        reader_audience=os.getenv("READER_AUDIENCE", ""),
         smtp_host=os.getenv("SMTP_HOST", "smtp.gmail.com"),
         smtp_port=_env_int("SMTP_PORT", 587),
         smtp_user=os.getenv("SMTP_USER", ""),

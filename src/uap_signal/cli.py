@@ -252,6 +252,10 @@ def watch(
     typer.echo(f"emailed={result['emailed']}")
     if result["report_paths"]:
         typer.echo("reports=" + ", ".join(result["report_paths"]))
+    if not dry_run and not no_heartbeat and not result["emailed"]:
+        raise typer.Exit(code=1)
+    if not dry_run and no_heartbeat and result["status"] == "reported" and not result["emailed"]:
+        raise typer.Exit(code=1)
 
 
 @app.command("report")
