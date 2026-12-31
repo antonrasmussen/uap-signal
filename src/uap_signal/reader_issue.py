@@ -176,6 +176,7 @@ def render_issue_page(issue: dict[str, Any], markdown_body: str) -> str:
     )
     body = _sanitize_email_html(md.markdown(public_body, extensions=["sane_lists"]))
     marker = content_sha256(markdown_body)
+    approval = approval_fingerprint(issue["subject"], markdown_body)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -193,6 +194,7 @@ def render_issue_page(issue: dict[str, Any], markdown_body: str) -> str:
   </header>
   <main class="layout prose panel">
     <!-- issue-sha256: {marker} -->
+    <!-- issue-approval: {approval} -->
     {body}
   </main>
   <footer class="site-footer"><p>Unidentified is not a finding of extraterrestrial origin.</p></footer>
@@ -363,6 +365,8 @@ def preflight_reader_send(
             raise IssueError("issue URL did not return 200; not sending")
         if f"issue-sha256: {digest}" not in str(live_html):
             raise IssueError("live issue page does not match the approved issue")
+        if f"issue-approval: {issue['content_sha256']}" not in str(live_html):
+            raise IssueError("live issue page does not match the approved subject")
     reader = mailbox_identity(settings.reader_audience)
     if not reader:
         raise IssueError("READER_AUDIENCE is not configured")

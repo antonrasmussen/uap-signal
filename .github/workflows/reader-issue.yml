@@ -60,14 +60,14 @@ jobs:
               fi
               sleep 3
             done
-            gh workflow run pages.yml --ref main
           fi
+          gh workflow run pages.yml --ref main
       - name: Confirm the issue page is live
         env:
           ISSUE_DATE: ${{ inputs.issue_date }}
         run: |
           url="https://antonrasmussen.com/uap-signal/issue/${ISSUE_DATE}.html"
-          marker=$(python -c "import os; from pathlib import Path; text = Path('dashboard/issue', os.environ['ISSUE_DATE'] + '.html').read_text(encoding='utf-8'); print(next(line.strip() for line in text.splitlines() if 'issue-sha256:' in line))")
+          marker=$(python -c "import os; from pathlib import Path; text = Path('dashboard/issue', os.environ['ISSUE_DATE'] + '.html').read_text(encoding='utf-8'); print(next(line.strip() for line in text.splitlines() if 'issue-approval:' in line))")
           for attempt in $(seq 1 30); do
             body=$(curl -sf "$url" || true)
             if printf '%s' "$body" | grep -Fq "$marker"; then

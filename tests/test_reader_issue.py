@@ -189,6 +189,7 @@ def test_approval_binds_subject_and_regenerates_page(tmp_path):
     approve_issue(root, date(2027, 2, 1), "owner")
     page = (root / "dashboard" / "issue" / "2027-02-01.html").read_text(encoding="utf-8")
     assert "Corrected note." in page
+    assert "issue-approval:" in page
     issue_path = root / "issues" / "2027-02-01.json"
     issue = json.loads(issue_path.read_text(encoding="utf-8"))
     issue["subject"] = "Changed after approval"
