@@ -318,9 +318,12 @@ def test_digest_keeps_failed_items_eligible_for_retry(settings, monkeypatch):
     monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [good, bad])
     monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: True)
     out = run_digest(settings)
-    assert out["item_count"] == 2
+    assert out["item_count"] == 1
+    assert "Good item" in out["markdown"]
+    assert "Bad item" not in out["markdown"]
     state = load_news_state(settings.state_dir)
     assert state.has(good.url) and not state.has(bad.url)
+    assert state.is_failed(bad.url)
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -586,11 +589,12 @@ def test_digest_prefers_unattempted_items_over_stuck_failures(settings, monkeypa
     monkeypatch.setattr(pipeline, "fetch_all", lambda *a, **k: [bad, good])
     monkeypatch.setattr(pipeline, "send_markdown_email", lambda *a, **k: True)
     settings.max_items = 1
-    assert run_digest(settings)["item_count"] == 1
+    first = run_digest(settings)
+    assert first["emailed"] is False
+    assert first.get("blocked") is True
     state = load_news_state(settings.state_dir)
     assert state.is_failed(bad.url) and not state.has(bad.url)
-    # A second send in the same ISO week is suppressed; clear the receipt to model the next weekly run.
-    Path(settings.state_dir, "digest_runs.json").unlink(missing_ok=True)
+    assert not Path(settings.state_dir, "digest_runs.json").exists()
     # Second digest: the never-tried item is preferred over the stuck failure.
     out = run_digest(settings)
     assert out["item_count"] == 1
