@@ -18,8 +18,8 @@ from uap_signal.http import DEFAULT_HEADERS
 from uap_signal.models import ContentType, Release, SourceTrust
 from uap_signal.news_quality import (
     article_text_is_usable,
-    decode_feed_text,
     is_google_host,
+    plain_feed_text,
 )
 
 QUERY = (
@@ -96,12 +96,16 @@ def _source_fields(entry: dict) -> tuple[str | None, str | None]:
 
 def fetch(target_date: date, extract_content: bool = True) -> list[Release]:
     parsed = feedparser.parse(_rss_url())
+    status = getattr(parsed, "status", None)
+    if not parsed.entries and (getattr(parsed, "bozo", False) or (isinstance(status, int) and status >= 400)):
+        detail = getattr(parsed, "bozo_exception", None) or f"HTTP {status}"
+        raise RuntimeError(f"Google News RSS fetch failed: {detail}")
     releases: list[Release] = []
     seen_urls: set[str] = set()
 
     for entry in parsed.entries:
-        title = decode_feed_text(entry.get("title", "Untitled news item")).strip() or "Untitled news item"
-        summary_clean = decode_feed_text(entry.get("summary", "")).strip()
+        title = plain_feed_text(entry.get("title", "Untitled news item")) or "Untitled news item"
+        summary_clean = plain_feed_text(entry.get("summary", "")) or title
         google_rss_url = entry.get("link") or ""
         publisher, _source_href = _source_fields(entry)
 

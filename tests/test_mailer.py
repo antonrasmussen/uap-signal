@@ -132,9 +132,15 @@ def test_send_failure_alert_uses_alert_recipient(monkeypatch):
     def fake_send(settings, subject, html_body, text_body, to=None):
         seen["subject"] = subject
         seen["to"] = to
+        seen["html"] = html_body
+        seen["text"] = text_body
         return True
 
     monkeypatch.setattr("uap_signal.mailer.send_email", fake_send)
-    send_failure_alert(_settings(), "boom")
+    send_failure_alert(_settings(), "boom\n*detail*")
     assert seen["to"] == "alert@example.com"
     assert "FAILED" in seen["subject"]
+    assert "<pre>" in seen["html"]
+    assert "boom\n*detail*" in seen["html"]
+    assert "<em>" not in seen["html"]
+    assert seen["text"].endswith("boom\n*detail*")

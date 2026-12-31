@@ -38,7 +38,8 @@ dev = [
 uap-signal = "uap_signal.cli:app"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "."]
+include = ["uap_signal*", "dashboard*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
