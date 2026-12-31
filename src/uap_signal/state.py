@@ -123,6 +123,10 @@ def news_path(state_dir: str | Path) -> Path:
     return Path(state_dir) / "seen_news.json"
 
 
+def digest_runs_path(state_dir: str | Path) -> Path:
+    return Path(state_dir) / "digest_runs.json"
+
+
 def load_release_state(state_dir: str | Path) -> ReleaseState:
     return ReleaseState.from_dict(_read_json(releases_path(state_dir)))
 
@@ -137,3 +141,13 @@ def load_news_state(state_dir: str | Path) -> NewsState:
 
 def save_news_state(state_dir: str | Path, state: NewsState) -> None:
     _write_json(news_path(state_dir), state.to_dict())
+
+
+def load_digest_runs(state_dir: str | Path) -> dict[str, Any]:
+    payload = _read_json(digest_runs_path(state_dir)) or {}
+    weeks = payload.get("weeks")
+    return {"weeks": weeks if isinstance(weeks, dict) else {}}
+
+
+def save_digest_runs(state_dir: str | Path, payload: dict[str, Any]) -> None:
+    _write_json(digest_runs_path(state_dir), payload)

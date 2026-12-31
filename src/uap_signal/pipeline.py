@@ -18,8 +18,14 @@ from uap_signal.analyzer import (
 from uap_signal.classifier import classify_release
 from uap_signal.config import Settings
 from uap_signal.documents import Acquirer, apply_acquisition
-from uap_signal.mailer import send_markdown_email
+from uap_signal.mailer import send_failure_alert, send_markdown_email
 from uap_signal.models import Release
+from uap_signal.news_quality import (
+    digest_item_is_usable,
+    iso_week_id,
+    published_in_window,
+    send_gate_blocks,
+)
 from uap_signal.quality import check_items
 from uap_signal.release_watch import ReleaseBatch, detect_new_releases, format_release_label, iso_now
 from uap_signal.report import (
@@ -38,8 +44,10 @@ from uap_signal.report import (
 )
 from uap_signal.sources import fetch_all, warufo
 from uap_signal.state import (
+    load_digest_runs,
     load_news_state,
     load_release_state,
+    save_digest_runs,
     save_news_state,
     save_release_state,
 )
@@ -301,6 +309,55 @@ def run_watch(
     }
 
 
+def _digest_release_usable(release: Release) -> bool:
+    meta = release.metadata or {}
+    return digest_item_is_usable(
+        release.url,
+        release.title,
+        release.raw_text,
+        meta.get("text_source"),
+    )
+
+
+def _digest_identity_urls(release: Release) -> list[str]:
+    """Publisher URL and the Google News link both identify the same feed story."""
+    urls: list[str] = []
+    for url in (release.url, (release.metadata or {}).get("google_rss_url")):
+        if url and url not in urls:
+            urls.append(url)
+    return urls
+
+
+def _digest_urls_for(releases: list[Release]) -> list[str]:
+    urls: list[str] = []
+    for release in releases:
+        for url in _digest_identity_urls(release):
+            if url not in urls:
+                urls.append(url)
+    return urls
+
+
+def _digest_release_seen(news_state, release: Release) -> bool:
+    return any(news_state.has(url) for url in _digest_identity_urls(release))
+
+
+def _digest_release_failed(news_state, release: Release) -> bool:
+    return any(news_state.is_failed(url) for url in _digest_identity_urls(release))
+
+
+def _digest_considered(ordered: list[Release], selected: list[Release], max_items: int) -> list[Release]:
+    """Items examined while filling the send list, so rejected entries cannot hide later stories."""
+    if len(selected) < max_items or not selected:
+        return ordered
+    last = selected[-1]
+    considered: list[Release] = []
+    for release in ordered:
+        considered.append(release)
+        if release is last:
+            break
+    return considered
+
+
 def run_digest(
     settings: Settings,
     *,
@@ -310,6 +367,22 @@ def run_digest(
 ) -> dict:
     report_day = date.today()
     news_state = load_news_state(settings.state_dir)
+    week_id = iso_week_id(report_day)
+    runs = load_digest_runs(settings.state_dir)
+    prior = (runs.get("weeks") or {}).get(week_id) if not dry_run else None
+    if prior and prior.get("sent_at"):
+        # A receipt means this week's digest already went out. Finish the seen-news write and do not send again.
+        news_state.mark_many(list(prior.get("urls") or []))
+        news_state.mark_failed(list(prior.get("failed_urls") or []))
+        save_news_state(settings.state_dir, news_state)
+        return {
+            "status": "digest",
+            "item_count": int(prior.get("item_count") or 0),
+            "emailed": True,
+            "markdown": "",
+            "duplicate_prevented": True,
+        }
+
     errors: list[str] = []
     releases = fetch_all(
         report_day,
@@ -319,30 +392,106 @@ def run_digest(
     )
     for err in errors:
         logger.warning("news source warning: %s", err)
-
-    unseen = [r for r in releases if not news_state.has(r.url)]
-    # Prefer items never attempted over ones that previously failed, so a stuck failure cannot block the rest of the feed.
-    never_tried = [r for r in unseen if not news_state.is_failed(r.url)]
-    previously_failed = [r for r in unseen if news_state.is_failed(r.url)]
-    fresh = (never_tried + previously_failed)[: settings.max_items]
-    items = _analyze_items(fresh, settings, provider=provider, model=model) if fresh else []
-    markdown = render_digest(report_date=report_day, items=items)
-    emailed = False
-    if not dry_run:
-        # Only completed analyses count as seen; provider and parse failures stay eligible for the next digest.
-        news_state.mark_many([item.release.url for item in items if not item.analysis.failed])
-        news_state.mark_failed([item.release.url for item in items if item.analysis.failed])
-        save_news_state(settings.state_dir, news_state)
-        emailed = send_markdown_email(
+    if errors:
+        # A swallowed source failure is not a quiet week. Do not send or record a receipt.
+        if dry_run:
+            return {
+                "status": "digest",
+                "item_count": 0,
+                "emailed": False,
+                "markdown": "",
+                "blocked": True,
+            }
+        send_failure_alert(
             settings,
-            subject=f"UAP Signal Weekly News Digest — {report_day.isoformat()}",
-            markdown_body=markdown,
+            "Weekly digest was not sent: the news source failed. " + "; ".join(errors),
         )
+        return {
+            "status": "digest",
+            "item_count": 0,
+            "emailed": False,
+            "markdown": "",
+            "blocked": True,
+        }
+
+    dated = [r for r in releases if published_in_window(r.published_date, report_day)]
+    dropped_undated = sum(1 for r in releases if not published_in_window(r.published_date, report_day))
+    if dropped_undated:
+        logger.info("digest dropped %s items outside the %s-day window or without a parseable date", dropped_undated, 10)
+
+    unseen = [r for r in dated if not _digest_release_seen(news_state, r)]
+    # Prefer items never attempted over ones that previously failed, so a stuck failure cannot block the rest of the feed.
+    never_tried = [r for r in unseen if not _digest_release_failed(news_state, r)]
+    previously_failed = [r for r in unseen if _digest_release_failed(news_state, r)]
+    ordered = never_tried + previously_failed
+    usable_ordered = [r for r in ordered if _digest_release_usable(r)]
+    usable = usable_ordered[: settings.max_items]
+    considered = _digest_considered(ordered, usable, settings.max_items)
+    blocked = send_gate_blocks(considered, [r for r in considered if _digest_release_usable(r)])
+    items = _analyze_items(usable, settings, provider=provider, model=model) if usable and not blocked else []
+    delivered = [item for item in items if not item.analysis.failed]
+    if items and not delivered:
+        # Readable stories whose analyses all failed are not a digest. Leave them eligible and do not record a receipt.
+        blocked = True
+    markdown = render_digest(report_date=report_day, items=delivered if items else items)
+    emailed = False
+    if dry_run:
+        return {
+            "status": "digest",
+            "item_count": len(delivered) if items else len(items),
+            "emailed": False,
+            "markdown": markdown,
+            "blocked": blocked,
+        }
+    if blocked:
+        if items:
+            news_state.mark_failed(_digest_urls_for([item.release for item in items]))
+            save_news_state(settings.state_dir, news_state)
+            alert = "Weekly digest was not sent: every readable story failed analysis."
+        else:
+            alert = "Weekly digest was not sent: too many items were empty, unreadable, or still on a Google host."
+        send_failure_alert(settings, alert)
+        return {
+            "status": "digest",
+            "item_count": 0,
+            "emailed": False,
+            "markdown": markdown,
+            "blocked": True,
+        }
+
+    emailed = send_markdown_email(
+        settings,
+        subject=f"UAP Signal Weekly News Digest — {report_day.isoformat()}",
+        markdown_body=markdown,
+    )
+    if not emailed:
+        return {
+            "status": "digest",
+            "item_count": len(delivered),
+            "emailed": False,
+            "markdown": markdown,
+            "blocked": False,
+        }
+
+    # Only completed analyses count as seen; provider and parse failures stay eligible for the next digest.
+    seen_urls = _digest_urls_for([item.release for item in delivered])
+    failed_urls = _digest_urls_for([item.release for item in items if item.analysis.failed])
+    runs.setdefault("weeks", {})[week_id] = {
+        "sent_at": report_day.isoformat(),
+        "item_count": len(delivered),
+        "urls": seen_urls,
+        "failed_urls": failed_urls,
+    }
+    save_digest_runs(settings.state_dir, runs)
+    news_state.mark_many(seen_urls)
+    news_state.mark_failed(failed_urls)
+    save_news_state(settings.state_dir, news_state)
     return {
         "status": "digest",
-        "item_count": len(items),
-        "emailed": emailed,
+        "item_count": len(delivered),
+        "emailed": True,
         "markdown": markdown,
+        "blocked": False,
     }
 
 

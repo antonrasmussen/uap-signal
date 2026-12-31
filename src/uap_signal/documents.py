@@ -29,6 +29,7 @@ from bs4 import BeautifulSoup
 
 from uap_signal.http import FetchResult, fetch_response
 from uap_signal.models import ContentType, Release, SourceCoverage
+from uap_signal.news_quality import is_google_host
 from uap_signal.security import MAX_PDF_PAGES, analyze_pdf_security, is_allowed_source_url
 
 
@@ -558,7 +559,8 @@ def derive_access(release: Release) -> SourceAccess:
         access.coverage, access.method, access.status = SourceCoverage.UNAVAILABLE, "none", "no_content"
     elif release.content_type == ContentType.RSS_ENTRY:
         source = (release.metadata or {}).get("text_source")
-        if source == "article_extract" or (source is None and len(text) >= 600):
+        google_page = is_google_host(release.url)
+        if (not google_page) and (source == "article_extract" or (source is None and len(text) >= 600)):
             access.coverage, access.method, access.status = SourceCoverage.FULL_TEXT, "article_extract", "text_supplied"
             access.provenance = "news article text extracted from the publisher page"
         else:
