@@ -3,7 +3,7 @@
 **Report date:** 2026-11-21  
 **Release date (publisher):** 2026-11-21  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `b773a5688c59`  
+**Run ID:** `24e24097c402`  
 **Subject:** Pentagon PURSUE Release 08 and surrounding news cycle
 
 ---
@@ -14,15 +14,15 @@
 
 > **Coverage limit:** 3 of 43 items were not read; their entries below repeat the catalog description only.
 
-Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
 This overview uses the computed coverage for this release: 43 catalog records, 39 read in full, 1 read in part, 3 not read. Findings below rest only on the 40 documents whose text was examined.
 
-The release encompasses a broad range of historical and contemporary documents detailing investigations, sightings, and research initiatives related to unidentified aerial phenomena (UAP) and advanced aerospace technologies. Early CIA memoranda from 1952 reveal initial efforts to establish scientific panels and intelligence coordination to analyze UFO reports, highlighting the challenges in explaining a subset of sightings and the potential implications for national security and psychological warfare. More recent radar data from 2023 and cataloged video footage from military platforms illustrate ongoing monitoring efforts. Overall, the documents reflect a sustained governmental interest in understanding and assessing UAP phenomena and advanced aerospace threats, balancing scientific inquiry, intelligence analysis, and operational security considerations.
+The release encompasses a broad range of historical and contemporary documents detailing investigations, sightings, and research initiatives related to unidentified aerial phenomena (UAP) and advanced aerospace technologies. Early CIA memoranda from 1952 reveal initial efforts to establish scientific panels and intelligence coordination to analyze UFO reports, highlighting the challenges in explaining a subset of sightings and the recognition of potential national security implications. While many reports conclude with assessments attributing sightings to natural or conventional phenomena, some remain unresolved or describe anomalous characteristics such as rapid maneuvers, electromagnetic effects, or unusual propulsion. The BAASS Ten-Month Report from 2009 outlines ongoing research efforts into advanced aerospace concepts and UAP phenomena, including collaborations with civilian organizations and investigations into human biological effects. Overall, the documents reflect evolving governmental approaches to UAP, balancing scientific inquiry, intelligence analysis, and operational security considerations.
 
 **Key findings (overview; each names the documents it rests on):**
 
-1. In 1952, CIA memoranda proposed and initiated scientific panels and task forces to analyze UFO reports, recognizing that approximately 20% of sightings remained unexplained despite extensive Air Force investigations. These efforts underscored the national security implications and the need for coordinated research, though no definitive conclusions on the phenomena's nature were reached at that time (CIA-UAP-D024, CIA-UAP-D025, CIA-UAP-D027, CIA-UAP-D028).
+1. In 1952, CIA memoranda proposed and initiated scientific panels and task forces to analyze UFO reports, recognizing that approximately 20% of sightings remained unexplained despite extensive Air Force investigations. These efforts underscored the national security implications and the need for coordinated research, although no definitive conclusions on the phenomena's nature were reached at that time (CIA-UAP-D024, CIA-UAP-D025, CIA-UAP-D027, CIA-UAP-D028).
 
 
 
@@ -817,7 +817,10 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 ## Quality Checks
 
-No duplicate-summary, mismatched-identity, analysis-flag, or overview issues were detected in this run's records. The overview was checked against the cited records.
+0 error(s), 1 warning(s) from cross-document checks on this run:
+
+- **WARNING** `analysis_flag` — DOW-UAP-D172: claim dropped: cites page(s) [109] that were not supplied
+
 
 ---
 
@@ -853,4 +856,4 @@ Cumulative archive size after this release: **521** files.
 
 ---
 
-_Run `6bf35e4f3d15` · report date 2026-11-21 · release 08 (2026-11-21)._
+_Run `24e24097c402` · report date 2026-11-21 · release 08 (2026-11-21)._

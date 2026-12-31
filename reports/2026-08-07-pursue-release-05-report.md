@@ -3,7 +3,7 @@
 **Report date:** 2026-08-07  
 **Release date (publisher):** 2026-08-07  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `03f97fcea6f7`  
+**Run ID:** `20796622dfbe`  
 **Subject:** Pentagon PURSUE Release 05 and surrounding news cycle
 
 ---
@@ -14,16 +14,15 @@
 
 > **Coverage limit:** 24 of 41 items were not read; their entries below repeat the catalog description only.
 
-Corrected on 2026-12-29: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
 This overview uses the computed coverage for this release: 41 catalog records, 16 read in full, 1 read in part, 24 not read. Findings below rest only on the 17 documents whose text was examined.
 
-The records include detailed pilot and radar observations, diplomatic communications, intelligence assessments, and witness interviews, reflecting ongoing governmental interest and scrutiny of anomalous aerial events. Notably, several reports describe high-speed, maneuvering objects detected by radar and visually confirmed by military personnel, while others document sightings of unusual shapes and lights with no clear explanation. The documents reveal a pattern of official efforts to analyze and understand these phenomena, employing scientific methods such as photogrammetry and infrared imaging, alongside intelligence gathering and diplomatic inquiries. Despite extensive observations and some technical analyses, many incidents remain unresolved, with no definitive identification or origin established. The records also highlight challenges such as limited corroborative evidence, sensor failures, and the absence of follow-up investigations in some cases. Overall, the release underscores the complexity and persistence of UAP encounters over decades, involving multiple agencies and geographic regions. It reflects both the advancements in detection technologies and the enduring uncertainties surrounding these phenomena, emphasizing the need for continued systematic investigation and interagency collaboration.
+This release presents a diverse collection of documents spanning from the mid-20th century to recent years, detailing various unidentified aerial phenomena (UAP) encounters reported by military personnel, government agencies, and witnesses across multiple global locations. Notable incidents include high-speed, delta-shaped objects tracked by naval radar near Puerto Rico in 1964, and multiple observations of triangular-shaped UAPs in Colorado Springs and Afghanistan. Several reports describe thermal and infrared sensor detections of aerial objects exhibiting unusual flight characteristics and formations. The documents also include historical analyses of phenomena such as the 1946 'Ghost Rockets' over Scandinavia and photographic studies of unidentified airborne objects in the early 1950s. Additionally, several diplomatic cables and foreign broadcast reports from Brazil in the 1960s address local claims of unusual objects, though these were largely unsubstantiated upon investigation. Overall, the release underscores the persistent presence of unexplained aerial phenomena over decades, documented through a variety of observational methods and witness testimonies. The materials highlight the need for continued systematic investigation and improved data collection to better understand the nature and origin of these UAPs.
 
 **Key findings (overview; each names the documents it rests on):**
 
-1. In November 1964, a U.S. Navy pilot and the USS Gyatt's radar detected a delta-shaped object near Puerto Rico traveling at speeds exceeding Mach 3, with radar tracks confirmed by motion pictures. The object demonstrated rapid acceleration and maneuvering capabilities beyond known fighter aircraft of the time, though no definitive identification was made. Scientific intelligence assessments suggested the object could have been a high-performance delta-wing fighter, but no evidence confirmed foreign reconnaissance activity in the area. (CIA-UAP-D022, CIA-UAP-D023)
-2. A 1953 U.S. Naval Photographic Interpretation Center report analyzed films from Utah and Montana depicting oblate, disk-shaped blue-white objects exhibiting high velocities and accelerations inconsistent with known natural or man-made phenomena. Expert consultations failed to provide explanations, and the objects' movements included group formations and elliptical tracks, suggesting complex behavior not attributable to conventional aircraft or atmospheric effects. (DOW-UAP-D098)
+1. Historical analyses from the U.S. Department of War and other agencies reveal that some unidentified aerial objects observed in the 1940s and 1950s exhibited extraordinary velocities and accelerations, with shapes ranging from oblate disks to cigar-shaped forms. Expert consultations at the time failed to identify these objects as natural or man-made phenomena, and some reports suggest possible foreign missile tests, though no physical evidence was recovered. (DOW-UAP-D098, DOW-UAP-D099, DOW-UAP-D100)
 
 
 
@@ -447,4 +446,4 @@ Cumulative archive size after this release: **375** files.
 
 ---
 
-_Run `c850e2dcb250` · report date 2026-08-07 · release 05 (2026-08-07)._
+_Run `20796622dfbe` · report date 2026-08-07 · release 05 (2026-08-07)._
