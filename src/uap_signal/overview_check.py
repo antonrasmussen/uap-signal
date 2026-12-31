@@ -432,15 +432,20 @@ def check_overview_text(
                     )
         if require_ids and months and target_ids:
             supported_months: set[int] = set()
+            mismatched: list[str] = []
             for doc_id in target_ids:
                 record = by_id[doc_id]
-                supported_months |= _months_in_text(record.full_text())
+                record_months = _months_in_text(record.full_text())
                 doc_month = _month_from_catalog_date(record.catalog_date) or _month_from_catalog_date(record.summary)
                 if doc_month:
-                    supported_months.add(doc_month)
+                    record_months.add(doc_month)
+                supported_months |= record_months
+                # A cited record with a known month must share at least one month named in the finding.
+                if record_months and months.isdisjoint(record_months):
+                    mismatched.append(doc_id)
             extra_months = months - supported_months
-            if extra_months:
-                doc_id = target_ids[0]
+            if extra_months or mismatched:
+                doc_id = (mismatched or target_ids)[0]
                 record = by_id[doc_id]
                 issues.append(
                     QualityIssue(

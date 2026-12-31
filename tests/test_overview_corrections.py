@@ -276,6 +276,19 @@ def test_extra_month_is_rejected_even_when_the_record_month_is_also_named():
     assert any(i.code == "overview_date_mismatch" for i in issues)
 
 
+def test_one_cited_month_does_not_cover_a_differently_dated_record():
+    records, counts = _records("09")
+    finding = "July sightings were recorded (DOW-UAP-D215, DOW-UAP-D232)."
+    issues = check_overview(
+        executive_summary="",
+        key_findings=[finding],
+        records=records,
+        counts=counts,
+        total=counts["total"],
+    )
+    assert any(i.code == "overview_date_mismatch" and "DOW-UAP-D232" in i.message for i in issues)
+
+
 def test_correction_items_keep_publisher_and_source_identity():
     from uap_signal.analyzer import synthesis_input
     from uap_signal.correct_overview import items_from_records
