@@ -2,7 +2,7 @@
 
 The weekly workflow drafts an issue and stops. It does not send reader mail.
 
-Use either the local commands below or the GitHub workflow **Reader Issue** for a given issue, not both. The local commands do not use the `reader-approval` environment.
+Use either the local commands below or the GitHub workflow **Reader Issue** for a given issue, not both. The local commands do not use the `reader-approval` environment. Only the repository owner may approve and send with those local commands.
 
 ## Draft
 
