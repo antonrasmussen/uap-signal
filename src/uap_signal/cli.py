@@ -372,7 +372,6 @@ def issue_cmd(
     action: str = typer.Argument(..., help="draft, approve, or send"),
     issue_date: str | None = typer.Option(None, "--date", help="Issue date in YYYY-MM-DD format."),
     approved_by: str = typer.Option("", "--approved-by", help="Name recorded on approval."),
-    require_live: bool = typer.Option(True, "--require-live/--no-require-live", help="Require the issue URL to return 200 before send."),
 ) -> None:
     """Draft, approve, or send the reader issue. Unattended runs only draft."""
     from uap_signal.reader_issue import IssueError, approve_issue, draft_issue, send_reader_issue
@@ -383,7 +382,11 @@ def issue_cmd(
     news_path = Path(settings.state_dir) / "last_digest.json"
     news_clusters = []
     if news_path.is_file():
-        news_clusters = json.loads(news_path.read_text(encoding="utf-8")).get("clusters") or []
+        payload = json.loads(news_path.read_text(encoding="utf-8"))
+        from uap_signal.news_quality import iso_week_id
+
+        if payload.get("week") == iso_week_id(day):
+            news_clusters = payload.get("clusters") or []
     try:
         if action == "draft":
             issue = draft_issue(
@@ -396,7 +399,7 @@ def issue_cmd(
         elif action == "approve":
             issue = approve_issue(root, day, approved_by)
         elif action == "send":
-            issue = send_reader_issue(settings, root, day, require_live=require_live)
+            issue = send_reader_issue(settings, root, day, require_live=True)
         else:
             raise typer.BadParameter("action must be draft, approve, or send")
     except IssueError as exc:

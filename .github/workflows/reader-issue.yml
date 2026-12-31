@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: uap-signal-reader-issue
+  cancel-in-progress: false
+
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -28,10 +32,15 @@ jobs:
       - name: Install
         run: pip install -e ".[dev]"
       - name: Approve the draft
-        run: uap-signal issue approve --date "${{ inputs.issue_date }}" --approved-by "${{ inputs.approved_by }}"
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          APPROVED_BY: ${{ inputs.approved_by }}
+        run: uap-signal issue approve --date "$ISSUE_DATE" --approved-by "$APPROVED_BY"
       - name: Confirm the issue page is live
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
         run: |
-          url="https://antonrasmussen.com/uap-signal/issue/${{ inputs.issue_date }}.html"
+          url="https://antonrasmussen.com/uap-signal/issue/${ISSUE_DATE}.html"
           code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
           if [ "$code" != "200" ]; then
             echo "Issue page is not live: $url ($code)"
@@ -39,13 +48,15 @@ jobs:
           fi
       - name: Send the approved issue
         env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
           READER_AUDIENCE: ${{ secrets.READER_AUDIENCE }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           POSTAL_ADDRESS: ${{ secrets.POSTAL_ADDRESS }}
           CORRECTIONS_CONTACT: ${{ vars.CORRECTIONS_CONTACT }}
           OPERATOR_EMAIL_TO: ${{ secrets.OPERATOR_EMAIL_TO || secrets.EMAIL_TO }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-        run: uap-signal issue send --date "${{ inputs.issue_date }}"
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: uap-signal issue send --date "$ISSUE_DATE"
       - name: Commit sent status
         run: |
           if [ -n "$(git status --porcelain issues)" ]; then

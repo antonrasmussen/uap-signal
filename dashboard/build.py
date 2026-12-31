@@ -308,8 +308,15 @@ def main() -> None:
 
     plate_count = publish_reconstructions(all_docs_flat)
     published_cases = publish_cases(CASES, DASH, all_documents)
-    issue_pages = sorted((DASH / "issue").glob("*.html")) if (DASH / "issue").is_dir() else []
-    latest_issue = issue_pages[-1].stem if issue_pages else None
+    latest_issue = None
+    issues_dir = ROOT / "issues"
+    if issues_dir.is_dir():
+        sent = []
+        for path in issues_dir.glob("*.json"):
+            issue = json.loads(path.read_text(encoding="utf-8"))
+            if issue.get("status") == "sent":
+                sent.append(path.stem)
+        latest_issue = sorted(sent)[-1] if sent else None
     (DASH / "index.html").write_text(
         render_home(json.loads((DATA / "cases.json").read_text(encoding="utf-8")), latest, latest_issue),
         encoding="utf-8",

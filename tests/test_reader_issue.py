@@ -31,7 +31,7 @@ def _settings(**overrides) -> Settings:
         reports_dir="reports",
         state_dir="state",
         operator_email_to="operator@example.com",
-        reader_audience="buttondown",
+        reader_audience="readers@example.com",
         buttondown_api_key="test-key",
         corrections_contact="owner@example.com",
         postal_address="1 Example Street",
@@ -49,14 +49,17 @@ def _root(tmp_path: Path) -> Path:
 def test_quiet_week_draft_is_case_led(tmp_path):
     root = _root(tmp_path)
     issue = draft_issue(root=root, issue_day=date(2027, 1, 4), news_clusters=[])
+    later = draft_issue(root=root, issue_day=date(2027, 1, 11), news_clusters=[])
     assert issue["quiet_week"] is True
-    assert issue["lead_case"] == "kearney-1957"
-    assert issue["explained_case"] == "gemini-4"
+    assert issue["lead_case"] != later["lead_case"]
+    assert issue["explained_case"] != issue["lead_case"]
     markdown = (root / "issues" / "2027-01-04.md").read_text(encoding="utf-8")
     assert "Unsubscribe:" in markdown
     assert "In the news" not in markdown
     page = (root / "dashboard" / "issue" / "2027-01-04.html").read_text(encoding="utf-8")
-    assert "Kearney, 1957" in page
+    assert issue["subject"] in page
+    archive = (root / "dashboard" / "issues.html").read_text(encoding="utf-8")
+    assert "2027-01-04" not in archive
     email = (root / "issues" / "2027-01-04.html").read_text(encoding="utf-8")
     assert "prefers-color-scheme: dark" in email
     assert len(email.encode("utf-8")) < 100_000
@@ -73,21 +76,39 @@ def test_news_issue_includes_up_to_three_clusters(tmp_path):
     assert issue["quiet_week"] is False
     assert markdown.count("### Story") == 3
     assert "What the files say:" in markdown
+    poisoned = draft_issue(
+        root=root,
+        issue_day=date(2027, 1, 12),
+        news_clusters=[{"title": "<script>alert(1)</script>", "summary": "See [x](https://example.com/a)b)", "url": "javascript:alert(1)"}],
+    )
+    poisoned_page = (root / "dashboard" / "issue" / "2027-01-12.html").read_text(encoding="utf-8")
+    assert "<script>" not in poisoned_page
+    assert "javascript:" not in poisoned_page
+    assert poisoned["status"] == "draft"
 
 
 def test_send_requires_approval_and_live_page(tmp_path, monkeypatch):
     root = _root(tmp_path)
-    draft_issue(root=root, issue_day=date(2027, 1, 18), news_clusters=[])
+    draft_issue(
+        root=root,
+        issue_day=date(2027, 1, 18),
+        news_clusters=[],
+        postal_address="1 Example Street",
+    )
     settings = _settings()
     with pytest.raises(IssueError, match="not approved"):
         send_reader_issue(settings, root, date(2027, 1, 18), require_live=False)
     approve_issue(root, date(2027, 1, 18), "owner")
     with pytest.raises(IssueError, match="did not return 200"):
-        send_reader_issue(settings, root, date(2027, 1, 18), require_live=True, live_checker=lambda url: False)
+        send_reader_issue(settings, root, date(2027, 1, 18), require_live=True, live_checker=lambda url: "")
     with pytest.raises(IssueError, match="POSTAL_ADDRESS"):
         send_reader_issue(_settings(postal_address=""), root, date(2027, 1, 18), require_live=False)
     with pytest.raises(IssueError, match="READER_AUDIENCE"):
         send_reader_issue(_settings(reader_audience=""), root, date(2027, 1, 18), require_live=False)
+    with pytest.raises(IssueError, match="READER_AUDIENCE"):
+        send_reader_issue(_settings(reader_audience="operator@example.com"), root, date(2027, 1, 18), require_live=False)
+    with pytest.raises(IssueError, match="BUTTONDOWN_API_KEY"):
+        send_reader_issue(_settings(buttondown_api_key=""), root, date(2027, 1, 18), require_live=False)
 
     posted = {}
 
@@ -109,7 +130,13 @@ def test_send_requires_approval_and_live_page(tmp_path, monkeypatch):
 
     monkeypatch.setattr("uap_signal.reader_issue.httpx.post", fake_post)
     monkeypatch.setattr("uap_signal.reader_issue.httpx.patch", fake_patch)
-    sent = send_reader_issue(settings, root, date(2027, 1, 18), require_live=True, live_checker=lambda url: True)
+    page = (root / "dashboard" / "issue" / "2027-01-18.html").read_text(encoding="utf-8")
+    sent = send_reader_issue(settings, root, date(2027, 1, 18), require_live=True, live_checker=lambda url: page)
     assert sent["status"] == "sent"
     assert posted["json"]["status"] == "draft"
+    assert "<html" in posted["json"]["body"]
     assert "subscribers" not in posted["json"]
+    with pytest.raises(IssueError, match="already sent"):
+        approve_issue(root, date(2027, 1, 18), "owner")
+    with pytest.raises(IssueError, match="already sent"):
+        draft_issue(root=root, issue_day=date(2027, 1, 18), news_clusters=[])

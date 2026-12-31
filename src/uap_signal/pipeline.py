@@ -608,7 +608,10 @@ def _save_last_digest(settings: Settings, items: list) -> None:
     state_dir = Path(settings.state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
     path = state_dir / "last_digest.json"
-    path.write_text(json.dumps({"clusters": clusters}, indent=2), encoding="utf-8")
+    path.write_text(
+        json.dumps({"week": iso_week_id(date.today()), "clusters": clusters}, indent=2),
+        encoding="utf-8",
+    )
 
 
 class ReportDeliveryError(ValueError):
