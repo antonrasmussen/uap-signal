@@ -3,7 +3,7 @@
 **Report date:** 2026-06-15  
 **Release date (publisher):** 2026-06-12  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `2d34f824c9fe`  
+**Run ID:** `538e59594999`  
 **Subject:** Pentagon PURSUE Release 03 and surrounding news cycle
 
 ---
@@ -14,17 +14,17 @@
 
 > **Coverage limit:** 39 of 72 items were not read; their entries below repeat the catalog description only.
 
-This PURSUE release compiles 72 documents primarily from the Federal Bureau of Investigation, Department of War, Central Intelligence Agency, and NASA, focusing on unidentified anomalous phenomena (UAP) observed across multiple decades and locations. Notably, detailed first-hand narratives from federal law enforcement agents describe a series of luminous orb sightings near a sensitive national security site in the western United States during October 2023. These accounts consistently report large orange 'mother orbs' launching smaller red orbs, with coordinated light patterns and movements documented over several days (DOW-UAP-D077 to DOW-UAP-D083).
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
-Additional FBI reports provide corroborating observations of plasma orbs and other UAP activity in the northeastern United States spanning from 2021 through early 2026, including video evidence and site surveys (FBI-UAP-D004 to FBI-UAP-D010). Historical context is provided by Department of War documents from the late 1940s detailing early military evaluations of 'Flying Saucer' phenomena and directives for prompt reporting and investigation (DOW-UAP-D084, DOW-UAP-D086). NASA materials contribute astronaut debriefings and scientific analyses of luminous atmospheric phenomena during Mercury and Gemini missions in the 1960s, though these do not confirm extraterrestrial origins (NASA-UAP-D015 to NASA-UAP-D022). The Intelligence Community Agency offers analytical assessments of specific incidents, such as the 2022 Cheyenne Mountain sighting (ICA-UAP-D001).
+This overview uses the computed coverage for this release: 72 catalog records, 20 read in full, 13 read in part, 39 not read. Findings below rest only on the 33 documents whose text was examined.
 
-Overall, the release highlights persistent and multi-agency documentation of UAP encounters with consistent visual characteristics and behaviors, emphasizing ongoing investigative efforts. However, the nature and origin of these phenomena remain unresolved, with no definitive evidence supporting extraterrestrial explanations. The documents underscore the importance of continued systematic observation, interagency collaboration, and scientific analysis to enhance understanding and national security preparedness.
+This release presents a comprehensive collection of documents spanning multiple decades, focusing on unidentified anomalous phenomena (UAP) observed primarily in the United States. Recent detailed narratives from federal law enforcement agents describe complex sightings of luminous orbs and vehicle-like lights near sensitive national security sites in the western United States during October 2023. These accounts include observations of large orange 'mother orbs' launching smaller red orbs, unusual vehicle-like objects exhibiting non-conventional flight behaviors, and physical traces such as symmetrical ground scrapes. Historical documents from the mid-20th century provide context on earlier UFO investigations, including extensive analyses by military and intelligence agencies. NASA astronaut debriefings from the 1960s describe observations of luminous particles and debris during space missions, which were generally attributed to spacecraft-related phenomena rather than extraterrestrial origins. The release also includes FBI reports documenting civilian and military UAP encounters, highlighting ongoing public and governmental interest in these phenomena. Overall, the assembled records underscore the challenges in conclusively identifying UAPs due to limitations in data collection and analysis. They reflect a sustained effort by various agencies to document, assess, and understand these occurrences, while emphasizing the need for improved scientific methodologies and interagency collaboration to advance knowledge in this domain.
 
-**Key findings (model-written overview; each names the documents it rests on):**
+**Key findings (overview; each names the documents it rests on):**
 
-1. Consistent multi-day observations of luminous orange and red orb-like UAP near a sensitive western U.S. national security site in October 2023 by federal law enforcement agents (DOW-UAP-D077 to DOW-UAP-D083)
-2. Multiple FBI investigations and interviews document plasma orb sightings and related UAP activity in the northeastern United States from 2021 to 2026, supported by video evidence and site surveys (FBI-UAP-D004 to FBI-UAP-D010)
-3. Historical military evaluations from 1948-1949 analyzed hundreds of 'Flying Saucer' reports, concluding most sightings were explainable but emphasizing the need for prompt reporting and investigation (DOW-UAP-D084, DOW-UAP-D086)
+1. NASA astronaut debriefings from the 1960s missions, including Gemini 4 and Gemini 5, describe observations of luminous particles, debris, and atmospheric phenomena such as airglow and zodiacal light. These observations were scientifically assessed as spacecraft-related effects, including thruster emissions, fuel vapor, and window contamination, with no evidence supporting extraterrestrial origins. The 'McDivitt UFO' sighting was conclusively identified as the spacecraft's own booster stage, and astronaut reports emphasize the importance of proper scientific observation protocols during spaceflight. (NASA-UAP-D015, NASA-UAP-D016, NASA-UAP-D017, NASA-UAP-D018, NASA-UAP-D019, NASA-UAP-D020, NASA-UAP-D021, NASA-UAP-D022)
+
+
 
 Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
@@ -785,6 +785,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 - **WARNING** `identical_source_text_across_documents` — 2 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: FBI-UAP-PR005, FBI-UAP-PR006
 - **WARNING** `analysis_flag` — NASA-UAP-D016: claim dropped: cites page(s) [111, 114] that were not supplied
 
+
 ---
 
 ## News Cycle
@@ -814,4 +815,4 @@ Cumulative archive size after this release: **294** files.
 
 ---
 
-_Run `2d34f824c9fe` · report date 2026-06-15 · release 03 (2026-06-12)._
+_Run `538e59594999` · report date 2026-06-15 · release 03 (2026-06-12)._

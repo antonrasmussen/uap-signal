@@ -207,6 +207,7 @@ def cross_release_rows(
     ceiling = _id_key(current_id)
     for release_id in sorted((rid for rid in seen_ids if _id_key(rid) <= ceiling), key=_id_key):
         known = KNOWN_RELEASE_META.get(release_id, {})
+        saved_for_character = state.releases.get(release_id)
         if release_id == current_id:
             rows.append(
                 {
@@ -226,7 +227,8 @@ def cross_release_rows(
                 "files": str(
                     (saved.file_count if saved else None) or known.get("files") or "—"
                 ),
-                "character": known.get("character", "Prior PURSUE batch"),
+                "character": (saved_for_character.character if saved_for_character and saved_for_character.character else None)
+                or known.get("character", "Prior PURSUE batch"),
             }
         )
     return rows
@@ -235,6 +237,12 @@ def cross_release_rows(
 def report_filename(release_id: str, report_date: date) -> str:
     rid = release_id.zfill(2) if release_id.isdigit() else release_id
     return f"{report_date.isoformat()}-pursue-release-{rid}-report.md"
+
+
+def compute_correction_run_id(previous_run_id: str, overview_text: str) -> str:
+    """Overview-only corrections must not reuse compute_run_id, which ignores the overview text."""
+    payload = f"{previous_run_id}\n{overview_text}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()[:12]
 
 
 def compute_run_id(release_id: str, report_date: date, items: list[ReportItem]) -> str:

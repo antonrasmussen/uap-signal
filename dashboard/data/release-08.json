@@ -2,7 +2,7 @@
   "release_id": "08",
   "report_date": "2026-11-21",
   "release_date": "2026-11-21",
-  "run_id": "6bf35e4f3d15",
+  "run_id": "24e24097c402",
   "report_path": "reports/2026-11-21-pursue-release-08-report.md",
   "coverage": {
     "total": 43,
@@ -11,38 +11,15 @@
     "catalog_only": 3,
     "unavailable": 0
   },
-  "executive_summary": "This PURSUE release compiles 43 documents primarily from the Department of War and the Central Intelligence Agency, spanning historical and contemporary investigations into unidentified aerial phenomena (UAP). The collection includes detailed 1950s Air Intelligence Information Reports documenting multiple sightings across the United States and abroad, as well as early CIA memoranda from 1952 assessing the national security implications of 'flying saucers' and proposing scientific research panels. Additionally, the release covers the Advanced Aerospace Weapon System Applications Program (AAWSAP) and the Advanced Aerospace Threat Identification Program (AATIP) from the late 2000s, highlighting congressional interest and defense intelligence efforts to study advanced aerospace threats and technologies.\n\nThe documents reveal a consistent pattern of sightings with a significant portion remaining unexplained after investigation, as noted in CIA and Air Force reports from the 1950s. The AAWSAP and AATIP materials provide insight into government-sponsored research contracts with private aerospace entities like Bigelow Aerospace Advanced Space Studies, focusing on breakthrough aerospace technologies and potential foreign threats. Radar and sensor data from recent years also indicate high-speed, maneuvering aerial objects detected by U.S. military systems, underscoring ongoing operational concerns and the need for continued analysis.",
+  "executive_summary": "Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.\n\nThis overview uses the computed coverage for this release: 43 catalog records, 39 read in full, 1 read in part, 3 not read. Findings below rest only on the 40 documents whose text was examined.\n\nThe release encompasses a broad range of historical and contemporary documents detailing investigations, sightings, and research initiatives related to unidentified aerial phenomena (UAP) and advanced aerospace technologies. Early CIA memoranda from 1952 reveal initial efforts to establish scientific panels and intelligence coordination to analyze UFO reports, highlighting the challenges in explaining a subset of sightings and the recognition of potential national security implications. While many reports conclude with assessments attributing sightings to natural or conventional phenomena, some remain unresolved or describe anomalous characteristics such as rapid maneuvers, electromagnetic effects, or unusual propulsion. The BAASS Ten-Month Report from 2009 outlines ongoing research efforts into advanced aerospace concepts and UAP phenomena, including collaborations with civilian organizations and investigations into human biological effects. Overall, the documents reflect evolving governmental approaches to UAP, balancing scientific inquiry, intelligence analysis, and operational security considerations.",
   "key_findings": [
     {
-      "text": "CIA-UAP-D024, CIA-UAP-D025, CIA-UAP-D026, CIA-UAP-D027, CIA-UAP-D028, CIA-UAP-D029 document early CIA assessments and proposals for scientific study of UFOs, noting about 20% of sightings remain unexplained.",
+      "text": "In 1952, CIA memoranda proposed and initiated scientific panels and task forces to analyze UFO reports, recognizing that approximately 20% of sightings remained unexplained despite extensive Air Force investigations. These efforts underscored the national security implications and the need for coordinated research, although no definitive conclusions on the phenomena's nature were reached at that time (CIA-UAP-D024, CIA-UAP-D025, CIA-UAP-D027, CIA-UAP-D028).",
       "document_ids": [
         "CIA-UAP-D024",
         "CIA-UAP-D025",
-        "CIA-UAP-D026",
         "CIA-UAP-D027",
-        "CIA-UAP-D028",
-        "CIA-UAP-D029"
-      ]
-    },
-    {
-      "text": "DOW-UAP-D182, DOW-UAP-D183, DOW-UAP-D184, DOW-UAP-D185, DOW-UAP-D186, DOW-UAP-D187, DOW-UAP-D188, DOW-UAP-D172 detail the establishment and operation of AAWSAP and AATIP programs, including congressional sponsorship and contracted research into advanced aerospace threats.",
-      "document_ids": [
-        "DOW-UAP-D182",
-        "DOW-UAP-D183",
-        "DOW-UAP-D184",
-        "DOW-UAP-D185",
-        "DOW-UAP-D186",
-        "DOW-UAP-D187",
-        "DOW-UAP-D188",
-        "DOW-UAP-D172"
-      ]
-    },
-    {
-      "text": "DOW-UAP-D165 and multiple 1957 Air Intelligence Information Reports (DOW-UAP-D189 through DOW-UAP-D212) provide extensive eyewitness and radar data on UAP sightings exhibiting unusual flight characteristics and unexplained phenomena.",
-      "document_ids": [
-        "DOW-UAP-D165",
-        "DOW-UAP-D189",
-        "DOW-UAP-D212"
+        "CIA-UAP-D028"
       ]
     }
   ],
@@ -3033,7 +3010,7 @@
       "files": 43
     }
   ],
-  "report_sha256": "65c0b948013bce309387d9eb7fa703329dafb28fa0efa31ddcebbed5b86faeae",
+  "report_sha256": "a582555a67d86673d1c1fb6876f142b9379701161fb02cbd5a91a591256398d1",
   "publisher_coverage": {
     "Central Intelligence Agency": {
       "full_text": 6

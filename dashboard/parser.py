@@ -383,7 +383,7 @@ def parse_report(path: Path, release_id: str | None = None) -> dict[str, Any]:
 
     key_findings: list[dict[str, Any]] = []
     kf_section = re.search(
-        r"\*\*Key findings \(model-written overview.*?\*\*\n\n(.*?)(?:\n\nCatalog records|\n---)",
+        r"\*\*Key findings \((?:model-written )?overview.*?\*\*\n\n(.*?)(?:\n\nCatalog records|\n---)",
         text,
         re.S,
     )
@@ -402,7 +402,7 @@ def parse_report(path: Path, release_id: str | None = None) -> dict[str, Any]:
 
     quality_text = sections.get("quality", "").split("## ")[0]
     quality_checks: Any
-    if "No duplicate-summary" in quality_text:
+    if "No duplicate-summary" in quality_text and "overview was not checked" not in quality_text.lower():
         quality_checks = {"status": "clean"}
     else:
         issues = [
@@ -424,7 +424,7 @@ def parse_report(path: Path, release_id: str | None = None) -> dict[str, Any]:
 
     exec_summary = ""
     exec_m = re.search(
-        r"## Executive Summary\n\n.*?\n\n((?:This |The ).*?)(?:\n\n\*\*Key findings|\n\nCatalog records)",
+        r"## Executive Summary\n\n.*?\n\n((?:Corrected on .+?\n\n)?(?:This |The ).*?)(?:\n\n\*\*Key findings|\n\nCatalog records)",
         text,
         re.S,
     )

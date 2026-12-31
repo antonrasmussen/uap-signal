@@ -290,6 +290,38 @@ def report_cmd(
     typer.echo(f"chars={len(markdown)}")
 
 
+@app.command("correct-overview")
+def correct_overview_cmd(
+    release_id: str = typer.Argument(..., help="Release ID such as 05 or 5."),
+    no_model: bool = typer.Option(False, "--no-model", help="Rebuild the overview from document records only."),
+    provider: str | None = typer.Option(None, "--provider", help="anthropic or openai."),
+    model: str | None = typer.Option(None, "--model", help="Override LLM model."),
+) -> None:
+    """Rewrite only the overview of a committed report and record a new run id."""
+    from uap_signal.correct_overview import correct_overview_file
+    from uap_signal.release_watch import format_release_label
+
+    settings = get_settings()
+    rid = format_release_label(release_id)
+    state = load_release_state(settings.state_dir)
+    recorded = state.releases.get(rid)
+    if not recorded or not recorded.report_path:
+        raise typer.BadParameter(f"No recorded report for release {rid}.")
+    path = Path(recorded.report_path)
+    if not path.is_file():
+        raise typer.BadParameter(f"Report not found: {path}")
+    result = correct_overview_file(
+        path,
+        settings,
+        provider=provider,
+        model=model,
+        use_model=not no_model,
+    )
+    typer.echo(f"wrote={result['path']}")
+    typer.echo(f"run_id={result['run_id']}")
+    typer.echo(f"findings={len(result['findings'])}")
+
+
 @app.command("send-report")
 def send_report(
     path: Path,

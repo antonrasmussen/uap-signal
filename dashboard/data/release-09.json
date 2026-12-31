@@ -2,7 +2,7 @@
   "release_id": "09",
   "report_date": "2026-12-11",
   "release_date": "2026-12-11",
-  "run_id": "7f43ca2fa717",
+  "run_id": "f20e3e7ff627",
   "report_path": "reports/2026-12-11-pursue-release-09-report.md",
   "coverage": {
     "total": 81,
@@ -11,34 +11,24 @@
     "catalog_only": 3,
     "unavailable": 0
   },
-  "executive_summary": "This PURSUE release compiles 81 documents primarily from the Department of War (DoW), supplemented by Federal Aviation Administration (FAA) and National Archives and Records Administration (NARA) records. The majority of the material dates from 1952 and details extensive visual and radar observations of unidentified aerial phenomena (UAP) over the Washington, D.C. area and surrounding regions, including Virginia and Maryland. These reports include multiple eyewitness accounts from military personnel, civilians, and aircrews, describing objects with varying shapes, colors, and flight behaviors, often corroborated by radar data. The release also contains several U.S. Navy aviation hazard reports from 2013 to 2019 documenting encounters with unidentified aerial devices over the Atlantic Ocean's Warning Area 72.\n\nThe documents reveal a pattern of sightings involving luminous, fast-moving, and sometimes stationary objects exhibiting unconventional flight characteristics. Several reports include detailed witness questionnaires and official Air Force assessments, with some cases remaining unexplained due to limitations in data or environmental factors such as temperature inversions. Additionally, the release includes informal NARA emails recounting historical anecdotal accounts related to alleged alien bodies and early UFO sightings. Overall, the collection provides a comprehensive snapshot of mid-20th-century UAP investigations and more recent aviation hazard encounters, highlighting ongoing challenges in identification and risk assessment.",
+  "executive_summary": "Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.\n\nThis overview uses the computed coverage for this release: 81 catalog records, 73 read in full, 5 read in part, 3 not read. Findings below rest only on the 78 documents whose text was examined.\n\nThis corrected overview keeps only statements that the cited document records support. Each finding below is a page-cited claim from an examined document.",
   "key_findings": [
     {
-      "text": "Multiple coordinated radar and visual sightings over Washington, D.C. and nearby areas in July 1952, involving objects with unusual flight patterns and colors (DOW-UAP-D215, DOW-UAP-D216, DOW-UAP-D225, DOW-UAP-D232)",
+      "text": "Assessment: Unidentified objects were sighted between 0005E and 0530E on 20 July 1952, with visual sightings inconsistent and some observers believing the objects may have been stars; the only positive report was radar targets on the Washington ARTC radar scopes, some near Andrews AFB. (DOW-UAP-D215)",
       "document_ids": [
-        "DOW-UAP-D215",
-        "DOW-UAP-D216",
-        "DOW-UAP-D225",
-        "DOW-UAP-D232"
+        "DOW-UAP-D215"
       ]
     },
     {
-      "text": "Numerous detailed eyewitness accounts from military and civilian observers describing luminous, fast-moving, and sometimes stationary objects with varying shapes and colors, often corroborated by radar data (DOW-UAP-D217, DOW-UAP-D218, DOW-UAP-D227, DOW-UAP-D250, DOW-UAP-D261)",
+      "text": "Recorded account: At 0005 EST, a series of five unidentified targets appeared on the radar scope at Washington National Airport, which were different from aircraft returns; no visual confirmation was initially made, but Andrews Air Force Base personnel later reported visual sightings of three objects in the indicated position. (DOW-UAP-D216)",
       "document_ids": [
-        "DOW-UAP-D217",
-        "DOW-UAP-D218",
-        "DOW-UAP-D227",
-        "DOW-UAP-D250",
-        "DOW-UAP-D261"
+        "DOW-UAP-D216"
       ]
     },
     {
-      "text": "U.S. Navy aviation hazard reports from 2013 to 2019 document encounters with unidentified aerial devices in controlled airspace over the Atlantic Ocean, highlighting ongoing operational risks (DOW-UAP-D268, DOW-UAP-D270, DOW-UAP-D271, DOW-UAP-D275)",
+      "text": "Recorded account: Four elliptical-shaped; about 1/3 the size of a transport aircraft; white; four abreast in close formation; noiseless; terrific speed; an abrupt stop with a second's pause then a right angle turn at the same altitude continuing speed for three seconds and disappearing in mid-air. (DOW-UAP-D217)",
       "document_ids": [
-        "DOW-UAP-D268",
-        "DOW-UAP-D270",
-        "DOW-UAP-D271",
-        "DOW-UAP-D275"
+        "DOW-UAP-D217"
       ]
     }
   ],
@@ -5446,7 +5436,7 @@
       "files": 81
     }
   ],
-  "report_sha256": "d6aa1204ca8990bdbe45fcd2ab8e1426394454dad98a834ded5ee6427f70641a",
+  "report_sha256": "4980360ed98f337747cc443f26fd002b3ff9ff51233aec615c40bbb18a898314",
   "publisher_coverage": {
     "Department of War": {
       "partial_text": 5,

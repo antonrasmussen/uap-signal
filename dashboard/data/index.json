@@ -4,7 +4,7 @@
       "release_id": "01",
       "report_date": "2026-05-08",
       "release_date": "2026-05-08",
-      "run_id": "394b1e22d080",
+      "run_id": "ddb797872f95",
       "report_path": "reports/2026-05-08-pursue-release-01-report.md",
       "coverage": {
         "total": 158,
@@ -18,7 +18,7 @@
       "release_id": "02",
       "report_date": "2026-05-22",
       "release_date": "2026-05-22",
-      "run_id": "53a91a1a3412",
+      "run_id": "3aca32ece711",
       "report_path": "reports/2026-05-22-pursue-release-02-report.md",
       "coverage": {
         "total": 64,
@@ -32,7 +32,7 @@
       "release_id": "03",
       "report_date": "2026-06-15",
       "release_date": "2026-06-12",
-      "run_id": "2d34f824c9fe",
+      "run_id": "538e59594999",
       "report_path": "reports/2026-06-15-pursue-release-03-report.md",
       "coverage": {
         "total": 72,
@@ -46,7 +46,7 @@
       "release_id": "04",
       "report_date": "2026-07-31",
       "release_date": "2026-07-10",
-      "run_id": "318563a5c936",
+      "run_id": "0d00e82e20ae",
       "report_path": "reports/2026-07-31-pursue-release-04-report.md",
       "coverage": {
         "total": 40,
@@ -60,7 +60,7 @@
       "release_id": "05",
       "report_date": "2026-08-07",
       "release_date": "2026-08-07",
-      "run_id": "c850e2dcb250",
+      "run_id": "20796622dfbe",
       "report_path": "reports/2026-08-07-pursue-release-05-report.md",
       "coverage": {
         "total": 41,
@@ -74,7 +74,7 @@
       "release_id": "06",
       "report_date": "2026-09-18",
       "release_date": "2026-09-18",
-      "run_id": "fd5c4ed11e75",
+      "run_id": "375d61549939",
       "report_path": "reports/2026-09-18-pursue-release-06-report.md",
       "coverage": {
         "total": 75,
@@ -88,7 +88,7 @@
       "release_id": "07",
       "report_date": "2026-10-23",
       "release_date": "2026-10-23",
-      "run_id": "d34cc84b5cc3",
+      "run_id": "62dcd9bca9fe",
       "report_path": "reports/2026-10-23-pursue-release-07-report.md",
       "coverage": {
         "total": 28,
@@ -102,7 +102,7 @@
       "release_id": "08",
       "report_date": "2026-11-21",
       "release_date": "2026-11-21",
-      "run_id": "6bf35e4f3d15",
+      "run_id": "24e24097c402",
       "report_path": "reports/2026-11-21-pursue-release-08-report.md",
       "coverage": {
         "total": 43,
@@ -116,7 +116,7 @@
       "release_id": "09",
       "report_date": "2026-12-11",
       "release_date": "2026-12-11",
-      "run_id": "7f43ca2fa717",
+      "run_id": "f20e3e7ff627",
       "report_path": "reports/2026-12-11-pursue-release-09-report.md",
       "coverage": {
         "total": 81,

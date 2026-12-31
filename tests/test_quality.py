@@ -96,3 +96,5 @@ def test_synthesis_input_states_coverage_and_marks_unread_items():
     text = synthesis_input("08", "2026-11-20", items)
     assert "coverage full_text" in text and "coverage catalog_only" in text
     assert '"catalog_only": 1' in text
+    assert "catalog date" in text and "claims:" in text
+    assert "say the overview covers a subset" not in text

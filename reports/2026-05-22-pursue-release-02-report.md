@@ -3,7 +3,7 @@
 **Report date:** 2026-05-22  
 **Release date (publisher):** 2026-05-22  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `53a91a1a3412`  
+**Run ID:** `3aca32ece711`  
 **Subject:** Pentagon PURSUE Release 02 and surrounding news cycle
 
 ---
@@ -14,15 +14,19 @@
 
 > **Coverage limit:** 58 of 64 items were not read; their entries below repeat the catalog description only.
 
-This PURSUE release includes 64 items primarily from the Department of War, with contributions from NASA, the Department of Energy, the CIA, and the Office of the Director of National Intelligence. The documents span a wide historical range, with notable full-text records detailing UAP sightings and investigations from the late 1940s through 2025. Key narratives include a 1973 CIA report on a Soviet-era UAP sighting near a weapons testing range, detailed radar imagery analysis by the Department of Energy, and a recent 2025 intelligence officer's firsthand account of multiple glowing orb UAPs near a sensitive military test site.
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
-The release also contains historical correspondence and meeting announcements reflecting scientific interest in UAP phenomena, such as discussions by physicist James Tuck and a 1986 astronomers' club meeting featuring a presentation on UFOs. Partial text from Department of War records provides additional context on early post-WWII sightings of green fireballs and luminous objects, primarily in New Mexico. However, the majority of the Department of War items are catalog-only, limiting detailed analysis of those records. Overall, the release offers a mix of firsthand observations, technical analyses, and institutional responses to UAP phenomena over several decades.
+This overview uses the computed coverage for this release: 64 catalog records, 5 read in full, 1 read in part, 58 not read. Findings below rest only on the 6 documents whose text was examined.
 
-**Key findings (model-written overview; each names the documents it rests on):**
+This release presents a diverse collection of documents spanning several decades and geographic locations, detailing various observations and investigations related to unidentified aerial phenomena (UAP). The records include firsthand witness accounts, scientific analyses, and administrative communications from multiple agencies, including the CIA, Department of Energy, Department of War, and the Office of the Director of National Intelligence. Notably, the documents cover phenomena such as green circular objects observed near Soviet weapons testing sites, green fireballs over New Mexico in the late 1940s, and recent U.S. military encounters with glowing orange orbs near sensitive test ranges. The materials reveal ongoing interest and investigation into UAPs, with some reports providing detailed witness narratives and scientific assessments, while others remain limited to catalog descriptions without substantive content. The historical documents highlight early efforts to categorize and understand anomalous aerial events, including analyses by scientists like Dr. Lincoln LaPaz. More recent accounts describe dynamic and close-range encounters involving multiple UAPs exhibiting unusual behaviors. However, many records lack corroborating sensor data or technical analyses, underscoring the challenges in conclusively identifying these phenomena. Overall, the release underscores the complexity and persistence of UAP observations across different contexts and time periods. It reflects a mixture of documented sightings, scientific curiosity, and administrative efforts to collect and disseminate information, while also illustrating gaps in data and the need for continued systematic investigation.
 
-1. CIA-UAP-D001 documents a 1973 Soviet weapons testing area UAP sighting involving a bright green circular object with concentric circles.
-2. DOE-UAP-D001 and DOE-UAP-D002 provide radar imagery and physicist correspondence analyzing unidentified objects and atmospheric phenomena related to UAPs.
-3. ODNI-UAP-D001 offers a detailed 2025 intelligence officer narrative describing multiple glowing orange orb UAPs exhibiting complex maneuvers near a military test range.
+**Key findings (overview; each names the documents it rests on):**
+
+1. In late summer 1973 near the Sary Shagan Weapons Testing Range in the USSR, a former Soviet citizen reported observing a bright green circular object that formed concentric circles before dissipating silently. This account is documented in a CIA intelligence report, which provides limited technical analysis and no corroborating sensor data. (CIA-UAP-D001)
+2. Between 1948 and 1950 in New Mexico, multiple sightings of green fireballs and other luminous aerial phenomena were recorded by military personnel, pilots, and civilians. Dr. Lincoln LaPaz analyzed these events, noting their unusual green color, longer duration than typical meteors, and non-meteoric characteristics, including a notable green fireball observed on December 12, 1948, which traveled at high speed and low altitude. (DOW-UAP-D017)
+3. A senior U.S. intelligence officer's narrative from late 2025 describes a helicopter mission investigating loud noises and UAP near a sensitive military test range in the Western United States. The mission included multiple sightings of glowing orange orbs exhibiting complex behaviors such as splitting, rapid acceleration, and coordinated formations near fighter jets. Ground teams found debris from weapons testing but no direct explanation for the UAPs. (ODNI-UAP-D001)
+
+
 
 Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
@@ -214,7 +218,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 ## Quality Checks
 
-No duplicate-summary, mismatched-identity, or analysis-flag issues were detected in this run's records.
+No duplicate-summary, mismatched-identity, analysis-flag, or overview issues were detected in this run's records. The overview was checked against the cited records.
 
 ---
 
@@ -244,4 +248,4 @@ Cumulative archive size after this release: **222** files.
 
 ---
 
-_Run `53a91a1a3412` · report date 2026-05-22 · release 02 (2026-05-22)._
+_Run `3aca32ece711` · report date 2026-05-22 · release 02 (2026-05-22)._

@@ -3,7 +3,7 @@
 **Report date:** 2026-09-18  
 **Release date (publisher):** 2026-09-18  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `fd5c4ed11e75`  
+**Run ID:** `375d61549939`  
 **Subject:** Pentagon PURSUE Release 06 and surrounding news cycle
 
 ---
@@ -14,17 +14,18 @@
 
 > **Coverage limit:** 16 of 75 items were not read; their entries below repeat the catalog description only.
 
-This PURSUE release consolidates 75 documents primarily from the Department of War (DoW) with a focus on historical and contemporary observations of unidentified aerial phenomena (UAP), as well as technical research under the Advanced Aerospace Weapon System Applications Program (AAWSAP). The release includes detailed military mission reports from 2022 and 2025 documenting UAP encounters in the Middle East, characterized by objects exhibiting high speeds, agile maneuvers, and varying sizes, with no interference to missions (DOW-UAP-D106, DOW-UAP-D107, DOW-UAP-D108, DOW-UAP-D109). Historical data from 1952 related to a notable sighting near Tremonton, Utah, is also included, featuring photographic evidence and expert analysis by Chief Warrant Officer Delbert C. Newhouse (DOW-UAP-D103). 
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
-The release further provides extensive Defense Intelligence Reference Documents (DIRDs) from 2008 to 2011 under AAWSAP, covering advanced aerospace technologies such as programmable matter, invisibility cloaking, superconductors, spacetime metric engineering, and various propulsion concepts including aneutronic fusion and antimatter propulsion (DOW-UAP-D110, DOW-UAP-D118, DOW-UAP-D122, DOW-UAP-D131, DOW-UAP-D132, DOW-UAP-D145). These documents reflect a broad research effort into breakthrough aerospace weapon systems and propulsion technologies, highlighting both theoretical and experimental advancements. Additionally, local law enforcement transcripts from 2023-2024 provide recent civilian observations of UAPs with subjective descriptions of behavior and light emissions (LLE-UAP-D001, LLE-UAP-D002, LLE-UAP-D004). 
+This overview uses the computed coverage for this release: 75 catalog records, 23 read in full, 36 read in part, 16 not read. Findings below rest only on the 59 documents whose text was examined.
 
-Overall, this release offers a comprehensive view of UAP encounters spanning decades, combined with in-depth technical research into advanced aerospace systems. While many documents provide full or partial text coverage, some items remain catalog-only and thus are not analyzed here. The data underscores ongoing military interest in UAP phenomena and the pursuit of advanced aerospace technologies with potential defense applications.
+This release encompasses a diverse collection of documents spanning from early Cold War-era sightings to recent military observations and advanced aerospace research programs. Historical records include detailed accounts and analyses of the 1952 Tremonton, Utah sighting by Chief Warrant Officer Delbert C. Newhouse, which remains inconclusive despite extensive photographic and expert evaluations. These include studies on programmable matter, metamaterials, superconductors, spacetime metric engineering, antimatter propulsion, fusion propulsion, high-energy lasers, and quantum communication. While these documents provide extensive theoretical and technical overviews, they do not present experimental validation or direct links to observed unidentified phenomena. Additionally, law enforcement reports from Colorado in 2023 and 2024 describe subjective observations of aerial phenomena with limited objective data. Catalog-only entries include various video and audio files related to UAP sightings and investigations. Overall, the release offers a comprehensive view of historical and contemporary UAP-related documentation alongside advanced aerospace research, highlighting ongoing challenges in identification, analysis, and technological development in this domain.
 
-**Key findings (model-written overview; each names the documents it rests on):**
+**Key findings (overview; each names the documents it rests on):**
 
-1. Military mission reports from 2022 and 2025 document UAPs exhibiting high speeds (up to 500 mph), agile maneuvers, and sizes around 1-2 meters, observed during ISR and air operations without mission interference (DOW-UAP-D106, DOW-UAP-D107, DOW-UAP-D108, DOW-UAP-D109).
-2. Historical 1952 sighting near Tremonton, Utah, includes photographic evidence and expert analysis by Chief Warrant Officer Delbert C. Newhouse, with hypotheses considering natural phenomena but no definitive explanation (DOW-UAP-D103).
-3. AAWSAP-related Defense Intelligence Reference Documents reveal extensive research into advanced aerospace technologies such as programmable matter, invisibility cloaking, superconductors, spacetime engineering, and novel propulsion methods including aneutronic fusion and antimatter propulsion (DOW-UAP-D110, DOW-UAP-D118, DOW-UAP-D122, DOW-UAP-D131, DOW-UAP-D132, DOW-UAP-D145).
+1. The 1952 Tremonton, Utah sighting by Chief Warrant Officer Delbert C. Newhouse involved multiple bright objects filmed in rough formation. Despite expert photographic analysis and consideration of explanations such as pillow balloons or birds, no definitive identification was reached, and the objects exhibited brightness and maneuvering inconsistent with known aircraft or balloons. (DOW-UAP-D103, DOW-UAP-D102, DOW-UAP-D105, DOW-UAP-D104)
+2. The Advanced Aerospace Weapon System Applications Program (AAWSAP) documents provide extensive theoretical and technical surveys of advanced propulsion concepts, materials science, quantum technologies, and aerospace systems. Topics include programmable matter, metamaterials, spacetime metric engineering, antimatter and fusion propulsion, high-energy lasers, and quantum communication. However, these documents do not include experimental validation or direct evidence linking these technologies to observed unidentified phenomena. (DOW-UAP-D110, DOW-UAP-D112, DOW-UAP-D113, DOW-UAP-D114, DOW-UAP-D115, DOW-UAP-D116, DOW-UAP-D118, DOW-UAP-D122, DOW-UAP-D131, DOW-UAP-D132, DOW-UAP-D134, DOW-UAP-D152, DOW-UAP-D123, DOW-UAP-D124, DOW-UAP-D125, DOW-UAP-D126, DOW-UAP-D127, DOW-UAP-D128, DOW-UAP-D129, DOW-UAP-D130, DOW-UAP-D133, DOW-UAP-D135, DOW-UAP-D136, DOW-UAP-D137, DOW-UAP-D138, DOW-UAP-D139, DOW-UAP-D140, DOW-UAP-D141, DOW-UAP-D142, DOW-UAP-D143, DOW-UAP-D144, DOW-UAP-D145, DOW-UAP-D146, DOW-UAP-D147, DOW-UAP-D148, DOW-UAP-D149, DOW-UAP-D150, DOW-UAP-D151, DOW-UAP-D153)
+
+
 
 Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
@@ -1245,11 +1246,11 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 
 0 error(s), 12 warning(s) from cross-document checks on this run:
 
-- **WARNING** `summary_names_other_document` — DOW-UAP-PR159: summary names DOW-UAP-D102 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR133: summary names DOW-UAP-D107 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR135: summary names DOW-UAP-D108 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR140: summary names DOW-UAP-D109 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR141: summary names DOW-UAP-D109 but not this document.
+- **WARNING** `summary_names_other_document` — DOW-UAP-PR159: summary names DOW-UAP-D102 but not this document.
 - **WARNING** `analysis_flag` — DOW-UAP-D111: claim dropped: cites page(s) [16] that were not supplied
 - **WARNING** `analysis_flag` — DOW-UAP-D123: claim dropped: cites page(s) [8] that were not supplied
 - **WARNING** `analysis_flag` — DOW-UAP-D143: claim dropped: cites page(s) [68] that were not supplied
@@ -1257,6 +1258,7 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 - **WARNING** `analysis_flag` — DOW-UAP-D150: claim dropped: cites page(s) [45] that were not supplied
 - **WARNING** `analysis_flag` — DOW-UAP-D150: claim dropped: cites page(s) [45] that were not supplied
 - **WARNING** `analysis_flag` — DOW-UAP-D150: claim dropped: cites page(s) [45] that were not supplied
+
 
 ---
 
@@ -1290,4 +1292,4 @@ Cumulative archive size after this release: **450** files.
 
 ---
 
-_Run `fd5c4ed11e75` · report date 2026-09-18 · release 06 (2026-09-18)._
+_Run `375d61549939` · report date 2026-09-18 · release 06 (2026-09-18)._

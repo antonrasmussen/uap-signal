@@ -3,7 +3,7 @@
 **Report date:** 2026-05-08  
 **Release date (publisher):** 2026-05-08  
 **Prepared by:** uap-signal automated analysis  
-**Run ID:** `394b1e22d080`  
+**Run ID:** `ddb797872f95`  
 **Subject:** Pentagon PURSUE Release 01 and surrounding news cycle
 
 ---
@@ -14,15 +14,19 @@
 
 > **Coverage limit:** 109 of 158 items were not read; their entries below repeat the catalog description only.
 
-This PURSUE release report covers a subset of 80 documents out of 158 total items, focusing primarily on detailed U.S. military mission reports from the Department of War (DoW) and astronaut observations from NASA. The military reports, mostly full-text, document numerous Unidentified Aerial Phenomena (UAP) sightings during ISR and reconnaissance missions in the Arabian Gulf, Eastern Mediterranean, Syria, Iraq, and surrounding regions from 2016 through 2024. These reports include detailed sensor data, flight timelines, and operator assessments, often describing UAPs exhibiting unusual flight characteristics such as rapid maneuvers, high speeds, and erratic movements. Several reports also note environmental factors like cloud cover and electromagnetic interference affecting observations.
+Corrected on 2026-12-30: the overview was rebuilt from the per-document records already in this report. Per-document sections and the news section were not changed.
 
-NASA documents provide historical astronaut accounts of visual phenomena during lunar and orbital missions from the 1960s and 1970s, including descriptions of particles, flashes of light, and unidentified objects near spacecraft. These observations contribute to the broader context of aerial and space anomalies but are distinct from the military operational reports. The findings below are based on the full and partial text materials. Catalog-only items are listed separately and were not read.
+This overview uses the computed coverage for this release: 158 catalog records, 41 read in full, 8 read in part, 109 not read. Findings below rest only on the 49 documents whose text was examined.
 
-**Key findings (model-written overview; each names the documents it rests on):**
+This corrected overview keeps only statements that the cited document records support. Each finding below is a page-cited claim from an examined document.
 
-1. Multiple U.S. military ISR missions under USCENTCOM and related commands have documented UAP sightings with detailed sensor and operational data, indicating consistent occurrences of aerial phenomena with unusual flight characteristics (DOW-UAP-D003, DOW-UAP-D010, DOW-UAP-D012, DOW-UAP-D014, DOW-UAP-D016, DOW-UAP-D018, DOW-UAP-D019, DOW-UAP-D020, DOW-UAP-D023, DOW-UAP-D025, DOW-UAP-D027, DOW-UAP-D028, DOW-UAP-D032, DOW-UAP-D033, DOW-UAP-D035, DOW-UAP-D038, DOW-UAP-D042, DOW-UAP-D044, DOW-UAP-D050, DOW-UAP-D051, DOW-UAP-D052, DOW-UAP-D055, DOW-UAP-D056, DOW-UAP-D057, DOW-UAP-D058, DOW-UAP-D060, DOW-UAP-D061, DOW-UAP-D062, DOW-UAP-D063, DOW-UAP-D064, DOW-UAP-D065, DOW-UAP-D074, DOW-UAP-D075)
-2. Astronaut observations from NASA missions Apollo 11, 12, 17, Gemini 7, and Skylab report various unexplained visual phenomena such as particles, flashes, and bright objects near spacecraft, contributing historical context to aerial anomaly research (NASA-UAP-D001, NASA-UAP-D002, NASA-UAP-D003, NASA-UAP-D004, NASA-UAP-D005, NASA-UAP-D006, NASA-UAP-D007)
-3. Partial text mission reports corroborate full-text findings by describing UAP sightings with estimated speeds, altitudes, and flight behaviors, emphasizing the subjective nature of operator interpretations during these events (DOW-UAP-D004, DOW-UAP-D005, DOW-UAP-D006, DOW-UAP-D007, DOW-UAP-D008, DOW-UAP-D048, DOW-UAP-D049, DOW-UAP-D054)
+**Key findings (overview; each names the documents it rests on):**
+
+1. Recorded account: At approximately 1736Z, 4 UAP were observed beneath cloud coverage, with 1 UAP observed at 17:36:22, 2 UAP observed side by side at 17:36:30, and 1 UAP observed at 17:36:49. (DOW-UAP-D003)
+2. Recorded account: At 1514Z, 1.4a observed 1X UAP (see Observation 1). (DOW-UAP-D010)
+3. Recorded account: 1.4a observed a UAP at 2043Z flying north to northeast and followed it as long as possible but could not get a positive ID on the UAP. (DOW-UAP-D012)
+
+
 
 Catalog records are listings of documents the publisher released. A document being published in a government archive does not mean the government endorses its contents, and re-listed documents or news coverage of the same source are not independent corroboration.
 
@@ -1050,14 +1054,15 @@ Classification is rule-based (`classifier.py`); summaries come from the model on
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR034: summary names DOW-UAP-D33 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR035: summary names DOW-UAP-D35 but not this document.
 - **WARNING** `summary_names_other_document` — DOW-UAP-PR036: summary names DOW-UAP-D38 but not this document.
-- **WARNING** `identical_source_text_across_documents` — 3 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: https://www.war.gov/medialink/ufo/release_1/38_143685_box7_incident_summaries_1-100.pdf, https://www.war.gov/medialink/ufo/release_1/38_143685_box7_incident_summaries_101-172.pdf, https://www.war.gov/medialink/ufo/release_1/38_143685_box7_incident_summaries_173-233.pdf
-- **WARNING** `identical_source_text_across_documents` — 18 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_1.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_10.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_2.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_3.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_4.pdf, https://www.war.gov/medialink/ufo/release_1/65_hs1-834228961_62-hq-83894_section_5.pdf…
-- **WARNING** `identical_source_text_across_documents` — 2 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: https://www.war.gov/medialink/ufo/release_1/fbi-photo-b20.pdf, https://www.war.gov/medialink/ufo/release_1/fbi-photo-b21.pdf
+- **WARNING** `identical_source_text_across_documents` — 3 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: 38_143685_BOX7_INCIDENT_SUMMARIES_1-100, 38_143685_BOX_INCIDENT_SUMMARIES_101-172, 38_143685_BOX_INCIDENT_SUMMARIES_173-233
+- **WARNING** `identical_source_text_across_documents` — 18 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: 65_HS1-834228961_62-HQ-83894_SECTION_001, 65_HS1-834228961_62-HQ-83894_SECTION_002, 65_HS1-834228961_62-HQ-83894_SECTION_003, 65_HS1-834228961_62-HQ-83894_SECTION_004, 65_HS1-834228961_62-HQ-83894_SECTION_005, 65_HS1-834228961_62-HQ-83894_SECTION_006…
+- **WARNING** `identical_source_text_across_documents` — 2 documents share identical source text and therefore an identical summary; they are not distinguishable from what was examined: FBI PHOTO B020, FBI PHOTO B021
 - **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [7, 8] that were not supplied
 - **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [79, 80] that were not supplied
 - **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [7, 8] that were not supplied
 - **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [74, 75] that were not supplied
 - **WARNING** `analysis_flag` — DOW-UAP-D048: claim dropped: cites page(s) [80, 81] that were not supplied
+
 
 ---
 
@@ -1086,4 +1091,4 @@ Cumulative archive size after this release: **158** files.
 
 ---
 
-_Run `394b1e22d080` · report date 2026-05-08 · release 01 (2026-05-08)._
+_Run `ddb797872f95` · report date 2026-05-08 · release 01 (2026-05-08)._
