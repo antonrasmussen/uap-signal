@@ -8,11 +8,12 @@ on:
       - reports/**
       - reconstructions/**
       - cases/**
+      - issues/**
       - state/releases.json
       - .github/workflows/pages.yml
   workflow_dispatch:
   workflow_run:
-    workflows: ["Daily UAP Signal Watch"]
+    workflows: ["Daily UAP Signal Watch", "Weekly UAP Signal News Digest", "Reader Issue"]
     types: [completed]
 
 permissions:

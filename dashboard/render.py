@@ -105,7 +105,11 @@ def _paragraphs(text: str, document_id: str | None = None) -> str:
     return "".join(f"<p>{esc(redact_display(part, document_id))}</p>" for part in split_paragraphs(text))
 
 
-def render_home(cases: list[dict[str, Any]], latest: dict[str, Any]) -> str:
+def render_home(cases: list[dict[str, Any]], latest: dict[str, Any], latest_issue: str | None = None) -> str:
+    if latest_issue:
+        latest_issue_html = f'<p><a href="issue/{esc(latest_issue)}.html">Read the {esc(latest_issue)} issue</a> · <a href="issues.html">Archive</a></p>'
+    else:
+        latest_issue_html = "<p>No reader issue has been published yet. The weekly issue will link here after it is approved.</p>"
     featured = next((case for case in cases if case["slug"] == "kearney-1957"), cases[0] if cases else None)
     start = "".join(
         f'<li><a href="{esc(case["href"])}">{esc(case["title"])}</a> — {esc(case["status_label"])}</li>'
@@ -136,7 +140,7 @@ def render_home(cases: list[dict[str, Any]], latest: dict[str, Any]) -> str:
     </section>
     <section class="panel">
       <h2>Latest issue</h2>
-      <p>No reader issue has been published yet. The weekly issue will link here after it is approved.</p>
+      {latest_issue_html}
     </section>
     """
     return page_shell(

@@ -62,14 +62,26 @@ jobs:
             uap-signal digest
           fi
 
+      - name: Draft reader issue
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        env:
+          CORRECTIONS_CONTACT: ${{ vars.CORRECTIONS_CONTACT }}
+          POSTAL_ADDRESS: ${{ secrets.POSTAL_ADDRESS }}
+        run: uap-signal issue draft
+
       - name: Commit news state updates
         # Persist failed-URL bookkeeping even when digest exits non-zero, so the next run can prefer later stories.
         if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: |
-          if [ -n "$(git status --porcelain state)" ]; then
+          if [ -n "$(git status --porcelain state issues dashboard/issue dashboard/issues.html)" ]; then
             git config user.name "uap-signal-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add state
+            for path in issues dashboard/issue dashboard/issues.html; do
+              if [ -e "$path" ]; then
+                git add "$path"
+              fi
+            done
             git commit -m "chore: weekly news digest state update"
             git pull --rebase origin main
             git push
