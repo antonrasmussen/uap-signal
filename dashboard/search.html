@@ -18,7 +18,7 @@
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header compact">
     <p class="eyebrow">UAP Signal</p>
-    <nav class="site-nav" aria-label="Site"><a href="index.html">Home</a><a href="how-this-works.html">How this works</a><a href="reconstructions.html">Gallery</a><a href="data.html">Data</a><a href="search.html">Search</a></nav>
+    <nav class="site-nav" aria-label="Site"><a href="index.html">Home</a><a href="reading-room.html">Reading Room</a><a href="how-this-works.html">How this works</a><a href="reconstructions.html">Gallery</a><a href="data.html">Data</a><a href="search.html">Search</a></nav>
   </header>
   <main id="content" class="layout">
     
@@ -27,6 +27,15 @@
     <form id="search-form" role="search">
       <label for="search-q">Search the files</label>
       <input id="search-q" name="q" type="search" />
+      <label for="search-type">Content type</label>
+      <select id="search-type" name="type">
+        <option value="">All types</option>
+        <option value="document">Documents</option>
+        <option value="book">Books</option>
+        <option value="paper">Papers</option>
+        <option value="note">Field notes</option>
+        <option value="hypothesis">Hypotheses</option>
+      </select>
       <button type="submit">Search</button>
     </form>
     <noscript><p>Search needs JavaScript. Release pages list every document without it.</p></noscript>
