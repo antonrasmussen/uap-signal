@@ -1,0 +1,15 @@
+{
+  "id": "observation:hufford-presence",
+  "slug": "hufford-presence",
+  "statement": "Hufford describes a threatening presence as a common part of sleep paralysis.",
+  "reported": "The PubMed abstract says that for a majority of subjects sleep paralysis is taken to be a kind of spiritual experience, in part because of the very common perception of a non-physical threatening presence.",
+  "source_id": "paper:hufford-2005-sleep-paralysis",
+  "locator": "PubMed 15881267 abstract",
+  "evidence_type": "peer_reviewed_research",
+  "documentation_quality": "Abstract only.",
+  "inference": "The abstract argues the pattern is not dependent on cultural models. That is the author's argument.",
+  "alternatives": "Cheyne and colleagues emphasize neurological and cultural construction.",
+  "uncertainty": "Full text was not read.",
+  "lineage": "lineage:hufford-2005",
+  "updated": "2027-01-01"
+}

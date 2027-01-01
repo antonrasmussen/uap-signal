@@ -1,0 +1,52 @@
+{
+  "id": "book:alien-information-theory",
+  "slug": "alien-information-theory",
+  "title": "Alien Information Theory",
+  "subtitle": "Psychedelic Drug Technologies and the Cosmic Game",
+  "authors": [
+    "Andrew R. Gallimore"
+  ],
+  "first_published": 2019,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Strange Worlds Press",
+    "year": 2019,
+    "isbn": "978-1-52723-476-5",
+    "note": "Catalog records list a 2019 hardcover. A 2020 paperback has a different ISBN."
+  },
+  "bibliographic_sources": {
+    "title": "https://openlibrary.org/isbn/9781527234765",
+    "authors": "https://openlibrary.org/isbn/9781527234765",
+    "first_published": "https://openlibrary.org/isbn/9781527234765",
+    "catalog_edition": "https://openlibrary.org/isbn/9781527234765"
+  },
+  "cover": null,
+  "phase": 7,
+  "reading_order": 24,
+  "topics": [
+    "information-theory",
+    "consciousness",
+    "dmt"
+  ],
+  "source_category": "speculative_hypothesis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:reality-switch-technologies"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

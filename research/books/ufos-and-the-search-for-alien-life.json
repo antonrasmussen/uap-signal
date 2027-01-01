@@ -1,0 +1,51 @@
+{
+  "id": "book:ufos-and-the-search-for-alien-life",
+  "slug": "ufos-and-the-search-for-alien-life",
+  "title": "UFOs and the Search for Alien Life",
+  "subtitle": "",
+  "authors": [
+    "HISTORY"
+  ],
+  "first_published": 2022,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Dotdash Meredith",
+    "year": 2022,
+    "isbn": null,
+    "note": "Tandem Books describes a 96-page Summer 2022 bookazine produced for The History Channel and published by Dotdash Meredith. No ISBN was recorded from that page."
+  },
+  "bibliographic_sources": {
+    "title": "https://www.tandem-books.com/ufos",
+    "authors": "https://www.tandem-books.com/ufos",
+    "first_published": "https://www.tandem-books.com/ufos",
+    "catalog_edition": "https://www.tandem-books.com/ufos"
+  },
+  "cover": null,
+  "phase": 5,
+  "reading_order": 20,
+  "topics": [
+    "disclosure",
+    "historical-investigation"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:project-blue-book"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

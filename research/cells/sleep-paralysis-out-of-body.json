@@ -1,0 +1,10 @@
+{
+  "id": "cell:sleep-paralysis-out-of-body",
+  "slug": "sleep-paralysis-out-of-body",
+  "experience": "sleep-paralysis",
+  "characteristic": "out-of-body",
+  "status": "documented_presence",
+  "observations": [
+    "observation:cheyne-out-of-body"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "phases": [
+    {
+      "id": 1,
+      "slug": "historical-baseline",
+      "title": "Establishing the Historical Baseline",
+      "focus": "How were anomalous observations originally documented, classified and investigated?"
+    },
+    {
+      "id": 2,
+      "slug": "encounter-experience",
+      "title": "The Encounter Experience",
+      "focus": "How do individuals describe encounters with apparently autonomous intelligences across different circumstances?"
+    },
+    {
+      "id": 3,
+      "slug": "nonhuman-intelligence",
+      "title": "The Nature of Nonhuman Intelligence",
+      "focus": "Which recurring characteristics appear across encounter narratives, and how might cultural influences shape their descriptions?"
+    },
+    {
+      "id": 4,
+      "slug": "consciousness-altered-states",
+      "title": "Consciousness and Altered States",
+      "focus": "How do perception, expectation, neurochemistry and psychological context influence experienced reality?"
+    },
+    {
+      "id": 5,
+      "slug": "institutional-knowledge",
+      "title": "Institutional Knowledge and Disclosure",
+      "focus": "How do institutions collect, interpret, restrict and release information about anomalous events?"
+    },
+    {
+      "id": 6,
+      "slug": "geographic-patterns",
+      "title": "Geographic and Environmental Patterns",
+      "focus": "Are reports geographically concentrated, and how much can be explained by reporting bias, population, military activity, environmental conditions or archive coverage?"
+    },
+    {
+      "id": 7,
+      "slug": "theoretical-synthesis",
+      "title": "Theoretical Synthesis",
+      "focus": "What competing models of consciousness, information and reality could explain the observations? What predictions distinguish them?"
+    }
+  ],
+  "source_categories": [
+    {"id": "primary_government_record", "label": "Primary government record"},
+    {"id": "instrumental_observation", "label": "Instrumental observation"},
+    {"id": "first_person_testimony", "label": "First-person testimony"},
+    {"id": "peer_reviewed_research", "label": "Peer-reviewed empirical research"},
+    {"id": "secondary_historical_analysis", "label": "Secondary historical analysis"},
+    {"id": "investigative_journalism", "label": "Investigative journalism"},
+    {"id": "personal_interpretation", "label": "Personal interpretation"},
+    {"id": "speculative_hypothesis", "label": "Speculative hypothesis"},
+    {"id": "fiction_folklore_culture", "label": "Fiction, folklore and cultural narrative"}
+  ],
+  "topics": [
+    {"id": "historical-investigation", "label": "Historical investigation"},
+    {"id": "project-blue-book", "label": "Project Blue Book"},
+    {"id": "encounter-narratives", "label": "Encounter narratives"},
+    {"id": "dmt", "label": "DMT"},
+    {"id": "five-meo-dmt", "label": "5-MeO-DMT"},
+    {"id": "lsd", "label": "LSD"},
+    {"id": "mdma", "label": "MDMA"},
+    {"id": "psychedelic-research", "label": "Psychedelic research"},
+    {"id": "consciousness", "label": "Consciousness"},
+    {"id": "disclosure", "label": "Disclosure"},
+    {"id": "intelligence-records", "label": "Intelligence records"},
+    {"id": "geography", "label": "Geography"},
+    {"id": "folklore", "label": "Folklore and cultural narrative"},
+    {"id": "information-theory", "label": "Information theory"},
+    {"id": "radar", "label": "Radar interpretation"}
+  ],
+  "reading_statuses": [
+    {"id": "planned", "label": "Planned"},
+    {"id": "reading", "label": "Reading"},
+    {"id": "paused", "label": "Paused"},
+    {"id": "finished", "label": "Finished"}
+  ],
+  "evidence_types": [
+    {"id": "primary_government_record", "label": "Primary government record"},
+    {"id": "instrumental_observation", "label": "Instrumental observation"},
+    {"id": "first_person_testimony", "label": "First-person testimony"},
+    {"id": "peer_reviewed_research", "label": "Peer-reviewed empirical research"},
+    {"id": "secondary_historical_analysis", "label": "Secondary historical analysis"},
+    {"id": "investigative_journalism", "label": "Investigative journalism"},
+    {"id": "personal_interpretation", "label": "Personal interpretation"},
+    {"id": "speculative_hypothesis", "label": "Speculative hypothesis"},
+    {"id": "fiction_folklore_culture", "label": "Fiction, folklore and cultural narrative"}
+  ],
+  "relationship_types": [
+    {"id": "authored_by", "label": "Authored by"},
+    {"id": "describes", "label": "Describes"},
+    {"id": "cites", "label": "Cites"},
+    {"id": "reported_in", "label": "Reported in"},
+    {"id": "shares_characteristic_with", "label": "Shares characteristic with"},
+    {"id": "supports", "label": "Supports"},
+    {"id": "contradicts", "label": "Contradicts"},
+    {"id": "proposes", "label": "Proposes"},
+    {"id": "references", "label": "References"},
+    {"id": "derived_from", "label": "Derived from"},
+    {"id": "alternative_explanation_for", "label": "Alternative explanation for"}
+  ],
+  "hypothesis_kinds": [
+    {"id": "established_mechanism", "label": "Established scientific mechanism"},
+    {"id": "testable_proposal", "label": "Testable proposal"},
+    {"id": "speculative_interpretation", "label": "Speculative interpretation"},
+    {"id": "metaphysical_proposal", "label": "Metaphysical proposal"},
+    {"id": "framework", "label": "Framework"}
+  ],
+  "experiences": [
+    {"id": "historical-ufo-sightings", "label": "Historical UFO sightings"},
+    {"id": "military-observations", "label": "Military observations"},
+    {"id": "close-encounters", "label": "Close encounters"},
+    {"id": "reported-alien-abductions", "label": "Reported alien abductions"},
+    {"id": "dmt-experiences", "label": "DMT experiences"},
+    {"id": "five-meo-dmt-experiences", "label": "5-MeO-DMT experiences"},
+    {"id": "psilocybin-experiences", "label": "Psilocybin experiences"},
+    {"id": "ketamine-experiences", "label": "Ketamine experiences"},
+    {"id": "near-death-experiences", "label": "Near-death experiences"},
+    {"id": "mystical-religious-experiences", "label": "Mystical and religious experiences"},
+    {"id": "sleep-paralysis", "label": "Sleep paralysis"},
+    {"id": "other-altered-states", "label": "Other altered states"}
+  ],
+  "characteristics": [
+    {"id": "autonomous-intelligence", "label": "Perceived autonomous intelligence"},
+    {"id": "telepathic-communication", "label": "Perceived telepathic communication"},
+    {"id": "missing-time", "label": "Missing time"},
+    {"id": "time-dilation", "label": "Time dilation"},
+    {"id": "geometric-environments", "label": "Geometric environments"},
+    {"id": "luminous-objects", "label": "Luminous objects"},
+    {"id": "humanoid-figures", "label": "Humanoid figures"},
+    {"id": "insectoid-figures", "label": "Insectoid figures"},
+    {"id": "familiarity-recognition", "label": "Familiarity or recognition"},
+    {"id": "medical-examination", "label": "Medical examination imagery"},
+    {"id": "transfer-of-knowledge", "label": "Perceived transfer of knowledge"},
+    {"id": "boundary-dissolution", "label": "Boundary dissolution"},
+    {"id": "out-of-body", "label": "Out-of-body experiences"},
+    {"id": "fear", "label": "Fear"},
+    {"id": "paralysis", "label": "Paralysis"},
+    {"id": "awe", "label": "Awe"},
+    {"id": "interconnectedness", "label": "Interconnectedness"},
+    {"id": "environmental-effects", "label": "Environmental effects"},
+    {"id": "physiological-effects", "label": "Physiological effects"},
+    {"id": "worldview-change", "label": "Persistent changes in worldview"},
+    {"id": "independent-witness", "label": "Independent witness corroboration"},
+    {"id": "instrumental-evidence", "label": "Instrumental or physical evidence"}
+  ],
+  "cell_statuses": [
+    {"id": "documented_presence", "label": "Documented presence"},
+    {"id": "documented_absence", "label": "Documented absence"},
+    {"id": "mixed_findings", "label": "Mixed findings"},
+    {"id": "insufficient_evidence", "label": "Insufficient evidence"},
+    {"id": "not_yet_reviewed", "label": "Not yet reviewed"},
+    {"id": "not_applicable", "label": "Not applicable"}
+  ]
+}

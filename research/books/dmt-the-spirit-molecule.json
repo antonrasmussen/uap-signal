@@ -1,0 +1,53 @@
+{
+  "id": "book:dmt-the-spirit-molecule",
+  "slug": "dmt-the-spirit-molecule",
+  "title": "DMT: The Spirit Molecule",
+  "subtitle": "A Doctor's Revolutionary Research into the Biology of Near-Death and Mystical Experiences",
+  "authors": [
+    "Rick Strassman"
+  ],
+  "first_published": 2000,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Park Street Press",
+    "year": 2000,
+    "isbn": "978-0-89281-927-0",
+    "note": "Publisher page lists 1 December 2000. Some catalogs describe a 2001 paperback printing."
+  },
+  "bibliographic_sources": {
+    "title": "https://www.innertraditions.com/books/dmt-the-spirit-molecule",
+    "authors": "https://www.innertraditions.com/books/dmt-the-spirit-molecule",
+    "first_published": "https://www.innertraditions.com/books/dmt-the-spirit-molecule",
+    "catalog_edition": "https://www.innertraditions.com/books/dmt-the-spirit-molecule"
+  },
+  "cover": null,
+  "phase": 2,
+  "reading_order": 5,
+  "topics": [
+    "dmt",
+    "encounter-narratives",
+    "psychedelic-research"
+  ],
+  "source_category": "first_person_testimony",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:death-by-astonishment",
+    "book:the-illustrated-field-guide-to-dmt-entities"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

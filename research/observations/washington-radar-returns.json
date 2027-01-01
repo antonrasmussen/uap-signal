@@ -1,0 +1,15 @@
+{
+  "id": "observation:washington-radar-returns",
+  "slug": "washington-radar-returns",
+  "statement": "Washington National Airport radar showed unidentified targets on 20 July 1952.",
+  "reported": "The committed report for DOW-UAP-D216 records that at 0005 EST a series of five unidentified targets appeared on the radar scope at Washington National Airport, different from aircraft returns.",
+  "source_id": "doc:DOW-UAP-D216",
+  "locator": "PDF p.2",
+  "evidence_type": "instrumental_observation",
+  "documentation_quality": "Full text of D216 was examined.",
+  "inference": "The file records radar targets. It does not identify the cause.",
+  "alternatives": "Temperature inversion was later discussed as a possible explanation in other July 1952 records.",
+  "uncertainty": "The reviewed Washington case remains still open.",
+  "lineage": "lineage:washington-july-1952-air-force",
+  "updated": "2027-01-01"
+}

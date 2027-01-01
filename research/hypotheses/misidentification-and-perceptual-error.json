@@ -1,0 +1,23 @@
+{
+  "id": "hypothesis:misidentification-and-perceptual-error",
+  "slug": "misidentification-and-perceptual-error",
+  "title": "Misidentification and perceptual error",
+  "kind": "established_mechanism",
+  "status": "open",
+  "description": "Some reports may arise when a known object, light, or instrument return is identified incorrectly.",
+  "historical_context": "",
+  "mechanism": "",
+  "supporting_observations": [],
+  "contradictory_observations": [],
+  "alternatives": [],
+  "predictions": [],
+  "falsifiers": [],
+  "limitations": "Unsourced fields are left empty.",
+  "observation_readings": {
+    "observation:washington-radar-returns": {
+      "label": "sourced",
+      "text": "D215 records that visual sightings were inconsistent and that some observers believed the objects may have been stars."
+    }
+  },
+  "updated": "2027-01-01"
+}

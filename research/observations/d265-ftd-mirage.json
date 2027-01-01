@@ -1,0 +1,15 @@
+{
+  "id": "observation:d265-ftd-mirage",
+  "slug": "d265-ftd-mirage",
+  "statement": "A Foreign Technology Division conclusion in D265 attributed the 26 July sightings to mirage effects.",
+  "reported": "The committed report for DOW-UAP-D265 says radar and visual sightings on 26 July 1952 were concluded by the Foreign Technology Division to be due to mirage effects created by a double temperature inversion.",
+  "source_id": "doc:DOW-UAP-D265",
+  "locator": "PDF p.117",
+  "evidence_type": "primary_government_record",
+  "documentation_quality": "D265 was read in part. PDF p.117 was examined.",
+  "inference": "This is a recorded conclusion in D265. The reviewed Washington case does not cite D265 and remains still open.",
+  "alternatives": "Ruppelt's Chapter 12 says the inversions were never strong enough and the sightings stayed unknowns.",
+  "uncertainty": "The research layer does not change the case finding.",
+  "lineage": "lineage:washington-july-1952-air-force",
+  "updated": "2027-01-01"
+}

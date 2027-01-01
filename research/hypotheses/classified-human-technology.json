@@ -1,0 +1,18 @@
+{
+  "id": "hypothesis:classified-human-technology",
+  "slug": "classified-human-technology",
+  "title": "Classified human technology",
+  "kind": "testable_proposal",
+  "status": "open",
+  "description": "Some observations may involve unacknowledged human aircraft, sensors, or tests.",
+  "historical_context": "",
+  "mechanism": "",
+  "supporting_observations": [],
+  "contradictory_observations": [],
+  "alternatives": [],
+  "predictions": [],
+  "falsifiers": [],
+  "limitations": "Unsourced fields are left empty.",
+  "observation_readings": {},
+  "updated": "2027-01-01"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "book:the-ufo-abduction-book",
+  "slug": "the-ufo-abduction-book",
+  "title": "The UFO Abduction Book",
+  "subtitle": "Extraordinary Extraterrestrial Encounters of the Terrifying Kind",
+  "authors": [
+    "Brad Steiger"
+  ],
+  "first_published": 2022,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "MUFON / Red Wheel Weiser",
+    "year": 2022,
+    "isbn": "978-1-59003-307-4",
+    "note": "Publisher page lists a 2022 MUFON edition with a foreword by Whitley Strieber."
+  },
+  "bibliographic_sources": {
+    "title": "https://redwheelweiser.com/book/the-ufo-abduction-book-9781590033074/",
+    "authors": "https://redwheelweiser.com/book/the-ufo-abduction-book-9781590033074/",
+    "first_published": "https://redwheelweiser.com/book/the-ufo-abduction-book-9781590033074/",
+    "catalog_edition": "https://redwheelweiser.com/book/the-ufo-abduction-book-9781590033074/"
+  },
+  "cover": null,
+  "phase": 2,
+  "reading_order": 7,
+  "topics": [
+    "encounter-narratives"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:extraterrestrial-contact"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

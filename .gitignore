@@ -15,3 +15,5 @@ build/
 dashboard/reconstructions/
 reconstructions/sources/
 reconstructions/.plate-staging/
+
+private-research/

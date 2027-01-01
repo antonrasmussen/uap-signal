@@ -1,0 +1,10 @@
+{
+  "id": "cell:dmt-experiences-fear",
+  "slug": "dmt-experiences-fear",
+  "experience": "dmt-experiences",
+  "characteristic": "fear",
+  "status": "mixed_findings",
+  "observations": [
+    "observation:davis-fear"
+  ]
+}

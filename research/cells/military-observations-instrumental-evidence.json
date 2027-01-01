@@ -1,0 +1,10 @@
+{
+  "id": "cell:military-observations-instrumental-evidence",
+  "slug": "military-observations-instrumental-evidence",
+  "experience": "military-observations",
+  "characteristic": "instrumental-evidence",
+  "status": "documented_presence",
+  "observations": [
+    "observation:washington-radar-returns"
+  ]
+}

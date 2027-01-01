@@ -1,0 +1,10 @@
+{
+  "id": "cell:historical-ufo-sightings-luminous-objects",
+  "slug": "historical-ufo-sightings-luminous-objects",
+  "experience": "historical-ufo-sightings",
+  "characteristic": "luminous-objects",
+  "status": "documented_presence",
+  "observations": [
+    "observation:washington-orange-disk"
+  ]
+}

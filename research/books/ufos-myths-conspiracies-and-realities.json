@@ -1,0 +1,52 @@
+{
+  "id": "book:ufos-myths-conspiracies-and-realities",
+  "slug": "ufos-myths-conspiracies-and-realities",
+  "title": "UFOs: Myths, Conspiracies, and Realities",
+  "subtitle": "",
+  "authors": [
+    "John B. Alexander"
+  ],
+  "first_published": 2011,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "St. Martin's / Dunne",
+    "year": 2011,
+    "isbn": "978-0-312-64834-3",
+    "note": "Publishers Weekly lists St. Martin's/Dunne, ISBN 978-0-312-64834-3. The review is dated 13 December 2010 and marks publication as February."
+  },
+  "bibliographic_sources": {
+    "title": "https://www.publishersweekly.com/9780312648343",
+    "authors": "https://www.publishersweekly.com/9780312648343",
+    "first_published": "https://www.publishersweekly.com/9780312648343",
+    "catalog_edition": "https://www.publishersweekly.com/9780312648343"
+  },
+  "cover": null,
+  "phase": 5,
+  "reading_order": 18,
+  "topics": [
+    "disclosure",
+    "intelligence-records"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:area-51",
+    "book:the-cia-ufo-papers"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

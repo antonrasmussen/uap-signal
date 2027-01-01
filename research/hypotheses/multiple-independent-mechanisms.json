@@ -1,0 +1,18 @@
+{
+  "id": "hypothesis:multiple-independent-mechanisms",
+  "slug": "multiple-independent-mechanisms",
+  "title": "Multiple independent mechanisms",
+  "kind": "framework",
+  "status": "open",
+  "description": "Different reports may have different causes. One mechanism need not explain every case.",
+  "historical_context": "",
+  "mechanism": "",
+  "supporting_observations": [],
+  "contradictory_observations": [],
+  "alternatives": [],
+  "predictions": [],
+  "falsifiers": [],
+  "limitations": "Unsourced fields are left empty.",
+  "observation_readings": {},
+  "updated": "2027-01-01"
+}

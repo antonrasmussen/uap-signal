@@ -1,0 +1,37 @@
+{
+  "id": "paper:davis-2020-dmt-entity-survey",
+  "slug": "davis-2020-dmt-entity-survey",
+  "title": "Survey of entity encounter experiences occasioned by inhaled N,N-dimethyltryptamine: Phenomenology, interpretation, and enduring effects",
+  "authors": [
+    "Davis AK",
+    "Clifton JM",
+    "Weaver EG",
+    "Hurwitz ES",
+    "Johnson MW",
+    "Griffiths RR"
+  ],
+  "year": 2020,
+  "journal": "Journal of Psychopharmacology",
+  "doi": "10.1177/0269881120916143",
+  "pubmed": "32345112",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32345112/",
+  "study_design": "Online survey described in the PubMed abstract",
+  "sample_size": 2561,
+  "recruitment": "The PubMed abstract says 2,561 individuals completed an online survey about their single most memorable entity encounter after taking N,N-dimethyltryptamine. The abstract does not describe the recruitment channel beyond that online survey.",
+  "findings": "The abstract reports visual and extrasensory senses, labels such as being, guide, spirit, alien, and helper, fear in 41% of respondents, a message in 69%, and a prediction about the future in 19%. It also reports persisting changes in worldview attributed to the experiences.",
+  "limitations": "Abstract only. The abstract does not state whether the sample was representative. Findings are retrospective reports of one memorable encounter.",
+  "confounders": "Not recorded beyond the abstract. Expectation, setting, and later interpretation cannot be separated from the abstract alone.",
+  "related_concepts": [
+    "dmt",
+    "encounter-narratives"
+  ],
+  "related_books": [
+    "book:dmt-the-spirit-molecule"
+  ],
+  "related_hypotheses": [
+    "hypothesis:psychological-and-neurological-mechanisms"
+  ],
+  "review_status": "abstract_only",
+  "abstract": "Online survey of 2,561 individuals about a single most memorable entity encounter after inhaled DMT.",
+  "updated": "2027-01-01"
+}

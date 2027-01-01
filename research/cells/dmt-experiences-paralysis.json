@@ -1,0 +1,9 @@
+{
+  "id": "cell:dmt-experiences-paralysis",
+  "slug": "dmt-experiences-paralysis",
+  "experience": "dmt-experiences",
+  "characteristic": "paralysis",
+  "status": "insufficient_evidence",
+  "reason": "The Davis et al. abstract reports fear in 41% of respondents. It does not report paralysis. Fear is not treated as evidence of paralysis.",
+  "observations": []
+}

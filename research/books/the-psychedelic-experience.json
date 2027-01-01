@@ -1,0 +1,54 @@
+{
+  "id": "book:the-psychedelic-experience",
+  "slug": "the-psychedelic-experience",
+  "title": "The Psychedelic Experience",
+  "subtitle": "A Manual Based on the Tibetan Book of the Dead",
+  "authors": [
+    "Timothy Leary",
+    "Ralph Metzner",
+    "Richard Alpert"
+  ],
+  "first_published": 1964,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "University Books",
+    "year": 1964,
+    "isbn": null,
+    "note": "Library records list University Books, New York, 1964. No ISBN is recorded for that first printing."
+  },
+  "bibliographic_sources": {
+    "title": "https://wellcomecollection.org/works/n64jnhzn",
+    "authors": "https://wellcomecollection.org/works/n64jnhzn",
+    "first_published": "https://wellcomecollection.org/works/n64jnhzn",
+    "catalog_edition": "https://wellcomecollection.org/works/n64jnhzn"
+  },
+  "cover": null,
+  "phase": 4,
+  "reading_order": 15,
+  "topics": [
+    "lsd",
+    "consciousness",
+    "psychedelic-research"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:lsd-my-problem-child"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

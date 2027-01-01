@@ -1,0 +1,15 @@
+{
+  "id": "observation:kearney-no-factual-basis",
+  "slug": "kearney-no-factual-basis",
+  "statement": "Kearney investigators concluded the incident had no factual basis.",
+  "reported": "The reviewed Kearney case records that a witness described a landed craft and occupants, and that the preparing officer concluded the incident had no factual basis.",
+  "source_id": "case:kearney-1957",
+  "locator": "DOW-UAP-D192 PDF p.10",
+  "evidence_type": "primary_government_record",
+  "documentation_quality": "The case cites examined pages of D192.",
+  "inference": "The investigators' conclusion is recorded. It is not a finding about encounter narratives in general.",
+  "alternatives": "The witness account remains a recorded statement.",
+  "uncertainty": "The laboratory result for the oil spot is not in the examined pages.",
+  "lineage": "lineage:kearney-d192",
+  "updated": "2027-01-01"
+}

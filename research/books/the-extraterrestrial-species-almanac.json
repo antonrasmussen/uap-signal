@@ -1,0 +1,52 @@
+{
+  "id": "book:the-extraterrestrial-species-almanac",
+  "slug": "the-extraterrestrial-species-almanac",
+  "title": "The Extraterrestrial Species Almanac",
+  "subtitle": "The Ultimate Guide to Greys, Reptilians, Hybrids, and Nordics",
+  "authors": [
+    "Craig Campobasso"
+  ],
+  "first_published": 2021,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "MUFON / Red Wheel Weiser",
+    "year": 2021,
+    "isbn": "978-1-59003-304-3",
+    "note": "Catalog records list a 2021 MUFON edition."
+  },
+  "bibliographic_sources": {
+    "title": "https://microcosmpublishing.com/catalog/books/16444",
+    "authors": "https://microcosmpublishing.com/catalog/books/16444",
+    "first_published": "https://openlibrary.org/search.json?q=9781590033043",
+    "catalog_edition": "https://microcosmpublishing.com/catalog/books/16444"
+  },
+  "cover": null,
+  "phase": 3,
+  "reading_order": 10,
+  "topics": [
+    "encounter-narratives",
+    "folklore"
+  ],
+  "source_category": "fiction_folklore_culture",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:the-illustrated-field-guide-to-dmt-entities",
+    "book:the-ufo-hotspot-compendium"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

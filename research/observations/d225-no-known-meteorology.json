@@ -1,0 +1,15 @@
+{
+  "id": "observation:d225-no-known-meteorology",
+  "slug": "d225-no-known-meteorology",
+  "statement": "D225 records no known meteorological phenomena to explain the 26 July sightings.",
+  "reported": "The committed report for DOW-UAP-D225 says weather was clear, with no known meteorological phenomena to explain the sightings.",
+  "source_id": "doc:DOW-UAP-D225",
+  "locator": "PDF p.2",
+  "evidence_type": "primary_government_record",
+  "documentation_quality": "Full text of D225 was examined.",
+  "inference": "This is what that report recorded. Other files discuss inversions.",
+  "alternatives": "D265 records slight temperature inversions on 26 July.",
+  "uncertainty": "The sources conflict.",
+  "lineage": "lineage:washington-july-1952-air-force",
+  "updated": "2027-01-01"
+}

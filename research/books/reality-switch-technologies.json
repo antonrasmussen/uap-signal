@@ -1,0 +1,53 @@
+{
+  "id": "book:reality-switch-technologies",
+  "slug": "reality-switch-technologies",
+  "title": "Reality Switch Technologies",
+  "subtitle": "Psychedelics as Tools for the Discovery and Exploration of New Worlds",
+  "authors": [
+    "Andrew R. Gallimore"
+  ],
+  "first_published": 2022,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Strange Worlds Press",
+    "year": 2022,
+    "isbn": "978-1-73911-010-9",
+    "note": "Retail records list Strange Worlds Press, October 2022."
+  },
+  "bibliographic_sources": {
+    "title": "https://openlibrary.org/isbn/9781739110109",
+    "authors": "https://openlibrary.org/isbn/9781739110109",
+    "first_published": "https://openlibrary.org/isbn/9781739110109",
+    "catalog_edition": "https://openlibrary.org/isbn/9781739110109"
+  },
+  "cover": null,
+  "phase": 7,
+  "reading_order": 23,
+  "topics": [
+    "consciousness",
+    "information-theory",
+    "psychedelic-research"
+  ],
+  "source_category": "speculative_hypothesis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:alien-information-theory",
+    "book:death-by-astonishment"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

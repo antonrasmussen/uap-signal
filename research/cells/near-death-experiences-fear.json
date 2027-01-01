@@ -1,0 +1,10 @@
+{
+  "id": "cell:near-death-experiences-fear",
+  "slug": "near-death-experiences-fear",
+  "experience": "near-death-experiences",
+  "characteristic": "fear",
+  "status": "documented_presence",
+  "observations": [
+    "observation:aware-fear"
+  ]
+}

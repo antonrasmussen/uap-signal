@@ -1,0 +1,151 @@
+.research-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+}
+
+.research-nav a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.research-kicker {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--partial);
+  font-size: 0.78rem;
+  margin: 0 0 0.35rem;
+}
+
+.empty-state {
+  color: var(--muted);
+}
+
+.research-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.research-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.92rem;
+}
+
+.view-switch {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.view-switch button[aria-pressed="true"] {
+  border-color: var(--link);
+}
+
+.library-grid.view-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.library-grid.view-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.book-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+}
+
+.library-grid.view-list .book-card {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.library-grid .book-card[hidden],
+.library-grid.view-list .book-card[hidden] {
+  display: none;
+}
+
+.book-cover {
+  min-height: 8.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: linear-gradient(160deg, #243244, #121820);
+  display: flex;
+  align-items: flex-end;
+  padding: 0.7rem;
+  font-family: var(--font-display);
+  color: var(--muted);
+}
+
+.library-grid.view-list .book-cover,
+.book-cover.large {
+  min-height: 3.2rem;
+}
+
+.book-cover.large {
+  min-height: 12rem;
+  min-width: 8.5rem;
+}
+
+.book-hero {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.related-list,
+.connection-list,
+.paper-list,
+.hypothesis-list {
+  padding-left: 1.1rem;
+}
+
+.rel-type {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.matrix-stack {
+  display: none;
+}
+
+.connection-explorer svg {
+  width: 100%;
+  height: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 720px) {
+  .book-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .matrix-desktop {
+    display: none;
+  }
+
+  .matrix-stack {
+    display: block;
+  }
+}

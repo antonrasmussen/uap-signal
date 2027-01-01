@@ -1,0 +1,57 @@
+{
+  "id": "book:the-report-on-unidentified-flying-objects",
+  "slug": "the-report-on-unidentified-flying-objects",
+  "title": "The Report on Unidentified Flying Objects",
+  "subtitle": "",
+  "authors": [
+    "Edward J. Ruppelt"
+  ],
+  "first_published": 1956,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Doubleday",
+    "year": 1956,
+    "isbn": null,
+    "note": "First edition. The 1956 Doubleday text is in the public domain in the United States because copyright was not renewed."
+  },
+  "bibliographic_sources": {
+    "title": "https://www.gutenberg.org/ebooks/17346",
+    "authors": "https://www.gutenberg.org/ebooks/17346",
+    "first_published": "https://www.gutenberg.org/ebooks/17346",
+    "catalog_edition": "https://www.gutenberg.org/ebooks/17346"
+  },
+  "cover": null,
+  "phase": 1,
+  "reading_order": 1,
+  "topics": [
+    "historical-investigation",
+    "project-blue-book"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:the-ufo-experience",
+    "book:project-blue-book"
+  ],
+  "related_papers": [],
+  "related_documents": [
+    "doc:DOW-UAP-D154",
+    "doc:DOW-UAP-D265"
+  ],
+  "related_cases": [
+    "case:washington-1952"
+  ],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "observation:davis-autonomous",
+  "slug": "davis-autonomous",
+  "statement": "Davis et al. studied encounters with seemingly autonomous entities after inhaled DMT.",
+  "reported": "The PubMed abstract describes experiences of having an encounter with seemingly autonomous entities after inhaling N,N-dimethyltryptamine, and says most respondents endorsed that the entity had the attributes of being conscious, intelligent, and benevolent.",
+  "source_id": "paper:davis-2020-dmt-entity-survey",
+  "locator": "PubMed 32345112 abstract",
+  "evidence_type": "peer_reviewed_research",
+  "documentation_quality": "Abstract only.",
+  "inference": "Autonomy here is as reported by respondents.",
+  "alternatives": "Psychological and neurological mechanisms remain competing explanations.",
+  "uncertainty": "Full methods were not read.",
+  "lineage": "lineage:davis-2020-survey",
+  "updated": "2027-01-01"
+}

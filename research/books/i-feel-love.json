@@ -1,0 +1,52 @@
+{
+  "id": "book:i-feel-love",
+  "slug": "i-feel-love",
+  "title": "I Feel Love",
+  "subtitle": "MDMA and the Quest for Connection in a Fractured World",
+  "authors": [
+    "Rachel Nuwer"
+  ],
+  "first_published": 2023,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Bloomsbury",
+    "year": 2023,
+    "isbn": "978-1-63557-957-4",
+    "note": "Publisher page lists 6 June 2023."
+  },
+  "bibliographic_sources": {
+    "title": "https://www.bloomsbury.com/us/i-feel-love-9781635579574/",
+    "authors": "https://www.bloomsbury.com/us/i-feel-love-9781635579574/",
+    "first_published": "https://www.bloomsbury.com/us/i-feel-love-9781635579574/",
+    "catalog_edition": "https://www.bloomsbury.com/us/i-feel-love-9781635579574/"
+  },
+  "cover": null,
+  "phase": 4,
+  "reading_order": 13,
+  "topics": [
+    "mdma",
+    "consciousness",
+    "psychedelic-research"
+  ],
+  "source_category": "investigative_journalism",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:the-psychedelic-handbook"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

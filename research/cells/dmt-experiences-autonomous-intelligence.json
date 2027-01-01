@@ -1,0 +1,10 @@
+{
+  "id": "cell:dmt-experiences-autonomous-intelligence",
+  "slug": "dmt-experiences-autonomous-intelligence",
+  "experience": "dmt-experiences",
+  "characteristic": "autonomous-intelligence",
+  "status": "documented_presence",
+  "observations": [
+    "observation:davis-autonomous"
+  ]
+}

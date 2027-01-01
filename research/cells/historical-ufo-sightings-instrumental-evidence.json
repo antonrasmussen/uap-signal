@@ -1,0 +1,12 @@
+{
+  "id": "cell:historical-ufo-sightings-instrumental-evidence",
+  "slug": "historical-ufo-sightings-instrumental-evidence",
+  "experience": "historical-ufo-sightings",
+  "characteristic": "instrumental-evidence",
+  "status": "mixed_findings",
+  "observations": [
+    "observation:washington-radar-returns",
+    "observation:d225-no-known-meteorology",
+    "observation:d265-slight-inversions"
+  ]
+}

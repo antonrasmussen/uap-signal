@@ -1,0 +1,23 @@
+{
+  "id": "hypothesis:conventional-physical-explanations",
+  "slug": "conventional-physical-explanations",
+  "title": "Conventional physical explanations",
+  "kind": "established_mechanism",
+  "status": "open",
+  "description": "Some reports may be produced by ordinary physical processes, including atmospheric and radar-propagation effects.",
+  "historical_context": "",
+  "mechanism": "",
+  "supporting_observations": [],
+  "contradictory_observations": [],
+  "alternatives": [],
+  "predictions": [],
+  "falsifiers": [],
+  "limitations": "Unsourced fields are left empty.",
+  "observation_readings": {
+    "observation:washington-radar-returns": {
+      "label": "sourced",
+      "text": "D267 records that temperature inversions were considered a possible explanation for some radar returns. D265 records slight inversions and an FTD mirage conclusion. D225 records no known meteorological explanation. The sources conflict."
+    }
+  },
+  "updated": "2027-01-01"
+}

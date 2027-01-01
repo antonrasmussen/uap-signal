@@ -1,0 +1,15 @@
+{
+  "id": "observation:davis-fear",
+  "slug": "davis-fear",
+  "statement": "Davis et al. report that 41% of respondents reported fear during the encounter.",
+  "reported": "The PubMed abstract says that although 41% of respondents reported fear during the encounter, the most prominent emotions were love, kindness, and joy.",
+  "source_id": "paper:davis-2020-dmt-entity-survey",
+  "locator": "PubMed 32345112 abstract",
+  "evidence_type": "peer_reviewed_research",
+  "documentation_quality": "Abstract only.",
+  "inference": "The figure describes this survey sample. It does not describe paralysis.",
+  "alternatives": "Fear may be shaped by setting and expectation; the abstract does not settle that.",
+  "uncertainty": "Full methods were not read for this record.",
+  "lineage": "lineage:davis-2020-survey",
+  "updated": "2027-01-01"
+}

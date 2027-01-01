@@ -1,0 +1,15 @@
+{
+  "id": "observation:davis-worldview",
+  "slug": "davis-worldview",
+  "statement": "Davis et al. report persisting changes in worldview attributed to the experiences.",
+  "reported": "The PubMed abstract says more than half of those who identified as atheist before the experience no longer identified as atheist afterwards, and that persisting positive changes in life satisfaction, purpose, and meaning were attributed to the experiences.",
+  "source_id": "paper:davis-2020-dmt-entity-survey",
+  "locator": "PubMed 32345112 abstract",
+  "evidence_type": "peer_reviewed_research",
+  "documentation_quality": "Abstract only.",
+  "inference": "These are attributed changes in a survey sample.",
+  "alternatives": "Retrospective attribution can be influenced by later interpretation.",
+  "uncertainty": "Full methods were not read.",
+  "lineage": "lineage:davis-2020-survey",
+  "updated": "2027-01-01"
+}
