@@ -2,7 +2,7 @@ name: Missed Reader Issue
 
 on:
   schedule:
-    - cron: "0 12 * * 2"
+    - cron: "0 12 * * 6"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install -e .
-      - name: Alert if Monday's issue was not drafted
+      - name: Alert if Friday's issue was not drafted
         env:
           EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'smtp' }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM || 'reports@example.com' }}
@@ -41,14 +41,14 @@ jobs:
           from uap_signal.mailer import send_failure_alert
 
           today = date.today()
-          monday = today - timedelta(days=today.weekday())
-          path = Path("issues") / f"{monday.isoformat()}.json"
+          friday = today - timedelta(days=(today.weekday() - 4) % 7)
+          path = Path("issues") / f"{friday.isoformat()}.json"
           if path.is_file():
               print(f"found {path}")
           else:
               send_failure_alert(
                   get_settings(),
-                  f"Weekly reader issue for {monday.isoformat()} was not drafted.",
+                  f"Weekly reader issue for {friday.isoformat()} was not drafted.",
               )
               raise SystemExit(1)
           PY

@@ -14,7 +14,7 @@ on:
       - .github/workflows/pages.yml
   workflow_dispatch:
   workflow_run:
-    workflows: ["Daily UAP Signal Watch", "Weekly UAP Signal News Digest", "Reader Issue"]
+    workflows: ["Daily UAP Signal Watch", "Weekly UAP Signal News Digest", "Friday Reader Issue", "Reader Issue"]
     types: [completed]
 
 permissions:

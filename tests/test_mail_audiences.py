@@ -187,8 +187,18 @@ def test_unusable_items_after_a_full_digest_do_not_block_send(settings, monkeypa
 def test_monday_workflows_share_concurrency_and_rebase():
     daily = (ROOT / ".github/workflows/daily.yml").read_text(encoding="utf-8")
     weekly = (ROOT / ".github/workflows/weekly-digest.yml").read_text(encoding="utf-8")
-    for text in (daily, weekly):
+    friday = (ROOT / ".github/workflows/friday-reader-issue.yml").read_text(encoding="utf-8")
+    missed = (ROOT / ".github/workflows/missed-issue.yml").read_text(encoding="utf-8")
+    for text in (daily, weekly, friday):
         assert "uap-signal-main-push" in text
         assert "git pull --rebase origin main" in text
         assert "ref: main" in text
         assert "fetch-depth: 0" in text
+    assert "0 12 * * 1" in weekly
+    assert "issue draft" not in weekly
+    assert "0 12 * * 5" in friday
+    assert "issue draft --date" in friday
+    assert "issue send" not in friday
+    assert "0 12 * * 6" in missed
+    assert "weekday() - 4" in friday
+    assert "weekday() - 4" in missed

@@ -71,8 +71,9 @@ This emails each file in `reports/` as a separate message, oldest first.
 |----------|------------|----------|
 | Daily watch | `0 12 * * *` | Detect new PURSUE release → report+email, else heartbeat |
 | Friday catch-up | `0 23 * * 5` | Same watch job (releases often drop Friday) |
-| Weekly digest | `0 12 * * 1` | News RSS digest to the operator, then a reader-issue draft. No reader send. |
-| Missed issue | `0 12 * * 2` | Alert the operator if Monday's issue draft is missing |
+| Weekly digest | `0 12 * * 1` | News RSS digest to the operator. No reader send. |
+| Friday reader issue | `0 12 * * 5` | Draft and publish Friday's reader issue. No reader send. |
+| Missed issue | `0 12 * * 6` | Alert the operator if Friday's issue draft is missing |
 | Reader issue | manual | Approve and send only after the `reader-approval` environment |
 
 GitHub may delay scheduled workflows on inactive repos by up to about an hour.
