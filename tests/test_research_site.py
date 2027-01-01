@@ -120,5 +120,35 @@ def test_gallery_and_locator_named_document_reverse_links():
     assert "does not tie fear to the near-death subgroup" in matrix
     room = (DASH / "reading-room.html").read_text(encoding="utf-8")
     assert "Recent additions" in room
+    recent = room.split("Recent additions", 1)[1].split("</section>", 1)[0]
+    assert "· Paper</li>" in recent
+    assert "· Book</li>" in recent
+    assert recent.count("<li>") == 8
     research_js = (DASH / "assets" / "research.js").read_text(encoding="utf-8")
     assert "if (rel && item.dataset.type !== rel) return;" in research_js
+
+
+def test_recent_additions_keep_same_day_papers_and_newer_dates():
+    from dashboard.research_render import recent_addition_items
+
+    books = [
+        {"slug": f"book-{index}", "title": f"Book {index}", "reading_order": index, "updated": "2027-01-01"}
+        for index in range(1, 10)
+    ]
+    papers = [
+        {"slug": f"paper-{index}", "title": f"Paper {index}", "updated": "2027-01-01"}
+        for index in range(1, 5)
+    ]
+    same_day = recent_addition_items(books, papers, [])
+    assert len(same_day) == 8
+    assert any("· Paper</li>" in item for item in same_day)
+    assert any("· Book</li>" in item for item in same_day)
+    assert "Book 1" not in "".join(same_day)
+
+    newer_book = recent_addition_items(
+        [{"slug": "new-book", "title": "New Book", "reading_order": 1, "updated": "2027-01-02"}],
+        papers,
+        [],
+    )
+    assert "New Book" in newer_book[0]
+    assert "· Paper</li>" in "".join(newer_book[1:])

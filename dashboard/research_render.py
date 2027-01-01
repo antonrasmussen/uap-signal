@@ -185,6 +185,47 @@ def home_panel(corpus: dict[str, Any]) -> str:
     """
 
 
+def recent_addition_items(
+    books: list[dict[str, Any]],
+    papers: list[dict[str, Any]],
+    notes: list[dict[str, Any]],
+    limit: int = 8,
+) -> list[str]:
+    """Newest dates first. Same-day records round-robin by type so one type cannot fill the list."""
+    groups: dict[str, dict[str, list[str]]] = {}
+
+    def add(date: str, kind: str, item_html: str) -> None:
+        groups.setdefault(date, {"note": [], "paper": [], "book": []})[kind].append(item_html)
+
+    for note in notes:
+        add(
+            str(note.get("published") or note.get("updated") or ""),
+            "note",
+            f'<li><a href="note/{esc(note["slug"])}.html">{esc(note["title"])}</a> · Field note</li>',
+        )
+    for paper in papers:
+        add(
+            str(paper.get("updated") or ""),
+            "paper",
+            f'<li><a href="paper/{esc(paper["slug"])}.html">{esc(paper["title"])}</a> · Paper</li>',
+        )
+    for book in sorted(books, key=lambda item: int(item["reading_order"]), reverse=True):
+        add(
+            str(book.get("updated") or ""),
+            "book",
+            f'<li><a href="book/{esc(book["slug"])}.html">{esc(book["title"])}</a> · Book</li>',
+        )
+
+    recent: list[str] = []
+    for date in sorted(groups, reverse=True):
+        buckets = groups[date]
+        while len(recent) < limit and any(buckets.values()):
+            for kind in ("note", "paper", "book"):
+                if buckets[kind] and len(recent) < limit:
+                    recent.append(buckets[kind].pop(0))
+    return recent
+
+
 def render_reading_room(corpus: dict[str, Any]) -> str:
     questions = corpus["questions"]
     books = sorted(corpus["books"], key=lambda item: int(item["reading_order"]))
@@ -204,19 +245,7 @@ def render_reading_room(corpus: dict[str, Any]) -> str:
             f'<p>{esc(phase["focus"])}</p>'
             f'<ol class="roadmap-books">{links}</ol></section>'
         )
-    dated = []
-    for book in books:
-        dated.append((str(book.get("updated") or ""), f'<li><a href="book/{esc(book["slug"])}.html">{esc(book["title"])}</a> · Book</li>'))
-    for paper in papers:
-        dated.append((str(paper.get("updated") or ""), f'<li><a href="paper/{esc(paper["slug"])}.html">{esc(paper["title"])}</a> · Paper</li>'))
-    for note in notes:
-        dated.append(
-            (
-                str(note.get("published") or note.get("updated") or ""),
-                f'<li><a href="note/{esc(note["slug"])}.html">{esc(note["title"])}</a> · Field note</li>',
-            )
-        )
-    recent = [html for _date, html in sorted(dated, key=lambda item: item[0], reverse=True)[:8]]
+    recent = recent_addition_items(books, papers, notes)
     later = []
     if not papers:
         later.append('<p class="empty-state">Papers: not started.</p>')
