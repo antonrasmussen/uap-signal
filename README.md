@@ -56,8 +56,8 @@ uap-signal report 05
 uap-signal send-report reports/2026-08-07-pursue-release-05-report.md
 uap-signal digest
 uap-signal issue draft
-uap-signal issue approve --date 2027-01-04 --approved-by "Owner"
-uap-signal issue send --date 2027-01-04
+uap-signal issue approve --date 2027-01-01 --approved-by "Owner"
+uap-signal issue send --date 2027-01-01
 uap-signal correct-overview 09   # replace 09 with the affected release ID
 uap-signal send-test
 uap-signal backfill-email
@@ -71,7 +71,8 @@ uap-signal config
 GitHub Actions workflows:
 
 - `.github/workflows/daily.yml` — `0 12 * * *` plus Friday evening catch-up; runs `uap-signal watch`, commits new reports/state, emails reports or heartbeat
-- `.github/workflows/weekly-digest.yml` — Mondays; runs `uap-signal digest`, then drafts a reader issue without sending it
+- `.github/workflows/weekly-digest.yml` — Mondays; runs `uap-signal digest` for the operator
+- `.github/workflows/friday-reader-issue.yml` — Fridays at 12:00 UTC; drafts and publishes the reader issue, then stops for approval
 
 Manual backfill of existing reports (5 separate emails):
 

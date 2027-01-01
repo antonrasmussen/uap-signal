@@ -1,0 +1,51 @@
+name: Friday Reader Issue
+
+on:
+  schedule:
+    - cron: "0 12 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uap-signal-main-push
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e .
+      - name: Draft Friday's reader issue
+        env:
+          CORRECTIONS_CONTACT: ${{ vars.CORRECTIONS_CONTACT }}
+          POSTAL_ADDRESS: ${{ secrets.POSTAL_ADDRESS }}
+        run: |
+          friday=$(python -c "from datetime import date, timedelta; today = date.today(); print((today - timedelta(days=(today.weekday() - 4) % 7)).isoformat())")
+          uap-signal issue draft --date "$friday"
+      - name: Publish the draft
+        run: |
+          if [ -n "$(git status --porcelain issues dashboard/issue dashboard/issues.html)" ]; then
+            git config user.name "uap-signal-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            for path in issues dashboard/issue dashboard/issues.html; do
+              if [ -e "$path" ]; then
+                git add "$path"
+              fi
+            done
+            git commit -m "chore: draft Friday reader issue"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No reader-issue changes to commit"
+          fi
