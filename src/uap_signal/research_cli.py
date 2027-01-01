@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
 
 from dashboard.build import attach_anchors, report_paths  # noqa: E402
 from dashboard.build import main as build_dashboard  # noqa: E402
+from dashboard.cases import reviewed_cases  # noqa: E402
 from dashboard.parser import parse_report  # noqa: E402
 from dashboard.render import assign_document_pages  # noqa: E402
 from dashboard.research_model import SLUG_RE, ResearchError, archive_ids, load_research, validate_research  # noqa: E402
@@ -129,7 +130,14 @@ def reading_note(
         .replace("{{page}}", page)
         .replace("{{date}}", date.today().isoformat())
     )
-    path = ensure_private_path(private_root() / "reading-notes" / f"{book}-{date.today().isoformat()}.md")
+    stamp = date.today().isoformat()
+    folder = private_root() / "reading-notes"
+    path = folder / f"{book}-{stamp}.md"
+    suffix = 2
+    while path.exists():
+        path = folder / f"{book}-{stamp}-{suffix}.md"
+        suffix += 1
+    path = ensure_private_path(path)
     path.write_text(body, encoding="utf-8")
     typer.echo(f"wrote={path}")
 
@@ -166,9 +174,7 @@ def validate() -> None:
         plates_path = repo_root() / "reconstructions" / "plates.json"
         if plates_path.is_file():
             plates = json.loads(plates_path.read_text(encoding="utf-8"))
-        cases = []
-        for path in sorted((repo_root() / "cases").glob("*.json")):
-            cases.append(json.loads(path.read_text(encoding="utf-8")))
+        cases = reviewed_cases(repo_root() / "cases", documents)
         validate_research(corpus, archive_ids(cases, documents, plates))
     except ResearchError as exc:
         raise typer.BadParameter(str(exc)) from exc

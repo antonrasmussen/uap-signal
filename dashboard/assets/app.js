@@ -796,8 +796,10 @@
 
   function capSearchHits(documents, extra, selected) {
     if (selected) return documents.concat(extra).slice(0, 40);
-    const research = extra.slice(0, 40);
-    const room = Math.max(0, 40 - research.length);
+    if (!extra.length) return documents.slice(0, 40);
+    if (!documents.length) return extra.slice(0, 40);
+    const research = extra.slice(0, 39);
+    const room = Math.max(1, 40 - research.length);
     return documents.slice(0, room).concat(research);
   }
 

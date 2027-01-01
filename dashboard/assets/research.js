@@ -76,22 +76,23 @@
     if (entity && form.elements.entity) form.elements.entity.value = entity;
     if (type && form.elements.type) form.elements.type.value = type;
 
-    function neighbors(selected) {
+    function neighbors(selected, rel) {
       const found = [];
       items.forEach((item) => {
+        if (rel && item.dataset.type !== rel) return;
         if (item.dataset.from === selected) found.push(item.dataset.to);
         if (item.dataset.to === selected) found.push(item.dataset.from);
       });
       return [...new Set(found)];
     }
 
-    function draw(selected) {
+    function draw(selected, rel) {
       if (!explorer || !svg || !selected) {
         if (explorer) explorer.hidden = true;
         return;
       }
       explorer.hidden = false;
-      const nearby = neighbors(selected).slice(0, 12);
+      const nearby = neighbors(selected, rel).slice(0, 12);
       const cx = 320;
       const cy = 180;
       const nodes = [`<circle cx="${cx}" cy="${cy}" r="18" fill="#7eb6ff"></circle>`,
@@ -123,7 +124,7 @@
       });
       setParam("entity", selected);
       setParam("type", rel);
-      draw(selected);
+      draw(selected, rel);
     }
     form.addEventListener("change", apply);
     apply();

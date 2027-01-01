@@ -79,3 +79,24 @@ def test_unsafe_slug_is_rejected_before_write(tmp_path, monkeypatch):
     assert not (ROOT / "research" / "observations" / "escape-claim.json").exists()
     assert not (private / "drafts" / "escape-note.md").exists()
     assert not (ROOT / "research" / "notes" / "escape-note.json").exists()
+
+
+def test_same_day_reading_notes_do_not_overwrite(tmp_path, monkeypatch):
+    private = tmp_path / "private"
+    monkeypatch.setenv("UAP_RESEARCH_PRIVATE", str(private))
+    monkeypatch.setattr(research_cli, "_git_ignores", lambda path: True)
+    first = runner.invoke(
+        app,
+        ["research", "reading-note", "--book", "the-report-on-unidentified-flying-objects", "--chapter", "12"],
+    )
+    second = runner.invoke(
+        app,
+        ["research", "reading-note", "--book", "the-report-on-unidentified-flying-objects", "--chapter", "13"],
+    )
+    assert first.exit_code == 0, first.output
+    assert second.exit_code == 0, second.output
+    notes = sorted((private / "reading-notes").glob("the-report-on-unidentified-flying-objects-*.md"))
+    assert len(notes) == 2
+    texts = [path.read_text(encoding="utf-8") for path in notes]
+    assert any("12" in text for text in texts)
+    assert any("13" in text for text in texts)

@@ -204,13 +204,19 @@ def render_reading_room(corpus: dict[str, Any]) -> str:
             f'<p>{esc(phase["focus"])}</p>'
             f'<ol class="roadmap-books">{links}</ol></section>'
         )
-    recent = []
-    for book in books[-3:]:
-        recent.append(f'<li><a href="book/{esc(book["slug"])}.html">{esc(book["title"])}</a> · Book</li>')
+    dated = []
+    for book in books:
+        dated.append((str(book.get("updated") or ""), f'<li><a href="book/{esc(book["slug"])}.html">{esc(book["title"])}</a> · Book</li>'))
     for paper in papers:
-        recent.append(f'<li><a href="paper/{esc(paper["slug"])}.html">{esc(paper["title"])}</a> · Paper</li>')
+        dated.append((str(paper.get("updated") or ""), f'<li><a href="paper/{esc(paper["slug"])}.html">{esc(paper["title"])}</a> · Paper</li>'))
     for note in notes:
-        recent.append(f'<li><a href="note/{esc(note["slug"])}.html">{esc(note["title"])}</a> · Field note</li>')
+        dated.append(
+            (
+                str(note.get("published") or note.get("updated") or ""),
+                f'<li><a href="note/{esc(note["slug"])}.html">{esc(note["title"])}</a> · Field note</li>',
+            )
+        )
+    recent = [html for _date, html in sorted(dated, key=lambda item: item[0], reverse=True)[:8]]
     later = []
     if not papers:
         later.append('<p class="empty-state">Papers: not started.</p>')

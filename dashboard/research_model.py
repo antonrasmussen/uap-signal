@@ -188,21 +188,15 @@ def _flatten_published(value: Any) -> list[str]:
     return []
 
 
-def _published_text(record: dict[str, Any], *, nested: bool = False) -> str:
-    if nested:
-        parts = _flatten_published(record)
-    else:
-        parts = []
-        for key, value in record.items():
-            if key.startswith("_"):
-                continue
-            if isinstance(value, str):
-                parts.append(value)
-            elif isinstance(value, list):
-                parts.extend(str(item) for item in value if not isinstance(item, dict))
+def _published_parts(record: dict[str, Any]) -> list[str]:
+    parts = _flatten_published(record)
     if record.get("_body"):
         parts.append(str(record["_body"]))
-    return " ".join(parts)
+    return parts
+
+
+def _published_text(record: dict[str, Any]) -> str:
+    return " ".join(_published_parts(record))
 
 
 def _withheld_needles() -> list[str]:
@@ -215,8 +209,9 @@ def _withheld_needles() -> list[str]:
 
 
 def _check_privacy(record: dict[str, Any], label: str, *, all_names: bool = False) -> None:
-    text = _published_text(record, nested=all_names)
-    if contains_street_address(text):
+    parts = _published_parts(record)
+    text = " ".join(parts)
+    if any(contains_street_address(part) for part in parts):
         raise ResearchError(f"{label}: street address is not allowed")
     if all_names:
         for needle in _withheld_needles():
@@ -257,15 +252,15 @@ def _check_locator_pages(
     known: dict[str, dict[str, Any]],
     label: str,
 ) -> None:
-    match = PDF_PAGE_RE.search(locator or "")
-    if not match:
+    cited = [int(page) for page in PDF_PAGE_RE.findall(locator or "")]
+    if not cited:
         return
-    page = int(match.group(1))
     target = known.get(target_ident) or {}
     if target.get("kind") == "document":
         pages = set(target.get("pages") or [])
-        if page not in pages:
-            raise ResearchError(f"{label}: PDF p.{page} was not examined in {target_ident}")
+        for page in cited:
+            if page not in pages:
+                raise ResearchError(f"{label}: PDF p.{page} was not examined in {target_ident}")
         return
     named = _named_documents(locator, known)
     if not named:
@@ -273,8 +268,9 @@ def _check_locator_pages(
     for document_label in named:
         document = known.get(f"doc:{document_label}") or {}
         pages = set(document.get("pages") or [])
-        if page not in pages:
-            raise ResearchError(f"{label}: PDF p.{page} was not examined in doc:{document_label}")
+        for page in cited:
+            if page not in pages:
+                raise ResearchError(f"{label}: PDF p.{page} was not examined in doc:{document_label}")
 
 
 def _index_ids(records: list[dict[str, Any]], label: str) -> dict[str, dict[str, Any]]:

@@ -137,6 +137,36 @@ def test_non_document_pdf_locator_must_name_document():
         validate_research(corpus, _archive())
 
 
+def test_nested_book_and_hypothesis_text_is_privacy_checked():
+    corpus = load_research(ROOT / "research")
+    corpus["books"][0]["catalog_edition"] = dict(corpus["books"][0].get("catalog_edition") or {})
+    corpus["books"][0]["catalog_edition"]["note"] = "Meet at 10 Main Street."
+    with pytest.raises(ResearchError, match="street address"):
+        validate_research(corpus, _archive())
+    corpus = load_research(ROOT / "research")
+    hypothesis = corpus["hypotheses"][0]
+    readings = dict(hypothesis.get("observation_readings") or {})
+    readings["observation:washington-radar-returns"] = {"label": "sourced", "text": "Meet at 10 Main Street."}
+    hypothesis["observation_readings"] = readings
+    with pytest.raises(ResearchError, match="street address"):
+        validate_research(corpus, _archive())
+
+
+def test_locator_checks_every_cited_pdf_page():
+    corpus = load_research(ROOT / "research")
+    corpus["connections"].append(
+        {
+            "from": "case:washington-1952",
+            "type": "references",
+            "to": "doc:FBI-UAP-D014",
+            "rationale": "Multi-page fixture.",
+            "locator": "PDF p.5 and PDF p.99",
+        }
+    )
+    with pytest.raises(ResearchError, match="PDF p.99 was not examined"):
+        validate_research(corpus, _archive())
+
+
 def test_privacy_scans_nested_connection_and_cell_text():
     corpus = load_research(ROOT / "research")
     corpus["connections"][0]["rationale"] = "Meet at 10 Main Street after the reading."

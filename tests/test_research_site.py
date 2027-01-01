@@ -82,12 +82,16 @@ def test_search_cap_keeps_radar_research_hit():
     app_js = (DASH / "assets" / "app.js").read_text(encoding="utf-8")
     assert "function capSearchHits(documents, extra, selected)" in app_js
     assert "documents.concat(extra).slice(0, 40)" in app_js
-    assert "const room = Math.max(0, 40 - research.length);" in app_js
-    research_slots = extra[:40]
-    room = max(0, 40 - len(research_slots))
+    assert "const research = extra.slice(0, 39);" in app_js
+    research_slots = extra[:39]
+    room = max(1, 40 - len(research_slots))
     hits = documents[:room] + research_slots
     assert len(hits) == 40
     assert any(row["id"] == "hypothesis:conventional-physical-explanations" for row in hits)
+    broad = research[:44]
+    mixed = documents[: max(1, 40 - min(len(broad), 39))] + broad[:39]
+    assert any(row in documents for row in mixed)
+    assert any(row in research for row in mixed)
     document_only = (documents + extra)[:40]
     assert len(document_only) == 40
     assert all("type" not in row or row.get("type") == "document" for row in document_only[: len(documents[:40])])
@@ -114,3 +118,7 @@ def test_gallery_and_locator_named_document_reverse_links():
     matrix = (DASH / "phenomenology.html").read_text(encoding="utf-8")
     assert "Insufficient evidence" in matrix
     assert "does not tie fear to the near-death subgroup" in matrix
+    room = (DASH / "reading-room.html").read_text(encoding="utf-8")
+    assert "Recent additions" in room
+    research_js = (DASH / "assets" / "research.js").read_text(encoding="utf-8")
+    assert "if (rel && item.dataset.type !== rel) return;" in research_js
