@@ -16,7 +16,7 @@ for _p in (ROOT, ROOT / "src"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-from dashboard.cases import publish_cases  # noqa: E402
+from dashboard.cases import publish_cases, reviewed_cases  # noqa: E402
 from dashboard.check import check_site  # noqa: E402
 from dashboard.parser import (  # noqa: E402
     build_aggregates,
@@ -35,6 +35,15 @@ from dashboard.render import (  # noqa: E402
     render_release,
     render_search,
     write_search_index,
+)
+from dashboard.research_model import archive_ids, load_research, validate_research  # noqa: E402
+from dashboard.research_render import (  # noqa: E402
+    attach_archive_hrefs,
+    document_related_block,
+    home_panel,
+    plate_related_block,
+    related_block,
+    write_research_site,
 )
 
 REPORTS = ROOT / "reports"
@@ -299,16 +308,36 @@ def main() -> None:
         out = {k: report[k] for k in report if k != "publisher_expected"}
         (DATA / f"release-{rid}.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 
+    plate_count = publish_reconstructions(all_docs_flat)
+    recon_payload = json.loads((DATA / "reconstructions.json").read_text(encoding="utf-8"))
+    preview_cases = reviewed_cases(CASES, all_documents)
+    corpus = load_research(ROOT / "research")
+    archive = archive_ids(preview_cases, all_documents, recon_payload.get("plates") or [])
+    validated = validate_research(corpus, archive)
+    corpus["_known"] = validated["known"]
+    corpus["_reverse"] = validated["reverse"]
+    attach_archive_hrefs(corpus)
+
     doc_dir = DASH / "document"
     if doc_dir.exists():
         for old in doc_dir.glob("*.html"):
             old.unlink()
     doc_dir.mkdir(parents=True, exist_ok=True)
     for doc in chosen_docs.values():
-        (doc_dir / f"{doc['document_slug']}.html").write_text(render_document(doc), encoding="utf-8")
+        (doc_dir / f"{doc['document_slug']}.html").write_text(
+            render_document(doc, document_related_block(doc["listing_label"], corpus, "../")),
+            encoding="utf-8",
+        )
 
-    plate_count = publish_reconstructions(all_docs_flat)
-    published_cases = publish_cases(CASES, DASH, all_documents)
+    published_cases = publish_cases(
+        CASES,
+        DASH,
+        all_documents,
+        related_research={
+            case["slug"]: related_block(f"case:{case['slug']}", corpus, "../")
+            for case in preview_cases
+        },
+    )
     latest_issue = None
     issues_dir = ROOT / "issues"
     if issues_dir.is_dir():
@@ -338,20 +367,33 @@ def main() -> None:
             encoding="utf-8",
         )
     (DASH / "index.html").write_text(
-        render_home(json.loads((DATA / "cases.json").read_text(encoding="utf-8")), latest, latest_issue),
+        render_home(
+            json.loads((DATA / "cases.json").read_text(encoding="utf-8")),
+            latest,
+            latest_issue,
+            home_panel(corpus),
+        ),
         encoding="utf-8",
     )
     for report in parsed:
         (DASH / f"release-{report['release_id']}.html").write_text(
-            render_release(report, published_cases),
+            render_release(
+                report,
+                published_cases,
+                related_block(f"release:{report['release_id']}", corpus, ""),
+            ),
             encoding="utf-8",
         )
     recon_payload = json.loads((DATA / "reconstructions.json").read_text(encoding="utf-8"))
-    (DASH / "reconstructions.html").write_text(render_gallery(recon_payload), encoding="utf-8")
+    (DASH / "reconstructions.html").write_text(
+        render_gallery(recon_payload, plate_related_block(recon_payload.get("plates") or [], corpus, "")),
+        encoding="utf-8",
+    )
     (DASH / "how-this-works.html").write_text(render_how_this_works(), encoding="utf-8")
     (DASH / "data.html").write_text(render_data(index), encoding="utf-8")
     (DASH / "search.html").write_text(render_search(), encoding="utf-8")
     write_search_index(DATA / "search.json", all_documents)
+    write_research_site(DASH, corpus)
 
     errors = check_site(DASH)
     if errors:

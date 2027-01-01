@@ -1,0 +1,11 @@
+{
+  "id": "cell:dmt-experiences-transfer-of-knowledge",
+  "slug": "dmt-experiences-transfer-of-knowledge",
+  "experience": "dmt-experiences",
+  "characteristic": "transfer-of-knowledge",
+  "status": "insufficient_evidence",
+  "reason": "The abstract reports that 69% endorsed receiving a message. A reported message is not verified knowledge transfer.",
+  "observations": [
+    "observation:davis-message"
+  ]
+}

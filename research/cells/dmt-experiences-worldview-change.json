@@ -1,0 +1,10 @@
+{
+  "id": "cell:dmt-experiences-worldview-change",
+  "slug": "dmt-experiences-worldview-change",
+  "experience": "dmt-experiences",
+  "characteristic": "worldview-change",
+  "status": "documented_presence",
+  "observations": [
+    "observation:davis-worldview"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "featured": {
+    "id": "featured",
+    "text": "What common patterns emerge across independently documented anomalous encounters and psychedelic experiences, and what might those patterns tell us about perception, consciousness and the nature of intelligence?",
+    "status": "open"
+  },
+  "principle": "Remain open to extraordinary possibilities. Be exceptionally disciplined about the evidence.",
+  "mission": "The Reading Room explores the connections between anomalous encounters, consciousness, perception and intelligence. It brings historical records into conversation with scientific research, first-person accounts and speculative theories, while keeping their different standards of evidence visible.",
+  "phases": [
+    {"phase": 1, "text": "How were anomalous observations originally documented, classified and investigated?", "status": "open"},
+    {"phase": 2, "text": "How do individuals describe encounters with apparently autonomous intelligences across different circumstances?", "status": "open"},
+    {"phase": 3, "text": "Which recurring characteristics appear across encounter narratives, and how might cultural influences shape their descriptions?", "status": "open"},
+    {"phase": 4, "text": "How do perception, expectation, neurochemistry and psychological context influence experienced reality?", "status": "open"},
+    {"phase": 5, "text": "How do institutions collect, interpret, restrict and release information about anomalous events?", "status": "open"},
+    {"phase": 6, "text": "Are reports geographically concentrated, and how much can be explained by reporting bias, population, military activity, environmental conditions or archive coverage?", "status": "open"},
+    {"phase": 7, "text": "What competing models of consciousness, information and reality could explain the observations? What predictions distinguish them?", "status": "open"}
+  ],
+  "future_notes": [
+    {"slug": "who-names-the-visitor", "title": "Who Names the Visitor?", "status": "not_started"},
+    {"slug": "intelligence-without-language", "title": "Intelligence Without Language", "status": "not_started"},
+    {"slug": "missing-time-and-the-experience-of-time", "title": "Missing Time and the Experience of Time", "status": "not_started"},
+    {"slug": "the-architecture-of-other-worlds", "title": "The Architecture of Other Worlds", "status": "not_started"},
+    {"slug": "when-independent-accounts-share-a-source", "title": "When Independent Accounts Share a Source", "status": "not_started"},
+    {"slug": "are-ufo-hotspots-also-reporting-hotspots", "title": "Are UFO Hotspots Also Reporting Hotspots?", "status": "not_started"},
+    {"slug": "what-would-count-as-evidence-of-contact", "title": "What Would Count as Evidence of Contact?", "status": "not_started"},
+    {"slug": "the-difference-between-reality-and-experienced-reality", "title": "The Difference Between Reality and Experienced Reality", "status": "not_started"},
+    {"slug": "could-an-experience-be-real-without-its-interpretation-being-true", "title": "Could an Experience Be Real Without Its Interpretation Being True?", "status": "not_started"}
+  ]
+}

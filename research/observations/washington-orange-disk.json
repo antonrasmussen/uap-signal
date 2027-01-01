@@ -1,0 +1,15 @@
+{
+  "id": "observation:washington-orange-disk",
+  "slug": "washington-orange-disk",
+  "statement": "Washington National Airport controllers visually observed an orange disk.",
+  "reported": "The committed report for DOW-UAP-D216 records that controllers visually observed an orange disk at about 3,000 feet altitude.",
+  "source_id": "doc:DOW-UAP-D216",
+  "locator": "PDF p.2",
+  "evidence_type": "first_person_testimony",
+  "documentation_quality": "Full text of D216 was examined.",
+  "inference": "The file records a visual report. The reconstruction plate is hypothetical.",
+  "alternatives": "Some Andrews observers thought lights might be stars, as recorded in D215.",
+  "uncertainty": "Visual reports that night were inconsistent.",
+  "lineage": "lineage:washington-july-1952-air-force",
+  "updated": "2027-01-01"
+}

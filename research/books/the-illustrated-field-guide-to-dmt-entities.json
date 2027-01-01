@@ -1,0 +1,54 @@
+{
+  "id": "book:the-illustrated-field-guide-to-dmt-entities",
+  "slug": "the-illustrated-field-guide-to-dmt-entities",
+  "title": "The Illustrated Field Guide to DMT Entities",
+  "subtitle": "Machine Elves, Tricksters, Teachers, and Other Interdimensional Beings",
+  "authors": [
+    "David Jay Brown",
+    "Sara Phinn Huntley"
+  ],
+  "first_published": 2025,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Park Street Press",
+    "year": 2025,
+    "isbn": "978-1-64411-919-8",
+    "note": "Publisher page lists 25 February 2025."
+  },
+  "bibliographic_sources": {
+    "title": "https://www.simonandschuster.com/books/The-Illustrated-Field-Guide-to-DMT-Entities/David-Jay-Brown/9781644119198",
+    "authors": "https://www.innertraditions.com/the-illustrated-field-guide-to-dmt-entities",
+    "first_published": "https://www.innertraditions.com/the-illustrated-field-guide-to-dmt-entities",
+    "catalog_edition": "https://www.simonandschuster.com/books/The-Illustrated-Field-Guide-to-DMT-Entities/David-Jay-Brown/9781644119198"
+  },
+  "cover": null,
+  "phase": 3,
+  "reading_order": 9,
+  "topics": [
+    "dmt",
+    "encounter-narratives",
+    "folklore"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:dmt-the-spirit-molecule",
+    "book:the-extraterrestrial-species-almanac"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

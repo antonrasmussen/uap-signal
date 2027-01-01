@@ -1,0 +1,15 @@
+{
+  "id": "observation:ruppelt-chapter-12-inversions",
+  "slug": "ruppelt-chapter-12-inversions",
+  "statement": "Ruppelt wrote that Washington inversions were never strong enough to affect radar as inversions normally do.",
+  "reported": "In the public-domain Gutenberg text of The Report on Unidentified Flying Objects, Chapter 12, 'The Washington Merry-Go-Round', Ruppelt writes that on each night of a sighting there was a temperature inversion but it was never strong enough to affect the radar the way inversions normally do, and that the twin sightings are still carried as unknowns.",
+  "source_id": "book:the-report-on-unidentified-flying-objects",
+  "locator": "Chapter 12",
+  "evidence_type": "secondary_historical_analysis",
+  "documentation_quality": "Cited by chapter because page numbers depend on the edition.",
+  "inference": "This is Ruppelt's account. He ran the Air Force project, so the book shares lineage with the official files.",
+  "alternatives": "D265 records a later FTD mirage conclusion.",
+  "uncertainty": "The owner's edition is not confirmed. Chapter numbering is taken from the Gutenberg text.",
+  "lineage": "lineage:ruppelt-blue-book",
+  "updated": "2027-01-01"
+}

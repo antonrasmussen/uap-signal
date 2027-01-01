@@ -1,0 +1,31 @@
+{
+  "id": "paper:cheyne-1999-sleep-paralysis",
+  "slug": "cheyne-1999-sleep-paralysis",
+  "title": "Hypnagogic and hypnopompic hallucinations during sleep paralysis: neurological and cultural construction of the night-mare",
+  "authors": [
+    "Cheyne JA",
+    "Rueffer SD",
+    "Newby-Clark IR"
+  ],
+  "year": 1999,
+  "journal": "Consciousness and Cognition",
+  "doi": "10.1006/ccog.1999.0404",
+  "pubmed": "10487786",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/10487786/",
+  "study_design": "Model tested with several large samples, as described in the PubMed abstract",
+  "sample_size": null,
+  "recruitment": "The abstract says the model was tested with several large samples. Sample sizes are not stated in the abstract.",
+  "findings": "The abstract describes an Intruder factor consisting of sensed presence, fear, and auditory and visual hallucinations, and an Incubus factor comprising pressure on the chest, breathing difficulties, and pain. A third factor includes floating, out-of-body experiences, and bliss.",
+  "limitations": "Abstract only. The abstract treats cultural narratives and REM neurophysiology together; it does not by itself settle the cause of any particular report.",
+  "confounders": "Cultural narratives are named in the abstract as part of the construction of accounts.",
+  "related_concepts": [
+    "sleep-paralysis"
+  ],
+  "related_books": [],
+  "related_hypotheses": [
+    "hypothesis:psychological-and-neurological-mechanisms"
+  ],
+  "review_status": "abstract_only",
+  "abstract": "Three-factor model of sleep-paralysis hallucinations.",
+  "updated": "2027-01-01"
+}

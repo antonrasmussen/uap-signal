@@ -1,0 +1,11 @@
+{
+  "id": "cell:near-death-experiences-fear",
+  "slug": "near-death-experiences-fear",
+  "experience": "near-death-experiences",
+  "characteristic": "fear",
+  "status": "insufficient_evidence",
+  "reason": "The AWARE abstract lists fear among memory themes and separately reports near-death experiences. It does not tie fear to the near-death subgroup.",
+  "observations": [
+    "observation:aware-fear"
+  ]
+}

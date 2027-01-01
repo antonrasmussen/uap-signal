@@ -1,0 +1,15 @@
+{
+  "id": "observation:davis-message",
+  "slug": "davis-message",
+  "statement": "Davis et al. report that 69% of respondents endorsed receiving a message.",
+  "reported": "The PubMed abstract says respondents endorsed receiving a message (69%) or a prediction about the future (19%) from the experience.",
+  "source_id": "paper:davis-2020-dmt-entity-survey",
+  "locator": "PubMed 32345112 abstract",
+  "evidence_type": "peer_reviewed_research",
+  "documentation_quality": "Abstract only.",
+  "inference": "A reported message is not independently verified information transfer.",
+  "alternatives": "Interpretation after the experience may shape the report.",
+  "uncertainty": "Full methods were not read.",
+  "lineage": "lineage:davis-2020-survey",
+  "updated": "2027-01-01"
+}

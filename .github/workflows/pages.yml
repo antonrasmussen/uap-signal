@@ -8,6 +8,7 @@ on:
       - reports/**
       - reconstructions/**
       - cases/**
+      - research/**
       - issues/**
       - state/releases.json
       - .github/workflows/pages.yml

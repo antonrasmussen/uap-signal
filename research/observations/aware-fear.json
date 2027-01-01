@@ -1,0 +1,15 @@
+{
+  "id": "observation:aware-fear",
+  "slug": "aware-fear",
+  "statement": "AWARE interviews recorded fear among cognitive themes after cardiac arrest.",
+  "reported": "The PubMed abstract says that among survivors who completed interviews, 46% had memories with 7 major cognitive themes including fear, and 9% had near-death experiences.",
+  "source_id": "paper:parnia-2014-aware",
+  "locator": "PubMed 25301715 abstract",
+  "evidence_type": "peer_reviewed_research",
+  "documentation_quality": "Abstract only.",
+  "inference": "The abstract reports themes among interviewed survivors, not among all 2,060 cardiac arrest events.",
+  "alternatives": "The abstract does not assign a cause to the memories.",
+  "uncertainty": "Full text was not read.",
+  "lineage": "lineage:parnia-2014-aware",
+  "updated": "2027-01-01"
+}

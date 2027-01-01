@@ -1,0 +1,11 @@
+{
+  "id": "cell:dmt-experiences-telepathic-communication",
+  "slug": "dmt-experiences-telepathic-communication",
+  "experience": "dmt-experiences",
+  "characteristic": "telepathic-communication",
+  "status": "insufficient_evidence",
+  "reason": "The Davis abstract reports extrasensory senses, for example telepathic. It does not establish telepathic communication.",
+  "observations": [
+    "observation:davis-telepathy"
+  ]
+}

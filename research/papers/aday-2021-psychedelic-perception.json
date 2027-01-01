@@ -1,0 +1,34 @@
+{
+  "id": "paper:aday-2021-psychedelic-perception",
+  "slug": "aday-2021-psychedelic-perception",
+  "title": "Psychedelic drugs and perception: a narrative review of the first era of research",
+  "authors": [
+    "Aday JS",
+    "Wood JR",
+    "Bloesch EK",
+    "Davoli CC"
+  ],
+  "year": 2021,
+  "journal": "Reviews in the Neurosciences",
+  "doi": "10.1515/revneuro-2020-0094",
+  "pubmed": "33550787",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33550787/",
+  "study_design": "Narrative review described in the PubMed abstract",
+  "sample_size": null,
+  "recruitment": "Not an empirical sample.",
+  "findings": "The abstract says several studies demonstrated that psychedelics can distort representations of body schema and time perception.",
+  "limitations": "Abstract only. The abstract itself notes concerns regarding methodological standards of the first era of research.",
+  "confounders": "Not recorded beyond the abstract.",
+  "related_concepts": [
+    "psychedelic-research"
+  ],
+  "related_books": [
+    "book:lsd-my-problem-child"
+  ],
+  "related_hypotheses": [
+    "hypothesis:misidentification-and-perceptual-error"
+  ],
+  "review_status": "abstract_only",
+  "abstract": "Narrative review of early psychedelic research on perception, including time perception.",
+  "updated": "2027-01-01"
+}

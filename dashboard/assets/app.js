@@ -794,32 +794,58 @@
     }
   }
 
+  function capSearchHits(documents, extra, selected) {
+    if (selected) return documents.concat(extra).slice(0, 40);
+    if (!extra.length) return documents.slice(0, 40);
+    if (!documents.length) return extra.slice(0, 40);
+    const research = extra.slice(0, 39);
+    const room = Math.max(1, 40 - research.length);
+    return documents.slice(0, room).concat(research);
+  }
+
   async function initSearch() {
     const form = document.getElementById("search-form");
     const input = document.getElementById("search-q");
     const results = document.getElementById("search-results");
+    const typeSelect = document.getElementById("search-type");
     if (!form || !input || !results) return;
     const index = await fetch("data/search.json").then((r) => r.json());
+    let research = [];
+    try {
+      research = await fetch("data/research-search.json").then((r) => r.json());
+    } catch {
+      research = [];
+    }
     function run(query) {
       const q = query.trim().toLowerCase();
+      const selected = typeSelect ? typeSelect.value : "";
       if (!q) {
         results.innerHTML = "";
         return;
       }
-      const hits = index.filter((row) => {
-        const hay = [row.id, row.title, row.place, row.date, row.summary, ...(row.claims || [])]
-          .join(" ")
-          .toLowerCase();
+      const documents = (!selected || selected === "document")
+        ? index.filter((row) => {
+            const hay = [row.id, row.title, row.place, row.date, row.summary, ...(row.claims || [])]
+              .join(" ")
+              .toLowerCase();
+            return hay.includes(q);
+          }).map((row) => ({ ...row, type: "document", label: row.id }))
+        : [];
+      const extra = research.filter((row) => {
+        if (selected && row.type !== selected) return false;
+        const hay = [row.id, row.title, row.summary, row.type].join(" ").toLowerCase();
         return hay.includes(q);
-      }).slice(0, 40);
+      });
+      const hits = capSearchHits(documents, extra, selected);
       results.innerHTML = hits
-        .map((row) => `<li><a href="${escapeHtml(row.href)}">${escapeHtml(row.id)}</a> — ${escapeHtml(row.title)}</li>`)
+        .map((row) => `<li><span class="caption">${escapeHtml(row.type)}</span> <a href="${escapeHtml(row.href)}">${escapeHtml(row.label || row.id)}</a> — ${escapeHtml(row.title)}</li>`)
         .join("") || "<li>No matches.</li>";
     }
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       run(input.value);
     });
+    if (typeSelect) typeSelect.addEventListener("change", () => run(input.value));
     const initial = new URLSearchParams(location.search).get("q") || "";
     if (initial) {
       input.value = initial;

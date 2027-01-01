@@ -1,0 +1,30 @@
+{
+  "id": "paper:hufford-2005-sleep-paralysis",
+  "slug": "hufford-2005-sleep-paralysis",
+  "title": "Sleep paralysis as spiritual experience",
+  "authors": [
+    "Hufford DJ"
+  ],
+  "year": 2005,
+  "journal": "Transcultural Psychiatry",
+  "doi": "10.1177/1363461505050709",
+  "pubmed": "15881267",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/15881267/",
+  "study_design": "Overview article described in the PubMed abstract",
+  "sample_size": null,
+  "recruitment": "The abstract discusses examples from various cultures. It does not report a new sample size.",
+  "findings": "The abstract describes a robust phenomenological pattern, including a common perception of a non-physical threatening presence, and argues that the pattern and spiritual interpretation are not dependent on cultural models or prior learning.",
+  "limitations": "Abstract only. The article argues against the Cultural Source Hypothesis; that argument is the author's, not a case finding.",
+  "confounders": "Cultural models are the hypothesis the abstract says the pattern challenges.",
+  "related_concepts": [
+    "sleep-paralysis",
+    "folklore"
+  ],
+  "related_books": [],
+  "related_hypotheses": [
+    "hypothesis:cultural-transmission-and-expectation"
+  ],
+  "review_status": "abstract_only",
+  "abstract": "Cultural and historical overview of sleep paralysis as a spiritual experience.",
+  "updated": "2027-01-01"
+}

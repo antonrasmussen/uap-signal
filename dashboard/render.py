@@ -15,14 +15,7 @@ from dashboard.display import (
     redact_display,
     split_paragraphs,
 )
-
-NAV = (
-    ("index.html", "Home"),
-    ("how-this-works.html", "How this works"),
-    ("reconstructions.html", "Gallery"),
-    ("data.html", "Data"),
-    ("search.html", "Search"),
-)
+from dashboard.nav import site_nav
 
 
 def esc(value: Any) -> str:
@@ -67,9 +60,7 @@ def page_shell(
     page: str = "reader",
     extra_head: str = "",
 ) -> str:
-    nav = "".join(
-        f'<a href="{prefix}{href}">{esc(label)}</a>' for href, label in NAV
-    )
+    nav = site_nav(prefix)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,7 +96,12 @@ def _paragraphs(text: str, document_id: str | None = None) -> str:
     return "".join(f"<p>{esc(redact_display(part, document_id))}</p>" for part in split_paragraphs(text))
 
 
-def render_home(cases: list[dict[str, Any]], latest: dict[str, Any], latest_issue: str | None = None) -> str:
+def render_home(
+    cases: list[dict[str, Any]],
+    latest: dict[str, Any],
+    latest_issue: str | None = None,
+    reading_room_html: str = "",
+) -> str:
     if latest_issue:
         latest_issue_html = f'<p><a href="issue/{esc(latest_issue)}.html">Read the {esc(latest_issue)} issue</a> · <a href="issues.html">Archive</a></p>'
     else:
@@ -142,6 +138,7 @@ def render_home(cases: list[dict[str, Any]], latest: dict[str, Any], latest_issu
       <h2>Latest issue</h2>
       {latest_issue_html}
     </section>
+    {reading_room_html}
     """
     return page_shell(
         title="UAP Signal",
@@ -152,7 +149,7 @@ def render_home(cases: list[dict[str, Any]], latest: dict[str, Any], latest_issu
     )
 
 
-def render_release(report: dict[str, Any], cases: list[dict[str, Any]]) -> str:
+def render_release(report: dict[str, Any], cases: list[dict[str, Any]], related_html: str = "") -> str:
     rid = report["release_id"]
     coverage = report["coverage"]
     notable = [
@@ -205,7 +202,7 @@ def render_release(report: dict[str, Any], cases: list[dict[str, Any]]) -> str:
     <section class="list-section" id="release-list-section">
       <h2>Documents</h2>
       <div id="document-cards" class="doc-cards">{''.join(docs)}</div>
-    </section>
+    </section>{f"{chr(10)}    {related_html}" if related_html else ""}
     """
     return page_shell(
         title=f"Release {rid} — UAP Signal",
@@ -216,7 +213,7 @@ def render_release(report: dict[str, Any], cases: list[dict[str, Any]]) -> str:
     )
 
 
-def render_document(doc: dict[str, Any]) -> str:
+def render_document(doc: dict[str, Any], related_html: str = "") -> str:
     label = doc["listing_label"]
     claims = []
     for claim in doc.get("claims") or []:
@@ -260,7 +257,7 @@ def render_document(doc: dict[str, Any]) -> str:
       <p>{esc(redact_display(doc.get("limitations") or "No limits recorded.", label))}</p>
       {f'<p><strong>Flags:</strong> {esc(doc.get("flags"))}</p>' if doc.get("flags") else ""}
     </section>
-    {source_html}
+    {source_html}{f"{chr(10)}    {related_html}" if related_html else ""}
     """
     return page_shell(
         title=f"{label} — UAP Signal",
@@ -280,6 +277,7 @@ def render_how_this_works() -> str:
       <p>Overview findings are checked against the cited document records. Case pages use only reviewed write-ups, and every evidence sentence names a document and the PDF pages that were examined.</p>
       <p>Unidentified means the file does not identify the object. It is not a finding that the object was extraterrestrial. Hypothetical reconstructions are drawings of reported descriptions. They are not recovered photographs.</p>
       <p>The site display withholds street addresses and private names. The source link still opens the released file.</p>
+      <p>The Reading Room is a separate exploratory section. Its <a href="research-methodology.html">research methodology</a> does not change case findings.</p>
     </div>
     """
     return page_shell(
@@ -335,6 +333,15 @@ def render_search() -> str:
     <form id="search-form" role="search">
       <label for="search-q">Search the files</label>
       <input id="search-q" name="q" type="search" />
+      <label for="search-type">Content type</label>
+      <select id="search-type" name="type">
+        <option value="">All types</option>
+        <option value="document">Documents</option>
+        <option value="book">Books</option>
+        <option value="paper">Papers</option>
+        <option value="note">Field notes</option>
+        <option value="hypothesis">Hypotheses</option>
+      </select>
       <button type="submit">Search</button>
     </form>
     <noscript><p>Search needs JavaScript. Release pages list every document without it.</p></noscript>
@@ -350,7 +357,7 @@ def render_search() -> str:
     )
 
 
-def render_gallery(payload: dict[str, Any]) -> str:
+def render_gallery(payload: dict[str, Any], related_html: str = "") -> str:
     sections = []
     plates = payload.get("plates") or []
     for family in payload.get("families") or []:
@@ -389,6 +396,7 @@ def render_gallery(payload: dict[str, Any]) -> str:
       <p>Each image uses only attributes stated in a cited claim or a recovered source page. These plates are hypothetical reconstructions. They are not recovered photographs.</p>
     </section>
     <div id="recon-gallery">{''.join(sections)}</div>
+    {related_html}
     """
     return page_shell(
         title="Hypothetical reconstructions — UAP Signal",

@@ -74,6 +74,8 @@ def check_site(dash: Path) -> list[str]:
         for token in JARGON:
             if token in text:
                 errors.append(f"{path.relative_to(dash)}: leaked jargon {token}")
+        if "Exploratory research" in text and "does not alter case findings" not in text:
+            errors.append(f"{path.relative_to(dash)}: research page missing the case-finding notice")
         if path.name == "reconstructions.html":
             if not collector.plate_labels:
                 errors.append("reconstructions.html: missing plate cards")
@@ -83,6 +85,15 @@ def check_site(dash: Path) -> list[str]:
                         f"reconstructions.html: plate {index} is missing a visible hypothetical-reconstruction caption"
                     )
 
+    for path in pages.values():
+        text = path.read_text(encoding="utf-8")
+        found = ID_RE.findall(text)
+        duplicates = sorted({ident for ident in found if found.count(ident) > 1})
+        for ident in duplicates:
+            errors.append(f"{path.relative_to(dash)}: duplicate id {ident}")
+        lowered = text.lower()
+        if "status: draft" in lowered or "assistant-prepared draft" in lowered:
+            errors.append(f"{path.relative_to(dash)}: unpublished draft text")
     for path, collector in parsed.items():
         for link in collector.links:
             if link.startswith(("http://", "https://", "mailto:", "#")):

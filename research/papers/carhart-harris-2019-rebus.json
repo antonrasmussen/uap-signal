@@ -1,0 +1,33 @@
+{
+  "id": "paper:carhart-harris-2019-rebus",
+  "slug": "carhart-harris-2019-rebus",
+  "title": "REBUS and the Anarchic Brain: Toward a Unified Model of the Brain Action of Psychedelics",
+  "authors": [
+    "Carhart-Harris RL",
+    "Friston KJ"
+  ],
+  "year": 2019,
+  "journal": "Pharmacological Reviews",
+  "doi": "10.1124/pr.118.017160",
+  "pubmed": "31221820",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31221820/",
+  "study_design": "Review integrating the free-energy principle and the entropic brain hypothesis, as described in the PubMed abstract",
+  "sample_size": null,
+  "recruitment": "Not an empirical sample. The PubMed record lists the article as a review.",
+  "findings": "The abstract proposes that psychedelics relax the precision of high-level priors and liberate bottom-up information flow.",
+  "limitations": "Abstract only. A model paper is not itself a test of encounter reports.",
+  "confounders": "Not applicable in the same way as a survey. The abstract presents a theoretical synthesis.",
+  "related_concepts": [
+    "psychedelic-research",
+    "consciousness"
+  ],
+  "related_books": [
+    "book:the-psychedelic-handbook"
+  ],
+  "related_hypotheses": [
+    "hypothesis:predictive-processing-and-constructed-perception"
+  ],
+  "review_status": "abstract_only",
+  "abstract": "Review proposing the REBUS model of psychedelic action.",
+  "updated": "2027-01-01"
+}

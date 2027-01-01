@@ -1,0 +1,50 @@
+{
+  "id": "book:extraterrestrial-contact",
+  "slug": "extraterrestrial-contact",
+  "title": "Extraterrestrial Contact",
+  "subtitle": "What to Do When You've Been Abducted",
+  "authors": [
+    "Kathleen Marden"
+  ],
+  "first_published": 2019,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "MUFON / Red Wheel Weiser",
+    "year": 2019,
+    "isbn": "978-1-59003-301-2",
+    "note": "Publisher page lists 5 August 2019."
+  },
+  "bibliographic_sources": {
+    "title": "https://redwheelweiser.com/book/extraterrestrial-contact-9781590033012/",
+    "authors": "https://redwheelweiser.com/book/extraterrestrial-contact-9781590033012/",
+    "first_published": "https://redwheelweiser.com/book/extraterrestrial-contact-9781590033012/",
+    "catalog_edition": "https://redwheelweiser.com/book/extraterrestrial-contact-9781590033012/"
+  },
+  "cover": null,
+  "phase": 2,
+  "reading_order": 6,
+  "topics": [
+    "encounter-narratives"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:the-ufo-abduction-book"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

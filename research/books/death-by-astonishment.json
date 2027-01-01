@@ -1,0 +1,52 @@
+{
+  "id": "book:death-by-astonishment",
+  "slug": "death-by-astonishment",
+  "title": "Death by Astonishment",
+  "subtitle": "Confronting the Mystery of the World's Strangest Drug",
+  "authors": [
+    "Andrew R. Gallimore"
+  ],
+  "first_published": 2025,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "St. Martin's Press",
+    "year": 2025,
+    "isbn": "978-1-250-35775-5",
+    "note": "Library and publisher records list a 2025 first edition."
+  },
+  "bibliographic_sources": {
+    "title": "https://www.publishersweekly.com/9781250357755",
+    "authors": "https://www.publishersweekly.com/9781250357755",
+    "first_published": "https://www.publishersweekly.com/9781250357755",
+    "catalog_edition": "https://www.publishersweekly.com/9781250357755"
+  },
+  "cover": null,
+  "phase": 2,
+  "reading_order": 8,
+  "topics": [
+    "dmt",
+    "encounter-narratives"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:dmt-the-spirit-molecule",
+    "book:alien-information-theory"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

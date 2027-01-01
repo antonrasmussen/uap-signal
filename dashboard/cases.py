@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from dashboard.display import canonical_url, document_slug
+from dashboard.nav import site_nav
 
 STATUSES = {
     "explained_by_investigators": "Explained by investigators",
@@ -284,6 +285,7 @@ def render_case_html(
     documents: list[dict[str, Any]],
     *,
     href_prefix: str = "../",
+    related_research_html: str = "",
 ) -> str:
     by_id = _documents_by_id(documents, list(case.get("release_ids") or []))
     status_doc = by_id[case["status_citation"]["document_id"]]
@@ -324,11 +326,7 @@ def render_case_html(
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header compact">
     <nav class="site-nav" aria-label="Site">
-      <a href="{href_prefix}index.html">Home</a>
-      <a href="{href_prefix}how-this-works.html">How this works</a>
-      <a href="{href_prefix}reconstructions.html">Gallery</a>
-      <a href="{href_prefix}data.html">Data</a>
-      <a href="{href_prefix}search.html">Search</a>
+      {site_nav(href_prefix)}
     </nav>
     <p class="back"><a href="{href_prefix}index.html">← UAP Signal</a></p>
     <p class="eyebrow">{html.escape(case["place"])} · {html.escape(str(case["date_of_event"]))}</p>
@@ -357,7 +355,7 @@ def render_case_html(
       <ul>{read_lines}</ul>
       <p class="caption">{html.escape(case["privacy_notes"])}</p>
       {related_html}
-    </section>
+    </section>{f"{chr(10)}    {related_research_html}" if related_research_html else ""}
   </main>
   <footer class="site-footer"><p>These pages say what the released file contains. Unidentified is not a finding of extraterrestrial origin.</p></footer>
 </body>
@@ -369,6 +367,7 @@ def publish_cases(
     cases_dir: Path,
     dash: Path,
     documents: list[dict[str, Any]],
+    related_research: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     published = reviewed_cases(cases_dir, documents)
     out_dir = dash / "case"
@@ -376,9 +375,14 @@ def publish_cases(
         for old in out_dir.glob("*.html"):
             old.unlink()
     out_dir.mkdir(parents=True, exist_ok=True)
+    related_research = related_research or {}
     for case in published:
         (out_dir / f"{case['slug']}.html").write_text(
-            render_case_html(case, documents),
+            render_case_html(
+                case,
+                documents,
+                related_research_html=related_research.get(case["slug"], ""),
+            ),
             encoding="utf-8",
         )
     payload = [

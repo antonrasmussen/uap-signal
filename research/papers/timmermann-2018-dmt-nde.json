@@ -1,0 +1,40 @@
+{
+  "id": "paper:timmermann-2018-dmt-nde",
+  "slug": "timmermann-2018-dmt-nde",
+  "title": "DMT Models the Near-Death Experience",
+  "authors": [
+    "Timmermann C",
+    "Roseman L",
+    "Williams L",
+    "Erritzoe D",
+    "Martial C",
+    "Cassol H",
+    "Laureys S",
+    "Nutt D",
+    "Carhart-Harris R"
+  ],
+  "year": 2018,
+  "journal": "Frontiers in Psychology",
+  "doi": "10.3389/fpsyg.2018.01424",
+  "pubmed": "30174629",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30174629/",
+  "study_design": "Within-subjects placebo-controlled study described in the PubMed abstract",
+  "sample_size": 13,
+  "recruitment": "The abstract says DMT and placebo were administered to 13 healthy participants.",
+  "findings": "The abstract reports significant increases in phenomenological features associated with near-death experiences after DMT compared with placebo, and overlap with a matched group of actual near-death experiencers.",
+  "limitations": "Abstract only. Small healthy-volunteer sample. Similarity of reports is not evidence that the causes are the same.",
+  "confounders": "Not recorded beyond the abstract.",
+  "related_concepts": [
+    "dmt",
+    "near-death-experiences"
+  ],
+  "related_books": [
+    "book:dmt-the-spirit-molecule"
+  ],
+  "related_hypotheses": [
+    "hypothesis:psychological-and-neurological-mechanisms"
+  ],
+  "review_status": "abstract_only",
+  "abstract": "Placebo-controlled study in 13 healthy participants comparing DMT reports with near-death experience measures.",
+  "updated": "2027-01-01"
+}

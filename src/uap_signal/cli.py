@@ -38,6 +38,10 @@ from uap_signal.store import Store
 
 app = typer.Typer(help="UAP Signal: cut through UAP/UFO release noise.")
 
+from uap_signal.research_cli import research_app  # noqa: E402
+
+app.add_typer(research_app, name="research")
+
 
 def _parse_date(value: str | None) -> date:
     return date.fromisoformat(value) if value else date.today()

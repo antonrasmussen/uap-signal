@@ -1,0 +1,52 @@
+{
+  "id": "book:the-psychedelic-handbook",
+  "slug": "the-psychedelic-handbook",
+  "title": "The Psychedelic Handbook",
+  "subtitle": "A Practical Guide to Psilocybin, LSD, Ketamine, MDMA, and DMT/Ayahuasca",
+  "authors": [
+    "Rick Strassman"
+  ],
+  "first_published": 2022,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Ulysses Press",
+    "year": 2022,
+    "isbn": "978-1-64604-381-1",
+    "note": "Library catalog lists Ulysses Press, 2022."
+  },
+  "bibliographic_sources": {
+    "title": "https://aadl.org/catalog/record/10580279",
+    "authors": "https://aadl.org/catalog/record/10580279",
+    "first_published": "https://aadl.org/catalog/record/10580279",
+    "catalog_edition": "https://aadl.org/catalog/record/10580279"
+  },
+  "cover": null,
+  "phase": 4,
+  "reading_order": 14,
+  "topics": [
+    "psychedelic-research",
+    "consciousness"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:dmt-the-spirit-molecule",
+    "book:i-feel-love"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

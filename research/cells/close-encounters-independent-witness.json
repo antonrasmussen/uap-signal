@@ -1,0 +1,11 @@
+{
+  "id": "cell:close-encounters-independent-witness",
+  "slug": "close-encounters-independent-witness",
+  "experience": "close-encounters",
+  "characteristic": "independent-witness",
+  "status": "insufficient_evidence",
+  "reason": "Kearney records no corroborating witness for that one case. That is not documented absence for the close-encounters category.",
+  "observations": [
+    "observation:kearney-no-factual-basis"
+  ]
+}

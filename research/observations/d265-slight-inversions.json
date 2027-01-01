@@ -1,0 +1,15 @@
+{
+  "id": "observation:d265-slight-inversions",
+  "slug": "d265-slight-inversions",
+  "statement": "D265 records slight temperature inversions on 26 July 1952.",
+  "reported": "The committed report for DOW-UAP-D265 says weather data at 2200 EST on 26 July indicated slight temperature inversions at 800 feet and at 4,000 feet.",
+  "source_id": "doc:DOW-UAP-D265",
+  "locator": "PDF p.39",
+  "evidence_type": "primary_government_record",
+  "documentation_quality": "D265 was read in part. PDF p.39 was examined.",
+  "inference": "The file records inversions. Strength and effect remain disputed across sources.",
+  "alternatives": "D225 records no known meteorological explanation.",
+  "uncertainty": "Unread pages of D265 are not used.",
+  "lineage": "lineage:washington-july-1952-air-force",
+  "updated": "2027-01-01"
+}

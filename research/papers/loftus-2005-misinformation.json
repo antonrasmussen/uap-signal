@@ -1,0 +1,29 @@
+{
+  "id": "paper:loftus-2005-misinformation",
+  "slug": "loftus-2005-misinformation",
+  "title": "Planting misinformation in the human mind: a 30-year investigation of the malleability of memory",
+  "authors": [
+    "Loftus EF"
+  ],
+  "year": 2005,
+  "journal": "Learning & Memory",
+  "doi": "10.1101/lm.94705",
+  "pubmed": "16027179",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/16027179/",
+  "study_design": "Review described in the PubMed abstract",
+  "sample_size": null,
+  "recruitment": "Not an empirical sample.",
+  "findings": "The abstract describes the misinformation effect and later work on people coming to believe they experienced rich events that never occurred.",
+  "limitations": "Abstract only. Memory malleability is a general finding; it does not by itself explain any specific encounter report.",
+  "confounders": "Warnings about misinformation sometimes work, the abstract says, but only under limited circumstances.",
+  "related_concepts": [
+    "consciousness"
+  ],
+  "related_books": [],
+  "related_hypotheses": [
+    "hypothesis:misidentification-and-perceptual-error"
+  ],
+  "review_status": "abstract_only",
+  "abstract": "Review of research on the misinformation effect and rich false memories.",
+  "updated": "2027-01-01"
+}

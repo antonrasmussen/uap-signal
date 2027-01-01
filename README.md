@@ -93,7 +93,7 @@ cd dashboard && python -m http.server 8766
 
 Open `http://127.0.0.1:8766/` locally, or the published URL above. Re-run `python dashboard/build.py` from the repo root after regenerating reports or cases. The build checks internal links, anchors, and reconstruction captions.
 
-Guides: [writing a case](docs/WRITING_A_CASE.md), [sending an issue](docs/SENDING_AN_ISSUE.md), [correcting an error](docs/CORRECTING_AN_ERROR.md), [launch check](docs/LAUNCH.md).
+Guides: [writing a case](docs/WRITING_A_CASE.md), [sending an issue](docs/SENDING_AN_ISSUE.md), [correcting an error](docs/CORRECTING_AN_ERROR.md), [launch check](docs/LAUNCH.md), [Reading Room](docs/READING_ROOM.md), [research methodology](docs/RESEARCH_METHODOLOGY.md), [adding research](docs/ADDING_RESEARCH.md).
 
 ## Notes
 

@@ -1,0 +1,153 @@
+{
+  "nodes": [
+    {
+      "id": "book:the-report-on-unidentified-flying-objects",
+      "title": "The Report on Unidentified Flying Objects",
+      "kind": "book"
+    },
+    {
+      "id": "case:kearney-1957",
+      "title": "The ship on stilts",
+      "kind": "case"
+    },
+    {
+      "id": "case:puerto-rico-1964",
+      "title": "Radar and a fast object near Puerto Rico",
+      "kind": "case"
+    },
+    {
+      "id": "case:washington-1952",
+      "title": "Washington, July 1952",
+      "kind": "case"
+    },
+    {
+      "id": "doc:DOW-UAP-D154",
+      "title": "Transcript of a Presentation by Captain Edward J. Ruppelt, 1952",
+      "kind": "document"
+    },
+    {
+      "id": "doc:DOW-UAP-D216",
+      "title": "Air Intelligence Information Report, Washington, D.C., 1952",
+      "kind": "document"
+    },
+    {
+      "id": "doc:DOW-UAP-D265",
+      "title": "Project Blue Book July 1952 File, Folder 1, Washington, D.C., 1952",
+      "kind": "document"
+    },
+    {
+      "id": "experience:close-encounters",
+      "title": "Close encounters",
+      "kind": "experience"
+    },
+    {
+      "id": "experience:dmt-experiences",
+      "title": "DMT experiences",
+      "kind": "experience"
+    },
+    {
+      "id": "hypothesis:conventional-physical-explanations",
+      "title": "Conventional physical explanations",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "observation:d265-ftd-mirage",
+      "title": "A Foreign Technology Division conclusion in D265 attributed the 26 July sightings to mirage effects.",
+      "kind": "observation"
+    },
+    {
+      "id": "observation:washington-radar-returns",
+      "title": "Washington National Airport radar showed unidentified targets on 20 July 1952.",
+      "kind": "observation"
+    },
+    {
+      "id": "paper:davis-2020-dmt-entity-survey",
+      "title": "Survey of entity encounter experiences occasioned by inhaled N,N-dimethyltryptamine: Phenomenology, interpretation, and enduring effects",
+      "kind": "paper"
+    },
+    {
+      "id": "plate:d216-orange-disk",
+      "title": "Washington orange disk, 1952",
+      "kind": "plate"
+    }
+  ],
+  "edges": [
+    {
+      "from": "book:the-report-on-unidentified-flying-objects",
+      "type": "describes",
+      "to": "case:washington-1952",
+      "rationale": "Chapter 12 discusses the Washington sightings and the inversion explanation.",
+      "locator": "Chapter 12"
+    },
+    {
+      "from": "case:kearney-1957",
+      "type": "describes",
+      "to": "experience:close-encounters",
+      "rationale": "The reviewed case records a witness account of a landed craft and occupants. Investigators concluded the incident had no factual basis.",
+      "locator": "DOW-UAP-D192 PDF p.10"
+    },
+    {
+      "from": "case:puerto-rico-1964",
+      "type": "references",
+      "to": "hypothesis:conventional-physical-explanations",
+      "rationale": "The reviewed case records a scientific-directorate conclusion that the object was probably a delta-wing fighter, and notes that the files disagree on the aircraft. This is a radar-interpretation connection, not a new finding.",
+      "locator": "CIA-UAP-D022 PDF p.4"
+    },
+    {
+      "from": "case:washington-1952",
+      "type": "references",
+      "to": "book:the-report-on-unidentified-flying-objects",
+      "rationale": "Ruppelt's Chapter 12, 'The Washington Merry-Go-Round', discusses the July 1952 Washington sightings. Cited by chapter because page numbers depend on the edition.",
+      "locator": "Chapter 12"
+    },
+    {
+      "from": "case:washington-1952",
+      "type": "references",
+      "to": "doc:DOW-UAP-D154",
+      "rationale": "D154 is a March 1952 presentation by Captain Edward J. Ruppelt on the Air Force investigation. It predates the July sightings and is linked here through Ruppelt and Project Blue Book, not as a July report.",
+      "locator": "PDF p.2"
+    },
+    {
+      "from": "case:washington-1952",
+      "type": "references",
+      "to": "doc:DOW-UAP-D265",
+      "rationale": "D265 is a Project Blue Book July 1952 folder on the Washington sightings. The reviewed case does not cite D265. This connection does not change the case status.",
+      "locator": "PDF p.117"
+    },
+    {
+      "from": "case:washington-1952",
+      "type": "references",
+      "to": "plate:d216-orange-disk",
+      "rationale": "The reconstruction plate is drawn from the D216 visual report of an orange disk. It is hypothetical and is not a recovered photograph.",
+      "locator": "DOW-UAP-D216 PDF p.2"
+    },
+    {
+      "from": "hypothesis:conventional-physical-explanations",
+      "type": "alternative_explanation_for",
+      "to": "observation:washington-radar-returns",
+      "rationale": "Inversion and mirage accounts are conventional physical explanations under discussion in the July 1952 records.",
+      "locator": "DOW-UAP-D265 PDF p.39"
+    },
+    {
+      "from": "observation:d265-ftd-mirage",
+      "type": "alternative_explanation_for",
+      "to": "observation:washington-radar-returns",
+      "rationale": "D265 records an FTD conclusion that the 26 July sightings were mirage effects. That conclusion is not cited on the reviewed case page.",
+      "locator": "DOW-UAP-D265 PDF p.117"
+    },
+    {
+      "from": "observation:washington-radar-returns",
+      "type": "reported_in",
+      "to": "doc:DOW-UAP-D216",
+      "rationale": "The radar observation is recorded in D216.",
+      "locator": "PDF p.2"
+    },
+    {
+      "from": "paper:davis-2020-dmt-entity-survey",
+      "type": "describes",
+      "to": "experience:dmt-experiences",
+      "rationale": "The PubMed abstract describes an online survey of entity encounter experiences after inhaled DMT.",
+      "locator": "PubMed 32345112 abstract"
+    }
+  ]
+}

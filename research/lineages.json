@@ -1,0 +1,74 @@
+[
+  {
+    "id": "lineage:washington-july-1952-air-force",
+    "label": "July 1952 Washington Air Force reporting",
+    "sources": [
+      "doc:DOW-UAP-D215",
+      "doc:DOW-UAP-D216",
+      "doc:DOW-UAP-D225",
+      "doc:DOW-UAP-D265",
+      "doc:DOW-UAP-D267"
+    ],
+    "note": "These files record the same July 1952 Washington episode or the official discussion of it. They are not independent of one another."
+  },
+  {
+    "id": "lineage:ruppelt-blue-book",
+    "label": "Ruppelt and Project Blue Book",
+    "sources": [
+      "book:the-report-on-unidentified-flying-objects",
+      "doc:DOW-UAP-D154"
+    ],
+    "note": "Ruppelt ran the Air Force project. His book and the March 1952 presentation share that institutional lineage."
+  },
+  {
+    "id": "lineage:kearney-d192",
+    "label": "Kearney 1957 Air Force report",
+    "sources": [
+      "doc:DOW-UAP-D192",
+      "case:kearney-1957"
+    ],
+    "note": "The reviewed case is drawn from D192."
+  },
+  {
+    "id": "lineage:puerto-rico-cia",
+    "label": "Puerto Rico 1964 CIA files",
+    "sources": [
+      "doc:CIA-UAP-D022",
+      "doc:CIA-UAP-D023",
+      "case:puerto-rico-1964"
+    ],
+    "note": "The two CIA files describe the same episode and disagree on the aircraft."
+  },
+  {
+    "id": "lineage:davis-2020-survey",
+    "label": "Davis et al. 2020 survey",
+    "sources": [
+      "paper:davis-2020-dmt-entity-survey"
+    ],
+    "note": "One survey sample."
+  },
+  {
+    "id": "lineage:cheyne-1999",
+    "label": "Cheyne, Rueffer and Newby-Clark 1999",
+    "sources": [
+      "paper:cheyne-1999-sleep-paralysis"
+    ],
+    "note": "One paper."
+  },
+  {
+    "id": "lineage:hufford-2005",
+    "label": "Hufford 2005",
+    "sources": [
+      "paper:hufford-2005-sleep-paralysis"
+    ],
+    "note": "One paper."
+  },
+  {
+    "id": "lineage:parnia-2014-aware",
+    "label": "Parnia et al. 2014 AWARE",
+    "sources": [
+      "paper:parnia-2014-aware"
+    ],
+    "note": "One study."
+  }
+]

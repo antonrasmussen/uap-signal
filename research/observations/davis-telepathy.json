@@ -1,0 +1,15 @@
+{
+  "id": "observation:davis-telepathy",
+  "slug": "davis-telepathy",
+  "statement": "Davis et al. report extrasensory, including telepathic, senses during the encounter.",
+  "reported": "The PubMed abstract says respondents reported the primary senses involved were visual and extrasensory, for example telepathic.",
+  "source_id": "paper:davis-2020-dmt-entity-survey",
+  "locator": "PubMed 32345112 abstract",
+  "evidence_type": "peer_reviewed_research",
+  "documentation_quality": "Abstract only.",
+  "inference": "This records what respondents reported, not independently established communication.",
+  "alternatives": "The experience of communication is not the same as established communication.",
+  "uncertainty": "Full methods were not read.",
+  "lineage": "lineage:davis-2020-survey",
+  "updated": "2027-01-01"
+}

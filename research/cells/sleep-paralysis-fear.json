@@ -1,0 +1,11 @@
+{
+  "id": "cell:sleep-paralysis-fear",
+  "slug": "sleep-paralysis-fear",
+  "experience": "sleep-paralysis",
+  "characteristic": "fear",
+  "status": "documented_presence",
+  "observations": [
+    "observation:cheyne-paralysis-fear",
+    "observation:hufford-presence"
+  ]
+}

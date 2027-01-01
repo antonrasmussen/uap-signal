@@ -1,0 +1,51 @@
+{
+  "id": "book:the-hynek-ufo-report",
+  "slug": "the-hynek-ufo-report",
+  "title": "The Hynek UFO Report",
+  "subtitle": "",
+  "authors": [
+    "J. Allen Hynek"
+  ],
+  "first_published": 1977,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Dell Publishing Company",
+    "year": 1977,
+    "isbn": "978-0-440-19201-5",
+    "note": "Open Library edition record lists Dell, December 1977, ISBN 9780440192015."
+  },
+  "bibliographic_sources": {
+    "title": "https://openlibrary.org/isbn/9780440192015",
+    "authors": "https://openlibrary.org/isbn/9780440192015",
+    "first_published": "https://openlibrary.org/isbn/9780440192015",
+    "catalog_edition": "https://openlibrary.org/isbn/9780440192015"
+  },
+  "cover": null,
+  "phase": 1,
+  "reading_order": 3,
+  "topics": [
+    "historical-investigation",
+    "project-blue-book"
+  ],
+  "source_category": "secondary_historical_analysis",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:the-ufo-experience"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

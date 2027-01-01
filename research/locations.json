@@ -1,0 +1,38 @@
+[
+  {
+    "id": "location:washington-dc",
+    "name": "Washington, District of Columbia",
+    "related": [
+      "case:washington-1952",
+      "doc:DOW-UAP-D215",
+      "doc:DOW-UAP-D216",
+      "doc:DOW-UAP-D225",
+      "doc:DOW-UAP-D265",
+      "doc:DOW-UAP-D267"
+    ]
+  },
+  {
+    "id": "location:kearney-nebraska",
+    "name": "Kearney, Nebraska",
+    "related": [
+      "case:kearney-1957",
+      "doc:DOW-UAP-D192"
+    ]
+  },
+  {
+    "id": "location:near-puerto-rico",
+    "name": "Near Puerto Rico",
+    "related": [
+      "case:puerto-rico-1964",
+      "doc:CIA-UAP-D022",
+      "doc:CIA-UAP-D023"
+    ]
+  },
+  {
+    "id": "location:boston-massachusetts",
+    "name": "Boston, Massachusetts",
+    "related": [
+      "doc:DOW-UAP-D154"
+    ]
+  }
+]

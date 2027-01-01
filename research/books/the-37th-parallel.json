@@ -1,0 +1,50 @@
+{
+  "id": "book:the-37th-parallel",
+  "slug": "the-37th-parallel",
+  "title": "The 37th Parallel",
+  "subtitle": "The Secret Truth Behind America's UFO Highway",
+  "authors": [
+    "Ben Mezrich"
+  ],
+  "first_published": 2016,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": "Atria Books",
+    "year": 2016,
+    "isbn": "978-1-5011-3552-1",
+    "note": "Library records list a 2016 Atria hardcover."
+  },
+  "bibliographic_sources": {
+    "title": "https://www.publishersweekly.com/9781501135521",
+    "authors": "https://www.publishersweekly.com/9781501135521",
+    "first_published": "https://www.publishersweekly.com/9781501135521",
+    "catalog_edition": "https://www.publishersweekly.com/9781501135521"
+  },
+  "cover": null,
+  "phase": 6,
+  "reading_order": 22,
+  "topics": [
+    "geography"
+  ],
+  "source_category": "investigative_journalism",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:the-ufo-hotspot-compendium"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}

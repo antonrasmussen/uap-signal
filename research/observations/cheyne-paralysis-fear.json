@@ -1,0 +1,15 @@
+{
+  "id": "observation:cheyne-paralysis-fear",
+  "slug": "cheyne-paralysis-fear",
+  "statement": "Cheyne and colleagues describe hypnagogic and hypnopompic experiences accompanying sleep paralysis, including sensed presence and fear.",
+  "reported": "The PubMed abstract says hypnagogic and hypnopompic experiences accompanying sleep paralysis are often cited as sources of accounts of supernatural nocturnal assaults. It describes an Intruder factor consisting of sensed presence, fear, and auditory and visual hallucinations, and an Incubus factor comprising pressure on the chest, breathing difficulties, and pain.",
+  "source_id": "paper:cheyne-1999-sleep-paralysis",
+  "locator": "PubMed 10487786 abstract",
+  "evidence_type": "peer_reviewed_research",
+  "documentation_quality": "Abstract only.",
+  "inference": "The paper links these reports to REM mechanisms and cultural narratives.",
+  "alternatives": "Hufford argues the pattern is not dependent on cultural models.",
+  "uncertainty": "Full text was not read.",
+  "lineage": "lineage:cheyne-1999",
+  "updated": "2027-01-01"
+}

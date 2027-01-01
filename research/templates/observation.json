@@ -1,0 +1,15 @@
+{
+  "id": "observation:slug",
+  "slug": "slug",
+  "statement": "",
+  "reported": "",
+  "source_id": "",
+  "locator": "",
+  "evidence_type": "primary_government_record",
+  "documentation_quality": "",
+  "inference": "",
+  "alternatives": "",
+  "uncertainty": "",
+  "lineage": "",
+  "updated": "2027-01-01"
+}

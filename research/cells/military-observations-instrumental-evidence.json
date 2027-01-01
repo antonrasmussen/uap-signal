@@ -1,0 +1,11 @@
+{
+  "id": "cell:military-observations-instrumental-evidence",
+  "slug": "military-observations-instrumental-evidence",
+  "experience": "military-observations",
+  "characteristic": "instrumental-evidence",
+  "status": "insufficient_evidence",
+  "reason": "The cited observation records unidentified targets on Washington National Airport radar. It does not record a military radar source.",
+  "observations": [
+    "observation:washington-radar-returns"
+  ]
+}

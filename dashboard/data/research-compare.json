@@ -1,0 +1,212 @@
+{
+  "observations": [
+    {
+      "id": "observation:aware-fear",
+      "slug": "aware-fear",
+      "statement": "AWARE interviews recorded fear among cognitive themes after cardiac arrest.",
+      "source_id": "paper:parnia-2014-aware",
+      "locator": "PubMed 25301715 abstract"
+    },
+    {
+      "id": "observation:cheyne-out-of-body",
+      "slug": "cheyne-out-of-body",
+      "statement": "Cheyne and colleagues include out-of-body experiences among unusual bodily experiences in sleep paralysis.",
+      "source_id": "paper:cheyne-1999-sleep-paralysis",
+      "locator": "PubMed 10487786 abstract"
+    },
+    {
+      "id": "observation:cheyne-paralysis-fear",
+      "slug": "cheyne-paralysis-fear",
+      "statement": "Cheyne and colleagues describe hypnagogic and hypnopompic experiences accompanying sleep paralysis, including sensed presence and fear.",
+      "source_id": "paper:cheyne-1999-sleep-paralysis",
+      "locator": "PubMed 10487786 abstract"
+    },
+    {
+      "id": "observation:d225-no-known-meteorology",
+      "slug": "d225-no-known-meteorology",
+      "statement": "D225 records no known meteorological phenomena to explain the 26 July sightings.",
+      "source_id": "doc:DOW-UAP-D225",
+      "locator": "PDF p.2"
+    },
+    {
+      "id": "observation:d265-ftd-mirage",
+      "slug": "d265-ftd-mirage",
+      "statement": "A Foreign Technology Division conclusion in D265 attributed the 26 July sightings to mirage effects.",
+      "source_id": "doc:DOW-UAP-D265",
+      "locator": "PDF p.117"
+    },
+    {
+      "id": "observation:d265-slight-inversions",
+      "slug": "d265-slight-inversions",
+      "statement": "D265 records slight temperature inversions on 26 July 1952.",
+      "source_id": "doc:DOW-UAP-D265",
+      "locator": "PDF p.39"
+    },
+    {
+      "id": "observation:davis-autonomous",
+      "slug": "davis-autonomous",
+      "statement": "Davis et al. studied encounters with seemingly autonomous entities after inhaled DMT.",
+      "source_id": "paper:davis-2020-dmt-entity-survey",
+      "locator": "PubMed 32345112 abstract"
+    },
+    {
+      "id": "observation:davis-fear",
+      "slug": "davis-fear",
+      "statement": "Davis et al. report that 41% of respondents reported fear during the encounter.",
+      "source_id": "paper:davis-2020-dmt-entity-survey",
+      "locator": "PubMed 32345112 abstract"
+    },
+    {
+      "id": "observation:davis-message",
+      "slug": "davis-message",
+      "statement": "Davis et al. report that 69% of respondents endorsed receiving a message.",
+      "source_id": "paper:davis-2020-dmt-entity-survey",
+      "locator": "PubMed 32345112 abstract"
+    },
+    {
+      "id": "observation:davis-telepathy",
+      "slug": "davis-telepathy",
+      "statement": "Davis et al. report extrasensory, including telepathic, senses during the encounter.",
+      "source_id": "paper:davis-2020-dmt-entity-survey",
+      "locator": "PubMed 32345112 abstract"
+    },
+    {
+      "id": "observation:davis-worldview",
+      "slug": "davis-worldview",
+      "statement": "Davis et al. report persisting changes in worldview attributed to the experiences.",
+      "source_id": "paper:davis-2020-dmt-entity-survey",
+      "locator": "PubMed 32345112 abstract"
+    },
+    {
+      "id": "observation:hufford-presence",
+      "slug": "hufford-presence",
+      "statement": "Hufford describes a threatening presence as a common part of sleep paralysis.",
+      "source_id": "paper:hufford-2005-sleep-paralysis",
+      "locator": "PubMed 15881267 abstract"
+    },
+    {
+      "id": "observation:kearney-no-factual-basis",
+      "slug": "kearney-no-factual-basis",
+      "statement": "Kearney investigators concluded the incident had no factual basis.",
+      "source_id": "case:kearney-1957",
+      "locator": "DOW-UAP-D192 PDF p.10"
+    },
+    {
+      "id": "observation:ruppelt-chapter-12-inversions",
+      "slug": "ruppelt-chapter-12-inversions",
+      "statement": "Ruppelt wrote that Washington inversions were never strong enough to affect radar as inversions normally do.",
+      "source_id": "book:the-report-on-unidentified-flying-objects",
+      "locator": "Chapter 12"
+    },
+    {
+      "id": "observation:washington-orange-disk",
+      "slug": "washington-orange-disk",
+      "statement": "Washington National Airport controllers visually observed an orange disk.",
+      "source_id": "doc:DOW-UAP-D216",
+      "locator": "PDF p.2"
+    },
+    {
+      "id": "observation:washington-radar-returns",
+      "slug": "washington-radar-returns",
+      "statement": "Washington National Airport radar showed unidentified targets on 20 July 1952.",
+      "source_id": "doc:DOW-UAP-D216",
+      "locator": "PDF p.2"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hypothesis:classified-human-technology",
+      "title": "Classified human technology",
+      "kind": "testable_proposal",
+      "kind_label": "Testable proposal",
+      "readings": {}
+    },
+    {
+      "id": "hypothesis:consciousness-mediated-encounters",
+      "title": "Consciousness-mediated encounters",
+      "kind": "speculative_interpretation",
+      "kind_label": "Speculative interpretation",
+      "readings": {}
+    },
+    {
+      "id": "hypothesis:conventional-physical-explanations",
+      "title": "Conventional physical explanations",
+      "kind": "established_mechanism",
+      "kind_label": "Established scientific mechanism",
+      "readings": {
+        "observation:washington-radar-returns": {
+          "label": "sourced",
+          "text": "D267 records that temperature inversions were considered a possible explanation for some radar returns. D265 records slight inversions and an FTD mirage conclusion. D225 records no known meteorological explanation. The sources conflict."
+        }
+      }
+    },
+    {
+      "id": "hypothesis:cultural-transmission-and-expectation",
+      "title": "Cultural transmission and expectation",
+      "kind": "testable_proposal",
+      "kind_label": "Testable proposal",
+      "readings": {}
+    },
+    {
+      "id": "hypothesis:extraterrestrial-intelligence",
+      "title": "Extraterrestrial intelligence",
+      "kind": "speculative_interpretation",
+      "kind_label": "Speculative interpretation",
+      "readings": {}
+    },
+    {
+      "id": "hypothesis:information-theoretic-models-of-reality",
+      "title": "Information-theoretic models of reality",
+      "kind": "framework",
+      "kind_label": "Framework",
+      "readings": {}
+    },
+    {
+      "id": "hypothesis:interdimensional-intelligence",
+      "title": "Interdimensional intelligence",
+      "kind": "metaphysical_proposal",
+      "kind_label": "Metaphysical proposal",
+      "readings": {}
+    },
+    {
+      "id": "hypothesis:misidentification-and-perceptual-error",
+      "title": "Misidentification and perceptual error",
+      "kind": "established_mechanism",
+      "kind_label": "Established scientific mechanism",
+      "readings": {
+        "observation:washington-radar-returns": {
+          "label": "sourced",
+          "text": "D215 records that visual sightings were inconsistent and that some observers believed the objects may have been stars."
+        }
+      }
+    },
+    {
+      "id": "hypothesis:multiple-independent-mechanisms",
+      "title": "Multiple independent mechanisms",
+      "kind": "framework",
+      "kind_label": "Framework",
+      "readings": {}
+    },
+    {
+      "id": "hypothesis:predictive-processing-and-constructed-perception",
+      "title": "Predictive processing and constructed perception",
+      "kind": "testable_proposal",
+      "kind_label": "Testable proposal",
+      "readings": {}
+    },
+    {
+      "id": "hypothesis:psychological-and-neurological-mechanisms",
+      "title": "Psychological and neurological mechanisms",
+      "kind": "established_mechanism",
+      "kind_label": "Established scientific mechanism",
+      "readings": {}
+    },
+    {
+      "id": "hypothesis:simulation-hypotheses",
+      "title": "Simulation hypotheses",
+      "kind": "metaphysical_proposal",
+      "kind_label": "Metaphysical proposal",
+      "readings": {}
+    }
+  ]
+}

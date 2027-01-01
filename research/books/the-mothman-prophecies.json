@@ -1,0 +1,50 @@
+{
+  "id": "book:the-mothman-prophecies",
+  "slug": "the-mothman-prophecies",
+  "title": "The Mothman Prophecies",
+  "subtitle": "",
+  "authors": [
+    "John A. Keel"
+  ],
+  "first_published": 1975,
+  "edition": {
+    "publisher": null,
+    "year": null,
+    "isbn": null,
+    "confirmed_by_owner": false
+  },
+  "catalog_edition": {
+    "publisher": null,
+    "year": 1975,
+    "isbn": null,
+    "note": "Open Library lists a 1975 first publication year. The owner's edition is not confirmed."
+  },
+  "bibliographic_sources": {
+    "title": "https://openlibrary.org/search.json?q=Mothman+Prophecies+Keel",
+    "authors": "https://openlibrary.org/search.json?q=Mothman+Prophecies+Keel",
+    "first_published": "https://openlibrary.org/search.json?q=Mothman+Prophecies+Keel"
+  },
+  "cover": null,
+  "phase": 3,
+  "reading_order": 11,
+  "topics": [
+    "encounter-narratives",
+    "folklore"
+  ],
+  "source_category": "investigative_journalism",
+  "reading_status": "planned",
+  "research_questions": [],
+  "reading_notes": [],
+  "key_claims": [],
+  "supporting_evidence": [],
+  "contradictory_evidence": [],
+  "related_books": [
+    "book:the-extraterrestrial-species-almanac"
+  ],
+  "related_papers": [],
+  "related_documents": [],
+  "related_cases": [],
+  "related_hypotheses": [],
+  "related_notes": [],
+  "updated": "2027-01-01"
+}
