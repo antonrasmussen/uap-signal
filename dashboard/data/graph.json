@@ -119,21 +119,21 @@
       "type": "references",
       "to": "plate:d216-orange-disk",
       "rationale": "The reconstruction plate is drawn from the D216 visual report of an orange disk. It is hypothetical and is not a recovered photograph.",
-      "locator": "PDF p.2"
+      "locator": "DOW-UAP-D216 PDF p.2"
     },
     {
       "from": "hypothesis:conventional-physical-explanations",
       "type": "alternative_explanation_for",
       "to": "observation:washington-radar-returns",
       "rationale": "Inversion and mirage accounts are conventional physical explanations under discussion in the July 1952 records.",
-      "locator": "PDF p.39"
+      "locator": "DOW-UAP-D265 PDF p.39"
     },
     {
       "from": "observation:d265-ftd-mirage",
       "type": "alternative_explanation_for",
       "to": "observation:washington-radar-returns",
       "rationale": "D265 records an FTD conclusion that the 26 July sightings were mirage effects. That conclusion is not cited on the reviewed case page.",
-      "locator": "PDF p.117"
+      "locator": "DOW-UAP-D265 PDF p.117"
     },
     {
       "from": "observation:washington-radar-returns",

@@ -3,7 +3,8 @@
   "slug": "dmt-experiences-telepathic-communication",
   "experience": "dmt-experiences",
   "characteristic": "telepathic-communication",
-  "status": "documented_presence",
+  "status": "insufficient_evidence",
+  "reason": "The Davis abstract reports extrasensory senses, for example telepathic. It does not establish telepathic communication.",
   "observations": [
     "observation:davis-telepathy"
   ]

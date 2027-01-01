@@ -19,6 +19,20 @@ class MarkdownError(ValueError):
     """Research Markdown failed validation."""
 
 
+def _allowed_href(href: str) -> bool:
+    if not href or href.startswith("//"):
+        return False
+    if href.startswith("#"):
+        return True
+    lowered = href.lower()
+    if lowered.startswith("https://") or lowered.startswith("http://"):
+        return True
+    path = href.split("#", 1)[0].split("?", 1)[0]
+    if ":" in path:
+        return False
+    return path.endswith(".html")
+
+
 def _inline(text: str) -> str:
     if HTML_RE.search(text):
         raise MarkdownError("raw HTML is not allowed in research Markdown")
@@ -27,7 +41,7 @@ def _inline(text: str) -> str:
     def link(match: re.Match[str]) -> str:
         label = match.group(1)
         href = html.unescape(match.group(2))
-        if not (href.startswith("https://") or href.startswith("http://") or href.startswith("#") or href.endswith(".html") or ".html#" in href):
+        if not _allowed_href(href):
             raise MarkdownError(f"unsupported link {href}")
         return f'<a href="{html.escape(href, quote=True)}">{label}</a>'
 

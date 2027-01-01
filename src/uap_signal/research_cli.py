@@ -19,7 +19,7 @@ from dashboard.build import attach_anchors, report_paths  # noqa: E402
 from dashboard.build import main as build_dashboard  # noqa: E402
 from dashboard.parser import parse_report  # noqa: E402
 from dashboard.render import assign_document_pages  # noqa: E402
-from dashboard.research_model import ResearchError, archive_ids, load_research, validate_research  # noqa: E402
+from dashboard.research_model import SLUG_RE, ResearchError, archive_ids, load_research, validate_research  # noqa: E402
 
 research_app = typer.Typer(help="Reading Room research commands.")
 
@@ -63,6 +63,11 @@ def _write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def _require_slug(value: str, name: str = "slug") -> None:
+    if not SLUG_RE.match(value):
+        raise typer.BadParameter(f"{name} must match {SLUG_RE.pattern}")
+
+
 @research_app.command("add-book")
 def add_book(
     slug: str = typer.Argument(...),
@@ -72,6 +77,7 @@ def add_book(
     order: int = typer.Option(..., "--order"),
 ) -> None:
     """Add a planned book record. Bibliographic fields stay empty until sourced."""
+    _require_slug(slug)
     path = repo_root() / "research" / "books" / f"{slug}.json"
     if path.exists():
         raise typer.BadParameter(f"{path.name} already exists")
@@ -115,6 +121,7 @@ def reading_note(
     page: str = typer.Option("", "--page"),
 ) -> None:
     """Create a private reading note from the template."""
+    _require_slug(book, "book")
     template = (TEMPLATES / "reading-note.md").read_text(encoding="utf-8")
     body = (
         template.replace("{{book}}", book)
@@ -184,6 +191,7 @@ def add_paper(
     doi: str = typer.Option("", "--doi"),
 ) -> None:
     """Add an abstract-only paper stub. Fill findings only after opening the record."""
+    _require_slug(slug)
     path = repo_root() / "research" / "papers" / f"{slug}.json"
     if path.exists():
         raise typer.BadParameter(f"{path.name} already exists")
@@ -235,6 +243,7 @@ def connect(
 @research_app.command("field-note")
 def field_note(slug: str = typer.Argument(...), title: str = typer.Option(..., "--title")) -> None:
     """Create a private field-note draft. It is not published."""
+    _require_slug(slug)
     template = (TEMPLATES / "field-note.md").read_text(encoding="utf-8")
     body = template.replace("{{title}}", title).replace("{{slug}}", slug).replace("{{date}}", date.today().isoformat())
     path = ensure_private_path(private_root() / "drafts" / f"{slug}.md")
@@ -265,6 +274,7 @@ def publish(
     approved_by: str = typer.Option(..., "--approved-by"),
 ) -> None:
     """Publish an approved private field note into research/notes."""
+    _require_slug(slug)
     draft_md = private_root() / "drafts" / f"{slug}.md"
     draft_json = private_root() / "drafts" / f"{slug}.json"
     if not draft_md.is_file() or not draft_json.is_file():
@@ -302,6 +312,7 @@ def add_claim(
     lineage: str = typer.Option(..., "--lineage"),
 ) -> None:
     """Add a claim-level observation."""
+    _require_slug(slug)
     path = repo_root() / "research" / "observations" / f"{slug}.json"
     if path.exists():
         raise typer.BadParameter(f"{path.name} already exists")

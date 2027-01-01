@@ -357,7 +357,7 @@ def render_search() -> str:
     )
 
 
-def render_gallery(payload: dict[str, Any]) -> str:
+def render_gallery(payload: dict[str, Any], related_html: str = "") -> str:
     sections = []
     plates = payload.get("plates") or []
     for family in payload.get("families") or []:
@@ -396,6 +396,7 @@ def render_gallery(payload: dict[str, Any]) -> str:
       <p>Each image uses only attributes stated in a cited claim or a recovered source page. These plates are hypothetical reconstructions. They are not recovered photographs.</p>
     </section>
     <div id="recon-gallery">{''.join(sections)}</div>
+    {related_html}
     """
     return page_shell(
         title="Hypothetical reconstructions — UAP Signal",

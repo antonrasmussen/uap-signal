@@ -39,7 +39,9 @@ from dashboard.render import (  # noqa: E402
 from dashboard.research_model import archive_ids, load_research, validate_research  # noqa: E402
 from dashboard.research_render import (  # noqa: E402
     attach_archive_hrefs,
+    document_related_block,
     home_panel,
+    plate_related_block,
     related_block,
     write_research_site,
 )
@@ -323,7 +325,7 @@ def main() -> None:
     doc_dir.mkdir(parents=True, exist_ok=True)
     for doc in chosen_docs.values():
         (doc_dir / f"{doc['document_slug']}.html").write_text(
-            render_document(doc, related_block(f"doc:{doc['listing_label']}", corpus, "../")),
+            render_document(doc, document_related_block(doc["listing_label"], corpus, "../")),
             encoding="utf-8",
         )
 
@@ -383,7 +385,10 @@ def main() -> None:
             encoding="utf-8",
         )
     recon_payload = json.loads((DATA / "reconstructions.json").read_text(encoding="utf-8"))
-    (DASH / "reconstructions.html").write_text(render_gallery(recon_payload), encoding="utf-8")
+    (DASH / "reconstructions.html").write_text(
+        render_gallery(recon_payload, plate_related_block(recon_payload.get("plates") or [], corpus, "")),
+        encoding="utf-8",
+    )
     (DASH / "how-this-works.html").write_text(render_how_this_works(), encoding="utf-8")
     (DASH / "data.html").write_text(render_data(index), encoding="utf-8")
     (DASH / "search.html").write_text(render_search(), encoding="utf-8")

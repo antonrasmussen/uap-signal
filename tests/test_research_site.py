@@ -57,3 +57,60 @@ def test_build_twice_is_stable():
     main()
     assert (DASH / "data" / "graph.json").read_text(encoding="utf-8") == first
     assert (DASH / "library.html").read_text(encoding="utf-8") == library
+
+
+def test_search_cap_keeps_radar_research_hit():
+    main()
+    search = json.loads((DASH / "data" / "search.json").read_text(encoding="utf-8"))
+    research = json.loads((DASH / "data" / "research-search.json").read_text(encoding="utf-8"))
+    query = "radar"
+    documents = []
+    for row in search:
+        hay = " ".join(
+            [row.get("id", ""), row.get("title", ""), row.get("place", ""), row.get("date", ""), row.get("summary", "")]
+            + list(row.get("claims") or [])
+        ).lower()
+        if query in hay:
+            documents.append(row)
+    extra = []
+    for row in research:
+        hay = " ".join([row.get("id", ""), row.get("title", ""), row.get("summary", ""), row.get("type", "")]).lower()
+        if query in hay:
+            extra.append(row)
+    assert len(documents) > 40
+    assert any(row["id"] == "hypothesis:conventional-physical-explanations" for row in extra)
+    app_js = (DASH / "assets" / "app.js").read_text(encoding="utf-8")
+    assert "function capSearchHits(documents, extra, selected)" in app_js
+    assert "documents.concat(extra).slice(0, 40)" in app_js
+    assert "const room = Math.max(0, 40 - research.length);" in app_js
+    research_slots = extra[:40]
+    room = max(0, 40 - len(research_slots))
+    hits = documents[:room] + research_slots
+    assert len(hits) == 40
+    assert any(row["id"] == "hypothesis:conventional-physical-explanations" for row in hits)
+    document_only = (documents + extra)[:40]
+    assert len(document_only) == 40
+    assert all("type" not in row or row.get("type") == "document" for row in document_only[: len(documents[:40])])
+
+
+def test_gallery_and_locator_named_document_reverse_links():
+    main()
+    gallery = (DASH / "reconstructions.html").read_text(encoding="utf-8")
+    assert "Related research" in gallery
+    assert "washington-1952" in gallery
+    assert "Hypothetical reconstruction of a reported description." in gallery
+    d192 = (DASH / "document" / "dow-uap-d192.html").read_text(encoding="utf-8")
+    assert "Related research" in d192
+    assert "kearney-1957" in d192 or "Kearney" in d192
+    cia = (DASH / "document" / "cia-uap-d022.html").read_text(encoding="utf-8")
+    assert "Related research" in cia
+    assert "puerto-rico-1964" in cia or "Puerto Rico" in cia
+    nasa = (DASH / "document" / "nasa-uap-d022.html").read_text(encoding="utf-8")
+    assert "CIA-UAP-D022 PDF p.4" not in nasa
+    washington = (DASH / "case" / "washington-1952.html").read_text(encoding="utf-8")
+    assert "Still open" in washington
+    for label in ("DOW-UAP-D215", "DOW-UAP-D216", "DOW-UAP-D225", "DOW-UAP-D267"):
+        assert label in washington
+    matrix = (DASH / "phenomenology.html").read_text(encoding="utf-8")
+    assert "Insufficient evidence" in matrix
+    assert "does not tie fear to the near-death subgroup" in matrix

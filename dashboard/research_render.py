@@ -10,6 +10,7 @@ from typing import Any
 from dashboard.nav import research_nav
 from dashboard.render import esc, page_shell
 from dashboard.research_markdown import render_markdown
+from dashboard.research_model import locator_names_document
 
 EXPLORATORY = (
     '<p class="research-kicker">Exploratory research</p>'
@@ -89,29 +90,82 @@ def known_href(ident: str, known: dict[str, dict[str, Any]], prefix: str) -> str
     return None
 
 
-def related_block(ident: str, corpus: dict[str, Any], prefix: str) -> str:
-    reverse = corpus.get("_reverse") or {}
-    known = corpus.get("_known") or {}
-    rows = reverse.get(ident) or []
-    if not rows:
+def _related_link(ident: str, known: dict[str, Any], prefix: str) -> str:
+    href = known_href(ident, known, prefix)
+    title = (known.get(ident) or {}).get("title") or ident
+    return f'<a href="{esc(href)}">{esc(title)}</a>' if href else esc(title)
+
+
+def _related_section(items: list[str], section_id: str = "related-research") -> str:
+    if not items:
         return ""
-    items = []
-    for row in rows:
-        other = row["from"] if row.get("reverse") else row["to"]
-        href = known_href(other, known, prefix)
-        title = (known.get(other) or {}).get("title") or other
-        link = f'<a href="{esc(href)}">{esc(title)}</a>' if href else esc(title)
-        locator = f" · {esc(row.get('locator'))}" if row.get("locator") else ""
-        items.append(
-            f"<li><span class=\"rel-type\">{esc(row['type'].replace('_', ' '))}</span> {link}"
-            f"{locator}<p class=\"caption\">{esc(row.get('rationale') or '')}</p></li>"
-        )
     return (
-        '<section class="panel related-research" id="related-research">'
+        f'<section class="panel related-research" id="{esc(section_id)}">'
         "<h2>Related research</h2>"
         "<p class=\"caption\">Exploratory connections. They do not change the archive finding on this page.</p>"
         f"<ul class=\"related-list\">{''.join(items)}</ul></section>"
     )
+
+
+def related_block(ident: str, corpus: dict[str, Any], prefix: str) -> str:
+    reverse = corpus.get("_reverse") or {}
+    known = corpus.get("_known") or {}
+    rows = reverse.get(ident) or []
+    items = []
+    for row in rows:
+        other = row["from"] if row.get("reverse") else row["to"]
+        locator = f" · {esc(row.get('locator'))}" if row.get("locator") else ""
+        items.append(
+            f"<li><span class=\"rel-type\">{esc(row['type'].replace('_', ' '))}</span> {_related_link(other, known, prefix)}"
+            f"{locator}<p class=\"caption\">{esc(row.get('rationale') or '')}</p></li>"
+        )
+    return _related_section(items)
+
+
+def document_related_block(label: str, corpus: dict[str, Any], prefix: str) -> str:
+    reverse = corpus.get("_reverse") or {}
+    known = corpus.get("_known") or {}
+    rows = list(reverse.get(f"doc:{label}") or [])
+    seen = {(row["from"], row["type"], row["to"], row.get("locator") or "") for row in rows}
+    items = []
+    for row in rows:
+        other = row["from"] if row.get("reverse") else row["to"]
+        locator = f" · {esc(row.get('locator'))}" if row.get("locator") else ""
+        items.append(
+            f"<li><span class=\"rel-type\">{esc(row['type'].replace('_', ' '))}</span> {_related_link(other, known, prefix)}"
+            f"{locator}<p class=\"caption\">{esc(row.get('rationale') or '')}</p></li>"
+        )
+    for row in corpus.get("connections") or []:
+        locator_text = str(row.get("locator") or "")
+        if not locator_names_document(locator_text, label):
+            continue
+        key = (row["from"], row["type"], row["to"], locator_text)
+        if key in seen:
+            continue
+        seen.add(key)
+        locator = f" · {esc(locator_text)}" if locator_text else ""
+        items.append(
+            f"<li><span class=\"rel-type\">{esc(row['type'].replace('_', ' '))}</span> "
+            f"{_related_link(row['from'], known, prefix)} → {_related_link(row['to'], known, prefix)}"
+            f"{locator}<p class=\"caption\">{esc(row.get('rationale') or '')}</p></li>"
+        )
+    return _related_section(items)
+
+
+def plate_related_block(plates: list[dict[str, Any]], corpus: dict[str, Any], prefix: str) -> str:
+    reverse = corpus.get("_reverse") or {}
+    known = corpus.get("_known") or {}
+    items = []
+    for plate in plates:
+        ident = f"plate:{plate['id']}"
+        for row in reverse.get(ident) or []:
+            other = row["from"] if row.get("reverse") else row["to"]
+            locator = f" · {esc(row.get('locator'))}" if row.get("locator") else ""
+            items.append(
+                f"<li><span class=\"rel-type\">{esc(row['type'].replace('_', ' '))}</span> {_related_link(other, known, prefix)}"
+                f"{locator}<p class=\"caption\">{esc(row.get('rationale') or '')}</p></li>"
+            )
+    return _related_section(items)
 
 
 def home_panel(corpus: dict[str, Any]) -> str:

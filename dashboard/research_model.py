@@ -14,6 +14,8 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ID_RE = re.compile(r"^[a-z]+:[A-Za-z0-9._:-]+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ISBN_RE = re.compile(r"^(?:\d{9}[\dXx]|\d{13})$")
+PDF_PAGE_RE = re.compile(r"PDF p\.(\d+)")
+COVERAGE_RANK = {"full_text": 4, "partial_text": 3, "catalog_only": 2, "unavailable": 1}
 
 BOOK_REQUIRED = (
     "id",
@@ -168,24 +170,59 @@ def _isbn_ok(value: str) -> bool:
     return bool(ISBN_RE.match(compact))
 
 
-def _published_text(record: dict[str, Any]) -> str:
-    parts = []
-    for key, value in record.items():
-        if key.startswith("_"):
-            continue
-        if isinstance(value, str):
-            parts.append(value)
-        elif isinstance(value, list):
-            parts.extend(str(item) for item in value if not isinstance(item, dict))
+def _flatten_published(value: Any) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        parts: list[str] = []
+        for key, item in value.items():
+            if str(key).startswith("_"):
+                continue
+            parts.extend(_flatten_published(item))
+        return parts
+    if isinstance(value, list):
+        parts = []
+        for item in value:
+            parts.extend(_flatten_published(item))
+        return parts
+    return []
+
+
+def _published_text(record: dict[str, Any], *, nested: bool = False) -> str:
+    if nested:
+        parts = _flatten_published(record)
+    else:
+        parts = []
+        for key, value in record.items():
+            if key.startswith("_"):
+                continue
+            if isinstance(value, str):
+                parts.append(value)
+            elif isinstance(value, list):
+                parts.extend(str(item) for item in value if not isinstance(item, dict))
     if record.get("_body"):
         parts.append(str(record["_body"]))
     return " ".join(parts)
 
 
-def _check_privacy(record: dict[str, Any], label: str) -> None:
-    text = _published_text(record)
+def _withheld_needles() -> list[str]:
+    needles = []
+    for pairs in PRIVATE_NAMES.values():
+        for needle, _replacement in pairs:
+            if needle:
+                needles.append(needle)
+    return needles
+
+
+def _check_privacy(record: dict[str, Any], label: str, *, all_names: bool = False) -> None:
+    text = _published_text(record, nested=all_names)
     if contains_street_address(text):
         raise ResearchError(f"{label}: street address is not allowed")
+    if all_names:
+        for needle in _withheld_needles():
+            if needle in text:
+                raise ResearchError(f"{label}: withheld name is not allowed")
+        return
     linked = []
     for key in ("related_documents", "source_id"):
         value = record.get(key)
@@ -197,6 +234,47 @@ def _check_privacy(record: dict[str, Any], label: str) -> None:
         for needle, _replacement in PRIVATE_NAMES.get(document_id, []):
             if needle and needle in text:
                 raise ResearchError(f"{label}: withheld name from {document_id}")
+
+
+def locator_names_document(locator: str, label: str) -> bool:
+    return bool(re.search(rf"(?<![A-Za-z0-9]){re.escape(label)}(?![A-Za-z0-9])", locator or ""))
+
+
+def _named_documents(locator: str, known: dict[str, dict[str, Any]]) -> list[str]:
+    labels = []
+    for ident, record in known.items():
+        if record.get("kind") != "document":
+            continue
+        document_label = ident.split(":", 1)[1]
+        if locator_names_document(locator, document_label):
+            labels.append(document_label)
+    return labels
+
+
+def _check_locator_pages(
+    locator: str,
+    target_ident: str,
+    known: dict[str, dict[str, Any]],
+    label: str,
+) -> None:
+    match = PDF_PAGE_RE.search(locator or "")
+    if not match:
+        return
+    page = int(match.group(1))
+    target = known.get(target_ident) or {}
+    if target.get("kind") == "document":
+        pages = set(target.get("pages") or [])
+        if page not in pages:
+            raise ResearchError(f"{label}: PDF p.{page} was not examined in {target_ident}")
+        return
+    named = _named_documents(locator, known)
+    if not named:
+        raise ResearchError(f"{label}: PDF page cite must name the document")
+    for document_label in named:
+        document = known.get(f"doc:{document_label}") or {}
+        pages = set(document.get("pages") or [])
+        if page not in pages:
+            raise ResearchError(f"{label}: PDF p.{page} was not examined in doc:{document_label}")
 
 
 def _index_ids(records: list[dict[str, Any]], label: str) -> dict[str, dict[str, Any]]:
@@ -226,12 +304,15 @@ def archive_ids(
             "href": f"case/{case['slug']}.html",
             "kind": "case",
         }
-    seen_docs: set[str] = set()
+    chosen: dict[str, dict[str, Any]] = {}
     for doc in documents:
         label = doc["listing_label"]
-        if label in seen_docs:
+        current = chosen.get(label)
+        if current and COVERAGE_RANK.get(current.get("coverage"), 0) >= COVERAGE_RANK.get(doc.get("coverage"), 0):
             continue
-        seen_docs.add(label)
+        chosen[label] = doc
+    for doc in chosen.values():
+        label = doc["listing_label"]
         href = doc.get("document_href") or f"document/{slugify(label)}.html"
         found[f"doc:{label}"] = {
             "id": f"doc:{label}",
@@ -423,6 +504,7 @@ def validate_research(
         for ref in observation_refs:
             if ref not in observation_ids:
                 raise ResearchError(f"{label}: unknown observation {ref}")
+        _check_privacy(cell, str(label), all_names=True)
 
     book_ids = _index_ids(books, "book")
     paper_ids = _index_ids(papers, "paper")
@@ -490,22 +572,15 @@ def validate_research(
             raise ResearchError(f"{label}: duplicate connection")
         seen_edges.add(edge)
         locator = str(row.get("locator") or "")
-        target = known.get(row["to"]) or {}
-        if target.get("kind") == "document" and locator.startswith("PDF p."):
-            page = locator.replace("PDF p.", "").strip()
-            if page.isdigit() and target.get("pages") and int(page) not in target["pages"]:
-                raise ResearchError(f"{label}: {locator} was not examined in {row['to']}")
+        _check_locator_pages(locator, row["to"], known, label)
+        _check_privacy(row, label, all_names=True)
 
     for observation in observations:
         source = observation["source_id"]
         if source not in known:
             raise ResearchError(f"{observation['slug']}: unknown source {source}")
         locator = str(observation.get("locator") or "")
-        target = known.get(source) or {}
-        if target.get("kind") == "document" and locator.startswith("PDF p."):
-            page = locator.replace("PDF p.", "").strip()
-            if page.isdigit() and target.get("pages") and int(page) not in target["pages"]:
-                raise ResearchError(f"{observation['slug']}: {locator} was not examined in {source}")
+        _check_locator_pages(locator, source, known, str(observation["slug"]))
 
     related_fields = (
         "related_books",
@@ -525,6 +600,12 @@ def validate_research(
     featured = questions.get("featured") or {}
     if not featured.get("text"):
         raise ResearchError("questions.json needs a featured question")
+    _check_privacy(taxonomy, "taxonomy.json", all_names=True)
+    _check_privacy(questions, "questions.json", all_names=True)
+    for location in corpus.get("locations") or []:
+        _check_privacy(location, str(location.get("id") or "location"), all_names=True)
+    for lineage in corpus.get("lineages") or []:
+        _check_privacy(lineage, str(lineage.get("id") or "lineage"), all_names=True)
 
     return {
         "known": known,

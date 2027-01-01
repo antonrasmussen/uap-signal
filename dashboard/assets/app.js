@@ -794,6 +794,13 @@
     }
   }
 
+  function capSearchHits(documents, extra, selected) {
+    if (selected) return documents.concat(extra).slice(0, 40);
+    const research = extra.slice(0, 40);
+    const room = Math.max(0, 40 - research.length);
+    return documents.slice(0, room).concat(research);
+  }
+
   async function initSearch() {
     const form = document.getElementById("search-form");
     const input = document.getElementById("search-q");
@@ -827,7 +834,7 @@
         const hay = [row.id, row.title, row.summary, row.type].join(" ").toLowerCase();
         return hay.includes(q);
       });
-      const hits = documents.concat(extra).slice(0, 40);
+      const hits = capSearchHits(documents, extra, selected);
       results.innerHTML = hits
         .map((row) => `<li><span class="caption">${escapeHtml(row.type)}</span> <a href="${escapeHtml(row.href)}">${escapeHtml(row.label || row.id)}</a> — ${escapeHtml(row.title)}</li>`)
         .join("") || "<li>No matches.</li>";

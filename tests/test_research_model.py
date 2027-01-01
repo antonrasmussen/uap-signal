@@ -78,3 +78,94 @@ def test_unpublished_note_cannot_enter_research(tmp_path):
     )
     with pytest.raises(ResearchError, match="unpublished"):
         validate_research(corpus, _archive())
+
+
+def test_repeated_document_uses_published_examined_pages():
+    archive = _archive()
+    pages = archive["doc:FBI-UAP-D014"]["pages"]
+    assert pages == {1, 2, 3, 4, 5}
+    corpus = load_research(ROOT / "research")
+    corpus["connections"].append(
+        {
+            "from": "case:washington-1952",
+            "type": "references",
+            "to": "doc:FBI-UAP-D014",
+            "rationale": "Page-check fixture.",
+            "locator": "PDF p.5",
+        }
+    )
+    validate_research(corpus, archive)
+    corpus["connections"][-1]["locator"] = "PDF p.99"
+    with pytest.raises(ResearchError, match="was not examined"):
+        validate_research(corpus, archive)
+
+
+def test_empty_page_set_does_not_skip_pdf_cite():
+    archive = _archive()
+    archive["doc:CATALOG-ONLY"] = {
+        "id": "doc:CATALOG-ONLY",
+        "title": "Catalog only",
+        "href": "document/catalog-only.html",
+        "kind": "document",
+        "pages": set(),
+    }
+    corpus = load_research(ROOT / "research")
+    corpus["connections"].append(
+        {
+            "from": "case:washington-1952",
+            "type": "references",
+            "to": "doc:CATALOG-ONLY",
+            "rationale": "Empty page fixture.",
+            "locator": "PDF p.1",
+        }
+    )
+    with pytest.raises(ResearchError, match="was not examined"):
+        validate_research(corpus, archive)
+
+
+def test_non_document_pdf_locator_must_name_document():
+    corpus = load_research(ROOT / "research")
+    locators = {(row["from"], row["to"]): row["locator"] for row in corpus["connections"]}
+    assert locators[("hypothesis:conventional-physical-explanations", "observation:washington-radar-returns")] == (
+        "DOW-UAP-D265 PDF p.39"
+    )
+    assert locators[("observation:d265-ftd-mirage", "observation:washington-radar-returns")] == "DOW-UAP-D265 PDF p.117"
+    assert locators[("case:washington-1952", "plate:d216-orange-disk")] == "DOW-UAP-D216 PDF p.2"
+    validate_research(corpus, _archive())
+    corpus["connections"][-1]["locator"] = "PDF p.39"
+    with pytest.raises(ResearchError, match="must name the document"):
+        validate_research(corpus, _archive())
+
+
+def test_privacy_scans_nested_connection_and_cell_text():
+    corpus = load_research(ROOT / "research")
+    corpus["connections"][0]["rationale"] = "Meet at 10 Main Street after the reading."
+    with pytest.raises(ResearchError, match="street address"):
+        validate_research(corpus, _archive())
+    corpus = load_research(ROOT / "research")
+    corpus["cells"][0]["reason"] = "Wilmot is named here."
+    corpus["cells"][0]["status"] = "insufficient_evidence"
+    with pytest.raises(ResearchError, match="withheld name"):
+        validate_research(corpus, _archive())
+    corpus = load_research(ROOT / "research")
+    corpus["locations"][0]["name"] = "Schmidt reading room"
+    with pytest.raises(ResearchError, match="withheld name"):
+        validate_research(corpus, _archive())
+    corpus = load_research(ROOT / "research")
+    corpus["questions"]["featured"]["text"] = "Did Mrs. Wilmot see the lights?"
+    with pytest.raises(ResearchError, match="withheld name"):
+        validate_research(corpus, _archive())
+
+
+def test_matrix_cells_do_not_overclaim_opened_sources():
+    corpus = load_research(ROOT / "research")
+    cells = {cell["slug"]: cell for cell in corpus["cells"]}
+    expected = {
+        "near-death-experiences-fear": "does not tie fear to the near-death subgroup",
+        "close-encounters-independent-witness": "not documented absence for the close-encounters category",
+        "dmt-experiences-telepathic-communication": "does not establish telepathic communication",
+        "dmt-experiences-transfer-of-knowledge": "reported message is not verified knowledge transfer",
+    }
+    for slug, fragment in expected.items():
+        assert cells[slug]["status"] == "insufficient_evidence"
+        assert fragment in cells[slug]["reason"]
