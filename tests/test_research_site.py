@@ -118,6 +118,14 @@ def test_gallery_and_locator_named_document_reverse_links():
     matrix = (DASH / "phenomenology.html").read_text(encoding="utf-8")
     assert "Insufficient evidence" in matrix
     assert "does not tie fear to the near-death subgroup" in matrix
+    assert "does not record a military observer" in matrix
+    assert "does not record a military radar source" in matrix
+    luminous = matrix.split('id="military-observations-luminous-objects"', 1)[1].split("</section>", 1)[0]
+    radar = matrix.split('id="military-observations-instrumental-evidence"', 1)[1].split("</section>", 1)[0]
+    assert "Status: Insufficient evidence" in luminous
+    assert "Status: Insufficient evidence" in radar
+    assert "Status: Documented presence" not in luminous
+    assert "Status: Documented presence" not in radar
     room = (DASH / "reading-room.html").read_text(encoding="utf-8")
     assert "Recent additions" in room
     recent = room.split("Recent additions", 1)[1].split("</section>", 1)[0]

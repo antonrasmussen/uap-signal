@@ -3,7 +3,8 @@
   "slug": "military-observations-luminous-objects",
   "experience": "military-observations",
   "characteristic": "luminous-objects",
-  "status": "documented_presence",
+  "status": "insufficient_evidence",
+  "reason": "The cited observation records that Washington National Airport controllers visually observed an orange disk. It does not record a military observer.",
   "observations": [
     "observation:washington-orange-disk"
   ]

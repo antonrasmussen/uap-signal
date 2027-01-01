@@ -195,6 +195,8 @@ def test_matrix_cells_do_not_overclaim_opened_sources():
         "close-encounters-independent-witness": "not documented absence for the close-encounters category",
         "dmt-experiences-telepathic-communication": "does not establish telepathic communication",
         "dmt-experiences-transfer-of-knowledge": "reported message is not verified knowledge transfer",
+        "military-observations-luminous-objects": "does not record a military observer",
+        "military-observations-instrumental-evidence": "does not record a military radar source",
     }
     for slug, fragment in expected.items():
         assert cells[slug]["status"] == "insufficient_evidence"
